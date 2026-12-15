@@ -1,0 +1,14 @@
+{
+  "$comment": "待定稿：A 在 12/16-17 交首题时补全字段定义",
+  "title": "题目格式",
+  "type": "object",
+  "required": ["question_id", "type", "topic", "stem", "source"],
+  "properties": {
+    "question_id": { "type": "string", "description": "题目编号，全库唯一" },
+    "type": { "type": "string", "enum": ["概念辨析", "经典模型", "财经材料", "数据判断"] },
+    "topic": { "type": "string" },
+    "stem": { "type": "string", "description": "题干" },
+    "material": { "type": "string", "description": "作答所需材料，可为空" },
+    "source": { "type": "string", "description": "材料出处" }
+  }
+}

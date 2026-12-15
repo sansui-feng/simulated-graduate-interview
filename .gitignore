@@ -1,0 +1,29 @@
+# 密钥与本地配置
+.env
+.env.*
+!.env.example
+
+# 原始材料与废稿（不进库）
+inputs/
+outputs/
+notes/
+作业废稿.zip
+
+# 大文件
+*.pdf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
+node_modules/
+dist/
+
+# 缓存与临时文件
+.cache/
+*.log
+.DS_Store
+Thumbs.db
