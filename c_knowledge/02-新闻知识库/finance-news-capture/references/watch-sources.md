@@ -28,7 +28,7 @@ python -X utf8 scripts/watch_sources.py check --source douyin-mengxia --source b
 - B 站从官方账号的作品列表发现更新。抖音从抖音精选公开作品页核对作者 ID，并读取该作者在精选页显示的近期作品，覆盖范围以该页公开列表为准。新闻从公开栏目或发布方提供的 RSS 发现文章，再从公开网页抓取正文。
 - `watch.sqlite3` 记录采集状态，`news.sqlite3` 保存新闻正文及证据段落。视频目录保存元数据和通过 5% 时长校验的音频。公开播放器或列表访问受限时记录失败原因。
 - 脚本每个来源输出一行 JSON。有新增入档时为 `updates_captured`，已见条目且检查成功时为 `no_updates`。列表读取失败时看 `discovery_failed`，列表可读但采集失败时看 `capture_failed`，有其他运行正在采时看 `capture_in_progress`。若搜索补充成功，仍可在 `discovery` 中查看该来源的列表失败原因。逐条结果在 `results`。
-- 同一个新闻 URL 上的修订，使用 [新闻与政策](news.md) 中的版本刷新流程。
+- 同一个新闻 URL 上的修订，使用 [新闻与政策采集说明](news.md) 中的版本刷新流程。
 
 ## 保留主题搜索
 

@@ -13,17 +13,19 @@ import sys
 from time import time
 from urllib.parse import urljoin, urlsplit
 
+DIRECTORY = Path(__file__).resolve().parent
+VIDEO_SCRIPTS = DIRECTORY.parents[1].parent / "03-答疑视频获取" / "finance-source-capture" / "scripts"
+if str(VIDEO_SCRIPTS) not in sys.path:
+    sys.path.insert(0, str(VIDEO_SCRIPTS))
+import import_news as news
+import import_douyin as douyin
+
 if __package__:
-    from . import import_news as news
-    from . import import_douyin as douyin
     from .capture_runtime import BROWSERS, CaptureError
 else:
-    import import_news as news
-    import import_douyin as douyin
     from capture_runtime import BROWSERS, CaptureError
 
 
-DIRECTORY = Path(__file__).resolve().parent
 DEFAULT_LIST = DIRECTORY.parent / "references" / "source-whitelist.json"
 BV = re.compile(r"BV[A-Za-z0-9]{10}")
 DOUYIN_ID = re.compile(r"[0-9]{10,25}")
@@ -216,7 +218,7 @@ def capture(item, root, browser, author_id=None):
     if item.platform == "news":
         with closing(news.open_archive(root / "news.sqlite3")) as archive:
             return news.import_url(archive, item.url, browser, public_web=True)
-    command = [sys.executable, "-X", "utf8", "-B", str(DIRECTORY / f"import_{item.platform}.py"), item.url,
+    command = [sys.executable, "-X", "utf8", "-B", str(VIDEO_SCRIPTS / f"import_{item.platform}.py"), item.url,
                "--json", "--output-dir", str(root / item.platform)]
     if item.platform == "douyin":
         command.extend(("--browser", browser))
