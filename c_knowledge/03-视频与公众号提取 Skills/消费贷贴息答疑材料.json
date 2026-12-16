@@ -1,0 +1,34 @@
+[
+  {
+    "type": "bilibili",
+    "title": "小Lin说｜融资成本如何影响需求",
+    "topics": [
+      "融资成本",
+      "新增消费"
+    ],
+    "note": "看作者怎样从融资成本联系到消费需求，帮助拆开从成本变化到需求变化的步骤。",
+    "locator": "P1 · 11:05",
+    "url": "https://www.bilibili.com/video/BV1S3411g7Gh/?p=1&t=665"
+  },
+  {
+    "type": "douyin",
+    "title": "央视网财经｜多家商业银行发布消费贷贴息执行方案",
+    "topics": [
+      "银行执行"
+    ],
+    "note": "了解政策公布以后，银行如何跟进发布执行细则。",
+    "locator": "01:20–01:26.650",
+    "url": "https://www.douyin.com/video/7677435837969157428"
+  },
+  {
+    "type": "wechat",
+    "title": "经济参考报公众号｜各银行的办理细则",
+    "topics": [
+      "银行执行",
+      "办理条件"
+    ],
+    "note": "比较按卡签协议与自动调整适用额度两种做法，理清实际享受贴息前可能有哪些步骤。",
+    "locator": "「银行密集出台操作细则」· 新浪财经公开转载",
+    "url": "https://finance.sina.com.cn/wm/2026-08-22/doc-inipeyiq3036778.shtml"
+  }
+]

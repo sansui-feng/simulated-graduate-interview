@@ -1,0 +1,63 @@
+{
+  "sources": [
+    {
+      "id": "douyin-mengxia",
+      "platform": "douyin",
+      "name": "梦霞亲见",
+      "url": "https://jingxuan.douyin.com/m/video/7684090866134947818",
+      "jingxuan_author_id": "3597243297047415"
+    },
+    {
+      "id": "douyin-cctv",
+      "platform": "douyin",
+      "name": "央视网财经",
+      "url": "https://jingxuan.douyin.com/m/video/7711249122350681363",
+      "jingxuan_author_id": "720916559455351"
+    },
+    {
+      "id": "bili-xiaolin",
+      "platform": "bilibili",
+      "name": "小Lin说",
+      "url": "https://space.bilibili.com/520819684/video"
+    },
+    {
+      "id": "bili-banfo",
+      "platform": "bilibili",
+      "name": "硬核的半佛仙人",
+      "url": "https://space.bilibili.com/37663924/video"
+    },
+    {
+      "id": "bili-ces",
+      "platform": "bilibili",
+      "name": "中国宏观经济学会",
+      "url": "https://space.bilibili.com/3546923791289133/video"
+    },
+    {
+      "id": "news-yicai",
+      "platform": "news",
+      "name": "第一财经",
+      "url": "https://www.yicai.com/news/",
+      "hosts": ["yicai.com"],
+      "selector": "#newslist > a[href]",
+      "article_path": "/news/\\d+\\.html",
+      "sort_article_id": true
+    },
+    {
+      "id": "news-wallstreetcn",
+      "platform": "news",
+      "name": "华尔街见闻",
+      "url": "https://dedicated.wallstreetcn.com/rss.xml",
+      "hosts": ["wallstreetcn.com"],
+      "refresh_source": "wallstreetcn"
+    },
+    {
+      "id": "news-xinhua",
+      "platform": "news",
+      "name": "新华网财经",
+      "url": "https://www.news.cn/finance/",
+      "hosts": ["news.cn", "xinhuanet.com"],
+      "selector": "a[href*='/finance/'], a[href*='/fortune/']",
+      "article_path": "/(?:finance|fortune)/\\d{8}/[a-zA-Z0-9]+/c\\.html"
+    }
+  ]
+}
