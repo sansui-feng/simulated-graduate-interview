@@ -4,10 +4,10 @@
 
 | 文件 | 谁负责定 | 状态 |
 |---|---|---|
-| `question.schema.json` | A | 待填（12/16–17 定） |
+| `question.schema.json` | A | 已定稿（12/16），题型框架见 `a_questions/题型框架_v1.0.md` |
 | `retrieval-return.md` | C | 待填（12/17–19 定） |
 | `api.md` | D、E | 待填（12/18 起对齐） |
-| `fixtures/` | B、C 提供样例 | 待放 |
+| `fixtures/` | B、C 提供样例；A 已放 `questions_sample.json`（Q001–Q003 样题） | 部分已放 |
 
 模板说明：
 
