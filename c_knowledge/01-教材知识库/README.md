@@ -1,23 +1,27 @@
 # 01 教材知识库
 
-| 资料 | 使用入口 |
+本目录收录最终版工作台中的 16 本教材 Markdown 转录。
+
+| 教材 | 目录与书目 |
 | --- | --- |
-| 教材资料 | 本地教材转录与 SQLite 索引由使用者自行准备，不随项目提交。 |
-| 检索脚本 | [textbook_search.py](scripts/textbook_search.py)，使用 Python 3.10+ 和带 FTS5 的 SQLite。 |
+| 原有 3 本 | [宏观经济学、微观经济学、计量经济学](教材转录/原有三本教材/) |
+| 金融核心 5 本 | [教材转录](教材转录/五本金融核心教材/) · [书目](金融核心教材书目.json) |
+| 个人教材 8 本 | [教材转录](教材转录/个人教材/) · [版次、转录方式和页数](个人教材书目.json) |
 
-## 使用本地索引
+## 建立索引
 
-进入本目录运行。默认索引是当前教材目录下的 `.textbook-index.sqlite3`。有现成索引时也可以用 `--db` 指向本机文件。教材资料和索引由 Git 忽略。
-
-```sh
-python -X utf8 scripts/textbook_search.py search "IS-LM 财政扩张" --book "宏观经济学" --limit 2
-python -X utf8 scripts/textbook_search.py show 31a9d1836d36834f04b596a7cb6fc50c5e886e10dff856e87aaab7d53f15d242
-```
-
-如果需要从自己的资料建库，把有权使用的 Markdown 转录放在 `教材转录/`，再运行以下命令。重建后用当次检索返回的片段 ID 回查。
+在本目录运行以下命令。需要 Python 3.10+ 和带 FTS5 的 SQLite。SQLite 索引由脚本在本机生成。
 
 ```sh
-python -X utf8 scripts/textbook_search.py index 教材转录
+python -X utf8 -B scripts/build_textbook_index.py
 ```
 
-检索返回书籍、章页和片段定位。扫描版转录可能存在识别错误，引用公式、表格或数字前请对照对应原页。
+## 检索与回查
+
+```sh
+python -X utf8 -B scripts/textbook_search.py search "IS-LM 财政扩张" --book "宏观经济学" --limit 2
+python -X utf8 -B scripts/textbook_search.py search "久期" --book "固定收益证券" --limit 2
+python -X utf8 -B scripts/textbook_search.py show "检索返回的片段 ID"
+```
+
+检索返回书名、版次、原文件位置和可用页码。个人教材的 PDF 页对应 Markdown 中的 `<!-- PDF page N -->` 标记。个人教材包含中译本 OCR 转录与非官方机器翻译，引用公式、表格或数字前请对照原书。

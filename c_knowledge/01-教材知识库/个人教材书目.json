@@ -1,0 +1,98 @@
+[
+  {
+    "id": "weygandt-ifrs",
+    "title": "财务会计（国际财务报告准则）",
+    "author": "Weygandt、Kimmel、Kieso",
+    "edition": "原书第4版",
+    "method": "machine_translation",
+    "original_title": "Financial Accounting with International Financial Reporting Standards",
+    "isbn": null,
+    "file": "1_财务会计（国际财务报告准则版·第4版）.md",
+    "sha256": "5cd9bd3c5d3f8093e2b4e0d8c36577598fe7146a83ff323efb4c129bc1664849",
+    "pages": 859
+  },
+  {
+    "id": "tuckman-fixed-income",
+    "title": "固定收益证券：今日市场工具",
+    "author": "塔克曼、塞拉特",
+    "edition": "原书第3版",
+    "method": "machine_translation",
+    "original_title": "Fixed Income Securities: Tools for Today's Markets",
+    "isbn": null,
+    "file": "2_固定收益证券：今日市场工具（第3版）.md",
+    "sha256": "cfb8dadd0ee481a6961e68ee88fe05265d2a26817fdf1370530353e54444155f",
+    "pages": 650
+  },
+  {
+    "id": "penman-valuation",
+    "title": "财务报表分析与证券估值",
+    "author": "斯蒂芬·佩因曼",
+    "edition": "原书第5版",
+    "method": "ocr_translation",
+    "original_title": "Financial Statement Analysis and Security Valuation",
+    "isbn": "9787111552888",
+    "file": "3_财务报表分析与证券估值（原书第5版）.md",
+    "sha256": "128c53c70d9e1df9f13645ef48167f9c8933444dc99cd5c0bee10a1a1ae7fa1f",
+    "pages": 737
+  },
+  {
+    "id": "gruber-public-finance",
+    "title": "公共财政与公共政策",
+    "author": "乔纳森·格鲁伯",
+    "edition": "原书第6版",
+    "method": "machine_translation",
+    "original_title": "Public Finance and Public Policy",
+    "isbn": null,
+    "file": "4_公共财政与公共政策.md",
+    "sha256": "6cbe3afead4bf032a69ecc4487c11887f8d8aa5c8779ab52a5a42f8721953370",
+    "pages": 1115
+  },
+  {
+    "id": "eun-intl-finance",
+    "title": "国际财务管理",
+    "author": "尤恩、雷斯尼克",
+    "edition": "原书第7版",
+    "method": "ocr_translation",
+    "original_title": "International Financial Management",
+    "isbn": "9787111515630",
+    "file": "5_国际财务管理（原书第7版）.md",
+    "sha256": "004d143f603f944fb5b86be8643808fad83d6ffa08cd53d6579cda0787b57f29",
+    "pages": 491
+  },
+  {
+    "id": "brooks-financial-econometrics",
+    "title": "金融计量经济学导论",
+    "author": "克里斯·布鲁克斯",
+    "edition": "原书第3版",
+    "method": "ocr_translation",
+    "original_title": "Introductory Econometrics for Finance",
+    "isbn": "9787543229761",
+    "file": "6_金融计量经济学导论（第3版）.md",
+    "sha256": "a91766a762cc91fe4ce6dc08926f8b8cb2b24ad15861e03d841720a71443ad70",
+    "pages": 599
+  },
+  {
+    "id": "krugman-international-economics",
+    "title": "国际经济学：理论与政策",
+    "author": "克鲁格曼、奥伯斯法尔德、梅里兹",
+    "edition": "原书第10版",
+    "method": "ocr_translation",
+    "original_title": "International Economics: Theory and Policy",
+    "isbn": null,
+    "file": "7_国际经济学：理论与政策（第10版）.md",
+    "sha256": "df8d54125046f53248c3c049027409125ee7914d6d143fb264cc4239299dea8f",
+    "pages": 572
+  },
+  {
+    "id": "rejda-insurance",
+    "title": "风险管理与保险原理",
+    "author": "瑞达、麦克纳马拉",
+    "edition": "原书第12版",
+    "method": "ocr_translation",
+    "original_title": "Principles of Risk Management and Insurance",
+    "isbn": "9787300214868",
+    "file": "8_风险管理与保险原理（第12版）.md",
+    "sha256": "c015ce362f498c1e513b8d3db64efd7f2e5e224b44ba9fa54bfe9d641066ed7e",
+    "pages": 708
+  }
+]
