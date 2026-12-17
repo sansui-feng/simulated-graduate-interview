@@ -10,7 +10,7 @@
 
 先看明确的转载和分析线索，再判断原始发布。账号、网址或发布时间只能提供线索，还要核对源关系、文号、署名或正文。视频标题与简介缺少线索时，结合转写和原始出处复核。官方账号也可发布解读或转载，平台名称与标签独立保存。`basis` 中的 `paragraph` 是当前文章版本中的段落序号，与 `version_id` 拼成证据编号。
 
-公开文章、B 站与抖音导入会自动给出初步标签。网页标明转载稿源时，按可见署名复核分类。`$skillDir` 是 `02-新闻知识库/finance-news-capture` 的绝对路径，`$videoSkillDir` 是 `03-答疑视频获取/finance-source-capture` 的绝对路径。
+公开文章、B 站与抖音导入会自动给出初步标签。网页标明转载稿源时，按可见署名复核分类。`$skillDir` 是 `03-新闻知识库/finance-news-capture` 的绝对路径，`$videoSkillDir` 是 `04-答疑视频获取/finance-source-capture` 的绝对路径。
 
 ~~~powershell
 python "$skillDir/scripts/import_news.py" --db "news_archive.sqlite3" label-sources

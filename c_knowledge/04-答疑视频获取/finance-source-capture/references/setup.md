@@ -15,7 +15,7 @@ ffmpeg -version
 ffprobe -version
 ```
 
-新闻采集请按 [02-新闻知识库](../../../02-新闻知识库/finance-news-capture/SKILL.md) 中的说明运行。抖音的 `--browser chrome` 放在视频参数后。要用 Playwright Chromium，则在同一个虚拟环境运行 `python -m playwright install chromium`，再指定 `--browser chromium`。Playwright 升级后需按当前版本安装它配套的 Chromium。
+新闻采集请按 [03-新闻知识库](../../../03-新闻知识库/finance-news-capture/SKILL.md) 中的说明运行。抖音的 `--browser chrome` 放在视频参数后。要用 Playwright Chromium，则在同一个虚拟环境运行 `python -m playwright install chromium`，再指定 `--browser chromium`。Playwright 升级后需按当前版本安装它配套的 Chromium。
 
 ```sh
 python -B scripts/import_douyin.py 'https://www.douyin.com/video/7677435837969157428' --browser chrome --output-dir mac-video-smoke --json
@@ -35,7 +35,7 @@ ffprobe -version
 
 ## 联调状态
 
-新闻采集状态与命令见 [02-新闻知识库](../../../02-新闻知识库/finance-news-capture/SKILL.md)。B 站及抖音加 `--json` 后每次输出一项 JSON，带 `status`、`stage`，失败时包含 `url`、`reason_code` 与 `reason`。上层保留退出码和 JSON，便于诊断。成功视频 JSON 提供 `metadata_path`。
+新闻采集状态与命令见 [03-新闻知识库](../../../03-新闻知识库/finance-news-capture/SKILL.md)。B 站及抖音加 `--json` 后每次输出一项 JSON，带 `status`、`stage`，失败时包含 `url`、`reason_code` 与 `reason`。上层保留退出码和 JSON，便于诊断。成功视频 JSON 提供 `metadata_path`。
 
 | 结果 | 联调处理 |
 | --- | --- |

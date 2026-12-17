@@ -9,7 +9,7 @@ from pathlib import Path
 import sqlite3
 import sys
 
-NEWS_SCRIPTS = Path(__file__).resolve().parents[2].parent / "02-新闻知识库" / "finance-news-capture" / "scripts"
+NEWS_SCRIPTS = Path(__file__).resolve().parents[2].parent / "03-新闻知识库" / "finance-news-capture" / "scripts"
 if str(NEWS_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(NEWS_SCRIPTS))
 from import_news import belongs_to, read_event, read_version

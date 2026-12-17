@@ -14,7 +14,7 @@ from time import time
 from urllib.parse import urljoin, urlsplit
 
 DIRECTORY = Path(__file__).resolve().parent
-VIDEO_SCRIPTS = DIRECTORY.parents[1].parent / "03-答疑视频获取" / "finance-source-capture" / "scripts"
+VIDEO_SCRIPTS = DIRECTORY.parents[1].parent / "04-答疑视频获取" / "finance-source-capture" / "scripts"
 if str(VIDEO_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(VIDEO_SCRIPTS))
 import import_news as news

@@ -15,7 +15,7 @@ python "$skillDir/scripts/import_news.py" --db "news_archive.sqlite3" failures
 ~~~
 
 - `refresh` 默认读取财政部普惠金融栏目和东方财富国内经济栏目。用 `--source wallstreetcn` 读取华尔街见闻 RSS，用 `--source 36kr` 读取 36 氪财经栏目。两个新增来源遇到不可读的文章时保存失败并继续检查后续链接，`--limit` 控制每个来源纳入的文章数。每条输出带 `source`。
-- 按公众号或研究团队找文章时，走 [答疑视频目录中的公开网页版来源说明](../../../03-答疑视频获取/finance-source-capture/references/public-web-sources.md)。确认网页有正文后，把实际刊载页链接传给 `add`。
+- 按公众号或研究团队找文章时，走 [答疑视频目录中的公开网页版来源说明](../../../04-答疑视频获取/finance-source-capture/references/public-web-sources.md)。确认网页有正文后，把实际刊载页链接传给 `add`。
 - 多篇链接可以一次传给 `add`。固定来源可运行一次刷新。需要与脚本同寿命的轮询时使用 `refresh --every-minutes N`。请求出错后查 `failures`，验证公开状态并针对未成功的资料再试。
 - 线上入口 `add` 和 `refresh` 校验输入及跳转目的地。微信地址返回 `wechat_url`，登录页面返回 `login_required`，仅含图片或附带文字的页面返回 `body_incomplete`。这些结果进失败记录。已有档案可继续通过 `show` 和 `evidence` 读取。
 
