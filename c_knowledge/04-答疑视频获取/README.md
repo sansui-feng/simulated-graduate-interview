@@ -4,6 +4,7 @@
 
 | 用途 | 入口 |
 | --- | --- |
+| 按考点推荐一条材料 | [匹配、搜索与运行方式](finance-source-capture/references/recommendation.md) |
 | Skill 说明 | [finance-source-capture](finance-source-capture/SKILL.md) |
 | B 站、抖音视频提取 | [操作说明](finance-source-capture/references/video.md) · [B 站脚本](finance-source-capture/scripts/import_bilibili.py) · [抖音脚本](finance-source-capture/scripts/import_douyin.py) |
 | 推荐来源更新 | [03-新闻知识库中的白名单与更新脚本](../03-新闻知识库/finance-news-capture/references/watch-sources.md) |

@@ -9,6 +9,14 @@
 | B 站 | [小Lin说](https://space.bilibili.com/520819684/video) | 篇幅较长的经济与商业解释，适合拆解因果、整理案例 | `bili-xiaolin` |
 | B 站 | [硬核的半佛仙人](https://space.bilibili.com/37663924/video) | 互联网平台、消费和营销案例，适合分析商业模式与激励 | `bili-banfo` |
 | B 站 | [中国宏观经济学会](https://space.bilibili.com/3546923791289133/video) | 宏观政策讨论和专家观点，适合搜集研究线索 | `bili-ces` |
+| B 站 | [饭统戴老板](https://space.bilibili.com/253553776/video) | 产业与公司案例 | `bili-dailaoban` |
+| B 站 | [巫师财经](https://space.bilibili.com/472747194/video) | 财经与商业案例 | `bili-wushi` |
+| B 站 | [IC实验室](https://space.bilibili.com/486287787/video) | 行业与商业案例 | `bili-iclab` |
+| 抖音 | [温义飞的急救财经](https://jingxuan.douyin.com/m/video/7505086508362222860) | 财经知识与经济现象 | `douyin-wenyifei` |
+| 抖音 | [老胡的财商书房](https://jingxuan.douyin.com/m/video/7617102152120503579) | 财商与财报知识 | `douyin-laohu` |
+| 抖音 | [刘润](https://jingxuan.douyin.com/m/video/7716373418236529954) | 商业观察与案例 | `douyin-liurun` |
+| 抖音 | [香帅](https://jingxuan.douyin.com/m/video/7655607290845760818) | 经济与财富观察 | `douyin-xiangshuai` |
+| 抖音 | [马红漫](https://jingxuan.douyin.com/m/video/7615017238252260643) | 宏观经济与产业观察 | `douyin-mahongman` |
 | 新闻 | [第一财经](https://www.yicai.com/news/) | 国内政策、公司和产业的连续报道 | `news-yicai` |
 | 新闻 | [华尔街见闻](https://wallstreetcn.com/) | 全球宏观、市场事件和交易时段的高频更新 | `news-wallstreetcn` |
 | 新闻 | [新华网财经](https://www.news.cn/finance/) | 政策报道与上市公司动态，更新采集使用公开栏目 | `news-xinhua` |

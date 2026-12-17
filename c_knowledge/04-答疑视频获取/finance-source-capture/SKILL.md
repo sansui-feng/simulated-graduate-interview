@@ -9,6 +9,7 @@ description: 采集和整理可用于题后答疑与延伸的 B 站、抖音财�
 
 ## 选择入口
 
+- 已有面试题或明确考点，需要推荐一条可打开的答疑材料时，按 [推荐流程](references/recommendation.md) 运行 `scripts/recommend_material.py`。先匹配已收录的白名单材料，再按关键词搜索 B 站和抖音。站内搜索受限时，可用可用的网页搜索工具在这两个平台范围内找候选，再传给 `--candidate` 核对。
 - 首次安装、换电脑或处理结构化报错时，读 [安装与运行](references/setup.md)。
 - B 站、抖音或本地音视频，读 [视频采集与图解](references/video.md)。按平台使用 [B 站导入脚本](scripts/import_bilibili.py) 或 [抖音导入脚本](scripts/import_douyin.py)。
 - 公众号答疑材料或微信文章线索，读 [公开网页版来源](references/public-web-sources.md)，按账号和标题查找官网文章或标明稿源的公开刊载页；正文采集入口见 [03-新闻知识库的新闻采集 Skill](../../03-新闻知识库/finance-news-capture/SKILL.md)。

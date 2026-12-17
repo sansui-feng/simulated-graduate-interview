@@ -1,0 +1,11 @@
+[
+  {"id": "wechat-cicc", "name": "中金点睛", "public_hosts": ["cicc.com", "finance.sina.com.cn"]},
+  {"id": "wechat-36kr", "name": "36氪", "public_hosts": ["36kr.com", "woshipm.com"]},
+  {"id": "wechat-guolei", "name": "郭磊宏观茶座", "public_hosts": ["finance.sina.com.cn"]},
+  {"id": "wechat-htsc", "name": "华泰睿思", "public_hosts": ["laohu8.com"]},
+  {"id": "wechat-yiyu", "name": "一瑜中的", "public_hosts": ["finance.sina.com.cn"]},
+  {"id": "wechat-waves", "name": "暗涌", "public_hosts": ["36kr.com"]},
+  {"id": "wechat-saif", "name": "高金智库", "public_hosts": ["saif.sjtu.edu.cn"]},
+  {"id": "wechat-wallstreetcn", "name": "华尔街见闻", "public_hosts": ["wallstreetcn.com"]},
+  {"id": "wechat-tfr", "name": "清华金融评论", "public_hosts": ["pbcsf.tsinghua.edu.cn"]}
+]

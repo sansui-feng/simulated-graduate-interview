@@ -33,6 +33,60 @@
       "url": "https://space.bilibili.com/3546923791289133/video"
     },
     {
+      "id": "bili-dailaoban",
+      "platform": "bilibili",
+      "name": "饭统戴老板",
+      "url": "https://space.bilibili.com/253553776/video"
+    },
+    {
+      "id": "bili-wushi",
+      "platform": "bilibili",
+      "name": "巫师财经",
+      "url": "https://space.bilibili.com/472747194/video"
+    },
+    {
+      "id": "bili-iclab",
+      "platform": "bilibili",
+      "name": "IC实验室",
+      "url": "https://space.bilibili.com/486287787/video"
+    },
+    {
+      "id": "douyin-wenyifei",
+      "platform": "douyin",
+      "name": "温义飞的急救财经",
+      "url": "https://jingxuan.douyin.com/m/video/7505086508362222860",
+      "jingxuan_author_id": "237125525312415"
+    },
+    {
+      "id": "douyin-laohu",
+      "platform": "douyin",
+      "name": "老胡的财商书房",
+      "url": "https://jingxuan.douyin.com/m/video/7617102152120503579",
+      "jingxuan_author_id": "97082450642"
+    },
+    {
+      "id": "douyin-liurun",
+      "platform": "douyin",
+      "name": "刘润",
+      "url": "https://jingxuan.douyin.com/m/video/7716373418236529954",
+      "jingxuan_author_id": "98203193479"
+    },
+    {
+      "id": "douyin-xiangshuai",
+      "platform": "douyin",
+      "name": "香帅",
+      "url": "https://jingxuan.douyin.com/m/video/7655607290845760818",
+      "jingxuan_author_id": "1631319384929736",
+      "author_name_note": "公开页显示香帅，接口作者主体为花无邪信息科技（上海）有限责任公司。"
+    },
+    {
+      "id": "douyin-mahongman",
+      "platform": "douyin",
+      "name": "马红漫",
+      "url": "https://jingxuan.douyin.com/m/video/7615017238252260643",
+      "jingxuan_author_id": "1890766308511944"
+    },
+    {
       "id": "news-yicai",
       "platform": "news",
       "name": "第一财经",
