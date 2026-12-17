@@ -1,0 +1,32 @@
+[
+  {
+    "名称": "中国_M2同比",
+    "状态": "成功",
+    "条数": 70,
+    "最早期": "2021-01",
+    "最新期": "2026-10",
+    "cid": "82130c6621a745cda3d64b090e733383",
+    "indicatorId": "e03f2232631f41cd9d754a7d7feb4a81",
+    "来源": "https://data.stats.gov.cn/dg/website/page.html"
+  },
+  {
+    "名称": "中国_CPI上年同月等于100_2026",
+    "状态": "成功",
+    "条数": 11,
+    "最早期": "2026-01",
+    "最新期": "2026-11",
+    "cid": "5c7452825c7c4dcba391db5ca7f335c5",
+    "indicatorId": "53180dfb9c14411ba4b762307c85920c",
+    "来源": "https://data.stats.gov.cn/dg/website/page.html"
+  },
+  {
+    "名称": "中国_GDP当季现价",
+    "状态": "成功",
+    "条数": 23,
+    "最早期": "2021-Q1",
+    "最新期": "2026-Q3",
+    "cid": "28d936104e304aa191e338eb82b6dc09",
+    "indicatorId": "d22612f09aeb4241bc557ef0ac61b3ba",
+    "来源": "https://data.stats.gov.cn/dg/website/page.html"
+  }
+]

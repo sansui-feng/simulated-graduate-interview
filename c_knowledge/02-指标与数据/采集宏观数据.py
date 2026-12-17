@@ -61,9 +61,9 @@ retrieved = datetime.now(timezone.utc).isoformat(timespec='seconds')
 
 def get(url, params=None):
     last_error = None
-    for attempt in range(3):
+    for attempt in range(2):
         try:
-            response = session.get(url, params=params, timeout=30)
+            response = session.get(url, params=params, timeout=8)
             response.raise_for_status()
             return response
         except requests.RequestException as exc:
@@ -80,10 +80,11 @@ def write_series(name, rows, source, unit, frequency, origin):
         writer.writerow(['统计期', '数值', '单位', '频率', '原始机构', '来源链接', '采集时间UTC'])
         writer.writerows((date, value, unit, frequency, origin, source, retrieved) for date, value in rows)
     fig, axis = plt.subplots(figsize=(9, 4.5))
-    axis.plot([row[0] for row in rows], [float(row[1]) for row in rows], color='#175d80', linewidth=1.5)
+    dates = [datetime.fromisoformat(row[0] if len(row[0]) > 4 else row[0] + '-01-01') for row in rows]
+    axis.plot(dates, [float(row[1]) for row in rows], color='#175d80', linewidth=1.5)
     axis.set_title(name.replace('_', ' '))
     axis.set_ylabel(unit)
-    axis.xaxis.set_major_locator(plt.MaxNLocator(8))
+    fig.autofmt_xdate()
     axis.grid(axis='y', alpha=0.25)
     fig.text(0.08, 0.01, f'来源：{origin}；采集：{retrieved[:10]}', fontsize=8)
     fig.tight_layout(rect=(0, .04, 1, 1))
@@ -92,6 +93,7 @@ def write_series(name, rows, source, unit, frequency, origin):
     return {'名称': name, '状态': '成功', '条数': len(rows), '最早期': rows[0][0], '最新期': rows[-1][0], '来源': source, '单位': unit, '频率': frequency, '原始机构': origin}
 
 for name, code, unit, freq, origin in FRED:
+    print(f'采集中：{name}', flush=True)
     source = f'https://fred.stlouisfed.org/series/{code}'
     try:
         response = get('https://fred.stlouisfed.org/graph/fredgraph.csv', {'id': code})
@@ -103,11 +105,13 @@ for name, code, unit, freq, origin in FRED:
         report.append(write_series(name, rows, source, unit, freq, origin))
     except Exception as exc:
         report.append({'名称': name, '状态': '失败', '错误': str(exc), '来源': source})
+    print(json.dumps(report[-1], ensure_ascii=False), flush=True)
     time.sleep(.7)
 
 for name, code, unit, origin in WB:
     for country, country_name in [('CHN', '中国'), ('USA', '美国')]:
         label = f'{country_name}_{name}_WDI'
+        print(f'采集中：{label}', flush=True)
         url = f'https://api.worldbank.org/v2/country/{country}/indicator/{code}'
         try:
             data = get(url, {'format': 'json', 'date': '2021:2025', 'per_page': 100}).json()
@@ -117,6 +121,7 @@ for name, code, unit, origin in WB:
             report.append(write_series(label, rows, url, unit, '年', origin))
         except Exception as exc:
             report.append({'名称': label, '状态': '失败', '错误': str(exc), '来源': url})
+        print(json.dumps(report[-1], ensure_ascii=False), flush=True)
         time.sleep(.7)
 
 (ROOT / '采集结果.json').write_text(json.dumps({'采集时间UTC': retrieved, '序列': report}, ensure_ascii=False, indent=2), encoding='utf-8')
