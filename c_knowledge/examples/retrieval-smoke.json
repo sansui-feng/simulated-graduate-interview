@@ -107,7 +107,7 @@
             "type": "data",
             "title": "中国银行间质押式回购_全日DR007",
             "path": "c_knowledge/02-指标与数据/历史数据/中国银行间质押式回购_全日DR007.csv",
-            "locator": "日期=2026-12-16，CSV 第 63 行",
+            "locator": "日期=2026-12-16，CSV 第 118 行",
             "urls": [
               "https://www.chinamoney.com.cn/chinese/mkdatapm/?tab=2"
             ],

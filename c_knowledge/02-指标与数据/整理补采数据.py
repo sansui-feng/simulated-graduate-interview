@@ -20,10 +20,10 @@ BOND = "https://yield.chinabond.com.cn/cbweb-pbc-web/pbc/historyQuery"
 plt.rcParams.update({"font.sans-serif": ["Microsoft YaHei", "DejaVu Sans"], "axes.unicode_minus": False})
 
 
-def plot(name, frame, date, fields, unit, note, reference=None):
+def plot(name, frame, date, fields, unit, note, reference=None, *, end=END):
     frame = frame.copy()
     frame[date] = pd.to_datetime(frame[date], format="mixed")
-    frame = frame.loc[frame[date].between(START, END)].sort_values(date)
+    frame = frame.loc[frame[date].between(START, end)].sort_values(date)
     fig, axis = plt.subplots(figsize=(9.4, 4.7))
     for field, label in fields:
         values = pd.to_numeric(frame[field], errors="coerce")

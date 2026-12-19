@@ -318,18 +318,25 @@ def component_charts(cpi, pmi):
          "指数点", "国家统计局逐月发布原表。虚线为50。", 50)
 
 
-def market_windows(event, folder):
+def market_windows(event, folder, *, as_of=AS_OF, fx_file="fed_h10.raw"):
     stocks = pd.read_csv(HISTORY / "沪深300股指期货收盘基差.csv").set_index("date")["沪深300指数收盘点位"]
     yields = pd.read_csv(HISTORY / "中债三类收益率曲线_日度.csv")
     yields = yields.loc[yields["曲线名称"].eq("中债国债收益率曲线")].set_index("日期")["10年"]
-    page = BeautifulSoup((folder / "fed_h10.raw").read_bytes(), "lxml")
+    extra_path = HISTORY / "国内宏观发布市场窗口_行情补采.csv"
+    if extra_path.is_file():
+        extra = pd.read_csv(extra_path)
+        stock_extra = extra.loc[extra["指标"].eq("沪深300")].set_index("日期")["原始值"]
+        yield_extra = extra.loc[extra["指标"].eq("中债10年国债")].set_index("日期")["原始值"]
+        stocks = stocks.combine_first(stock_extra)
+        yields = yields.combine_first(yield_extra)
+    page = BeautifulSoup((folder / fx_file).read_bytes(), "lxml")
     fx = []
     for tag in page.find_all("tr"):
         cells = [cell.get_text(strip=True) for cell in tag.find_all(["td", "th"])]
         if len(cells) == 2 and re.fullmatch(r"\d{1,2}-[A-Z]{3}-\d{2}", cells[0].upper()):
             date = pd.to_datetime(cells[0], format="%d-%b-%y").date().isoformat()
             value = pd.to_numeric(cells[1], errors="coerce")
-            if "2021-01-01" <= date <= AS_OF.date().isoformat() and pd.notna(value):
+            if "2021-01-01" <= date <= as_of.date().isoformat() and pd.notna(value):
                 fx.append({"日期": date, "美元兑人民币_纽约午间": value, "来源": FED_FX})
     fx = pd.DataFrame(fx).sort_values("日期")
     write_csv("美元兑人民币_美联储纽约午间即期", fx)
@@ -342,6 +349,7 @@ def market_windows(event, folder):
     assets = []
     for asset, values, zone, cutoff, unit in quotes:
         values = values.dropna().sort_index()
+        values = values.loc[values.index <= as_of.date().isoformat()]
         quotes_bjt = pd.to_datetime(values.index + " " + cutoff).tz_localize(zone).tz_convert("Asia/Shanghai").tz_localize(None)
         assets.append((asset, values, quotes_bjt, unit))
     rows = []
