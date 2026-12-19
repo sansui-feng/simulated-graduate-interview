@@ -1,0 +1,393 @@
+diff --git a/workbench/README.md b/workbench/README.md
+index 5b4e610..68a9f22 100644
+--- a/workbench/README.md
++++ b/workbench/README.md
+@@ -64,3 +64,9 @@ Mac首次若系统要求确认打开脚本，可右键选择“打开”。如
+ 转发给下一位同学时仍使用原ZIP；运行后的目录会保存你自己的配置和记录。
+ 
+ [查看独立解压体验截图](docs/体验截图.png)
++
++## 新闻面试的知识库接入
++
++新闻面试页可调用 C 岗的新闻快照检索和答疑推荐。默认探测工作台项目根目录及其下的 `经金面试陪练-C岗分支`。C 岗仓库放在别处时，在工作台的本地配置中将 `INTERVIEW_KNOWLEDGE_ROOT` 设为包含 `c_knowledge` 的目录。
++
++打开题目后独立加载一条答疑材料。重答后展示已复核的新闻证据段落。独立运行工作台时可使用随附的演示答疑材料。
+diff --git a/workbench/app/config.py b/workbench/app/config.py
+index 58ba924..4590de5 100644
+--- a/workbench/app/config.py
++++ b/workbench/app/config.py
+@@ -22,6 +22,7 @@ class Settings(BaseSettings):
+     workbench_public_url:str='http://127.0.0.1:8000'
+     push_resume_cooldown_hours:float=24
+     data_dir:Path=ROOT/'data'
++    interview_knowledge_root:Path|None=None
+     web_dir:Path=ROOT/'web'
+     db_path:Path=ROOT/'storage/workbench.db'
+     internal_log:Path=ROOT/'storage/model_internal.jsonl'
+diff --git a/workbench/app/interview.py b/workbench/app/interview.py
+index 2330609..d826f7c 100644
+--- a/workbench/app/interview.py
++++ b/workbench/app/interview.py
+@@ -2,18 +2,21 @@
+ 
+ import json
+ from functools import lru_cache
++import subprocess
++import sys
+ from typing import Annotated, Literal
+ from uuid import UUID, uuid4
+ 
+ from fastapi import APIRouter
+ from pydantic import BaseModel, StringConstraints
+ 
+-from .config import ServiceError
++from .config import ROOT, ServiceError
+ from .numbers import unsupported_quantities
+ 
+ 
+ AnswerText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=2, max_length=6000)]
+ SUPPLEMENT_TYPES = {"bilibili", "douyin", "wechat"}
++RECOMMEND_SCRIPT = ("c_knowledge/04-答疑视频获取/finance-source-capture/scripts/recommend_material.py")
+ 
+ 
+ class InitialAnswer(BaseModel):
+@@ -26,8 +29,24 @@ class RevisedAnswer(BaseModel):
+     revision: AnswerText
+ 
+ 
+-def interview_router(data_dir, store, model):
++def interview_router(data_dir, store, model, knowledge_root=None):
+     router = APIRouter(prefix="/api/interview")
++    if knowledge_root is None:
++        knowledge_root = next((path for path in (ROOT.parent, ROOT.parent / "经金面试陪练-C岗分支")
++                               if (path / "c_knowledge" / "retrieve.py").is_file()), None)
++    elif knowledge_root:
++        knowledge_root = knowledge_root.resolve()
++
++    def knowledge_command(arguments, timeout):
++        try:
++            result = subprocess.run(
++                [sys.executable, "-X", "utf8", "-B", *arguments],
++                cwd=knowledge_root, capture_output=True, encoding="utf-8", check=True, timeout=timeout,
++            )
++            result = json.loads(result.stdout)
++        except (OSError, ValueError, subprocess.SubprocessError):
++            return None
++        return result if isinstance(result, dict) else None
+ 
+     @lru_cache(maxsize=1)
+     def catalog():
+@@ -42,6 +61,31 @@ def interview_router(data_dir, store, model):
+     def news_for(entry):
+         return catalog()["news"][entry["news_id"]]
+ 
++    def bundled_supplement(entry):
++        topics = entry.get("topics", [])
++        if not topics:
++            return None
++        matches = [item for item in catalog().get("supplements", [])
++                   if item["type"] in SUPPLEMENT_TYPES and topics[0] in item.get("topics", [])]
++        best = max(matches, key=lambda item: len(set(topics) & set(item["topics"])), default=None)
++        return {key: value for key, value in best.items() if key != "topics"} if best else None
++
++    @lru_cache(maxsize=32)
++    def news_evidence(question_id):
++        entry = question(question_id)
++        hits = []
++        for term in entry.get("evidence_terms", []):
++            arguments = ["-m", "c_knowledge.retrieve", term, "--source", "news",
++                         "--news-url", news_for(entry)["url"], "--limit", "1"]
++            if entry.get("event"):
++                arguments.extend(["--event", entry["event"]])
++            result = knowledge_command(arguments, timeout=4)
++            if result is None:
++                # Let a later review request retry a temporary lookup failure.
++                raise OSError("news archive unavailable")
++            hits.extend(hit for hit in result.get("hits", []) if hit["source"]["review_status"] == "source_checked")
++        return list({hit["id"]: hit for hit in hits}.values())
++
+     def attempt_data(row):
+         if row is None:
+             raise ServiceError(404, "interview_attempt_not_found", "找不到这次作答，可以继续保留草稿。")
+@@ -49,6 +93,11 @@ def interview_router(data_dir, store, model):
+             entry = question(row["question_id"])
+             row["answer"] = {"points": entry["answer_points"], "evidence_limit": entry["evidence_limit"],
+                              "news": news_for(entry)}
++            if knowledge_root is not None:
++                try:
++                    row["answer"]["evidence"] = news_evidence(row["question_id"])
++                except OSError:
++                    row["answer"]["evidence"] = []
+         return row
+ 
+     @router.get("/questions")
+@@ -58,14 +107,28 @@ def interview_router(data_dir, store, model):
+     @router.get("/questions/{question_id}")
+     def question_detail(question_id: str):
+         entry = question(question_id)
+-        topics = set(entry["topics"])
+-        matches = [(len(topics.intersection(item["topics"])), item) for item in catalog()["supplements"]
+-                   if item["type"] in SUPPLEMENT_TYPES]
+-        supplements = [{k: v for k, v in item.items() if k != "topics"}
+-                       for count, item in sorted(matches, key=lambda match: match[0], reverse=True)
+-                       if count][:3]
++        bundled = bundled_supplement(entry) if knowledge_root is None else None
+         return {"id": question_id, "title": entry["title"], "prompt": entry["prompt"],
+-                "material": entry["material"], "news": news_for(entry), "supplements": supplements}
++                "material": entry["material"], "news": news_for(entry), "supplements": [bundled] if bundled else []}
++
++    @router.get("/questions/{question_id}/supplement")
++    def question_supplement(question_id: str):
++        entry = question(question_id)
++        topics = entry.get("topics", [])[:4]
++        if not topics:
++            return {"status": "no_match", "material": None}
++        if knowledge_root is None:
++            material = bundled_supplement(entry)
++            return {"status": "recommended" if material else "no_match", "material": material}
++        arguments = [RECOMMEND_SCRIPT]
++        for topic in topics:
++            arguments.extend(["--topic", topic])
++        if entry.get("event"):
++            arguments.extend(["--event", entry["event"]])
++        result = knowledge_command(arguments, timeout=30)
++        if result is None:
++            return {"status": "search_incomplete", "material": None}
++        return {"status": result["status"], "material": result["material"]}
+ 
+     @router.post("/attempts", status_code=201)
+     async def start(payload: InitialAnswer):
+diff --git a/workbench/app/main.py b/workbench/app/main.py
+index 6627d5e..f932ce2 100644
+--- a/workbench/app/main.py
++++ b/workbench/app/main.py
+@@ -103,7 +103,7 @@ def create_app(settings=None,model_client=None):
+         await app.state.learning.close()
+     app=FastAPI(title='财经事件研习工作台 D岗后端',version='0.1.0',lifespan=lifespan)
+     app.state.settings=settings;app.state.store=store;app.state.llm=model_client or ModelClient(settings)
+-    app.include_router(interview_router(settings.data_dir, store, app.state.llm))
++    app.include_router(interview_router(settings.data_dir, store, app.state.llm, settings.interview_knowledge_root))
+     app.add_middleware(CORSMiddleware,allow_origins=['*'],allow_credentials=False,allow_methods=['GET','POST','PUT'],allow_headers=['Content-Type'])
+     @app.exception_handler(ServiceError)
+     async def service_error(request,exc):return JSONResponse({'error':exc.code,'reason':exc.reason},status_code=exc.status)
+diff --git a/workbench/data/interview.json b/workbench/data/interview.json
+index b09b91c..1d6b800 100644
+--- a/workbench/data/interview.json
++++ b/workbench/data/interview.json
+@@ -11,7 +11,9 @@
+     "consumer-loan-effect": {
+       "title": "分期增加，消费就增加了吗？",
+       "news_id": "bjnews-consumer-loan-subsidy",
++      "event": "个人消费贷款贴息",
+       "topics": ["融资成本", "银行执行", "新增消费"],
++      "evidence_terms": ["信用卡专项分期", "累计贴息上限"],
+       "material": "新京报贝壳财经报道，个人消费贷款财政贴息范围扩大到符合条件的新发生的信用卡专项分期、消费分期等业务。每名借款人在单家经办机构的相关业务年度累计贴息上限由 3,000 元提高到 5,000 元。题设假定某银行办理消费分期的客户增多。",
+       "prompt": "能否由此判断贴息带来了新增消费？请说清贴息可能怎样影响购买决定，以及还需要哪些证据。",
+       "preset_follow_up": "一个顾客本来就打算买，看到贴息后才改用分期，这笔购买能算政策带来的新增消费吗？",
+@@ -24,7 +26,9 @@
+     "consumer-loan-limit": {
+       "title": "贴息上限提高，每个人都能多拿吗？",
+       "news_id": "bjnews-consumer-loan-subsidy",
+-      "topics": ["贴息口径", "办理条件", "银行执行"],
++      "event": "个人消费贷款贴息",
++      "topics": ["办理条件", "贴息口径", "银行执行"],
++      "evidence_terms": ["累计贴息上限"],
+       "material": "新京报贝壳财经报道，调整后，每名借款人在单家经办机构的个人消费贷款和信用卡分期业务年度累计贴息上限由 3,000 元提高到 5,000 元。",
+       "prompt": "能否据此判断每位借款人都会多拿 2,000 元贴息？请说明这里的统计口径，以及判断个人实际补贴还需要了解什么。",
+       "preset_follow_up": "如果一个人的合规贴息金额原本就低于 3,000 元，上限提高会直接改变他拿到的金额吗？",
+diff --git a/workbench/tests/test_api.py b/workbench/tests/test_api.py
+index effea6b..5fd3732 100644
+--- a/workbench/tests/test_api.py
++++ b/workbench/tests/test_api.py
+@@ -3,6 +3,7 @@ import copy
+ import json
+ from pathlib import Path
+ import shutil
++from types import SimpleNamespace
+ import zipfile
+ import httpx
+ import pytest
+@@ -64,7 +65,29 @@ def test_404(settings,url):
+     with client_for(settings) as client:assert client.get(url).status_code==404
+ 
+ 
+-def test_news_interview_releases_only_news_answers_after_revision(settings):
++def test_news_interview_releases_only_news_answers_after_revision(settings, monkeypatch):
++    from app import interview
++
++    settings.interview_knowledge_root = settings.data_dir
++    calls = []
++    proof = {"id": "demo:6:12", "text": "贴息上限按每人、单家经办机构、年度累计。",
++             "source": {"locator": "6:12", "review_status": "source_checked",
++                        "urls": ["https://m.bjnews.com.cn/detail/1787302916129877.html"]}}
++
++    def knowledge_process(command, **kwargs):
++        calls.append(command)
++        if "--topic" in command:
++            assert command[command.index("--event") + 1] == "个人消费贷款贴息"
++            primary = command[command.index("--topic") + 1]
++            if primary == "办理条件":
++                raise OSError("模拟推荐暂不可用")
++            data = {"status": "recommended", "material": {"type": "bilibili"}}
++        else:
++            assert command[command.index("--news-url") + 1] == proof["source"]["urls"][0]
++            data = {"hits": [proof]}
++        return SimpleNamespace(stdout=json.dumps(data))
++
++    monkeypatch.setattr(interview.subprocess, "run", knowledge_process)
+     with client_for(settings) as client:
+         assert 'interview.html' in client.get('/').text
+         assert client.get('/interview.html').status_code == 200
+@@ -72,8 +95,15 @@ def test_news_interview_releases_only_news_answers_after_revision(settings):
+         first = client.get('/api/interview/questions/' + questions[0]['id']).json()
+         second = client.get('/api/interview/questions/' + questions[1]['id']).json()
+         assert set(first) == {'id', 'title', 'prompt', 'material', 'news', 'supplements'}
+-        assert {item['type'] for item in first['supplements']} == {'bilibili', 'douyin', 'wechat'}
+-        assert {item['type'] for item in second['supplements']} == {'douyin', 'wechat'}
++        assert first['supplements'] == second['supplements'] == []
++        assert calls == []
++        first_supplement = client.get(f"/api/interview/questions/{first['id']}/supplement").json()
++        assert first_supplement == {"status": "recommended", "material": {"type": "bilibili"}}
++        second_supplement = client.get(f"/api/interview/questions/{second['id']}/supplement").json()
++        assert second_supplement == {"status": "search_incomplete", "material": None}
++        assert client.post('/api/interview/attempts', json={
++            'question_id': second['id'], 'initial': '需要核对累计口径。', 'mode': 'preset',
++        }).status_code == 201
+         started = client.post('/api/interview/attempts', json={
+             'question_id': first['id'], 'initial': '贴息会影响购买。', 'mode': 'preset',
+         })
+@@ -86,6 +116,7 @@ def test_news_interview_releases_only_news_answers_after_revision(settings):
+         revision = {'revision': '改用分期的人可能本来就会买。'}
+         completed = client.put(path + '/revision', json=revision).json()
+         assert completed['answer']['news'] == first['news']
++        assert completed['answer']['evidence'] == [proof]
+         assert 'supplements' not in completed['answer']
+         assert client.put(path + '/revision', json=revision).json() == completed
+         assert client.put(path + '/revision', json={'revision': '覆盖之前的答案。'}).status_code == 409
+diff --git a/workbench/web/interview.html b/workbench/web/interview.html
+index 903c348..039b3f8 100644
+--- a/workbench/web/interview.html
++++ b/workbench/web/interview.html
+@@ -55,6 +55,7 @@
+       <ul id="answer-points"></ul>
+       <p id="evidence-limit"></p>
+       <p id="answer-source" class="interview-source"></p>
++      <ul id="answer-evidence" hidden></ul>
+       <h3>你的重答</h3>
+       <p id="revision-text" class="interview-response"></p>
+       <button type="button" class="ghost small" id="again">再练这道题</button>
+diff --git a/workbench/web/js/interview.js b/workbench/web/js/interview.js
+index 0d12a6e..9d5df0a 100644
+--- a/workbench/web/js/interview.js
++++ b/workbench/web/js/interview.js
+@@ -10,6 +10,7 @@
+   let questions = [];
+   let current;
+   let attempt;
++  let supplementRequest;
+ 
+   function draft() {
+     return saved[current.id] ||= {};
+@@ -24,11 +25,12 @@
+     status.toggleAttribute("data-error", failed);
+   }
+ 
+-  async function api(path, method = "GET", data) {
++  async function api(path, method = "GET", data, signal) {
+     const response = await fetch("/api/interview" + path, {
+       method,
+       headers: data ? { "Content-Type": "application/json" } : undefined,
+-      body: data ? JSON.stringify(data) : undefined
++      body: data ? JSON.stringify(data) : undefined,
++      signal
+     });
+     const result = await response.json().catch(() => null);
+     if (!response.ok || !result) {
+@@ -57,21 +59,34 @@
+     byId("material").textContent = current.material;
+     byId("prompt").textContent = current.prompt;
+     byId("question-source").replaceChildren(newsLink(current.news));
+-    const kinds = { bilibili: "B 站", douyin: "抖音", wechat: "公众号" };
+-    byId("supplement-list").replaceChildren(...current.supplements.map((item) => {
+-      const li = document.createElement("li");
+-      const note = document.createElement("p");
+-      note.textContent = item.note;
+-      const locator = document.createElement("small");
+-      locator.textContent = kinds[item.type] + " · " + item.locator;
+-      li.append(link(item.title, item.url), note, locator);
+-      return li;
+-    }));
++    byId("supplement-list").replaceChildren();
+     byId("supplements").open = false;
+-    byId("supplements").hidden = !current.supplements.length;
++    byId("supplements").hidden = true;
+     byId("question").hidden = false;
+   }
+ 
++  async function loadSupplement(id) {
++    const controller = new AbortController();
++    supplementRequest = controller;
++    try {
++      const { material } = await api("/questions/" + encodeURIComponent(id) + "/supplement",
++        "GET", undefined, controller.signal);
++      const kinds = { bilibili: "B 站", douyin: "抖音", wechat: "公众号" };
++      if (controller.signal.aborted || !material || !kinds[material.type]
++          || !/^https:\/\//.test(material.url || "")) return;
++      const row = document.createElement("li");
++      const note = document.createElement("p");
++      note.textContent = material.note;
++      const details = document.createElement("small");
++      details.textContent = [kinds[material.type], material.author, material.locator].filter(Boolean).join(" · ");
++      row.append(link(material.title, material.url), note, details);
++      byId("supplement-list").replaceChildren(row);
++      byId("supplements").hidden = false;
++    } catch {
++      // Supplement lookup is optional and does not affect the response form.
++    }
++  }
++
+   function showAttempt() {
+     const completed = Boolean(attempt?.answer);
+     byId("initial-form").hidden = Boolean(attempt);
+@@ -92,6 +107,16 @@
+       }));
+       byId("evidence-limit").textContent = attempt.answer.evidence_limit;
+       byId("answer-source").replaceChildren(newsLink(attempt.answer.news));
++      const evidence = byId("answer-evidence");
++      const hits = attempt.answer.evidence || [];
++      evidence.replaceChildren(...hits.map((hit) => {
++        const row = document.createElement("li");
++        const note = document.createElement("p");
++        note.textContent = hit.text;
++        row.append(link("正文段落 " + hit.source.locator, hit.source.urls[0]), note);
++        return row;
++      }));
++      evidence.hidden = !hits.length;
+       byId("revision-text").textContent = attempt.revision;
+     }
+   }
+@@ -103,6 +128,7 @@
+   }
+ 
+   async function open(id) {
++    supplementRequest?.abort();
+     busy(true);
+     notice("正在打开题目…");
+     byId("reload").hidden = true;
+@@ -111,6 +137,8 @@
+       current = await api("/questions/" + encodeURIComponent(id));
+       attempt = null;
+       saved.last = id;
++      showQuestion();
++      void loadSupplement(id);
+       if (draft().attemptId) {
+         try {
+           attempt = await api("/attempts/" + encodeURIComponent(draft().attemptId));
+@@ -121,7 +149,6 @@
+       }
+       persist();
+       picker.value = id;
+-      showQuestion();
+       showAttempt();
+       notice();
+     } catch (error) {

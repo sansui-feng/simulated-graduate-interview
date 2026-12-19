@@ -1,0 +1,144 @@
+[
+  {
+    "case": "textbook_hit",
+    "request": {
+      "query": "IS-LM 财政扩张",
+      "source": "textbook",
+      "book": "宏观经济学",
+      "limit": 1
+    },
+    "response": {
+      "version": "1.0",
+      "query": "IS-LM 财政扩张",
+      "status": "found",
+      "hits": [
+        {
+          "id": "31a9d1836d36834f04b596a7cb6fc50c5e886e10dff856e87aaab7d53f15d242",
+          "text": "其投资计划。投资的这种减少部分抵消了政府购买增加的扩张效应。因此，在IS—LM模型中财政扩张引起的收人增加小于凯恩斯交叉中的收人增加（凯恩斯交叉假设投资是固定的）。你可以在图12一1中看到这一点。曲线的水平移动等于凯恩斯交叉中均衡收人的增加。这个量比此处的巧 —LM模型中均衡收人的增加量要大。两者之间的差别由更高的利率挤出的投资来解释。\n\n税收的变动在巧 —LM模型中，税收变动对经济的影响与政府购买变动对经济的影响大体相同，不同的只是税收通过消费影响支出。例如，考虑税收减少AT的情况。这一减税鼓励消费者花费更多，从而增加了计划支出。凯恩斯交叉中的税收乘数告诉我们，在任何给定的利率下，这一政策变动使收人水平提高了AT><MPC/(I—MPC)。因此，正如\n\n图12一2所示，曲线向右移动了这一数量。经济的均衡从、A点移动到B点。这一减税既提高了收人又提高了利率。再一次地，由于更高的利率抑制了投资，所以，巧模型中均衡收人的增加小于凯恩斯交叉中均衡收人的增加。\n\n图12一2 IS—LM模型中的利率，，减税减税使曲线向右移动。均衡从為点移动到B点。收人从增加到、' 2，利率从上升到0。\n\n3 ． ． ． 一 ． 并使\n\n利率上升\n\nI.IS曲线向右移动\n\nMPC\n\nI—MPC\n\n提高了收\n\n人一\n\n货币政策是如何使LM曲线移动并改变短期圪衡的？\n\nLM\n\n收人，产出，\n\n我们现在考察货币政策的影响。回忆上一章讲过，货币供给的变动改变了任何给定收人水平下货币市场的均衡利率，从而使LM曲线移动。巧 —LM模型说明了LM曲线的移动是如何影响收人和利率的。\n\n考虑货币供给的增加。N'I的增加导致实际货币余额A'I / P增加，这是因为在短期价格水平P是固定的。流动性偏好理论表明，对于任何给定的收人水平，实际货币余额的增加导致了更低的利率。因此，LM曲线向下移动，如图12一3所示。均衡从A点移动到B点。货币供给的增加降低了利率，提高了收人水平。\n\n宏观经济学（第九版）",
+          "text_kind": "textbook_transcript",
+          "supports": "用于核对教材对「第12章 总需求Ⅱ：应用IS—LM模型」的表述。",
+          "source": {
+            "type": "textbook",
+            "title": "宏观经济学",
+            "author": "曼昆",
+            "edition": "第九版",
+            "path": "c_knowledge/01-教材知识库/教材转录/原有三本教材/宏观经济学_曼昆/第12章_总需求Ⅱ：应用IS—LM模型.md",
+            "locator": "第12章 总需求Ⅱ：应用IS—LM模型",
+            "urls": [],
+            "chapter": "第12章 总需求Ⅱ：应用IS—LM模型",
+            "section": "",
+            "book_pages": [
+              260,
+              260
+            ],
+            "pdf_pages": [
+              280,
+              280
+            ],
+            "pdf_verified": false,
+            "transcription": "扫描版 OCR（Windows 内置中文 OCR，150 dpi）"
+          }
+        }
+      ],
+      "gap": null,
+      "error": null
+    }
+  },
+  {
+    "case": "announcement_hit",
+    "request": {
+      "query": "社融原始公告",
+      "source": "announcement",
+      "period": "2026-11",
+      "limit": 1
+    },
+    "response": {
+      "version": "1.0",
+      "query": "社融原始公告",
+      "status": "found",
+      "hits": [
+        {
+          "id": "afre_release:2026-11:184",
+          "text": "年初至今累计增量 302100.0 亿元，期末存量 470.67 万亿元，存量同比 7.0 %。本条未提供可直接引用的当月增量。",
+          "text_kind": "normalized_fields",
+          "supports": "可核对 2026-11 的年初至今累计增量、期末存量、存量同比。",
+          "source": {
+            "type": "announcement",
+            "title": "2026年11月金融统计数据报告",
+            "path": "c_knowledge/02-指标与数据/历史数据/中国社融_央行原始公告.csv",
+            "locator": "统计月=2026-11，CSV 第 184 行",
+            "urls": [
+              "https://www.pbc.gov.cn/goutongjiaoliu/113456/113469/2026121415432414320/index.html"
+            ],
+            "publisher": "中国人民银行",
+            "published_date": "2026-12-14",
+            "period": "2026-11",
+            "units": [
+              "亿元",
+              "万亿元",
+              "%"
+            ]
+          }
+        }
+      ],
+      "gap": null,
+      "error": null
+    }
+  },
+  {
+    "case": "data_hit",
+    "request": {
+      "query": "全日 DR007",
+      "source": "data",
+      "period": "2026-12-16",
+      "limit": 1
+    },
+    "response": {
+      "version": "1.0",
+      "query": "全日 DR007",
+      "status": "found",
+      "hits": [
+        {
+          "id": "dr007:2026-12-16",
+          "text": "全日 DR007 1.28 %（年化）。",
+          "text_kind": "normalized_fields",
+          "supports": "可核对 2026-12-16 的全日 DR007。",
+          "source": {
+            "type": "data",
+            "title": "中国银行间质押式回购_全日DR007",
+            "path": "c_knowledge/02-指标与数据/历史数据/中国银行间质押式回购_全日DR007.csv",
+            "locator": "日期=2026-12-16，CSV 第 118 行",
+            "urls": [
+              "https://www.chinamoney.com.cn/chinese/mkdatapm/?tab=2"
+            ],
+            "publisher": null,
+            "published_date": null,
+            "period": "2026-12-16",
+            "units": [
+              "%（年化）"
+            ]
+          }
+        }
+      ],
+      "gap": null,
+      "error": null
+    }
+  },
+  {
+    "case": "data_miss",
+    "request": {
+      "query": "全日 DR007",
+      "source": "data",
+      "period": "2025-12-16",
+      "limit": 1
+    },
+    "response": {
+      "version": "1.0",
+      "query": "全日 DR007",
+      "status": "not_found",
+      "hits": [],
+      "gap": "本地中国银行间质押式回购_全日DR007没有 2025-12-16 的可引用记录或所请求字段。",
+      "error": null
+    }
+  }
+]

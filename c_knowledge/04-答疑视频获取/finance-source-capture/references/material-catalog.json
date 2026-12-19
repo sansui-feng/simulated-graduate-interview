@@ -1,0 +1,43 @@
+[
+  {
+    "source_id": "bili-xiaolin",
+    "type": "bilibili",
+    "title": "【干货】关于利率，你需要知道的那些事儿",
+    "topics": ["融资成本", "借款成本", "新增消费", "消费需求"],
+    "note": "从融资成本出发理解消费需求可能怎样变化。",
+    "locator": "P1 · 11:05",
+    "url": "https://www.bilibili.com/video/BV1S3411g7Gh/?p=1&t=665"
+  },
+  {
+    "source_id": "douyin-cctv",
+    "type": "douyin",
+    "title": "多家商业银行发布优化后的消费贷贴息政策执行方案",
+    "topics": ["银行执行", "银行执行方案", "执行细则", "办理条件"],
+    "events": ["个人消费贷款贴息", "个人消费贷贴息", "消费贷贴息", "消费贷款贴息"],
+    "note": "了解政策公布以后，银行如何跟进发布执行细则。",
+    "locator": "01:20–01:26.650",
+    "url": "https://jingxuan.douyin.com/m/video/7677435837969157428"
+  },
+  {
+    "source_id": "wechat-yiyu",
+    "type": "wechat",
+    "title": "张瑜：旧尺难刻新舟，胜负定于中游",
+    "topics": ["流动性拐点", "资金空转", "央行空转", "债市调整"],
+    "note": "看研究者如何把资金空转的政策信号和债市调整联系起来。",
+    "locator": "正文中搜索「一开始谈空转」",
+    "publisher": "新浪财经",
+    "attribution": "来源：一瑜中的",
+    "url": "https://finance.sina.com.cn/roll/2026-05-30/doc-inhzshar6986300.shtml"
+  },
+  {
+    "source_id": "wechat-saif",
+    "type": "wechat",
+    "title": "高金发布《中国企业数据资产入表情况跟踪报告》2025年年度报告",
+    "topics": ["数据资产入表", "数据资产融资", "数据资产增信"],
+    "note": "对比数据资产入表的披露口径，并了解银行贷款、数据信托等融资形式。",
+    "locator": "「上市公司方面」及「此外，报告根据」两段",
+    "publisher": "上海交通大学上海高级金融学院",
+    "attribution": "高金智库数据资产研究课题组",
+    "url": "https://www.saif.sjtu.edu.cn/show-173-7000.html"
+  }
+]
