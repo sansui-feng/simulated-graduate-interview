@@ -11,6 +11,11 @@ import re
 import sqlite3
 import sys
 
+if __package__:
+    from .news_retrieval import named_events, news_hits
+else:
+    from news_retrieval import named_events, news_hits
+
 
 ROOT = Path(__file__).resolve().parent
 TEXTBOOKS = ROOT / "01-教材知识库"
@@ -164,20 +169,28 @@ def textbook_hits(query, book, limit, database):
     return hits
 
 
-def retrieve(query, *, source="auto", limit=3, period=None, book=None, textbook_db=DEFAULT_DB):
+def retrieve(query, *, source="auto", limit=3, period=None, book=None, textbook_db=DEFAULT_DB,
+             event=None, news_url=None):
     """返回 JSON 可序列化的字典。资料缺口与运行错误使用不同状态。"""
     response = {"version": VERSION, "query": query.strip() if isinstance(query, str) else "",
                 "status": "error", "hits": [], "gap": None, "error": None}
-    if (not response["query"] or source not in ("auto", "textbook", "announcement", "data")
+    if (not response["query"] or source not in ("auto", "textbook", "announcement", "data", "news")
             or type(limit) is not int or not 1 <= limit <= 10
             or (period is not None and not isinstance(period, str))
-            or (book is not None and not isinstance(book, str))):
+            or (book is not None and not isinstance(book, str))
+            or any(value is not None and (not isinstance(value, str) or not value.strip())
+                   for value in (event, news_url))
+            or (source not in ("auto", "news") and (event is not None or news_url is not None))):
         response["error"] = {"code": "invalid_request", "message": "请提供非空问题、有效的来源范围及 1–10 的整数 limit。"}
         return response
     query = response["query"]
-    dataset = select_dataset(query, source)
+    dataset = None if source == "news" else select_dataset(query, source)
     try:
-        if dataset in ("regular_reverse_repo", "buyout_reverse_repo") and re.search(r"全口径|全部工具|各项工具|合计", query):
+        if source == "news" or (source == "auto" and (event or news_url or (not dataset and named_events(query)))):
+            hits, gap, response["evidence_gaps"] = news_hits(
+                query, event=event, period=period, news_url=news_url, limit=limit,
+            )
+        elif dataset in ("regular_reverse_repo", "buyout_reverse_repo") and re.search(r"全口径|全部工具|各项工具|合计", query):
             hits, gap = [], "此入口只核对单项逆回购。各工具汇总需要指定统计范围。"
         elif dataset:
             try:
@@ -207,11 +220,13 @@ def retrieve(query, *, source="auto", limit=3, period=None, book=None, textbook_
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("query")
-    parser.add_argument("--source", choices=("auto", "textbook", "announcement", "data"), default="auto")
+    parser.add_argument("--source", choices=("auto", "textbook", "announcement", "data", "news"), default="auto")
     parser.add_argument("--limit", type=int, default=3)
     parser.add_argument("--period")
     parser.add_argument("--book")
     parser.add_argument("--textbook-db", type=Path, default=DEFAULT_DB)
+    parser.add_argument("--event", help="新闻归档的事件名称")
+    parser.add_argument("--news-url", help="只查指定原文链接的新闻快照")
     args = parser.parse_args()
     result = retrieve(**vars(args))
     print(json.dumps(result, ensure_ascii=False))
