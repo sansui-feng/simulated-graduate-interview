@@ -1,8 +1,9 @@
 import { practiceService as service } from '../03_服务适配/practice-service.js';
+import { cameraPanel } from './camera-panel.js';
 import { topicPanel } from './topic-panel.js';
 import { button, h, link, modes, option, title } from './page-elements.js';
 
-export function practiceSetupPage(mode, questionId, filters, mic) {
+export function practiceSetupPage(mode, questionId, filters, mic, camera) {
   const [name, , description] = modes[mode];
   const replay = mode === 'mock' ? service.getQuestion(questionId) : null;
   const count = service.countQuestions(mode === 'topic' ? filters : {});
@@ -21,7 +22,7 @@ export function practiceSetupPage(mode, questionId, filters, mic) {
       <label>初答时限（秒） <input name="initialSeconds" type="number" min="5" max="300" value="${filters.initialSeconds}" required></label>
       <label>重答时限（秒） <input name="revisionSeconds" type="number" min="5" max="300" value="${filters.revisionSeconds}" required></label></div>
     <div class="actions">${button(mic.pending ? '正在检查…' : '检查麦克风', 'check-mic', 'button secondary', mic.pending ? 'disabled' : '')}
-      <span class="small" id="mic-status">${mic.checked ? '麦克风可用' : '进场前请检查麦克风'}</span></div>` : ''}
+      <span class="small" id="mic-status">${mic.checked ? '麦克风可用' : '进场前请检查麦克风'}</span></div>${cameraPanel(camera)}` : ''}
     ${mode !== 'mock' && count ? `<label class="question-count">本场题量 <select name="questionCount">
       ${availableSizes.map(size => option(String(size), size + ' 题', picked)).join('')}</select></label>` : ''}
     <details class="demo-control"><summary>演示选项</summary><label class="check"><input type="checkbox" name="failOnce" ${filters.failOnce ? 'checked' : ''}> 首次生成复盘时模拟一次错误</label></details>

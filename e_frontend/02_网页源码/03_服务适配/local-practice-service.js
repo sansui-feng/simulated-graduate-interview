@@ -1,6 +1,8 @@
 import questionBank from '../../../a_questions/题库_v1.0.json';
 import { phaseOf } from './practice-record.js';
+import { isPublishedQuestion } from './question-source.js';
 import { chapterForQuestion, topicCatalog } from './topic-catalog.js';
+import { offsetWeek, scheduleWeek, slotOccurrence, validateSchedule } from './study-schedule.js';
 
 const KEY = 'lingnan-interview-v1';
 const defaults = { target: '中山大学岭南学院', theme: 'auto', weekly: 3, rhythm: '' };
@@ -25,10 +27,15 @@ function load() {
   }
 }
 
-export function createLocalService(questions = questionBank, { delay = 550 } = {}) {
+export function createLocalService(bank = questionBank, { delay = 550, questionChapterIds = {} } = {}) {
+  const questions = bank.filter(isPublishedQuestion);
+  const chaptersById = new Map(topicCatalog.flatMap(subject =>
+    subject.chapters.map(chapter => [chapter.id, { subject, chapter }])
+  ));
+  const classificationFor = id => chaptersById.get(questionChapterIds[id]) ?? chapterForQuestion(id);
   const types = [...new Set(questions.map(question => question.type))];
   const topics = [...new Set(questions.map(question => question.topic))].sort((a, b) => a.localeCompare(b, 'zh'));
-  const read = () => ({ settings: defaults, records: {}, groups: {}, review: [], ...load() });
+  const read = () => ({ settings: defaults, records: {}, groups: {}, plannedRuns: {}, review: [], ...load() });
   const persist = state => localStorage.setItem(KEY, JSON.stringify(state));
   const update = fn => {
     const state = read();
@@ -41,7 +48,7 @@ export function createLocalService(questions = questionBank, { delay = 550 } = {
 
   function matchingQuestions({ language, type, topic, subjectId, chapterId }) {
     return questions.filter(question => {
-      const classification = chapterForQuestion(question.question_id);
+      const classification = classificationFor(question.question_id);
       return (!language || question.language === language) && (!type || question.type === type) &&
         (!topic || question.topic === topic) && (!subjectId || classification?.subject.id === subjectId) &&
         (!chapterId || classification?.chapter.id === chapterId);
@@ -75,7 +82,7 @@ export function createLocalService(questions = questionBank, { delay = 550 } = {
     return record;
   }
 
-  function create(options = {}) {
+  function createInState(state, options) {
     const pool = candidateQuestions(options);
     if (!pool.length) throw new Error('当前条件下没有题目，请修改筛选。');
     const size = options.mode === 'mock' || options.questionId ? 1 : options.questionCount ?? 1;
@@ -86,15 +93,87 @@ export function createLocalService(questions = questionBank, { delay = 550 } = {
     for (let index = 0; index < size; index++) {
       selected.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
     }
-    return update(state => {
-      if (size === 1) return addRecord(state, selected[0], options);
-      const groupId = crypto.randomUUID();
-      const first = addRecord(state, selected[0], options, groupId);
-      state.groups[groupId] = {
-        id: groupId, mode: first.mode, options: { ...options, failOnce: false }, questions: selected, recordIds: [first.id],
-        createdAt: first.createdAt, endedAt: null
+    if (size === 1) return addRecord(state, selected[0], options);
+    const groupId = crypto.randomUUID();
+    const first = addRecord(state, selected[0], options, groupId);
+    state.groups[groupId] = {
+      id: groupId, mode: first.mode, options: { ...options, failOnce: false }, questions: selected, recordIds: [first.id],
+      createdAt: first.createdAt, endedAt: null
+    };
+    return first;
+  }
+
+  function create(options = {}) {
+    return update(state => createInState(state, options));
+  }
+
+  function plannedRun(state, key) {
+    const first = state.records[state.plannedRuns[key]?.recordId];
+    if (!first) return null;
+    const group = first.groupId && groupSummary(state, first.groupId);
+    if (group) {
+      const last = group.records.at(-1);
+      return {
+        done: group.completed.length === group.size, ended: Boolean(group.endedAt),
+        route: group.endedAt ? 'group-review/' + group.id :
+          (last.stage === 'complete' ? 'review/' : 'session/') + last.id
       };
-      return first;
+    }
+    const done = first.stage === 'complete';
+    return { done, ended: done || first.stage === 'abandoned', route: (done ? 'review/' : 'session/') + first.id };
+  }
+
+  function scheduleOverview(state, now) {
+    const schedule = state.settings.schedule;
+    if (!schedule?.slots.length) return null;
+    const { zone, slots } = schedule;
+    const { week, today } = scheduleWeek(now, zone);
+    const current = slots.map(slot => {
+      const occurrence = slotOccurrence(slot, week, zone);
+      return { ...occurrence, run: plannedRun(state, occurrence.key) };
+    });
+    const completed = current.filter(item => item.run?.done).length;
+    const candidates = current.map(item => {
+      if (item.run && !item.run.ended) return { ...item, route: item.run.route };
+      if (item.date < today || item.run?.ended) return slotOccurrence(item, offsetWeek(week, 1), zone);
+      return { ...item };
+    });
+    const next = candidates.sort((a, b) => Number(Boolean(b.route)) - Number(Boolean(a.route)) || a.start - b.start)[0];
+    const due = current.filter(item => item.reminder && !item.run && item.start <= now &&
+      now - item.start < 2 * 60 * 60 * 1000).sort((a, b) => a.start - b.start);
+    return { zone, next, due, completed, total: slots.length };
+  }
+
+  function startPlanned(slotId, week, now = Date.now()) {
+    return update(state => {
+      const existing = plannedRun(state, slotId + '@' + week);
+      if (existing) return existing.route;
+      const schedule = state.settings.schedule;
+      const slot = schedule?.slots.find(item => item.id === slotId);
+      if (!slot) throw new Error('这个时段已调整。请从首页重新选择。');
+      const thisWeek = scheduleWeek(now, schedule.zone).week;
+      if (week !== thisWeek && week !== offsetWeek(thisWeek, 1)) {
+        throw new Error('这个时段已过期。请从首页重新选择。');
+      }
+      const occurrence = slotOccurrence(slot, week, schedule.zone);
+      const first = createInState(state, { mode: 'random', questionCount: slot.questionCount });
+      state.plannedRuns[occurrence.key] = { recordId: first.id };
+      return 'session/' + first.id;
+    });
+  }
+
+  function saveSchedule(slots, zone) {
+    validateSchedule(slots, zone);
+    return update(state => {
+      const previous = state.settings.schedule;
+      const next = slots.map(slot => {
+        const old = previous?.slots.find(item => item.id === slot.id);
+        const changed = old && (old.weekday !== slot.weekday || old.time !== slot.time ||
+          old.questionCount !== slot.questionCount || old.reminder !== slot.reminder || previous.zone !== zone);
+        return { ...slot, sequence: (old?.sequence ?? 0) + Number(Boolean(changed)) };
+      });
+      state.settings.schedule = { slots: next, zone };
+      return state.settings.schedule;
     });
   }
 
@@ -175,6 +254,9 @@ export function createLocalService(questions = questionBank, { delay = 550 } = {
   return {
     create,
     get,
+    saveSchedule,
+    startPlanned,
+    getScheduleOverview: (now = Date.now()) => scheduleOverview(read(), now),
     getGroup: id => groupSummary(read(), id),
     listGroups() {
       const state = read();
@@ -189,7 +271,7 @@ export function createLocalService(questions = questionBank, { delay = 550 } = {
       topics: filters.chapterId ? matchingQuestions({ chapterId: filters.chapterId }).map(question => question.topic) : topics
     }),
     getCatalog: () => topicCatalog,
-    getChapter: id => chapterForQuestion(id)?.chapter ?? null,
+    getChapter: id => classificationFor(id)?.chapter ?? null,
     list: () => Object.values(read().records).sort((a, b) => b.createdAt - a.createdAt),
     getSettings: () => ({ ...defaults, ...read().settings }),
     saveSettings: settings => update(state => state.settings = { ...state.settings, ...settings }),

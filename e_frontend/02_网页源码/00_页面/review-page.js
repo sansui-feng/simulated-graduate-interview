@@ -1,3 +1,4 @@
+import { questionSourceLabel } from '../03_服务适配/question-source.js';
 import { practiceService as service } from '../03_服务适配/practice-service.js';
 import { button, h, link, modes, safeLink, title } from './page-elements.js';
 
@@ -23,7 +24,7 @@ export function reviewPage(record) {
   </div>
   <section class="panel response"><h2>反馈与分项评价</h2><p class="small muted">本地演示反馈</p><p>${h(record.feedback)}</p>
     <dl class="scores">${service.scores(record.id).map(item => `<div><dt>${h(item.title)} <span>${h(item.status)}</span></dt><dd>${h(item.detail)}</dd></div>`).join('')}</dl></section>
-  <section class="panel response"><h2>知识点与相关资料</h2><p class="muted">知识点 · ${h(record.question.topic)}</p>
+  <section class="panel response"><h2>知识点与相关资料</h2><p class="muted">知识点 · ${h(record.question.topic)} · ${h(questionSourceLabel(record.question))}</p>
     ${evidence.length ? evidence.map(item => `<details class="material"><summary>${h(item.title)}</summary><div><p>${h(item.summary)}</p><p class="small muted">${h(item.locator)}</p>${safeLink(item.url) ? `<a class="quiet-link" href="${h(item.url)}" target="_blank" rel="noopener noreferrer">查看来源 ↗</a>` : ''}</div></details>`).join('') : '<p class="empty">本轮暂无可引用资料。</p>'}
     <details class="material"><summary>回看完整题面</summary><div class="stem">${h(record.question.stem)}${record.question.material ? '\n\n' + h(record.question.material) : ''}<p class="source">${h(record.question.source)}</p></div></details>
   </section>

@@ -186,3 +186,41 @@ progress::-moz-progress-bar { background: var(--accent); }
 @media (max-width: 620px) {
   .group-summary { grid-template-columns: minmax(0, 1fr); }
 }
+
+.theme-current { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+#theme-name { font: 700 1.12rem/1.4 var(--heading-font); }
+#theme-motto { font-size: .81rem; font-weight: 500; }
+#theme-reference { color: #fff; font-size: .8rem; flex: 0 0 auto; }
+.theme-search { margin-block: 10px; }
+.theme-swatches { max-height: 235px; overflow-y: auto; padding: 3px; }
+.theme-swatch[hidden] { display: none; }
+.school-identity { width: 100%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; column-gap: 16px; row-gap: 4px; margin-top: 18px; padding-top: 12px; border-top: 1px solid #ffffff58; }
+.school-identity-name { font-size: .78rem; letter-spacing: .05em; }
+.school-motto { font: 700 clamp(.96rem, 2vw, 1.17rem)/1.5 var(--heading-font); }
+.school-identity a { color: #fff; font-size: .8rem; text-underline-offset: .2em; }
+@media (max-width: 375px) { .theme-current { flex-direction: column; } }
+
+/* 练习计划与到点提醒 */
+.study-plan, .practice-reminder { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.study-plan { margin-top: 16px; padding: 14px 18px; border-inline-start: 3px solid var(--accent); }
+.study-plan h2 { margin-block: 2px; }
+.practice-reminder { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--tint); }
+.practice-reminder[hidden] { display: none; }
+.schedule-editor { margin-top: 16px; scroll-margin-top: 16px; }
+.schedule-count { max-width: 230px; }
+.schedule-slot { min-width: 0; margin: 10px 0; padding: 8px 10px 10px; display: grid; grid-template-columns: minmax(65px, 1fr) minmax(110px, 1.2fr) minmax(65px, .8fr) auto auto; align-items: end; column-gap: 10px; row-gap: 5px; border: 1px solid var(--line); border-radius: 5px; }
+.schedule-slot legend { padding-inline: 5px; font-size: .84rem; font-weight: 700; }
+.schedule-slot .check, .schedule-slot button { align-self: end; min-height: 40px; margin: 0; }
+.schedule-actions { margin-block: 10px; }
+#schedule-status { color: var(--accent); }
+@media (max-width: 575px) {
+  .schedule-slot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .schedule-slot button { justify-self: start; }
+}
+
+/* 模拟面试设备预览 */
+.camera-panel { margin-top: 12px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
+.camera-panel video { display: block; width: min(100%, 232px); aspect-ratio: 16 / 9; object-fit: cover; background: var(--navy); border-radius: 4px; transform: scaleX(-1); margin-bottom: 8px; }
+.camera-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.camera-error { margin-top: 5px; color: var(--accent); }
+@media (max-width: 575px) { .camera-panel video { width: min(100%, 174px); } }

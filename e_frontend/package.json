@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "vite build",
+    "build": "vite build && npm run build:offline -- --dist",
+    "build:offline": "node ./03_离线资源/build.mjs",
     "preview": "vite preview --host 127.0.0.1"
   },
   "devDependencies": {"vite": "^7.0.0"}

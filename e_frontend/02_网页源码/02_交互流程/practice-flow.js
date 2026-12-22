@@ -57,12 +57,13 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
 
   app.addEventListener('submit', event => {
     const form = event.target;
+    if (!['answer', 'choose', 'settings'].includes(form.dataset.form)) return;
     event.preventDefault();
     if (form.dataset.form === 'answer') { void submitAnswer(currentRecord(), form); return; }
     const values = Object.fromEntries(new FormData(form));
     try {
       if (form.dataset.form === 'settings') {
-        service.saveSettings({ ...values, target: values.target.trim(), rhythm: values.rhythm.trim(), weekly: Number(values.weekly) });
+        service.saveSettings({ ...values, target: values.target.trim(), weekly: Number(values.weekly) });
         navigate('');
       } else if (form.dataset.form === 'choose') {
         const mode = form.dataset.mode;
