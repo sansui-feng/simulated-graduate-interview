@@ -17,7 +17,7 @@ import { bindScheduleFlow } from './02_交互流程/schedule-flow.js';
 import { bindPracticeFlow } from './02_交互流程/practice-flow.js';
 import { createInterviewFlow } from './02_交互流程/interview-flow.js';
 import { createRecordingFlow } from './02_交互流程/recording-flow.js';
-import { practiceService as service } from './03_服务适配/practice-service.js';
+import { practiceService as service, online } from './03_服务适配/practice-service.js';
 
 const app = document.querySelector('#app');
 const pending = new Set();
@@ -59,7 +59,7 @@ function render({ focus } = {}) {
       `<a href="#/${key}" ${key === section ? 'aria-current="page"' : ''}>${name}</a>`).join('')}</nav></div></header>
     <aside class="shell practice-reminder" id="practice-reminder" aria-label="练习提醒" hidden></aside>
     <main id="main" class="shell main" tabindex="-1">${page}</main>
-    <footer class="shell footer"><span>经金面试陪练</span><span>本地演示 · 同设备记录</span></footer>`;
+    <footer class="shell footer"><span>经金面试陪练</span><span>${online ? '本机 HTTP 联调 · AI 反馈为演示' : '纯前端离线演示 · 无真实转写/生成'}</span></footer>`;
   if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
   camera.attach();
   schedule.refresh();
@@ -118,7 +118,7 @@ function enter() {
   revealSchedule();
   const record = current()[0] === 'session' ? practice.currentRecord() : null;
   if (record?.stage.endsWith('_running')) void practice.runGeneration(record);
-  else interview.sync(record);
+  else recover(record);
 }
 app.addEventListener('input', event => {
   const field = event.target;
@@ -151,8 +151,15 @@ document.querySelector('.skip').addEventListener('click', event => {
   event.preventDefault();
   document.querySelector('#main')?.focus();
 });
-render();
-revealSchedule();
-const existing = current()[0] === 'session' ? practice.currentRecord() : null;
-if (existing?.stage.endsWith('_running')) void practice.runGeneration(existing);
-else interview.sync(existing);
+function recover(record){
+  const phase=record?.stage==='awaiting_initial'?'initial':record?.stage==='awaiting_revision'?'revision':null;
+  const clip=phase&&record?.clips?.[phase];
+  if(online && record?.mode==='mock' && clip && !['failed','expired'].includes(clip.status))void recording.retryAudio(record);else interview.sync(record);
+}
+async function boot(){
+  if(online)try{await service.bootstrap()}catch{app.textContent='本机后端未连接，请从双击启动器打开，或加 ?demo 查看纯前端演示。';return}
+  render();revealSchedule();
+  const existing=current()[0]==='session'?practice.currentRecord():null;
+  if(existing?.stage.endsWith('_running'))void practice.runGeneration(existing);else recover(existing);
+}
+boot();

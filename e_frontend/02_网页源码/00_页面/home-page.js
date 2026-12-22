@@ -5,7 +5,7 @@ import { planCard } from './schedule-panel.js';
 import { progress, progressCard, recordList } from './progress-panel.js';
 
 export function homePage(settings) {
-  const data = progress(service.list());
+  const data = progress(service.list(),settings,service.listGroups());
   const theme = getTheme(settings);
   const mottoLabel = theme.mottoLabel ?? '校训';
   const themeLabel = theme.name === settings.target ? mottoLabel : theme.name + ' · ' + mottoLabel;
