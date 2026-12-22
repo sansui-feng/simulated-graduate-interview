@@ -144,8 +144,14 @@ def main():
     parser.add_argument("--db", default=str(Path.home() / ".lingnan-interview-demo" / "practice.sqlite3"))
     parser.add_argument("--allow-origin", type=local_origin, action="append", default=[])
     parser.add_argument("--demo-fail-once", choices=("initial", "revision"))
+    parser.add_argument("--with-knowledge", action="store_true", help="重答时查询 C 岗本地资料，生成仍为模拟")
     args = parser.parse_args()
-    service = PracticeService(args.db, provider=DemoProvider(args.demo_fail_once))
+    if args.with_knowledge:
+        from .knowledge import KnowledgeAdapter, KnowledgeDemoProvider
+        service = PracticeService(args.db, provider=KnowledgeDemoProvider(args.demo_fail_once),
+                                  retrieve=KnowledgeAdapter())
+    else:
+        service = PracticeService(args.db, provider=DemoProvider(args.demo_fail_once))
     try:
         with ApiServer(args.port, service, args.allow_origin) as httpd:
             print(f"正式题库 {len(service.questions)} 题，本地模拟生成: http://127.0.0.1:{httpd.server_port}", flush=True)
