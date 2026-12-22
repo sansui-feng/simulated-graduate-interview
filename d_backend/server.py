@@ -139,7 +139,7 @@ def local_origin(value):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="经金专业面试陪练 D 岗 v0.2（全本地模拟版）")
+    parser = argparse.ArgumentParser(description="经金专业面试陪练 D 岗（正式题库、本地模拟生成）")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--db", default=str(Path.home() / ".lingnan-interview-demo" / "practice.sqlite3"))
     parser.add_argument("--allow-origin", type=local_origin, action="append", default=[])
@@ -148,7 +148,7 @@ def main():
     service = PracticeService(args.db, provider=DemoProvider(args.demo_fail_once))
     try:
         with ApiServer(args.port, service, args.allow_origin) as httpd:
-            print(f"本地模拟模式（无付费调用）: http://127.0.0.1:{httpd.server_port}", flush=True)
+            print(f"正式题库 {len(service.questions)} 题，本地模拟生成: http://127.0.0.1:{httpd.server_port}", flush=True)
             httpd.serve_forever()
     except KeyboardInterrupt:
         pass
