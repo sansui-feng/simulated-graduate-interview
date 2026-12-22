@@ -1,0 +1,944 @@
+{
+  "status": "provisional_e_mapping",
+  "subjects": [
+    {
+      "id": "macroeconomics",
+      "name": "宏观经济学",
+      "bookId": "mankiw-9",
+      "book": "曼昆《宏观经济学》第 9 版",
+      "chapters": [
+        {
+          "id": "mankiw-9-ch1",
+          "title": "第 1 章 · 宏观经济学科学",
+          "questionIds": []
+        },
+        {
+          "id": "mankiw-9-ch2",
+          "title": "第 2 章 · 宏观经济学数据",
+          "questionIds": [
+            "Q021",
+            "Q023",
+            "Q024",
+            "Q031",
+            "Q057",
+            "Q063"
+          ]
+        },
+        {
+          "id": "mankiw-9-ch3",
+          "title": "第 3 章 · 国民收入：源自何处？去向何方？",
+          "questionIds": []
+        },
+        {
+          "id": "mankiw-9-ch4",
+          "title": "第 4 章 · 货币系统：它是什么？如何起作用？",
+          "questionIds": []
+        },
+        {
+          "id": "mankiw-9-ch5",
+          "title": "第 5 章 · 通货膨胀：起因、影响和社会成本",
+          "questionIds": []
+        },
+        {
+          "id": "mankiw-9-ch6",
+          "title": "第 6 章 · 开放的经济",
+          "questionIds": [
+            "Q062"
+          ]
+        },
+        {
+          "id": "mankiw-9-ch7",
+          "title": "第 7 章 · 失业",
+          "questionIds": [
+            "Q022"
+          ]
+        },
+        {
+          "id": "mankiw-9-ch8",
+          "title": "第 8 章 · 经济增长Ⅰ：资本积累与人口增长",
+          "questionIds": [
+            "Q017"
+          ]
+        },
+        {
+          "id": "mankiw-9-ch9",
+          "title": "第 9 章 · 经济增长Ⅱ：技术、经验和政策",
+          "questionIds": []
+        },
+        {
+          "id": "mankiw-9-ch10",
+          "title": "第 10 章 · 经济波动导论",
+          "questionIds": [
+            "Q015",
+            "Q043"
+          ]
+        },
+        {
+          "id": "mankiw-9-ch11",
+          "title": "第 11 章 · 总需求Ⅰ：建立IS—LM模型",
+          "questionIds": []
+        },
+        {
+          "id": "mankiw-9-ch12",
+          "title": "第 12 章 · 总需求Ⅱ：应用IS—LM模型",
+          "questionIds": [
+            "Q001",
+            "Q012"
+          ]
+        },
+        {
+          "id": "mankiw-9-ch13",
+          "title": "第 13 章 · 重访开放经济：蒙代尔-弗莱明模型与汇率制度",
+          "questionIds": [
+            "Q016"
+          ]
+        },
+        {
+          "id": "mankiw-9-ch14",
+          "title": "第 14 章 · 总供给与通货膨胀和失业之间的短期权衡",
+          "questionIds": [
+            "Q029"
+          ]
+        },
+        {
+          "id": "mankiw-9-ch15",
+          "title": "第 15 章 · 一个经济波动的动态模型",
+          "questionIds": []
+        },
+        {
+          "id": "mankiw-9-ch16",
+          "title": "第 16 章 · 理解消费者行为",
+          "questionIds": [
+            "Q011"
+          ]
+        },
+        {
+          "id": "mankiw-9-ch17",
+          "title": "第 17 章 · 投资理论",
+          "questionIds": []
+        },
+        {
+          "id": "mankiw-9-ch18",
+          "title": "第 18 章 · 关于稳定化政策的不同观点",
+          "questionIds": []
+        },
+        {
+          "id": "mankiw-9-ch19",
+          "title": "第 19 章 · 政府债务和预算赤字",
+          "questionIds": [
+            "Q009",
+            "Q028"
+          ]
+        },
+        {
+          "id": "mankiw-9-ch20",
+          "title": "第 20 章 · 金融系统：机会与危险",
+          "questionIds": []
+        }
+      ]
+    },
+    {
+      "id": "microeconomics",
+      "name": "微观经济学",
+      "bookId": "varian-9",
+      "book": "范里安《微观经济学：现代观点》第 9 版",
+      "chapters": [
+        {
+          "id": "varian-9-ch1",
+          "title": "第 1 章 · 市场",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch2",
+          "title": "第 2 章 · 预算约束",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch3",
+          "title": "第 3 章 · 偏好",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch4",
+          "title": "第 4 章 · 效用",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch5",
+          "title": "第 5 章 · 选择",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch6",
+          "title": "第 6 章 · 需求",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch7",
+          "title": "第 7 章 · 显示偏好",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch8",
+          "title": "第 8 章 · 斯勒茨基方程",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch9",
+          "title": "第 9 章 · 购买和销售",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch10",
+          "title": "第 10 章 · 跨时期选择",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch11",
+          "title": "第 11 章 · 资产市场",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch12",
+          "title": "第 12 章 · 不确定性",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch13",
+          "title": "第 13 章 · 风险资产",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch14",
+          "title": "第 14 章 · 消费者剩余",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch15",
+          "title": "第 15 章 · 市场需求",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch16",
+          "title": "第 16 章 · 均衡",
+          "questionIds": [
+            "Q014"
+          ]
+        },
+        {
+          "id": "varian-9-ch17",
+          "title": "第 17 章 · 测度",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch18",
+          "title": "第 18 章 · 拍卖",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch19",
+          "title": "第 19 章 · 技术",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch20",
+          "title": "第 20 章 · 利润最大化",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch21",
+          "title": "第 21 章 · 成本最小化",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch22",
+          "title": "第 22 章 · 成本曲线",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch23",
+          "title": "第 23 章 · 厂商供给",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch24",
+          "title": "第 24 章 · 行业供给",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch25",
+          "title": "第 25 章 · 垄断",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch26",
+          "title": "第 26 章 · 垄断行为",
+          "questionIds": [
+            "Q004"
+          ]
+        },
+        {
+          "id": "varian-9-ch27",
+          "title": "第 27 章 · 要素市场",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch28",
+          "title": "第 28 章 · 寡头垄断",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch29",
+          "title": "第 29 章 · 博弈论",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch30",
+          "title": "第 30 章 · 博弈论的应用",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch31",
+          "title": "第 31 章 · 行为经济学",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch32",
+          "title": "第 32 章 · 交换",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch33",
+          "title": "第 33 章 · 生产",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch34",
+          "title": "第 34 章 · 福利",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch35",
+          "title": "第 35 章 · 外部效应",
+          "questionIds": [
+            "Q010"
+          ]
+        },
+        {
+          "id": "varian-9-ch36",
+          "title": "第 36 章 · 信息技术",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch37",
+          "title": "第 37 章 · 公共物品",
+          "questionIds": []
+        },
+        {
+          "id": "varian-9-ch38",
+          "title": "第 38 章 · 不对称信息",
+          "questionIds": [
+            "Q008"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "investments",
+      "name": "投资学",
+      "bookId": "bodie-9",
+      "book": "博迪等《投资学精要》第 9 版",
+      "chapters": [
+        {
+          "id": "bodie-9-ch1",
+          "title": "第 1 章 · 投资：背景和现状",
+          "questionIds": []
+        },
+        {
+          "id": "bodie-9-ch2",
+          "title": "第 2 章 · 资产的种类和金融工具",
+          "questionIds": []
+        },
+        {
+          "id": "bodie-9-ch3",
+          "title": "第 3 章 · 证券市场",
+          "questionIds": []
+        },
+        {
+          "id": "bodie-9-ch4",
+          "title": "第 4 章 · 共同基金及其他投资公司",
+          "questionIds": []
+        },
+        {
+          "id": "bodie-9-ch5",
+          "title": "第 5 章 · 风险与收益：历史与序言",
+          "questionIds": []
+        },
+        {
+          "id": "bodie-9-ch6",
+          "title": "第 6 章 · 有效的多样化策略",
+          "questionIds": [
+            "Q055"
+          ]
+        },
+        {
+          "id": "bodie-9-ch7",
+          "title": "第 7 章 · 资本资产定价模型与套利定价理论",
+          "questionIds": [
+            "Q018",
+            "Q052"
+          ]
+        },
+        {
+          "id": "bodie-9-ch8",
+          "title": "第 8 章 · 有效市场假说",
+          "questionIds": [
+            "Q006"
+          ]
+        },
+        {
+          "id": "bodie-9-ch9",
+          "title": "第 9 章 · 行为金融学和技术分析",
+          "questionIds": [
+            "Q025"
+          ]
+        },
+        {
+          "id": "bodie-9-ch10",
+          "title": "第 10 章 · 债券价格与收益率",
+          "questionIds": [
+            "Q005",
+            "Q038",
+            "Q060",
+            "Q061"
+          ]
+        },
+        {
+          "id": "bodie-9-ch11",
+          "title": "第 11 章 · 债券投资组合的管理",
+          "questionIds": []
+        },
+        {
+          "id": "bodie-9-ch12",
+          "title": "第 12 章 · 宏观经济分析和行业分析",
+          "questionIds": []
+        },
+        {
+          "id": "bodie-9-ch13",
+          "title": "第 13 章 · 权益估值",
+          "questionIds": [
+            "Q054"
+          ]
+        },
+        {
+          "id": "bodie-9-ch14",
+          "title": "第 14 章 · 财务报表分析",
+          "questionIds": []
+        },
+        {
+          "id": "bodie-9-ch15",
+          "title": "第 15 章 · 期权市场",
+          "questionIds": [
+            "Q007"
+          ]
+        },
+        {
+          "id": "bodie-9-ch16",
+          "title": "第 16 章 · 期权定价",
+          "questionIds": [
+            "Q019",
+            "Q053"
+          ]
+        },
+        {
+          "id": "bodie-9-ch17",
+          "title": "第 17 章 · 期货市场与风险管理",
+          "questionIds": []
+        },
+        {
+          "id": "bodie-9-ch18",
+          "title": "第 18 章 · 投资组合业绩评价",
+          "questionIds": []
+        },
+        {
+          "id": "bodie-9-ch19",
+          "title": "第 19 章 · 全球化与国际投资",
+          "questionIds": []
+        },
+        {
+          "id": "bodie-9-ch20",
+          "title": "第 20 章 · 对冲基金",
+          "questionIds": []
+        },
+        {
+          "id": "bodie-9-ch21",
+          "title": "第 21 章 · 税收、通货膨胀与投资策略",
+          "questionIds": []
+        },
+        {
+          "id": "bodie-9-ch22",
+          "title": "第 22 章 · 投资者和投资过程",
+          "questionIds": []
+        }
+      ]
+    },
+    {
+      "id": "money-banking",
+      "name": "货币银行学",
+      "bookId": "mishkin-11",
+      "book": "米什金《货币金融学》第 11 版",
+      "chapters": [
+        {
+          "id": "mishkin-11-ch1",
+          "title": "第 1 章 · 为什么研究货币、银行与金融市场",
+          "questionIds": []
+        },
+        {
+          "id": "mishkin-11-ch2",
+          "title": "第 2 章 · 金融体系概览",
+          "questionIds": [
+            "Q032",
+            "Q048"
+          ]
+        },
+        {
+          "id": "mishkin-11-ch3",
+          "title": "第 3 章 · 什么是货币",
+          "questionIds": [
+            "Q033"
+          ]
+        },
+        {
+          "id": "mishkin-11-ch4",
+          "title": "第 4 章 · 理解利率",
+          "questionIds": [
+            "Q034"
+          ]
+        },
+        {
+          "id": "mishkin-11-ch5",
+          "title": "第 5 章 · 利率行为",
+          "questionIds": [
+            "Q035",
+            "Q046"
+          ]
+        },
+        {
+          "id": "mishkin-11-ch6",
+          "title": "第 6 章 · 利率的风险结构与期限结构",
+          "questionIds": [
+            "Q036"
+          ]
+        },
+        {
+          "id": "mishkin-11-ch7",
+          "title": "第 7 章 · 股票市场、理性预期理论与有效市场假说",
+          "questionIds": []
+        },
+        {
+          "id": "mishkin-11-ch8",
+          "title": "第 8 章 · 金融结构的经济学分析",
+          "questionIds": []
+        },
+        {
+          "id": "mishkin-11-ch9",
+          "title": "第 9 章 · 银行业与金融机构的管理",
+          "questionIds": [
+            "Q056"
+          ]
+        },
+        {
+          "id": "mishkin-11-ch10",
+          "title": "第 10 章 · 金融监管的经济学分析",
+          "questionIds": [
+            "Q042"
+          ]
+        },
+        {
+          "id": "mishkin-11-ch11",
+          "title": "第 11 章 · 银行业:结构与竞争",
+          "questionIds": []
+        },
+        {
+          "id": "mishkin-11-ch12",
+          "title": "第 12 章 · 金融危机",
+          "questionIds": []
+        },
+        {
+          "id": "mishkin-11-ch13",
+          "title": "第 13 章 · 中央银行与联邦储备体系",
+          "questionIds": []
+        },
+        {
+          "id": "mishkin-11-ch14",
+          "title": "第 14 章 · 货币供给过程",
+          "questionIds": [
+            "Q030"
+          ]
+        },
+        {
+          "id": "mishkin-11-ch15",
+          "title": "第 15 章 · 货币政策工具",
+          "questionIds": [
+            "Q037",
+            "Q044",
+            "Q064"
+          ]
+        },
+        {
+          "id": "mishkin-11-ch16",
+          "title": "第 16 章 · 货币政策操作:战略与战术",
+          "questionIds": []
+        },
+        {
+          "id": "mishkin-11-ch17",
+          "title": "第 17 章 · 外汇市场",
+          "questionIds": [
+            "Q026",
+            "Q039",
+            "Q045",
+            "Q050"
+          ]
+        },
+        {
+          "id": "mishkin-11-ch18",
+          "title": "第 18 章 · 国际金融体系",
+          "questionIds": []
+        },
+        {
+          "id": "mishkin-11-ch19",
+          "title": "第 19 章 · 货币数量论、通货膨胀与货币需求",
+          "questionIds": [
+            "Q049"
+          ]
+        },
+        {
+          "id": "mishkin-11-ch20",
+          "title": "第 20 章 · IS曲线",
+          "questionIds": []
+        },
+        {
+          "id": "mishkin-11-ch21",
+          "title": "第 21 章 · 货币政策与总需求曲线",
+          "questionIds": []
+        },
+        {
+          "id": "mishkin-11-ch22",
+          "title": "第 22 章 · 总需求—总供给分析",
+          "questionIds": []
+        },
+        {
+          "id": "mishkin-11-ch23",
+          "title": "第 23 章 · 货币政策理论",
+          "questionIds": []
+        },
+        {
+          "id": "mishkin-11-ch24",
+          "title": "第 24 章 · 理性预期对于货币政策的意义",
+          "questionIds": []
+        },
+        {
+          "id": "mishkin-11-ch25",
+          "title": "第 25 章 · 货币政策的传导机制",
+          "questionIds": [
+            "Q002",
+            "Q013",
+            "Q027",
+            "Q040",
+            "Q051",
+            "Q058"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corporate-finance",
+      "name": "公司金融",
+      "bookId": "ross-9",
+      "book": "罗斯等《公司理财》原书第 9 版",
+      "chapters": [
+        {
+          "id": "ross-9-ch1",
+          "title": "第 1 章 · 公司理财导论",
+          "questionIds": []
+        },
+        {
+          "id": "ross-9-ch2",
+          "title": "第 2 章 · 银行及其他金融中介",
+          "questionIds": []
+        },
+        {
+          "id": "ross-9-ch3",
+          "title": "第 3 章 · 财务报表分析与财务模型",
+          "questionIds": [
+            "Q059"
+          ]
+        },
+        {
+          "id": "ross-9-ch4",
+          "title": "第 4 章 · 折现现金流量估价",
+          "questionIds": []
+        },
+        {
+          "id": "ross-9-ch5",
+          "title": "第 5 章 · 净现值和投资评价的其他方法",
+          "questionIds": []
+        },
+        {
+          "id": "ross-9-ch6",
+          "title": "第 6 章 · 投资决策",
+          "questionIds": []
+        },
+        {
+          "id": "ross-9-ch7",
+          "title": "第 7 章 · 风险分析、实物期权和资本预算",
+          "questionIds": []
+        },
+        {
+          "id": "ross-9-ch8",
+          "title": "第 8 章 · 利率和债券估值",
+          "questionIds": []
+        },
+        {
+          "id": "ross-9-ch9",
+          "title": "第 9 章 · 股票估值",
+          "questionIds": []
+        },
+        {
+          "id": "ross-9-ch10",
+          "title": "第 10 章 · 风险与收益：市场历史的启示",
+          "questionIds": []
+        },
+        {
+          "id": "ross-9-ch11",
+          "title": "第 11 章 · 收益和风险：资本资产定价模型",
+          "questionIds": []
+        },
+        {
+          "id": "ross-9-ch12",
+          "title": "第 12 章 · 套利定价理论",
+          "questionIds": []
+        },
+        {
+          "id": "ross-9-ch13",
+          "title": "第 13 章 · 风险、资本成本和资本预算",
+          "questionIds": []
+        },
+        {
+          "id": "ross-9-ch14",
+          "title": "第 14 章 · 有效资本市场和行为学挑战",
+          "questionIds": []
+        },
+        {
+          "id": "ross-9-ch15",
+          "title": "第 15 章 · 长期融资：简介",
+          "questionIds": []
+        },
+        {
+          "id": "ross-9-ch16",
+          "title": "第 16 章 · 资本结构：基本概念",
+          "questionIds": [
+            "Q020"
+          ]
+        },
+        {
+          "id": "ross-9-ch17",
+          "title": "第 17 章 · 资本结构：债务运用的制约因素",
+          "questionIds": []
+        },
+        {
+          "id": "ross-9-ch18",
+          "title": "第 18 章 · 杠杆企业的估价与资本预算",
+          "questionIds": []
+        },
+        {
+          "id": "ross-9-ch19",
+          "title": "第 19 章 · 股利政策和其他支付政策",
+          "questionIds": []
+        },
+        {
+          "id": "ross-9-ch20",
+          "title": "第 20 章 · 公众股的发行",
+          "questionIds": []
+        },
+        {
+          "id": "ross-9-ch21",
+          "title": "第 21 章 · 租赁",
+          "questionIds": []
+        },
+        {
+          "id": "ross-9-ch22",
+          "title": "第 22 章 · 期权与公司理财",
+          "questionIds": []
+        },
+        {
+          "id": "ross-9-ch23",
+          "title": "第 23 章 · 期权和公司理财：推广与应用",
+          "questionIds": []
+        },
+        {
+          "id": "ross-9-ch24",
+          "title": "第 24 章 · 认股权证和可转换债券",
+          "questionIds": []
+        },
+        {
+          "id": "ross-9-ch25",
+          "title": "第 25 章 · 衍生品和套期保值风险",
+          "questionIds": []
+        },
+        {
+          "id": "ross-9-ch26",
+          "title": "第 26 章 · 短期财务与计划",
+          "questionIds": []
+        },
+        {
+          "id": "ross-9-ch27",
+          "title": "第 27 章 · 现金管理",
+          "questionIds": []
+        },
+        {
+          "id": "ross-9-ch28",
+          "title": "第 28 章 · 信用和库存管理",
+          "questionIds": []
+        },
+        {
+          "id": "ross-9-ch29",
+          "title": "第 29 章 · 收购、兼并与剥离",
+          "questionIds": [
+            "Q047"
+          ]
+        },
+        {
+          "id": "ross-9-ch30",
+          "title": "第 30 章 · 财务困境",
+          "questionIds": []
+        },
+        {
+          "id": "ross-9-ch31",
+          "title": "第 31 章 · 跨国公司财务",
+          "questionIds": []
+        }
+      ]
+    },
+    {
+      "id": "econometrics",
+      "name": "计量经济学",
+      "bookId": "wooldridge-6",
+      "book": "伍德里奇《计量经济学导论：现代观点》第 6 版",
+      "chapters": [
+        {
+          "id": "wooldridge-6-ch1",
+          "title": "第 1 章 · 计量经济学的性质与经济数据",
+          "questionIds": []
+        },
+        {
+          "id": "wooldridge-6-ch2",
+          "title": "第 2 章 · 简单回归模型",
+          "questionIds": []
+        },
+        {
+          "id": "wooldridge-6-ch3",
+          "title": "第 3 章 · 多元回归分析：估计",
+          "questionIds": [
+            "Q003"
+          ]
+        },
+        {
+          "id": "wooldridge-6-ch4",
+          "title": "第 4 章 · 多元回归分析：推断",
+          "questionIds": []
+        },
+        {
+          "id": "wooldridge-6-ch5",
+          "title": "第 5 章 · 多元回归分析：OLS的渐近性",
+          "questionIds": []
+        },
+        {
+          "id": "wooldridge-6-ch6",
+          "title": "第 6 章 · 多元回归分析：深入专题",
+          "questionIds": []
+        },
+        {
+          "id": "wooldridge-6-ch7",
+          "title": "第 7 章 · 含有定性信息的多元回归分析：二值（或虚拟）变量",
+          "questionIds": []
+        },
+        {
+          "id": "wooldridge-6-ch8",
+          "title": "第 8 章 · 异方差性",
+          "questionIds": []
+        },
+        {
+          "id": "wooldridge-6-ch9",
+          "title": "第 9 章 · 模型设定和数据问题的深入探讨",
+          "questionIds": []
+        },
+        {
+          "id": "wooldridge-6-ch10",
+          "title": "第 10 章 · 时间序列数据的基本回归分析",
+          "questionIds": []
+        },
+        {
+          "id": "wooldridge-6-ch11",
+          "title": "第 11 章 · OLS用于时间序列数据的其他问题",
+          "questionIds": []
+        },
+        {
+          "id": "wooldridge-6-ch12",
+          "title": "第 12 章 · 时间序列回归中序列相关和异方差性",
+          "questionIds": []
+        },
+        {
+          "id": "wooldridge-6-ch13",
+          "title": "第 13 章 · 跨时横截面的混合：简单面板数据方法",
+          "questionIds": []
+        },
+        {
+          "id": "wooldridge-6-ch14",
+          "title": "第 14 章 · 高级面板数据方法",
+          "questionIds": []
+        },
+        {
+          "id": "wooldridge-6-ch15",
+          "title": "第 15 章 · 工具变量估计与两阶段最小二乘法",
+          "questionIds": []
+        },
+        {
+          "id": "wooldridge-6-ch16",
+          "title": "第 16 章 · 联立方程模型",
+          "questionIds": []
+        },
+        {
+          "id": "wooldridge-6-ch17",
+          "title": "第 17 章 · 限值因变量模型和样本选择纠正",
+          "questionIds": []
+        },
+        {
+          "id": "wooldridge-6-ch18",
+          "title": "第 18 章 · 时间序列高级专题",
+          "questionIds": []
+        },
+        {
+          "id": "wooldridge-6-ch19",
+          "title": "第 19 章 · 完成一个实证项目",
+          "questionIds": []
+        }
+      ]
+    },
+    {
+      "id": "policy-cases",
+      "name": "跨学科案例",
+      "bookId": "policy-cases",
+      "book": "政策和数据材料",
+      "chapters": [
+        {
+          "id": "policy-cases-policy",
+          "title": "公共政策案例",
+          "questionIds": [
+            "Q041"
+          ]
+        }
+      ]
+    }
+  ]
+}

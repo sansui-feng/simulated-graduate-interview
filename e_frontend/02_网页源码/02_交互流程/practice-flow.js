@@ -10,8 +10,8 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
     return service.get(current()[1]);
   }
 
-  function start(options) {
-    const record = service.create(options);
+  async function start(options) {
+    const record = await service.create(options);
     navigate('session/' + record.id);
   }
 
@@ -55,7 +55,7 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
     }
   }
 
-  app.addEventListener('submit', event => {
+  app.addEventListener('submit', async event => {
     const form = event.target;
     if (!['answer', 'choose', 'settings'].includes(form.dataset.form)) return;
     event.preventDefault();
@@ -63,7 +63,7 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
     const values = Object.fromEntries(new FormData(form));
     try {
       if (form.dataset.form === 'settings') {
-        service.saveSettings({ ...values, target: values.target.trim(), weekly: Number(values.weekly) });
+        service.saveSettings({ ...values, target: values.target.trim() });
         navigate('');
       } else if (form.dataset.form === 'choose') {
         const mode = form.dataset.mode;
@@ -76,7 +76,7 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
         const submit = form.querySelector('button[type="submit"], #start-practice');
         submit.disabled = true;
         try {
-          start({ ...options, mode, questionId: mode === 'mock' ? current()[2] : undefined,
+          await start({ ...options, mode, questionId: mode === 'mock' ? current()[2] : undefined,
             questionCount: Number(values.questionCount ?? 1), failOnce: values.failOnce === 'on' });
           filters.failOnce = false;
         } catch (error) {
@@ -112,7 +112,7 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
     render({ focus: `[name="${field.name}"]` });
   });
 
-  app.addEventListener('click', event => {
+  app.addEventListener('click', async event => {
     const control = event.target.closest('[data-action]');
     if (!control) return;
     const { action, id } = control.dataset;
@@ -126,29 +126,29 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
           filters.topic = '';
           render({ focus: '[data-action="select-subject"][aria-pressed="true"]' });
           break;
-        case 'random': control.disabled = true; start({ mode: 'random' }); break;
-        case 'next': control.disabled = true; start({ mode: 'random', excludeId: record.question.question_id }); break;
+        case 'random': control.disabled = true; await start({ mode: 'random' }); break;
+        case 'next': control.disabled = true; await start({ mode: 'random', excludeId: record.question.question_id }); break;
         case 'repeat':
           if (record.mode === 'mock') {
             navigate('choose/mock/' + record.question.question_id);
           } else {
             control.disabled = true;
-            start({ mode: record.mode, questionId: record.question.question_id });
+            await start({ mode: record.mode, questionId: record.question.question_id });
           }
           break;
-        case 'saved-repeat': control.disabled = true; start({ mode: 'topic', questionId: id }); break;
+        case 'saved-repeat': control.disabled = true; await start({ mode: 'topic', questionId: id }); break;
         case 'next-in-group': {
           control.disabled = true;
-          const next = service.nextInGroup(id);
+          const next = await service.nextInGroup(id);
           navigate(next ? 'session/' + next.id : 'group-review/' + id);
           break;
         }
-        case 'end-group':
+        case 'end-group': {
           control.disabled = true;
-          service.endGroup(id);
+          const from=location.hash;await service.endGroup(id);if(location.hash!==from)break;
           if (current()[0] === 'group-review') render({ focus: 'h1' });
           else navigate('group-review/' + id);
-          break;
+          break; }
         case 'saved-remove':
         case 'save-review': {
           const saved = service.toggleReview(id ?? record.question.question_id);
@@ -168,7 +168,7 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
           break;
         }
         case 'read-question': interview.readQuestion(record); break;
-        case 'skip-reading': interview.startThinking(record); break;
+        case 'skip-reading': await interview.startThinking(record); break;
         case 'start-interview-answer': void interview.startAnswer(record); break;
         case 'record': void beginRecording(record); break;
         case 'stop-recording': void stopRecording(); break;
@@ -176,7 +176,7 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
         case 'retry-audio': void retryAudio(record); break;
         case 'retry': void runGeneration(record, true); break;
         case 'abandon':
-          service.abandon(record.id);
+          await service.abandon(record.id);
           navigate('choose/mock/' + record.question.question_id);
           break;
         case 'close-material': {

@@ -15,14 +15,14 @@ export function scheduleRows(slots) {
 }
 
 export function scheduleSettings(settings) {
-  const slots = settings.schedule?.slots ?? [0, 1, 2].map(defaultSlot);
+  const slots = settings.schedule?.slots ?? Array.from({length:Math.min(7,Math.max(0,Number(settings.weekly) || 0))},(_,i)=>defaultSlot(i));
   const zone = settings.schedule?.zone ?? browserTimeZone();
   return `<form id="practice-plan" class="panel form-panel schedule-editor" data-form="schedule" data-zone="${h(zone)}">
     <h2 tabindex="-1">每周练习计划</h2>
     <p class="muted small">计划时区 · ${h(zone)}。可选择时段、每场题量和提醒。</p>
     ${settings.rhythm && !settings.schedule ? `<p class="muted small">原练习安排 · ${h(settings.rhythm)}</p>` : ''}
-    <label class="schedule-count">每周练习次数 <select name="slotCount" aria-controls="schedule-slots">
-      ${Array.from({ length: 8 }, (_, count) => option(String(count), count ? count + ' 次' : '暂停练习计划', String(slots.length))).join('')}
+    <label class="schedule-count">每周目标（场） <select name="slotCount" aria-controls="schedule-slots">
+      ${Array.from({ length: 8 }, (_, count) => option(String(count), count ? count + ' 场' : '暂停练习计划', String(slots.length))).join('')}
     </select></label>
     <div id="schedule-slots">${scheduleRows(slots)}</div>
     <div id="schedule-status" role="status" class="small"></div>
@@ -39,7 +39,7 @@ export function planCard(overview) {
   const { next, zone, completed, total } = overview;
   const text = next.route ? '继续本场' : next.start <= Date.now() ? '开始本场' : '提前开始';
   return `<section class="panel study-plan">
-    <div><p class="overline">本周完成 ${completed} / ${total} 场</p><h2>${next.route ? '进行中的计划练习' : '下一场计划练习'}</h2>
+    <div><p class="overline">本周计划内完成 ${completed} / ${total} 场</p><h2>${next.route ? '进行中的计划练习' : '下一场计划练习'}</h2>
       <p class="muted">${h(occurrenceLabel(next, zone))} · ${next.questionCount} 题</p></div>
     <div class="actions">${button(text, 'start-planned', 'button primary', `data-id="${h(next.id)}" data-week="${h(next.week)}"`)}
       ${link('调整时间', 'settings/plan')}</div>

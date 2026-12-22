@@ -70,3 +70,5 @@ python3 -B -m d_backend.server --with-knowledge --db "$(mktemp -d)/practice.sqli
 - 新闻只有 `source_checked` 才能进入候选引用。其余段落从生成上下文中滤除，用 `pending_review_count` 标记数量。全部待核时为 `not_found`。另保留 `evidence_gaps`，它描述事件材料的缺口，与本次查询的 `gap` 含义不同。
 - 教材保留原页核验标记，未核对时提示回查。检索 `error.code` 如 `index_missing` 或 `invalid_period` 与生成失败分开处理；即便缺少资料，演示流程仍能复盘。命中不能证明学生的判断正确。
 - `python3 -B -m unittest discover -s d_backend/tests -v` 只用合成夹具。建好教材索引后，另运行 `python3 -B -m d_backend.tests.knowledge_smoke`，复核 C 的四条基准样例及七轮本机 HTTP。比对以当前资料版本为准，资料更新后应核实样例是否同步。
+
+E 网页、单机语音、场次与周计划联调，见 [D → E 本机联调说明](STUDIO.md)。原单题服务仍可独立运行。
