@@ -96,39 +96,61 @@ const aliases = {
   中国科大: 'ustc', 华科大: 'hust', 中财: 'cufe', 贸大: 'uibe'
 };
 
-export function themeFor({ theme, target }) {
-  if (Object.hasOwn(themes, theme)) return theme;
+export function schoolSearchText(id) {
+  const { name, short } = schoolThemes[id];
+  return [name, short, ...Object.keys(aliases).filter(alias => aliases[alias] === id)].join(' ').toLowerCase();
+}
+
+export function targetSchool(target) {
   const school = (target ?? '').trim();
   if (school.includes('岭南学院')) return 'lingnan';
   return Object.entries(schoolThemes).find(([, item]) => school.includes(item.name) || school === item.short)?.[0]
     ?? (Object.hasOwn(aliases, school) ? aliases[school] : 'neutral');
 }
 
+export function themeFor({ theme, target }) {
+  if (theme === 'custom' || Object.hasOwn(themes, theme)) return theme;
+  return targetSchool(target);
+}
+
+export function customThemeSettings(value) {
+  const validColor = Array.isArray(value?.rgb) && value.rgb.length === 3 &&
+    value.rgb.every(channel => Number.isInteger(channel) && channel >= 0 && channel <= 255);
+  return { rgb: validColor ? value.rgb : [165, 24, 30], motto: String(value?.motto ?? '').trim().slice(0, 100) };
+}
+
+const toHex = channels => '#' + channels.map(channel => channel.toString(16).padStart(2, '0')).join('');
+const mix = (channels, other, ratio) => channels.map(channel => Math.round(channel * (1 - ratio) + other * ratio));
+
+function contrastAgainstWhite(channels) {
+  const linear = channels.map(channel => {
+    const value = channel / 255;
+    return value <= .04045 ? value / 12.92 : ((value + .055) / 1.055) ** 2.4;
+  });
+  return 1.05 / (.05 + .2126 * linear[0] + .7152 * linear[1] + .0722 * linear[2]);
+}
+
 export function getTheme(settings) {
-  return themes[themeFor(settings)];
+  const id = themeFor(settings);
+  if (id !== 'custom') return themes[id];
+  const { rgb, motto } = customThemeSettings(settings.customTheme);
+  let accent = rgb;
+  for (let shade = 1; contrastAgainstWhite(accent) < 5; shade++) {
+    accent = mix(rgb, 0, shade / 16);
+  }
+  return {
+    name: settings.target?.trim() || '自定义主题', motto, accent: toHex(accent),
+    deep: toHex(mix(accent, 0, .3)), tint: toHex(mix(rgb, 255, .91)), detail: toHex(rgb)
+  };
 }
 
 export function applyTheme(settings) {
-  const id = themeFor(settings);
-  const theme = themes[id];
+  const theme = getTheme(settings);
   const root = document.documentElement;
-  root.dataset.theme = id;
+  root.dataset.theme = themeFor(settings);
   root.style.setProperty('--accent', theme.accent);
   root.style.setProperty('--accent-deep', theme.deep);
   root.style.setProperty('--tint', theme.tint);
   root.style.setProperty('--accent-detail', theme.detail ?? theme.accent);
   document.querySelector('meta[name="theme-color"]').content = theme.deep;
-  return id;
-}
-
-export function previewSettingsTheme(form) {
-  const id = applyTheme({ theme: form.elements.theme.value, target: form.elements.target.value });
-  const theme = themes[id];
-  form.querySelector('#theme-name').textContent = theme.name;
-  form.querySelector('#theme-motto').textContent = theme.motto ? (theme.mottoLabel ?? '校训') + ' · ' + theme.motto : '';
-  const reference = form.querySelector('#theme-reference');
-  reference.hidden = !theme.reference;
-  if (theme.reference) reference.href = theme.reference;
-  form.querySelectorAll('[data-theme-id]').forEach(button =>
-    button.setAttribute('aria-pressed', String(button.dataset.themeId === id)));
 }

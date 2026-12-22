@@ -1,6 +1,7 @@
 export const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
 export const questionCounts = [1, 2, 3, 5];
 export const browserTimeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
+export const maxWeeklySessions = 7;
 const day = 24 * 60 * 60 * 1000;
 const wallClocks = new Map();
 const weekdayOrder = [1, 3, 6, 2, 4, 5, 0];
@@ -8,6 +9,13 @@ const weekdayOrder = [1, 3, 6, 2, 4, 5, 0];
 export function defaultSlot(index) {
   return { id: crypto.randomUUID(), weekday: weekdayOrder[index], time: index === 2 ? '10:00' : '20:30',
     questionCount: index === 2 ? 1 : 2, reminder: true, sequence: 0 };
+}
+
+export function scheduleDraft(settings) {
+  if (settings.schedule) return settings.schedule;
+  const legacyGoal = Number(settings.weekly);
+  const count = Number.isInteger(legacyGoal) && legacyGoal >= 1 && legacyGoal <= maxWeeklySessions ? legacyGoal : 3;
+  return { slots: Array.from({ length: count }, (_, index) => defaultSlot(index)), zone: browserTimeZone() };
 }
 
 function wallClock(zone) {
@@ -26,7 +34,7 @@ function asWallTime(value, zone) {
 }
 
 export function validateSchedule(slots, zone) {
-  if (!Array.isArray(slots) || slots.length > 7 || typeof zone !== 'string' || !zone) {
+  if (!Array.isArray(slots) || slots.length > maxWeeklySessions || typeof zone !== 'string' || !zone) {
     throw new Error('请设置 0 至 7 个练习时段。');
   }
   wallClock(zone);

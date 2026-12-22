@@ -1,7 +1,7 @@
 import { scheduleRows } from '../00_页面/schedule-panel.js';
 import { button, h } from '../00_页面/page-elements.js';
 import { practiceService as service } from '../03_服务适配/practice-service.js';
-import { defaultSlot, occurrenceLabel, scheduleCalendar } from '../03_服务适配/study-schedule.js';
+import { defaultSlot, maxWeeklySessions, occurrenceLabel, scheduleCalendar } from '../03_服务适配/study-schedule.js';
 
 function editedSlots(form) {
   return [...form.querySelectorAll('[data-slot]')].map(row => ({
@@ -19,7 +19,7 @@ function writeSlots(form, slots) {
 }
 
 export function bindScheduleFlow(app, view) {
-  const { navigate, render, showError } = view;
+  const { navigate, showError } = view;
   const dismissed = new Set();
 
   function refresh() {
@@ -46,7 +46,7 @@ export function bindScheduleFlow(app, view) {
     if (field.name !== 'slotCount' || field.form?.dataset.form !== 'schedule') return;
     const slots = editedSlots(field.form);
     const count = Number(field.value);
-    if (!Number.isInteger(count) || count < 0 || count > 7) return;
+    if (!Number.isInteger(count) || count < 0 || count > maxWeeklySessions) return;
     while (slots.length < count) slots.push(defaultSlot(slots.length));
     writeSlots(field.form, slots.slice(0, count));
   });
@@ -56,9 +56,10 @@ export function bindScheduleFlow(app, view) {
     if (form.dataset.form !== 'schedule') return;
     event.preventDefault();
     try {
-      service.saveSchedule(editedSlots(form), form.dataset.zone);
-      render({ focus: '[data-form="schedule"] button[type="submit"]' });
-      app.querySelector('#schedule-status').textContent = '练习计划已保存。';
+      const schedule = service.saveSchedule(editedSlots(form), form.dataset.zone);
+      form.querySelector('[data-action="download-calendar"]').disabled = !schedule.slots.some(slot => slot.reminder);
+      form.querySelector('#schedule-status').textContent = schedule.slots.length ? '练习计划已保存。' : '练习计划已暂停。';
+      refresh();
     } catch (error) {
       form.querySelector('#schedule-status').textContent = error.message;
     }

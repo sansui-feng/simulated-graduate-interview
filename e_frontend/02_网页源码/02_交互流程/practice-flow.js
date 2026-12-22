@@ -57,32 +57,27 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
 
   app.addEventListener('submit', event => {
     const form = event.target;
-    if (!['answer', 'choose', 'settings'].includes(form.dataset.form)) return;
+    if (!['answer', 'choose'].includes(form.dataset.form)) return;
     event.preventDefault();
     if (form.dataset.form === 'answer') { void submitAnswer(currentRecord(), form); return; }
     const values = Object.fromEntries(new FormData(form));
     try {
-      if (form.dataset.form === 'settings') {
-        service.saveSettings({ ...values, target: values.target.trim(), weekly: Number(values.weekly) });
-        navigate('');
-      } else if (form.dataset.form === 'choose') {
-        const mode = form.dataset.mode;
-        if (mode === 'mock' && !mic.checked) return;
-        const options = mode === 'topic' ? { subjectId: filters.subjectId, chapterId: filters.chapterId, language: filters.language, type: filters.type, topic: filters.topic } :
-          mode === 'mock' ? {
-            initialSeconds: Number(values.initialSeconds), revisionSeconds: Number(values.revisionSeconds),
-            initialThinking: Number(values.initialThinking), revisionThinking: Number(values.revisionThinking)
-          } : {};
-        const submit = form.querySelector('button[type="submit"], #start-practice');
-        submit.disabled = true;
-        try {
-          start({ ...options, mode, questionId: mode === 'mock' ? current()[2] : undefined,
-            questionCount: Number(values.questionCount ?? 1), failOnce: values.failOnce === 'on' });
-          filters.failOnce = false;
-        } catch (error) {
-          submit.disabled = false;
-          throw error;
-        }
+      const mode = form.dataset.mode;
+      if (mode === 'mock' && !mic.checked) return;
+      const options = mode === 'topic' ? { subjectId: filters.subjectId, chapterId: filters.chapterId, language: filters.language, type: filters.type, topic: filters.topic } :
+        mode === 'mock' ? {
+          initialSeconds: Number(values.initialSeconds), revisionSeconds: Number(values.revisionSeconds),
+          initialThinking: Number(values.initialThinking), revisionThinking: Number(values.revisionThinking)
+        } : {};
+      const submit = form.querySelector('button[type="submit"], #start-practice');
+      submit.disabled = true;
+      try {
+        start({ ...options, mode, questionId: mode === 'mock' ? current()[2] : undefined,
+          questionCount: Number(values.questionCount ?? 1), failOnce: values.failOnce === 'on' });
+        filters.failOnce = false;
+      } catch (error) {
+        submit.disabled = false;
+        throw error;
       }
     } catch (error) {
       showError(error);

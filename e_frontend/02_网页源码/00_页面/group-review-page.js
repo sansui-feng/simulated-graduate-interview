@@ -1,5 +1,5 @@
 import { practiceService as service } from '../03_服务适配/practice-service.js';
-import { button, h, link, modes, title } from './page-elements.js';
+import { button, h, link, modes, sectionNav, title } from './page-elements.js';
 import { recordList } from './progress-panel.js';
 
 export function groupReviewPage(group) {
@@ -14,7 +14,8 @@ export function groupReviewPage(group) {
   const attrs = `data-id="${h(id)}"`;
   return `${link('← 练习首页', '', 'back-link')}
     ${title(complete || endedAt ? '整场复盘' : '本场练习', `${modes[mode][0]} · 已完成 ${completed.length}/${size} 题`)}
-    <div class="group-summary">
+    ${sectionNav([['group-summary', '本场小结'], ['group-answers', '逐题复盘'], ['group-retry', '待重练']])}
+    <div class="group-summary jump-target" id="group-summary" tabindex="-1">
       <section class="panel response"><h2>覆盖章节</h2>
         ${chapters.length ? `<div class="tags coverage">${chapters.map(chapter => `<span>${h(chapter)}</span>`).join('')}</div>` : '<p class="muted">完成一题后显示章节。</p>'}
       </section>
@@ -22,8 +23,8 @@ export function groupReviewPage(group) {
         ${suggestions.length ? `<ul class="review-points">${suggestions.map(item => `<li>${h(item)}</li>`).join('')}</ul>` : '<p class="muted">完成一题后显示改进建议。</p>'}
       </section>
     </div>
-    <section class="panel response"><h2>逐题复盘</h2>${recordList(completed, '本场暂无已完成题目。')}</section>
-    <section class="panel response"><h2>本场待重练 · ${toReview.length} 题</h2>${recordList(toReview, '可以在单题复盘中加入待重练。')}</section>
+    <section class="panel response jump-target" id="group-answers" tabindex="-1"><h2>逐题复盘</h2>${recordList(completed, '本场暂无已完成题目。')}</section>
+    <section class="panel response jump-target" id="group-retry" tabindex="-1"><h2>本场待重练 · ${toReview.length} 题</h2>${recordList(toReview, '可以在单题复盘中加入待重练。')}</section>
     <div class="actions">
       ${!endedAt && !complete ? `${active.stage === 'complete' ? button('继续本场', 'next-in-group', 'button primary', attrs) :
         link('继续第 ' + records.length + ' 题', 'session/' + active.id, 'button primary')}

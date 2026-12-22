@@ -1,51 +1,35 @@
 /* 首页和成长页的进度卡 */
-.home-lead, .growth-grid { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(290px, 1fr); gap: 20px; }
+.home-overview, .growth-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, 1fr); gap: 20px; }
 .hero {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  overflow: hidden;
-  min-height: 292px;
-  padding: clamp(26px, 4vw, 53px);
-  border: 1px solid var(--accent-deep);
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(235px, 1fr);
+  gap: clamp(18px, 4vw, 64px);
+  align-items: end;
+  min-height: 285px;
+  padding: clamp(24px, 5vw, 58px);
   border-radius: var(--radius);
-  background: linear-gradient(115deg, var(--accent-deep), var(--accent));
+  background: linear-gradient(117deg, var(--accent-deep), var(--accent));
   color: #fff;
 }
-.hero::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: 50%;
-  right: -74px;
-  width: 280px;
-  height: 280px;
-  border: 1px solid #ffffff26;
-  outline: 1px solid #ffffff20;
-  outline-offset: 24px;
-  border-radius: 50%;
-  transform: translateY(-50%);
-  pointer-events: none;
-}
-.hero h1 { font-size: clamp(1.8rem, 3.35vw, 3rem); margin-top: 4px; }
-.hero .overline, .hero-copy, .hero .target, .hero .rhythm { color: #fff; }
-.hero-copy { margin-top: 8px; }
-.hero .primary { color: var(--accent-deep); background: #fff; }
+.hero h1 { font-size: clamp(2.15rem, 5vw, 4.35rem); margin-top: 7px; }
+.hero .overline { color: #fff; }
+.hero-copy { margin-top: 9px; }
+.hero .primary { margin-top: 22px; color: var(--accent-deep); background: #fff; }
 .hero .primary:hover { background: var(--tint); }
 .hero :focus-visible { outline-color: #fff; }
-.target { margin-block: 17px 14px; color: var(--muted); font-size: .87rem; }
-.target strong { margin-inline-start: 6px; }
-.target span { color: inherit; margin-inline-end: 5px; }
-.rhythm { margin-top: 9px; color: var(--muted); font-size: .84rem; }
-.week-card { padding: 23px; }
+.home-overview { align-items: stretch; margin-top: 20px; }
+.school-identity { display: flex; align-items: center; gap: 14px; border-top: 1px solid #ffffff70; padding-top: 16px; min-width: 0; }
+.school-identity-name { font-size: .82rem; }
+.school-target-name { font: 700 clamp(1.18rem, 2.7vw, 1.75rem)/1.4 var(--heading-font); }
+.school-motto { margin-top: 3px; font-size: .85rem; }
+.school-crest { display: block; flex: 0 0 auto; width: 60px; height: 60px; padding: 5px; background: #fff; object-fit: contain; border-radius: var(--radius); }
+.week-question-count { color: var(--muted); font-size: .88rem; margin-bottom: 10px; }
+.week-card { padding: 23px; border-top: 3px solid var(--accent); }
 .tally { display: flex; gap: 3px; align-items: baseline; margin-block: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .tally strong { font-size: 2.25rem; letter-spacing: -.045em; line-height: 1.2; color: var(--ink); }
-progress { display: block; width: 100%; height: 7px; appearance: none; border: 0; border-radius: 12px; background: #e9edf2; overflow: hidden; }
-progress::-webkit-progress-bar { background: #e9edf2; }
-progress::-webkit-progress-value { background: var(--accent); border-radius: 12px; }
+progress { display: block; width: 100%; height: 7px; appearance: none; border: 0; border-radius: var(--radius); background: #ebe4d8; overflow: hidden; }
+progress::-webkit-progress-bar { background: #ebe4d8; }
+progress::-webkit-progress-value { background: var(--accent); border-radius: var(--radius); }
 progress::-moz-progress-bar { background: var(--accent); }
 .week-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; margin-block: 17px 12px; }
 .day { display: grid; gap: 4px; justify-items: center; font-size: .74rem; color: var(--muted); }
@@ -53,17 +37,18 @@ progress::-moz-progress-bar { background: var(--accent); }
 .day.done .day-mark { color: var(--accent); background: var(--tint); font-weight: 800; }
 .day.today .day-mark { border: 1px solid var(--accent); }
 
-.home-modes, .recent { margin-top: 25px; }
+.home-modes, .recent { margin-top: clamp(26px, 5vw, 47px); }
+.home-modes > .section-line { border-top: 1px solid var(--line); padding-top: 14px; }
 .home-modes .section-line p { margin-top: 4px; font-size: .89rem; }
 .bank-count { flex-shrink: 0; color: var(--muted); font-size: .82rem; }
 .mode-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 13px; }
-.mode-card { border-top: 3px solid var(--accent-detail); padding: 19px; min-height: 153px; position: relative; text-decoration: none; transition: border-color .18s, background .18s; }
+.mode-card { border-top: 3px solid var(--accent-detail); padding: clamp(17px, 3vw, 27px); min-height: 153px; position: relative; text-decoration: none; transition: border-color .18s, background .18s; }
 .mode-card:hover { border-color: var(--accent); background: color-mix(in srgb, var(--paper), var(--tint) 31%); }
 .mode-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 5px; background: var(--tint); color: var(--accent); font-size: 1.15rem; }
 .mode-card h3 { margin-top: 10px; }
 .mode-card p { margin-top: 4px; padding-inline-end: 18px; color: var(--muted); font-size: .88rem; }
 .mode-arrow { position: absolute; bottom: 14px; right: 16px; color: var(--accent); }
-.recent { padding: 20px; }
+.recent { padding: clamp(15px, 3vw, 24px); border-top: 3px solid var(--accent); }
 .record-list, .saved-list { margin: 8px 0 0; padding: 0; list-style: none; }
 .record-list li + li, .saved-list li + li { border-top: 1px solid var(--line); }
 .record-list a, .saved-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 11px; text-decoration: none; }
@@ -82,10 +67,10 @@ progress::-moz-progress-bar { background: var(--accent); }
 .steps li, .tags span { padding: 4px 8px; font-size: .8rem; border-radius: 5px; background: #eef1f5; color: var(--muted); }
 .steps li[aria-current] { font-weight: 700; background: var(--tint); color: var(--accent); }
 .practice-grid { display: grid; grid-template-columns: minmax(0, 58fr) minmax(0, 42fr); gap: 24px; align-items: start; }
-.question, .answer { padding: 24px; }
+.question, .answer { padding: clamp(16px, 3vw, 28px); border-top: 3px solid var(--accent); }
 .tags .qid { margin-inline-start: auto; }
 .question h2 { font-size: 1.45rem; margin-top: 10px; }
-.question .stem { margin-top: 12px; }
+.question .stem { margin-top: 12px; font-size: 1.06rem; }
 .answer h2 { margin-block: 3px 10px; }
 .answer .form-end { gap: 8px; }
 .input-switch { display: flex; gap: 3px; width: fit-content; margin-bottom: 13px; padding: 3px; border-radius: 6px; background: #eef1f5; }
@@ -98,18 +83,18 @@ progress::-moz-progress-bar { background: var(--accent); }
 .recorder { text-align: center; margin-top: 12px; padding: 14px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); }
 .recorder-label { display: flex; align-items: center; justify-content: center; gap: 7px; font-weight: 650; font-size: .89rem; }
 .led { width: 9px; height: 9px; border-radius: 50%; background: #788598; }
-.led.live { background: var(--accent); box-shadow: 0 0 0 4px var(--tint); }
-.timer { font-size: 2.4rem; line-height: 1.3; font-weight: 730; color: var(--navy); font-variant-numeric: tabular-nums; }
+.led.live { background: var(--error); box-shadow: 0 0 0 4px #fbf0ef; }
+.timer { font-size: 2.4rem; line-height: 1.3; font-weight: 730; font-family: var(--mono-font); color: var(--navy); font-variant-numeric: tabular-nums; }
 .recorder .button, .recorder .text-button { margin: 10px 4px 0; }
 .mobile-jump { display: none; margin-top: 11px; }
 
 /* 复盘与成长记录 */
-.review-lead { display: flex; justify-content: space-between; gap: 15px; align-items: center; border-inline-start: 4px solid var(--accent); padding: 17px 20px; margin-bottom: 14px; }
+.review-lead { display: flex; justify-content: space-between; gap: 15px; align-items: center; border-top: 3px solid var(--accent); padding: 17px 20px; margin-bottom: 14px; }
 .review-lead h2 { margin-top: 3px; }
 .review-lead .actions { flex-shrink: 0; }
-.compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.review-followup { grid-column: 1 / -1; grid-row: 2; }
-.response { padding: 17px 20px; }
+.compare { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.review-followup { background: var(--tint); }
+.response { padding: clamp(15px, 3vw, 25px); border-top: 2px solid var(--accent); }
 .response h2 { margin-bottom: 7px; }
 .main > .response, .main > .actions { margin-top: 14px; }
 .scores { padding: 0; margin: 12px 0 0; }
@@ -126,8 +111,8 @@ progress::-moz-progress-bar { background: var(--accent); }
   .mobile-jump { display: inline-block; }
 }
 @media (max-width: 760px) {
-  .home-lead, .growth-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .hero { min-height: 245px; }
+  .home-overview, .growth-grid, .hero { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+  .hero { align-items: start; }
   .form-panel, .week-card, .question, .answer { padding: 16px; }
   .mode-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .mode-card { min-height: 0; display: grid; grid-template-columns: 32px minmax(0, 1fr); column-gap: 10px; padding: 13px; align-items: center; }
@@ -136,7 +121,6 @@ progress::-moz-progress-bar { background: var(--accent); }
   .home-modes, .recent { margin-top: 18px; }
   .home-modes .section-line { align-items: flex-start; }
   .bank-count { margin-top: 3px; }
-  .hero::after { opacity: .75; right: -200px; }
   .compare { display: flex; flex-direction: column; gap: 8px; }
   .review-lead { align-items: flex-start; flex-direction: column; }
 }
@@ -144,18 +128,6 @@ progress::-moz-progress-bar { background: var(--accent); }
   .filters { grid-template-columns: minmax(0, 1fr); }
   .time-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
-/* 院校主题预览 */
-.settings-panel { display: grid; gap: 14px; }
-.settings-panel > label + label { margin-top: 0; }
-.theme-picker { min-width: 0; margin: 0; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius); }
-.theme-picker legend { padding-inline: 5px; font-size: .9rem; font-weight: 700; }
-.theme-current { padding: 12px; border-radius: 4px; background: linear-gradient(115deg, var(--accent-deep), var(--accent)); color: #fff; font-weight: 650; }
-.theme-swatches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
-.theme-swatch { display: flex; align-items: center; gap: 8px; text-align: left; min-height: 42px; padding: 7px 10px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; font-size: .86rem; }
-.theme-swatch span { flex: 0 0 14px; height: 14px; background: var(--swatch); border-radius: 3px; }
-.theme-swatch:hover, .theme-swatch[aria-pressed="true"] { background: var(--swatch-tint); border-color: var(--swatch); }
-@media (max-width: 640px) { .theme-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* 章节专题 */
 .topic-form { max-width: 1000px; }
@@ -187,28 +159,15 @@ progress::-moz-progress-bar { background: var(--accent); }
   .group-summary { grid-template-columns: minmax(0, 1fr); }
 }
 
-.theme-current { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-#theme-name { font: 700 1.12rem/1.4 var(--heading-font); }
-#theme-motto { font-size: .81rem; font-weight: 500; }
-#theme-reference { color: #fff; font-size: .8rem; flex: 0 0 auto; }
-.theme-search { margin-block: 10px; }
-.theme-swatches { max-height: 235px; overflow-y: auto; padding: 3px; }
-.theme-swatch[hidden] { display: none; }
-.school-identity { width: 100%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; column-gap: 16px; row-gap: 4px; margin-top: 18px; padding-top: 12px; border-top: 1px solid #ffffff58; }
-.school-identity-name { font-size: .78rem; letter-spacing: .05em; }
-.school-motto { font: 700 clamp(.96rem, 2vw, 1.17rem)/1.5 var(--heading-font); }
-.school-identity a { color: #fff; font-size: .8rem; text-underline-offset: .2em; }
-@media (max-width: 375px) { .theme-current { flex-direction: column; } }
-
 /* 练习计划与到点提醒 */
 .study-plan, .practice-reminder { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-.study-plan { margin-top: 16px; padding: 14px 18px; border-inline-start: 3px solid var(--accent); }
+.study-plan { align-items: flex-start; flex-direction: column; justify-content: center; padding: clamp(16px, 3vw, 27px); border-top: 3px solid var(--accent); }
 .study-plan h2 { margin-block: 2px; }
 .practice-reminder { margin-top: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--tint); }
 .practice-reminder[hidden] { display: none; }
-.schedule-editor { margin-top: 16px; scroll-margin-top: 16px; }
+.schedule-editor { margin-top: 20px; }
 .schedule-count { max-width: 230px; }
-.schedule-slot { min-width: 0; margin: 10px 0; padding: 8px 10px 10px; display: grid; grid-template-columns: minmax(65px, 1fr) minmax(110px, 1.2fr) minmax(65px, .8fr) auto auto; align-items: end; column-gap: 10px; row-gap: 5px; border: 1px solid var(--line); border-radius: 5px; }
+.schedule-slot { min-width: 0; margin: 10px 0; padding: 8px 10px 10px; display: grid; grid-template-columns: minmax(65px, 1fr) minmax(110px, 1.2fr) minmax(65px, .8fr) auto auto; align-items: end; column-gap: 10px; row-gap: 5px; border: 1px solid var(--line); border-radius: var(--radius); }
 .schedule-slot legend { padding-inline: 5px; font-size: .84rem; font-weight: 700; }
 .schedule-slot .check, .schedule-slot button { align-self: end; min-height: 40px; margin: 0; }
 .schedule-actions { margin-block: 10px; }
@@ -222,5 +181,5 @@ progress::-moz-progress-bar { background: var(--accent); }
 .camera-panel { margin-top: 12px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
 .camera-panel video { display: block; width: min(100%, 232px); aspect-ratio: 16 / 9; object-fit: cover; background: var(--navy); border-radius: 4px; transform: scaleX(-1); margin-bottom: 8px; }
 .camera-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.camera-error { margin-top: 5px; color: var(--accent); }
+.camera-error { margin-top: 5px; color: var(--error); }
 @media (max-width: 575px) { .camera-panel video { width: min(100%, 174px); } }

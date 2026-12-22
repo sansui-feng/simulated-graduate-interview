@@ -2,8 +2,10 @@ import './01_视觉样式/theme.css';
 import './01_视觉样式/base.css';
 import './01_视觉样式/components.css';
 import './01_视觉样式/pages.css';
+import './01_视觉样式/settings.css';
 
-import { applyTheme, previewSettingsTheme } from './01_视觉样式/school-themes.js';
+
+import { applyTheme } from './01_视觉样式/school-themes.js';
 import { homePage } from './00_页面/home-page.js';
 import { practiceSetupPage } from './00_页面/practice-setup-page.js';
 import { practicePage } from './00_页面/practice-page.js';
@@ -13,6 +15,7 @@ import { growthPage } from './00_页面/growth-page.js';
 import { settingsPage } from './00_页面/settings-page.js';
 import { h, info, link, modes, title } from './00_页面/page-elements.js';
 import { bindCameraFlow } from './02_交互流程/camera-flow.js';
+import { bindSettingsFlow } from './02_交互流程/settings-flow.js';
 import { bindScheduleFlow } from './02_交互流程/schedule-flow.js';
 import { bindPracticeFlow } from './02_交互流程/practice-flow.js';
 import { createInterviewFlow } from './02_交互流程/interview-flow.js';
@@ -120,27 +123,16 @@ function enter() {
   if (record?.stage.endsWith('_running')) void practice.runGeneration(record);
   else interview.sync(record);
 }
-app.addEventListener('input', event => {
-  const field = event.target;
-  if (field.id === 'theme-search') {
-    const query = field.value.trim().toLowerCase();
-    field.form.querySelectorAll('[data-theme-id]').forEach(control => {
-      control.hidden = !control.dataset.search.toLowerCase().includes(query);
-    });
-  } else if (field.name === 'target' && field.form?.dataset.form === 'settings') {
-    previewSettingsTheme(field.form);
-  }
-});
-
-app.addEventListener('change', event => {
-  const form = event.target.form;
-  if (form?.dataset.form === 'settings') previewSettingsTheme(form);
-});
+bindSettingsFlow(app);
 app.addEventListener('click', event => {
-  const control = event.target.closest('[data-action="preview-theme"]');
-  if (!control) return;
-  control.form.elements.theme.value = control.dataset.themeId;
-  previewSettingsTheme(control.form);
+  const jump = event.target.closest('[data-section-jump]');
+  if (!jump) return;
+  const section = document.getElementById(jump.dataset.sectionJump);
+  if (!section) return;
+  if (section instanceof HTMLDetailsElement) section.open = true;
+  section.focus({ preventScroll: true });
+  const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+  section.scrollIntoView({ block: 'start', behavior });
 });
 
 window.addEventListener('hashchange', enter);

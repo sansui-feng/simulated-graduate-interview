@@ -2,15 +2,15 @@ import { questionSourceLabel } from '../03_服务适配/question-source.js';
 import { practiceService as service, phaseOf } from '../03_服务适配/practice-service.js';
 import { cameraPanel } from './camera-panel.js';
 import { interviewPanel } from './interview-panel.js';
-import { button, formatTime, h, info, link, modes, title } from './page-elements.js';
+import { button, formatTime, h, info, link, modes, sectionNav, title } from './page-elements.js';
 
 function questionPanel(question) {
   const long = question.material.length > 420;
-  return `<article class="panel question" id="question" tabindex="-1">
+  return `<article class="panel question jump-target" id="question" tabindex="-1">
     <div class="tags"><span>${h(question.type)}</span><span>${question.language === 'en' ? '英文' : '中文'}</span><span class="qid">${h(question.question_id)}</span></div>
     <h2>${h(question.topic)}</h2>
     <div class="stem" lang="${question.language === 'en' ? 'en' : 'zh-CN'}">${h(question.stem)}</div>
-    ${question.material ? `<details class="material" ${long ? '' : 'open'}><summary>题目材料</summary>
+    ${question.material ? `<details class="material jump-target" id="question-material" tabindex="-1" ${long ? '' : 'open'}><summary>题目材料</summary>
       <div lang="${question.language === 'en' ? 'en' : 'zh-CN'}">${h(question.material)}</div>
       ${long ? button('收起材料', 'close-material', 'text-button') : ''}</details>` : ''}
     <p class="source">题源 · ${h(questionSourceLabel(question))}<br>出处 · ${h(question.source)}</p>
@@ -62,7 +62,7 @@ function answerPanel(record, { mic, pending, inputs, message, interview, camera 
       <div class="form-end"><span class="small muted" id="draft-status">${text ? '草稿已保存在本浏览器' : '输入后自动保存草稿'}</span>
         <button class="button primary" ${active || working || !text.trim() ? 'disabled' : ''}>提交${heading} <span aria-hidden="true">→</span></button></div></form>`;
   }
-  return `<section class="panel answer" id="answer" tabindex="-1">
+  return `<section class="panel answer jump-target" id="answer" tabindex="-1">
     <p class="overline">${revision ? '第 2 段 · 追问与重答' : '第 1 段 · 独立初答'}</p><h2 id="stage-title" tabindex="-1">${heading}</h2>
     ${revision ? `<aside class="followup"><strong>追问</strong><p>${h(record.followup)}</p></aside>` : ''}
     ${body}${mode === 'mock' ? cameraPanel(camera) : ''}${message ? info(h(message), 'error') : ''}
@@ -77,5 +77,6 @@ export function practicePage(record, state) {
   ${group ? `<div class="section-line group-progress"><p>本场第 ${position} / ${group.size} 题</p>
     ${link('查看本场进度', 'group-review/' + group.id, 'quiet-link')}</div>` : ''}
   <ol class="steps" aria-label="练习进度"><li ${phaseOf(record) === 'initial' ? 'aria-current="step"' : ''}>初答</li><li ${phaseOf(record) === 'revision' ? 'aria-current="step"' : ''}>追问与重答</li><li>复盘</li></ol>
+  ${sectionNav([['question', '题面'], ...(record.question.material ? [['question-material', '材料']] : []), ['answer', '作答']])}
   <div class="practice-grid">${questionPanel(record.question)}${answerPanel(record, state)}</div>`;
 }
