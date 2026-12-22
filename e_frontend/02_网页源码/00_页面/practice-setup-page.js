@@ -1,0 +1,30 @@
+import { practiceService as service } from '../03_服务适配/practice-service.js';
+import { topicPanel } from './topic-panel.js';
+import { button, h, link, modes, option, title } from './page-elements.js';
+
+export function practiceSetupPage(mode, questionId, filters, mic) {
+  const [name, , description] = modes[mode];
+  const replay = mode === 'mock' ? service.getQuestion(questionId) : null;
+  const count = service.countQuestions(mode === 'topic' ? filters : {});
+  const availableSizes = [1, 2, 3, 4, 5].filter(size => size <= count);
+  const picked = String(Math.min(filters.questionCount, availableSizes.at(-1) ?? 1));
+  const thinkingOptions = [0, 15, 30, 45, 60, 90];
+  return `${link('← 返回首页', '', 'back-link')}${title(name, description, '开始一轮练习')}
+  <form class="panel form-panel ${mode === 'topic' ? 'topic-form' : ''}" data-form="choose" data-mode="${mode}">
+    ${mode === 'topic' ? topicPanel(filters) : ''}
+    ${mode === 'random' ? `<h2>从题库随机抽题</h2><p class="muted">${service.countQuestions()} 道题涵盖经典模型、概念辨析、财经材料和数据判断。</p>` : ''}
+    ${mode === 'mock' ? `<h2>面试设置</h2><p class="muted">初答和重答均使用麦克风。停录后自动提交本段作答。</p>
+    ${replay ? `<p>同题重练 · ${h(replay.topic)}</p>` : ''}
+    <div class="filters time-fields">
+      <label>初答思考时间 <select name="initialThinking">${thinkingOptions.map(seconds => option(String(seconds), seconds + ' 秒', String(filters.initialThinking))).join('')}</select></label>
+      <label>重答思考时间 <select name="revisionThinking">${thinkingOptions.map(seconds => option(String(seconds), seconds + ' 秒', String(filters.revisionThinking))).join('')}</select></label>
+      <label>初答时限（秒） <input name="initialSeconds" type="number" min="5" max="300" value="${filters.initialSeconds}" required></label>
+      <label>重答时限（秒） <input name="revisionSeconds" type="number" min="5" max="300" value="${filters.revisionSeconds}" required></label></div>
+    <div class="actions">${button(mic.pending ? '正在检查…' : '检查麦克风', 'check-mic', 'button secondary', mic.pending ? 'disabled' : '')}
+      <span class="small" id="mic-status">${mic.checked ? '麦克风可用' : '进场前请检查麦克风'}</span></div>` : ''}
+    ${mode !== 'mock' && count ? `<label class="question-count">本场题量 <select name="questionCount">
+      ${availableSizes.map(size => option(String(size), size + ' 题', picked)).join('')}</select></label>` : ''}
+    <details class="demo-control"><summary>演示选项</summary><label class="check"><input type="checkbox" name="failOnce" ${filters.failOnce ? 'checked' : ''}> 首次生成复盘时模拟一次错误</label></details>
+    <div class="form-end"><button class="button primary" id="start-practice" ${mode === 'mock' && !mic.checked || mode === 'topic' && !count ? 'disabled' : ''}>开始练习 <span aria-hidden="true">→</span></button></div>
+  </form>`;
+}

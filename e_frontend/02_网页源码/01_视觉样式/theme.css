@@ -1,0 +1,19 @@
+:root {
+  color-scheme: light;
+  --navy: #10192d;
+  --bg: #f8f7f3;
+  --paper: #fff;
+  --ink: #1a242e;
+  --muted: #515c65;
+  --line: #dedbd3;
+  --accent: #a5181e;
+  --accent-deep: #731317;
+  --accent-detail: #a5181e;
+  --tint: #faeeeb;
+  --focus: #254fab;
+  --radius: 6px;
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --heading-font: "Songti SC", "Noto Serif CJK SC", SimSun, Georgia, serif;
+  color: var(--ink);
+  background: var(--bg);
+}
