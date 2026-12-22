@@ -46,3 +46,27 @@ curl -fsS "$base/$id"
 ## 测试
 
 在仓库根目录执行 `python3 -B -m unittest discover -s d_backend/tests -v`。测试使用临时库和本机随机端口，覆盖两阶段超时、断线、并发、重启、回看和合成引用核验。
+
+## 可选的 C 岗资料核对
+
+默认启动保持原来的模拟响应。需要真实的本地检索时，从仓库根目录执行以下命令。首次使用教材先按 [C 岗说明](../c_knowledge/README.md) 建立本地索引。索引不提交，公告、数据和新闻可直接读取。
+
+```sh
+python3 -B c_knowledge/01-教材知识库/scripts/build_textbook_index.py
+python3 -B -m d_backend.server --with-knowledge --db "$(mktemp -d)/practice.sqlite3"
+```
+
+生成仍使用演示规则，`mode` 保持 `demo`。只在重答时按需检索，初答的 `evidence.initial.status` 为 `skipped`。本地演示从重答提取明确的资料请求，也可按 IS–LM 或信贷传导相关题目查询宏观教材。此策略只演示部分意图，不能保证所有题目都有可核验引用。没有匹配意图时跳过。B 岗接入时可替换 `KnowledgeAdapter(plan=...)` 的查询策略，返回 C 的参数字典，或用 `None` 表示跳过。调用方不能指定本地路径。
+
+| 合成重答示例 | 核对位置 |
+|---|---|
+| 核对 IS–LM 财政扩张的传导机制。 | 教材章节、页码和核验状态 |
+| 核对 2026-12-16 全日 DR007。 | 数据来源、日期、单位与定位 |
+| 核对 2026-11 社融公告。 | 原始公告及其链接 |
+| 核对个人消费贷款贴息上限。 | 已核新闻段落及事件证据缺口 |
+| 核对 2025-12-16 全日 DR007。 | 未命中，不生成引用 |
+
+- 读取 `evidence.revision`。只保留生成器选中的片段，演示时最多一条。每条保留 `source_hit_id`、`text_kind`、`snippet`、`supports` 和完整的 `citation`，包括 `urls[]` 与 `locator`。回看读取持久化快照。
+- 新闻只有 `source_checked` 才能进入候选引用。其余段落从生成上下文中滤除，用 `pending_review_count` 标记数量。全部待核时为 `not_found`。另保留 `evidence_gaps`，它描述事件材料的缺口，与本次查询的 `gap` 含义不同。
+- 教材保留原页核验标记，未核对时提示回查。检索 `error.code` 如 `index_missing` 或 `invalid_period` 与生成失败分开处理；即便缺少资料，演示流程仍能复盘。命中不能证明学生的判断正确。
+- `python3 -B -m unittest discover -s d_backend/tests -v` 只用合成夹具。建好教材索引后，另运行 `python3 -B -m d_backend.tests.knowledge_smoke`，复核 C 的四条基准样例及七轮本机 HTTP。比对以当前资料版本为准，资料更新后应核实样例是否同步。

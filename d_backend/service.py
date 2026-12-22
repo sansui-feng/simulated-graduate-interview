@@ -233,7 +233,7 @@ class PracticeService:
     def _generate(self, ctx):
         retrieval = self.retrieve(ctx, self.rules)
         status = retrieval["status"]
-        if status not in {"found", "not_found", "error"}:
+        if status not in {"found", "not_found", "error", "skipped"}:
             raise ValueError("invalid retrieval status")
         allowed = {}
         if status == "found":
@@ -248,12 +248,22 @@ class PracticeService:
                     "id": citation_id, "source_hit_id": hit.get("id"), "snippet": hit["text"],
                     "supports": hit.get("supports"), "citation": hit["source"],
                 }
+                if "text_kind" in hit:
+                    allowed[citation_id]["text_kind"] = hit["text_kind"]
             if not allowed:
                 status = "error"
         gap = retrieval.get("gap")
-        if status == "error":
+        if status == "error" and not gap:
             gap = "检索未能提供可核验的资料。"
-        provider_result = self.provider.generate({**ctx, "retrieval": {"status": status, "hits": list(allowed.values()), "gap": gap}})
+        evidence = {"status": status, "gap": gap}
+        for field in ("evidence_gaps", "pending_review_count"):
+            if field in retrieval:
+                evidence[field] = retrieval[field]
+        if status == "error" and isinstance(retrieval.get("error"), dict):
+            evidence["error"] = {"code": retrieval["error"].get("code", "retrieval_unavailable")}
+        provider_result = self.provider.generate({
+            **ctx, "retrieval": {**evidence, "hits": list(allowed.values())}
+        })
         required = ("followup",) if ctx["stage"] == "initial" else ("feedback", "gap")
         result = {}
         for k in required:
@@ -266,7 +276,7 @@ class PracticeService:
         verifiable = {**prior, **allowed}
         if not isinstance(used, list) or any(not isinstance(v, str) or v not in verifiable for v in used):
             raise ValueError("provider references unsupported sources")
-        result["evidence"] = {"status": status, "gap": gap, "sources": [verifiable[v] for v in dict.fromkeys(used)]}
+        result["evidence"] = {**evidence, "sources": [verifiable[v] for v in dict.fromkeys(used)]}
         return result
 
     def view(self, row):
