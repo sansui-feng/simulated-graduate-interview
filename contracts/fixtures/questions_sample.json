@@ -2,7 +2,7 @@
   {
     "question_id": "Q001",
     "type": "经典模型",
-    "topic": "IS–LM 财政政策与挤出效应",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第9版 > 第12章 总需求Ⅱ：应用IS—LM模型 > IS–LM 财政政策与挤出效应",
     "language": "zh",
     "stem": "假定一个封闭经济处于短期、价格水平不变，初始处于 IS–LM 均衡。现在政府增加购买支出，央行不改变货币供给规则。请回答：（1）产出、利率和私人投资会怎样变化？请讲清每一步的传导机制；（2）这一结论需要哪些前提？在什么情况下私人投资可能不会被挤出，或者挤出程度更小？",
     "material": "",
@@ -11,7 +11,7 @@
   {
     "question_id": "Q002",
     "type": "财经材料",
-    "topic": "存款准备金率与信贷传导",
+    "topic": "货币银行学 > 米什金《货币金融学》第11版 > 第25章 货币政策的传导机制 > 存款准备金率与信贷传导",
     "language": "en",
     "stem": "Read the material below and answer: (1) Distinguish what the material states as fact from what it claims or predicts. (2) Explain the transmission mechanism through which a cut in the required reserve ratio may affect bank credit, investment and aggregate demand. (3) Under what conditions might this transmission be weak or fail?",
     "material": "【模拟材料·完全虚构】以下情境为练习目的纯虚构假设，不代表真实数据，不指向任何真实机构或事件。 / [SIMULATED MATERIAL — purely hypothetical for practice; not real data and not based on any actual announcement or institution.] A central bank of a hypothetical economy announced that it will lower the required reserve ratio for commercial banks by 0.5 percentage point, effective next month. An official said the move will release about 1 trillion yuan of long-term liquidity and \"support the real economy\". A commentary in a financial newspaper wrote: \"The cut will surely lower borrowing costs for small firms and boost investment.\"",
@@ -20,7 +20,7 @@
   {
     "question_id": "Q003",
     "type": "数据判断",
-    "topic": "回归系数的因果解释",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第6版 > 第3章 多元回归分析：估计 > 回归系数的因果解释",
     "language": "zh",
     "stem": "某研究用一份模拟的劳动者调查数据估计工资方程，结果如下。请回答：（1）如何解释教育年限的系数？（2）有同学据此说“多读一年书能让工资提高约 7.5%”，这一说法能否成立？请说明理由。（3）如果要把它解释为因果效应，还需要什么假设或研究设计？可能被什么问题破坏？",
     "material": "模拟数据（非真实调查）：样本为 1200 名在职劳动者；因变量为小时工资的自然对数 ln(wage)；自变量为受教育年限 educ（年）、工作年限 exper（年）及其平方。OLS 结果：ln(wage) = 0.82 + 0.075×educ + 0.041×exper − 0.0006×exper²；educ 系数的标准误为 0.012，R² = 0.21。数据口径：工资为税前小时工资，教育年限含全日制学历教育。",
@@ -29,7 +29,7 @@
   {
     "question_id": "Q004",
     "type": "概念辨析",
-    "topic": "一级价格歧视及其实施条件",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第9版 > 第26章 垄断行为 > 一级价格歧视及其实施条件",
     "language": "en",
     "stem": "What is first-degree price discrimination? What conditions must a firm have to implement it? Explain with an example, and state what happens to consumer surplus and total output under the idealized model.",
     "material": "",
