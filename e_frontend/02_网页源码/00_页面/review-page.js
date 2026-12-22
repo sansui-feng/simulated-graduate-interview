@@ -10,6 +10,9 @@ function answerCard(label, answer) {
 export function reviewPage(record) {
   const saved = service.getReview().includes(record.question.question_id);
   const evidence = service.evidence(record.id);
+  const group = record.groupId && service.getGroup(record.groupId);
+  const groupAttrs = group ? `data-id="${h(group.id)}"` : '';
+  const canContinue = group && !group.endedAt && group.completed.length < group.size;
   return `${link('← 练习首页', '', 'back-link')}${title('练习复盘', h(record.question.topic), modes[record.mode][0] + ' · 已完成')}
   <section class="review-lead panel"><div><p class="overline">下次练习重点</p><h2>${h(record.gap)}</h2></div>
     <div class="actions">${button('同题重练', 'repeat', 'button primary')}${button(saved ? '已加入待重练' : '加入待重练', 'save-review', 'button secondary', `aria-pressed="${saved}"`)}</div></section>
@@ -24,5 +27,9 @@ export function reviewPage(record) {
     ${evidence.length ? evidence.map(item => `<details class="material"><summary>${h(item.title)}</summary><div><p>${h(item.summary)}</p><p class="small muted">${h(item.locator)}</p>${safeLink(item.url) ? `<a class="quiet-link" href="${h(item.url)}" target="_blank" rel="noopener noreferrer">查看来源 ↗</a>` : ''}</div></details>`).join('') : '<p class="empty">本轮暂无可引用资料。</p>'}
     <details class="material"><summary>回看完整题面</summary><div class="stem">${h(record.question.stem)}${record.question.material ? '\n\n' + h(record.question.material) : ''}<p class="source">${h(record.question.source)}</p></div></details>
   </section>
-  <div class="actions">${button('再抽一题 →', 'next', 'button primary')}${link('查看成长记录', 'growth')}</div>`;
+  <div class="actions">
+    ${group ? `${canContinue ? button('继续本场 →', 'next-in-group', 'button primary', groupAttrs) : ''}
+      ${link(group.endedAt ? '查看整场复盘' : '查看本场进度', 'group-review/' + group.id)}` :
+      `${button('再抽一题 →', 'next', 'button primary')}${link('查看成长记录', 'growth')}`}
+  </div>`;
 }

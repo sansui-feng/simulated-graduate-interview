@@ -1,9 +1,9 @@
 import { practiceService as service, phaseOf } from '../03_服务适配/practice-service.js';
 
-export function bindPracticeFlow(app, view, recording, pending) {
+export function bindPracticeFlow(app, view, recording, interview, pending) {
   const { current, navigate, render, focusStage, showError, clearError, isCurrent } = view;
   const { state: mic, checkMic, beginRecording, stopRecording, retryAudio } = recording;
-  const filters = { language: '', type: '', topic: '', initialSeconds: 90, revisionSeconds: 60 };
+  const filters = { subjectId: '', chapterId: '', language: '', type: '', topic: '', detailsOpen: false, failOnce: false, questionCount: 1, initialThinking: 30, revisionThinking: 15, initialSeconds: 90, revisionSeconds: 60 };
   const inputs = new Map();
 
   function currentRecord() {
@@ -67,12 +67,17 @@ export function bindPracticeFlow(app, view, recording, pending) {
       } else if (form.dataset.form === 'choose') {
         const mode = form.dataset.mode;
         if (mode === 'mock' && !mic.checked) return;
-        const options = mode === 'topic' ? { language: values.language, type: values.type, topic: values.topic } :
-          mode === 'mock' ? { initialSeconds: Number(values.initialSeconds), revisionSeconds: Number(values.revisionSeconds) } : {};
+        const options = mode === 'topic' ? { subjectId: filters.subjectId, chapterId: filters.chapterId, language: filters.language, type: filters.type, topic: filters.topic } :
+          mode === 'mock' ? {
+            initialSeconds: Number(values.initialSeconds), revisionSeconds: Number(values.revisionSeconds),
+            initialThinking: Number(values.initialThinking), revisionThinking: Number(values.revisionThinking)
+          } : {};
         const submit = form.querySelector('button[type="submit"], #start-practice');
         submit.disabled = true;
         try {
-          start({ ...options, mode, questionId: mode === 'mock' ? current()[2] : undefined, failOnce: values.failOnce === 'on' });
+          start({ ...options, mode, questionId: mode === 'mock' ? current()[2] : undefined,
+            questionCount: Number(values.questionCount ?? 1), failOnce: values.failOnce === 'on' });
+          filters.failOnce = false;
         } catch (error) {
           submit.disabled = false;
           throw error;
@@ -99,11 +104,11 @@ export function bindPracticeFlow(app, view, recording, pending) {
   app.addEventListener('change', event => {
     const field = event.target;
     if (field.form?.dataset.form !== 'choose' || !(field.name in filters)) return;
-    filters[field.name] = field.value;
-    if (field.form.dataset.mode !== 'topic') return;
-    const count = service.countQuestions(filters);
-    document.querySelector('#filter-result').textContent = count ? `找到 ${count} 道题目` : '没有符合条件的题目，请调整筛选。';
-    document.querySelector('#start-practice').disabled = !count;
+    filters[field.name] = field.type === 'checkbox' ? field.checked : field.value;
+    if (field.form.dataset.mode !== 'topic' || field.type === 'checkbox' || field.name === 'questionCount') return;
+    if (field.name === 'chapterId') filters.topic = '';
+    filters.detailsOpen = field.form.querySelector('.topic-filters').open;
+    render({ focus: `[name="${field.name}"]` });
   });
 
   app.addEventListener('click', event => {
@@ -113,6 +118,13 @@ export function bindPracticeFlow(app, view, recording, pending) {
     const record = currentRecord();
     try {
       switch (action) {
+        case 'select-subject':
+          filters.detailsOpen = control.form.querySelector('.topic-filters').open;
+          filters.subjectId = id;
+          filters.chapterId = '';
+          filters.topic = '';
+          render({ focus: '[data-action="select-subject"][aria-pressed="true"]' });
+          break;
         case 'random': control.disabled = true; start({ mode: 'random' }); break;
         case 'next': control.disabled = true; start({ mode: 'random', excludeId: record.question.question_id }); break;
         case 'repeat':
@@ -124,6 +136,18 @@ export function bindPracticeFlow(app, view, recording, pending) {
           }
           break;
         case 'saved-repeat': control.disabled = true; start({ mode: 'topic', questionId: id }); break;
+        case 'next-in-group': {
+          control.disabled = true;
+          const next = service.nextInGroup(id);
+          navigate(next ? 'session/' + next.id : 'group-review/' + id);
+          break;
+        }
+        case 'end-group':
+          control.disabled = true;
+          service.endGroup(id);
+          if (current()[0] === 'group-review') render({ focus: 'h1' });
+          else navigate('group-review/' + id);
+          break;
         case 'saved-remove':
         case 'save-review': {
           const saved = service.toggleReview(id ?? record.question.question_id);
@@ -142,6 +166,9 @@ export function bindPracticeFlow(app, view, recording, pending) {
           render({ focus: `[data-action="${action}"]` });
           break;
         }
+        case 'read-question': interview.readQuestion(record); break;
+        case 'skip-reading': interview.startThinking(record); break;
+        case 'start-interview-answer': void interview.startAnswer(record); break;
         case 'record': void beginRecording(record); break;
         case 'stop-recording': void stopRecording(); break;
         case 'cancel-recording': void stopRecording(true); break;

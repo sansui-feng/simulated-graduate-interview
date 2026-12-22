@@ -1,5 +1,6 @@
 import questionBank from '../../../a_questions/题库_v1.0.json';
 import { phaseOf } from './practice-record.js';
+import { chapterForQuestion, topicCatalog } from './topic-catalog.js';
 
 const KEY = 'lingnan-interview-v1';
 const defaults = { target: '中山大学岭南学院', theme: 'auto', weekly: 3, rhythm: '' };
@@ -27,7 +28,7 @@ function load() {
 export function createLocalService(questions = questionBank, { delay = 550 } = {}) {
   const types = [...new Set(questions.map(question => question.type))];
   const topics = [...new Set(questions.map(question => question.topic))].sort((a, b) => a.localeCompare(b, 'zh'));
-  const read = () => ({ settings: defaults, records: {}, review: [], ...load() });
+  const read = () => ({ settings: defaults, records: {}, groups: {}, review: [], ...load() });
   const persist = state => localStorage.setItem(KEY, JSON.stringify(state));
   const update = fn => {
     const state = read();
@@ -38,32 +39,98 @@ export function createLocalService(questions = questionBank, { delay = 550 } = {
   const get = id => read().records[id] ?? null;
   const pause = () => new Promise(resolve => setTimeout(resolve, delay));
 
-  function matchingQuestions({ language, type, topic }) {
-    return questions.filter(q => (!language || q.language === language) &&
-      (!type || q.type === type) && (!topic || q.topic === topic));
+  function matchingQuestions({ language, type, topic, subjectId, chapterId }) {
+    return questions.filter(question => {
+      const classification = chapterForQuestion(question.question_id);
+      return (!language || question.language === language) && (!type || question.type === type) &&
+        (!topic || question.topic === topic) && (!subjectId || classification?.subject.id === subjectId) &&
+        (!chapterId || classification?.chapter.id === chapterId);
+    });
   }
 
-  function choose({ questionId, excludeId, ...filters }) {
+  function candidateQuestions({ questionId, excludeId, ...filters }) {
     const pool = questionId ? questions.filter(q => q.question_id === questionId) : matchingQuestions(filters);
     const fresh = pool.filter(q => q.question_id !== excludeId);
-    const candidates = fresh.length ? fresh : pool;
-    return candidates[Math.floor(Math.random() * candidates.length)];
+    return [...(fresh.length ? fresh : pool)];
+  }
+
+  function addRecord(state, question, options, groupId = null) {
+    const id = crypto.randomUUID();
+    const record = {
+      id, question, groupId, mode: options.mode ?? 'random', stage: 'awaiting_initial',
+      createdAt: Date.now(), initialSeconds: options.initialSeconds ?? 90,
+      revisionSeconds: options.revisionSeconds ?? 60,
+      answers: {}, drafts: {}, locked: {}, evidence: [],
+      failOnce: options.failOnce === true, completedAt: null,
+      filters: Object.fromEntries(['subjectId', 'chapterId', 'language', 'type', 'topic']
+        .filter(key => options[key]).map(key => [key, options[key]]))
+    };
+    if (record.mode === 'mock') {
+      record.interview = {
+        thinkingSeconds: { initial: options.initialThinking ?? 30, revision: options.revisionThinking ?? 15 },
+        thinkingDeadline: {}
+      };
+    }
+    state.records[id] = record;
+    return record;
   }
 
   function create(options = {}) {
-    const question = choose(options);
-    if (!question) throw new Error('当前条件下没有题目，请修改筛选。');
+    const pool = candidateQuestions(options);
+    if (!pool.length) throw new Error('当前条件下没有题目，请修改筛选。');
+    const size = options.mode === 'mock' || options.questionId ? 1 : options.questionCount ?? 1;
+    if (!Number.isInteger(size) || size < 1 || size > 5 || pool.length < size) {
+      throw new Error('当前题量不足，请降低本场题数或放宽筛选。');
+    }
+    const selected = [];
+    for (let index = 0; index < size; index++) {
+      selected.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+    }
     return update(state => {
-      const id = crypto.randomUUID();
-      const record = {
-        id, question, mode: options.mode ?? 'random', stage: 'awaiting_initial',
-        createdAt: Date.now(), initialSeconds: options.initialSeconds ?? 90,
-        revisionSeconds: options.revisionSeconds ?? 60,
-        answers: {}, drafts: {}, locked: {}, evidence: [],
-        failOnce: options.failOnce === true, completedAt: null
+      if (size === 1) return addRecord(state, selected[0], options);
+      const groupId = crypto.randomUUID();
+      const first = addRecord(state, selected[0], options, groupId);
+      state.groups[groupId] = {
+        id: groupId, mode: first.mode, options: { ...options, failOnce: false }, questions: selected, recordIds: [first.id],
+        createdAt: first.createdAt, endedAt: null
       };
-      state.records[id] = record;
+      return first;
+    });
+  }
+
+  function groupSummary(state, id) {
+    const group = state.groups[id];
+    if (!group) return null;
+    const records = group.recordIds.map(recordId => state.records[recordId]);
+    const completed = records.filter(record => record.stage === 'complete');
+    return {
+      id, mode: group.mode, createdAt: group.createdAt, endedAt: group.endedAt,
+      size: group.questions.length, records, completed
+    };
+  }
+
+  function nextInGroup(id) {
+    return update(state => {
+      const group = state.groups[id];
+      if (!group || group.endedAt) return null;
+      const active = state.records[group.recordIds.at(-1)];
+      if (active.stage !== 'complete') return active;
+      const question = group.questions[group.recordIds.length];
+      if (!question) return null;
+      const record = addRecord(state, question, group.options, id);
+      group.recordIds.push(record.id);
       return record;
+    });
+  }
+
+  function endGroup(id) {
+    return update(state => {
+      const group = state.groups[id];
+      if (!group || group.endedAt) return;
+      const latest = state.records[group.recordIds.at(-1)];
+      if (latest.stage.endsWith('_running')) throw new Error('请等本题处理完成后结束本场。');
+      if (latest.stage !== 'complete') latest.stage = 'abandoned';
+      group.endedAt = Date.now();
     });
   }
 
@@ -87,6 +154,8 @@ export function createLocalService(questions = questionBank, { delay = 550 } = {
       } else {
         record.stage = 'complete';
         record.completedAt ??= Date.now();
+        const group = state.groups[record.groupId];
+        if (group && group.recordIds.length === group.questions.length) group.endedAt ??= record.completedAt;
         const changed = record.answers.initial.text !== record.answers.revision.text;
         record.feedback = changed
           ? '重答中有新增表述。回看追问，检查是否把关键条件与结论连起来。'
@@ -106,9 +175,21 @@ export function createLocalService(questions = questionBank, { delay = 550 } = {
   return {
     create,
     get,
+    getGroup: id => groupSummary(read(), id),
+    listGroups() {
+      const state = read();
+      return Object.keys(state.groups).map(id => groupSummary(state, id)).sort((a, b) => b.createdAt - a.createdAt);
+    },
+    nextInGroup,
+    endGroup,
     countQuestions: (filters = {}) => matchingQuestions(filters).length,
     getQuestion: id => questions.find(q => q.question_id === id),
-    getQuestionFilters: () => ({ types, topics }),
+    getQuestionFilters: (filters = {}) => ({
+      types,
+      topics: filters.chapterId ? matchingQuestions({ chapterId: filters.chapterId }).map(question => question.topic) : topics
+    }),
+    getCatalog: () => topicCatalog,
+    getChapter: id => chapterForQuestion(id)?.chapter ?? null,
     list: () => Object.values(read().records).sort((a, b) => b.createdAt - a.createdAt),
     getSettings: () => ({ ...defaults, ...read().settings }),
     saveSettings: settings => update(state => state.settings = { ...state.settings, ...settings }),
@@ -128,6 +209,15 @@ export function createLocalService(questions = questionBank, { delay = 550 } = {
       return update(state => {
         const record = state.records[id];
         if (record.stage === 'awaiting_' + phase && record.mode !== 'mock') record.drafts[phase] = text;
+        return record;
+      });
+    },
+    startThinking(id, phase) {
+      return update(state => {
+        const record = state.records[id];
+        if (record.stage === 'awaiting_' + phase && record.interview && !record.locked[phase]) {
+          record.interview.thinkingDeadline[phase] ??= Date.now() + record.interview.thinkingSeconds[phase] * 1000;
+        }
         return record;
       });
     },

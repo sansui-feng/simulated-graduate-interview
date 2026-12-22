@@ -1,4 +1,5 @@
-import { phaseOf } from '../03_服务适配/practice-service.js';
+import { practiceService as service, phaseOf } from '../03_服务适配/practice-service.js';
+import { interviewPanel } from './interview-panel.js';
 import { button, formatTime, h, info, link, modes, title } from './page-elements.js';
 
 function questionPanel(question) {
@@ -15,7 +16,7 @@ function questionPanel(question) {
   </article>`;
 }
 
-function answerPanel(record, { mic, pending, inputs, message }) {
+function answerPanel(record, { mic, pending, inputs, message, interview }) {
   const { id, mode, stage } = record;
   const phase = phaseOf(record);
   const key = id + ':' + phase;
@@ -33,11 +34,13 @@ function answerPanel(record, { mic, pending, inputs, message }) {
   } else if (stage.endsWith('_failed')) {
     body = info('生成复盘失败，重答已保存。可以用原作答重试。', 'error') +
       button('重试生成', 'retry', 'button primary', working ? 'disabled' : '');
+  } else if (mode === 'mock' && record.interview && !locked && !active && !working) {
+    body = interviewPanel(record, phase, interview);
   } else if (mode === 'mock') {
     body = `<div class="recorder"><div class="recorder-label"><span class="led ${active ? 'live' : ''}"></span>${active ? '正在录音' : locked ? '本段录音已锁定' : '等待开始'}</div>
       <div class="timer" id="timer">${formatTime(active ? Math.max(0, Math.ceil((mic.active.deadline - Date.now()) / 1000)) : locked ? 0 : timing)}</div>
       <p class="muted small">${active ? '结束作答后会自动提交。' : '语音作答 · 自动提交'}</p>
-      ${working ? info('正在处理录音并转写…') : active ? button('结束作答', 'stop-recording', 'button primary') :
+      ${working ? info(locked ? '正在处理录音并转写…' : '正在开启麦克风…') : active ? button('结束作答', 'stop-recording', 'button primary') :
         locked ? mic.clips.has(key) ? button('用原录音重试', 'retry-audio', 'button primary') +
           button('结束本轮', 'abandon', 'text-button') : info('当前页面已无法取回这段录音，请重新开一轮。', 'error') +
           button('结束本轮', 'abandon', 'button secondary') :
@@ -66,7 +69,11 @@ function answerPanel(record, { mic, pending, inputs, message }) {
 }
 
 export function practicePage(record, state) {
+  const group = record.groupId && service.getGroup(record.groupId);
+  const position = group ? group.records.findIndex(item => item.id === record.id) + 1 : 0;
   return `${link('← 练习首页', '', 'back-link')}${title(modes[record.mode][0], '', '专业面试 · 练习中')}
+  ${group ? `<div class="section-line group-progress"><p>本场第 ${position} / ${group.size} 题</p>
+    ${link('查看本场进度', 'group-review/' + group.id, 'quiet-link')}</div>` : ''}
   <ol class="steps" aria-label="练习进度"><li ${phaseOf(record) === 'initial' ? 'aria-current="step"' : ''}>初答</li><li ${phaseOf(record) === 'revision' ? 'aria-current="step"' : ''}>追问与重答</li><li>复盘</li></ol>
   <div class="practice-grid">${questionPanel(record.question)}${answerPanel(record, state)}</div>`;
 }

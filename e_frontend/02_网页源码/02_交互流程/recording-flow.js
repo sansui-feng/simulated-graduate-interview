@@ -124,9 +124,13 @@ export function createRecordingFlow(view, pending) {
 
   function dispose() {
     if (!mic.active) return;
+    const { record, phase, recorder, deadline } = mic.active;
     clearInterval(mic.timer);
-    void mic.active.recorder.stop().catch(() => {});
     mic.active = null;
+    void recorder.stop().catch(() => {});
+    if (record.mode === 'mock') {
+      service.lock(record.id, phase, (Math.min(deadline, Date.now()) - recorder.started) / 1000);
+    }
   }
 
   return { state: mic, checkMic, beginRecording, stopRecording, retryAudio, stopIfLeaving, dispose };
