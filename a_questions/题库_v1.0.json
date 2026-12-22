@@ -2,7 +2,7 @@
   {
     "question_id": "Q001",
     "type": "经典模型",
-    "topic": "IS–LM 财政政策与挤出效应",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第9版 > 第12章 总需求Ⅱ：应用IS—LM模型 > IS–LM 财政政策与挤出效应",
     "language": "zh",
     "stem": "假定一个封闭经济处于短期、价格水平不变，初始处于 IS–LM 均衡。现在政府增加购买支出，央行不改变货币供给规则。请回答：（1）产出、利率和私人投资会怎样变化？请讲清每一步的传导机制；（2）这一结论需要哪些前提？在什么情况下私人投资可能不会被挤出，或者挤出程度更小？",
     "material": "",
@@ -11,7 +11,7 @@
   {
     "question_id": "Q002",
     "type": "财经材料",
-    "topic": "存款准备金率与信贷传导",
+    "topic": "货币银行学 > 米什金《货币金融学》第11版 > 第25章 货币政策的传导机制 > 存款准备金率与信贷传导",
     "language": "en",
     "stem": "Read the material below and answer: (1) Distinguish what the material states as fact from what it claims or predicts. (2) Explain the transmission mechanism through which a cut in the required reserve ratio may affect bank credit, investment and aggregate demand. (3) Under what conditions might this transmission be weak or fail?",
     "material": "【模拟材料·完全虚构】以下情境为练习目的纯虚构假设，不代表真实数据，不指向任何真实机构或事件。 / [SIMULATED MATERIAL — purely hypothetical for practice; not real data and not based on any actual announcement or institution.] A central bank of a hypothetical economy announced that it will lower the required reserve ratio for commercial banks by 0.5 percentage point, effective next month. An official said the move will release about 1 trillion yuan of long-term liquidity and \"support the real economy\". A commentary in a financial newspaper wrote: \"The cut will surely lower borrowing costs for small firms and boost investment.\"",
@@ -20,7 +20,7 @@
   {
     "question_id": "Q003",
     "type": "数据判断",
-    "topic": "回归系数的因果解释",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第6版 > 第3章 多元回归分析：估计 > 回归系数的因果解释",
     "language": "zh",
     "stem": "某研究用一份模拟的劳动者调查数据估计工资方程，结果如下。请回答：（1）如何解释教育年限的系数？（2）有同学据此说“多读一年书能让工资提高约 7.5%”，这一说法能否成立？请说明理由。（3）如果要把它解释为因果效应，还需要什么假设或研究设计？可能被什么问题破坏？",
     "material": "模拟数据（非真实调查）：样本为 1200 名在职劳动者；因变量为小时工资的自然对数 ln(wage)；自变量为受教育年限 educ（年）、工作年限 exper（年）及其平方。OLS 结果：ln(wage) = 0.82 + 0.075×educ + 0.041×exper − 0.0006×exper²；educ 系数的标准误为 0.012，R² = 0.21。数据口径：工资为税前小时工资，教育年限含全日制学历教育。",
@@ -29,7 +29,7 @@
   {
     "question_id": "Q004",
     "type": "概念辨析",
-    "topic": "一级价格歧视及其实施条件",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第9版 > 第26章 垄断行为 > 一级价格歧视及其实施条件",
     "language": "en",
     "stem": "What is first-degree price discrimination? What conditions must a firm have to implement it? Explain with an example, and state what happens to consumer surplus and total output under the idealized model.",
     "material": "",
@@ -38,7 +38,7 @@
   {
     "question_id": "Q005",
     "type": "概念辨析",
-    "topic": "久期、修正久期与凸性",
+    "topic": "投资学 > 博迪等《投资学精要》第9版 > 第11章 债券投资组合的管理 > 久期、修正久期与凸性",
     "language": "zh",
     "stem": "请说明债券的麦考利久期与修正久期分别衡量什么，以及二者之间的关系。有同学说：“久期越长，债券价格对利率变化越敏感；所以只要知道一只债券的修正久期，就能准确算出利率上升 1 个百分点时价格会跌多少。”请评价这一说法：它在什么条件下近似成立，在什么情况下会明显偏离？请用凸性的概念说明如何改进这一近似，并举一个例子。",
     "material": "",
@@ -47,7 +47,7 @@
   {
     "question_id": "Q006",
     "type": "概念辨析",
-    "topic": "有效市场假说：弱式、半强式与强式",
+    "topic": "投资学 > 博迪等《投资学精要》第9版 > 第8章 有效市场假说 > 有效市场假说：弱式、半强式与强式",
     "language": "en",
     "stem": "What is the efficient market hypothesis (EMH)? Distinguish its weak-form, semi-strong-form and strong-form versions: for each form, state the information set that prices are assumed to reflect and the kind of trading strategy that should not earn abnormal returns. Give one commonly cited piece of evidence relevant to each form, and explain what the EMH does — and does not — imply about the usefulness of active portfolio management.",
     "material": "",
@@ -56,7 +56,7 @@
   {
     "question_id": "Q007",
     "type": "概念辨析",
-    "topic": "欧式期权看跌-看涨平价关系式",
+    "topic": "投资学 > 博迪等《投资学精要》第9版 > 第15章 期权市场 > 欧式期权看跌-看涨平价关系式",
     "language": "zh",
     "stem": "考虑一只不支付股息的股票，其欧式看涨期权与欧式看跌期权具有相同的执行价格 K 和相同的到期日 T。请写出看跌-看涨平价关系式，并说明它的推导逻辑和成立条件。为什么平价关系被违反时会出现套利机会？套利者可以如何构造交易？该关系式对美式期权是否成立？若不成立，请说明原因并给出美式期权应满足的关系式或上下界。",
     "material": "",
@@ -65,7 +65,7 @@
   {
     "question_id": "Q008",
     "type": "概念辨析",
-    "topic": "Adverse selection and moral hazard",
+    "topic": "货币银行学 > 米什金《货币金融学》第11版 > 第8章 金融结构的经济学分析 > Adverse selection and moral hazard",
     "language": "en",
     "stem": "Distinguish adverse selection from moral hazard. For each: (1) state when in the life of a transaction the problem arises; (2) explain the underlying information asymmetry and give one concrete example in a credit or insurance market; (3) describe one mechanism that financial markets, contracts or regulation use to mitigate it.",
     "material": "",
@@ -74,7 +74,7 @@
   {
     "question_id": "Q009",
     "type": "概念辨析",
-    "topic": "李嘉图等价与政府债务",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第9版 > 第19章 政府债务和预算赤字 > 李嘉图等价与政府债务",
     "language": "zh",
     "stem": "什么是李嘉图等价？请说明它的基本逻辑和成立所需的前提。按照这一观点，政府今天用发行债券为减税融资、并计划以后增税偿还时，居民消费和国民储蓄会如何变化？请列举对这一观点的主要质疑，并比较李嘉图学派观点与传统政府债务观点在政策含义上的差别。",
     "material": "",
@@ -83,7 +83,7 @@
   {
     "question_id": "Q010",
     "type": "概念辨析",
-    "topic": "The Coase theorem and externalities",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第9版 > 第35章 外部效应 > The Coase theorem and externalities",
     "language": "en",
     "stem": "State the Coase theorem. Using an example of an externality, explain how private bargaining between the affected parties can lead to an efficient outcome, and why under certain conditions the efficient quantity of the externality does not depend on who initially holds the property right. State the assumptions needed for this result (regarding preferences and transaction costs). Explain the difference between the efficiency of an outcome and the distribution of income, and give two reasons why the Coase theorem may fail to apply in practice.",
     "material": "",
@@ -92,7 +92,7 @@
   {
     "question_id": "Q011",
     "type": "财经材料",
-    "topic": "财政贴息与居民消费信贷",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第9版 > 第16章 理解消费者行为 > 财政贴息与居民消费信贷",
     "language": "zh",
     "stem": "阅读材料，谈谈个人消费贷款财政贴息政策会对居民产生什么影响，为什么。",
     "material": "【材料一】财政部、中国人民银行、金融监管总局《个人消费贷款财政贴息政策实施方案》（财金〔2025〕80号，2025年8月12日发布）：“（一）支持范围。2025年9月1日至2026年8月31日期间，居民个人使用贷款经办机构发放的个人消费贷款（不含信用卡业务）中实际用于消费，且贷款经办机构可通过贷款发放账户等识别借款人相关消费交易信息的部分，可按规定享受贴息政策。……对于单笔5万元以上的消费，以5万元消费额度为上限进行贴息。……（二）贴息标准。年贴息比例为1个百分点（按符合条件的实际用于消费的个人消费贷款本金计算），且最高不超过贷款合同利率的50%，中央财政、省级财政分别承担贴息资金的90%、10%。……每名借款人在一家贷款经办机构可享受的全部个人消费贷款累计贴息上限为3000元（对应符合条件的累计消费金额30万元），其中在一家贷款经办机构可享受单笔5万元以下的个人消费贷款累计贴息上限为1000元（对应符合条件的累计消费金额10万元）。”\n【材料二】财政部、中国人民银行、金融监管总局《关于进一步做好财政金融协同促内需政策有关工作的通知》（财金〔2026〕71号，2026年8月21日发布）：“将信用卡专项分期、消费分期、预借现金分期等新发生信用卡各类分期业务纳入个人消费贷款财政贴息政策支持范围，贴息比例为年化1个百分点。……每名借款人在单家经办机构可享受的个人消费贷款和信用卡分期业务累计贴息上限由每年3000元提高至每年5000元。”\n【材料三】中国人民银行《2026年11月金融统计数据报告》（2026年12月14日）：“前十一个月人民币贷款增加11.64万亿元。分部门看，住户贷款减少1.8万亿元，其中，短期贷款减少1.64万亿元，中长期贷款减少1658亿元……”",
@@ -101,7 +101,7 @@
   {
     "question_id": "Q012",
     "type": "财经材料",
-    "topic": "超长期特别国债与财政扩张",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第9版 > 第12章 总需求Ⅱ：应用IS—LM模型 > 超长期特别国债与财政扩张",
     "language": "zh",
     "stem": "阅读材料，谈谈发行超长期特别国债会对经济产生什么影响，为什么。",
     "material": "【材料一】财政部《关于2025年中央和地方预算执行情况与2026年中央和地方预算草案的报告》（2026年3月16日）：“顺利发行超长期特别国债1.3万亿元，其中，8000亿元用于更大力度支持‘两重’建设，推动1400多个重大项目尽快形成实物工作量；5000亿元用于加力扩围实施‘两新’政策，带动汽车、家电、手机等数码产品、家装、电动自行车等销售额超过2.6万亿元，设备购置投资增长11.8%。”该报告安排2026年继续发行超长期特别国债13000亿元，其中“安排超长期特别国债2500亿元支持消费品以旧换新”“安排8000亿元超长期特别国债资金用于‘两重’建设”“安排超长期特别国债2000亿元用于支持大规模设备更新”。\n【材料二】财政部《2026年上半年中国财政政策执行情况报告》（2026年10月9日）：“2026年，中央财政安排超长期特别国债资金2500亿元支持消费品以旧换新……上半年，已分两批累计下达资金1250亿元，带动相关产品销售额超1.1万亿元，惠及1.5亿人次……”；“今年4月，启动2026年超长期特别国债发行，上半年已发行5720亿元，完成全年发行任务的44%……”\n【材料三】中国人民大学财税研究所网站署名文章（马光荣，2024年5月6日，评论2024年发行的超长期特别国债）：“此次超长期特别国债纳入政府性基金预算，不计入赤字……也意味着其有专项用途，不能用于一般性支出，同时其还本付息来自专项收入。”",
@@ -110,7 +110,7 @@
   {
     "question_id": "Q013",
     "type": "财经材料",
-    "topic": "Monetary policy tightening and transmission",
+    "topic": "货币银行学 > 米什金《货币金融学》第11版 > 第25章 货币政策的传导机制 > Monetary policy tightening and transmission",
     "language": "en",
     "stem": "Read the material. What effects might this Fed decision have on the US economy and on emerging market economies? Explain why.",
     "material": "【材料】Board of Governors of the Federal Reserve System, FOMC statement, December 9, 2026 (excerpts):\n“The Federal Open Market Committee approved the following statement for release by a 12-0 vote:\nThe Committee decided to raise the target range for the federal funds rate by 1/4 percentage point to 4 to 4-1/4 percent, in support of the Federal Reserve's dual mandate. ...\nEconomic activity is expanding at a strong pace. While uncertainty remains elevated owing, in part, to geopolitical developments, domestic spending has been resilient. Productivity growth is strong, and capital investment is robust. Job gains have kept pace with the workforce, and the unemployment rate has changed little.\nInflation remains elevated. Today's policy action will help support a timely return of inflation to the Committee's 2 percent goal. The Committee will deliver price stability.”",
@@ -119,7 +119,7 @@
   {
     "question_id": "Q014",
     "type": "财经材料",
-    "topic": "Tariff incidence and pass-through",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第9版 > 第16章 均衡 > Tariff incidence and pass-through",
     "language": "en",
     "stem": "Read the two news excerpts. What do the studies suggest about who bears the cost of US tariffs, and why? What can and cannot be concluded from them?",
     "material": "【材料】Material 1 (translated from Xinhua, 13 February 2026, reporting a study by the Federal Reserve Bank of New York and Columbia University): “A study released by the Federal Reserve Bank of New York on 12 February found that about 90% of the additional costs generated by the US tariffs imposed in 2025 were borne by US consumers and firms. ... The study estimates that the average statutory US tariff rate rose from 2.6% at the start of 2025 to 13% at the end of the year. From January to August 2025, US importers and consumers bore 94% of the new tariffs; from September to October, 92%; in November, 86%. ... With the end-2025 average tariff rate of 13%, the prices of imported goods in the US affected by tariffs were 11% higher than those of unaffected goods.”\nMaterial 2 (translated from Xinhua, 20 January 2026, reporting the Kiel Institute for the World Economy): “Based on more than 25 million US import shipment records involving about US$4 trillion, the study finds that US tariff revenue increased by about US$200 billion in 2025, but foreign exporters bore only about 4% of the tariff burden; the remaining 96% was borne by US importers and consumers. ...exporters did not lower their prices to offset the tariffs.” The institute's trade policy research director said the US tariff policy was more like an “own goal” and worked like a consumption tax on imports, with costs absorbed domestically.",
@@ -128,7 +128,7 @@
   {
     "question_id": "Q015",
     "type": "经典模型",
-    "topic": "总需求—总供给模型与不利供给冲击",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第9版 > 第10章 经济波动导论 > 总需求—总供给模型与不利供给冲击",
     "language": "zh",
     "stem": "假定一个经济初始处于长期均衡。现在国际油价大幅上涨，请用总需求—总供给（AD–AS）模型回答：（1）说明模型的组成与关键假设，以及长期总供给曲线和短期总供给曲线形状不同的原因；（2）这次冲击在短期和长期分别如何影响产出、价格水平和失业？请讲清每一步的传导机制；（3）面对冲击，央行可以选择保持总需求不变，也可以选择扩大总需求，两种做法各有什么利弊？（4）在什么条件下这次冲击会使长期产出水平也下降？",
     "material": "",
@@ -137,7 +137,7 @@
   {
     "question_id": "Q016",
     "type": "经典模型",
-    "topic": "蒙代尔—弗莱明模型与汇率制度",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第9版 > 第13章 重访开放经济：蒙代尔-弗莱明模型与汇率制度 > 蒙代尔—弗莱明模型与汇率制度",
     "language": "zh",
     "stem": "假定一个小型开放经济资本完全流动，利率等于世界利率。请用蒙代尔—弗莱明模型回答：（1）写出模型的关键假设和产品市场、货币市场的均衡条件；（2）在浮动汇率制下，扩张性财政政策和扩张性货币政策分别对收入、汇率和净出口有什么影响？请说明传导机制；（3）如果改为固定汇率制，上述两种政策的效果有什么不同？为什么？（4）结合“不可能三角”说明：资本自由流动、固定汇率和独立货币政策为什么不能同时实现？",
     "material": "",
@@ -146,7 +146,7 @@
   {
     "question_id": "Q017",
     "type": "经典模型",
-    "topic": "Solow growth model and the saving rate",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第9版 > 第8章 经济增长Ⅰ：资本积累与人口增长 > Solow growth model and the saving rate",
     "language": "en",
     "stem": "Consider the Solow growth model without technological progress. (a) State the model's key assumptions and the steady-state condition (without and with population growth). (b) Suppose the economy is initially in steady state and the saving rate rises permanently. Explain the effects on capital per worker, output per worker, consumption per worker, and the growth rate of output per worker during the transition and in the long run. (c) What is the Golden Rule level of capital, what condition characterizes it, and how can you tell whether an economy has too little or too much capital? (d) What are the main limitations of the Solow model as an explanation of long-run growth?",
     "material": "",
@@ -155,7 +155,7 @@
   {
     "question_id": "Q018",
     "type": "经典模型",
-    "topic": "Capital asset pricing model (CAPM)",
+    "topic": "投资学 > 博迪等《投资学精要》第9版 > 第7章 资本资产定价模型与套利定价理论 > Capital asset pricing model (CAPM)",
     "language": "en",
     "stem": "Explain the Capital Asset Pricing Model (CAPM) and its central prediction. (a) What are the main assumptions underlying the model? (b) Define the market portfolio, beta and the security market line. Why is only systematic risk priced in equilibrium? (c) For a stock whose beta is greater than 1, what does CAPM imply about its required risk premium and expected return relative to the market? Does beta measure all risk? (d) What are the main limitations and practical difficulties of applying CAPM?",
     "material": "",
@@ -164,7 +164,7 @@
   {
     "question_id": "Q019",
     "type": "经典模型",
-    "topic": "Black–Scholes–Merton model and risk-neutral valuation",
+    "topic": "投资学 > 博迪等《投资学精要》第9版 > 第16章 期权定价 > Black–Scholes–Merton model and risk-neutral valuation",
     "language": "en",
     "stem": "Consider the Black–Scholes–Merton (BSM) model for pricing European options on a non-dividend-paying stock. (a) State the model's main assumptions. (b) Explain risk-neutral valuation: why can an option be priced by taking the expected payoff under risk-neutral probabilities and discounting at the risk-free rate? Does this mean investors are actually risk-neutral? (c) What roles do the stock's expected return μ and its volatility σ play in the BSM formula? (d) Can the BSM formula be applied directly to American options or to stocks that pay dividends? Explain what modifications or alternatives are needed.",
     "material": "",
@@ -173,7 +173,7 @@
   {
     "question_id": "Q020",
     "type": "经典模型",
-    "topic": "MM 资本结构命题（无税与有税）",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第9版 > 第16章 资本结构：基本概念 > MM 资本结构命题（无税与有税）",
     "language": "zh",
     "stem": "关于资本结构，请依据莫迪利亚尼—米勒（MM）理论研究并回答：（1）在无税世界中，MM 命题 I 和命题 II 的内容分别是什么？命题 I 依赖哪些关键假设？（2）用“馅饼模型”或“自制财务杠杆”解释：为什么改变负债—权益比不会改变公司总价值？命题 II 中权益成本为什么会随财务杠杆上升？（3）考虑公司所得税后，MM 命题 I 如何变化？税盾的价值如何确定？（4）为什么现实中的公司通常不会把负债比例提高到 100%？请结合 MM 假设与现实因素的差异说明。",
     "material": "",
@@ -182,7 +182,7 @@
   {
     "question_id": "Q021",
     "type": "数据判断",
-    "topic": "GDP初步核算与后续修订",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第9版 > 第2章 宏观经济学数据 > GDP初步核算与后续修订",
     "language": "zh",
     "stem": "某同学整理了我国 2021—2024 年 GDP 的初步核算数与后续核实（修订）数，如下表。请回答：（1）表中数据说明了什么？哪一年的修订幅度最大，修订说明给出的原因是什么？（2）有同学据此认为：“2023 年我国 GDP 比初步核算多了 3.37 万亿元，说明 2023 年经济增速被低估了。”这一说法是否成立？请说明理由。（3）如果要判断 2023 年实际经济增速是否被修订，需要哪些数据或口径说明？（4）使用这类数据进行跨年比较或政策分析时，应注意什么？",
     "material": "表：中国年度 GDP 初步核算数与后续核实（修订）数（单位：亿元，当年价）\n年度 | 初步核算 | 核实或修订值 | 修订金额 | 修订发布日期 | 说明\n2021 | 1,143,670 | 1,149,237 | +5,567 | 2022-12-27 | 本年度公告对照值\n2022 | 1,210,207 | 1,204,724 | −5,483 | 2023-12-29 | 本年度公告对照值\n2023 | 1,260,582 | 1,294,272 | +33,690 | 2024-12-27 | 包含第五次全国经济普查和自有住房服务核算调整\n2024 | 1,349,084 | 1,348,066 | −1,018 | 2025-12-26 | 本年度公告对照值\n注：年份为数据所属年度；初步核算数和后续核实/修订值分别来自国家统计局不同年份的公告；表中为现价总量，不是不变价实际增速。",
@@ -191,7 +191,7 @@
   {
     "question_id": "Q022",
     "type": "数据判断",
-    "topic": "失业率口径变化与分组比较",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第9版 > 第7章 失业 > 失业率口径变化与分组比较",
     "language": "zh",
     "stem": "下表整理了我国城镇调查失业率的部分数据。请回答：（1）有同学看到青年（16—24 岁）失业率从 2023 年 6 月的 21.3% 降到 2023 年 12 月的 14.9%，认为“半年内青年就业形势大幅好转”。这一比较是否可靠？请说明理由。（2）2026 年 10 月全国城镇调查失业率为 5.1%，而 16—24 岁为 17.2%、30—59 岁为 3.9%。能否据此说“青年失业率是 30—59 岁劳动力的 4 倍多，所以青年找工作比中年人难 4 倍”？请说明这些指标的口径和含义。（3）如果要判断青年就业形势的变化，还需要哪些信息或比较？（4）使用分年龄、分户籍的失业率数据时应注意什么？",
     "material": "表 1：全国城镇 16—24 岁劳动力失业率（部分时点）\n统计月 | 失业率（%） | 口径\n2023-06 | 21.3 | 旧口径（含在校生）\n2023-12 | 14.9 | 自2023年12月起公布的不含在校生口径\n2026-10 | 17.2 | 自2023年12月起公布的不含在校生口径\n\n表 2：2026 年 10 月城镇调查失业率相关指标\n指标 | 数值\n全国城镇调查失业率 | 5.1%\n31个大城市城镇调查失业率 | 5.1%\n全国城镇本地户籍劳动力失业率 | 5.2%\n全国城镇外来户籍劳动力失业率 | 4.9%\n全国城镇16—24岁劳动力失业率 | 17.2%\n全国城镇25—29岁劳动力失业率 | 7.3%\n全国城镇30—59岁劳动力失业率 | 3.9%\n企业就业人员周平均工作时间 | 48.3 小时\n注：数据为国家统计局劳动力调查口径；2023 年 7—11 月青年失业率数据未发布；表中只列部分指标，不等于完整劳动力市场状况。",
@@ -200,7 +200,7 @@
   {
     "question_id": "Q023",
     "type": "数据判断",
-    "topic": "Real GDP forecasts, advance estimates and revisions",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第9版 > 第2章 宏观经济学数据 > Real GDP forecasts, advance estimates and revisions",
     "language": "en",
     "stem": "The table reports US real GDP growth for several quarters in three versions: the median survey forecast, the advance (or initial) estimate, and the latest estimate. Answer: (1) What do the differences between the forecast and the advance estimate, and between the advance and the latest estimate, show? Give one or two examples from the table. (2) A commentator says “the US economy was already contracting in 2025Q1,” while another says “US GDP grew 4.3% in 2026Q3.” Evaluate each statement. (3) Can you conclude from this table that monetary policy caused the slowdown in 2025Q1? Why or why not, and what evidence would you need? (4) What problem arises when you use “latest revised data” instead of the data available at the time to evaluate past policy or forecast accuracy?",
     "material": "Table: US real GDP growth, quarter-over-quarter, seasonally adjusted annual rate (%)\nQuarter | Median survey forecast | Advance estimate (release date) | Latest estimate\n2025Q1 | 2.49 | −0.3 (2025-04-30) | 0.1\n2025Q4 | 1.13 | 1.4 (2026-02-20) | 0.2\n2026Q1 | 2.65 | 2.0 (2026-04-30) | 2.5\n2026Q2 | 2.10 | 1.5 (2026-07-30) | 2.2\n2026Q3 | 2.46 | 3.4 (2026-10-29) | 4.3\nNotes: Forecast = median current-quarter forecast from the Federal Reserve Bank of Philadelphia's Survey of Professional Forecasters. Advance and latest estimates from the Bureau of Economic Analysis (BEA) GDP vintage history; “latest” is the latest vintage in the dataset (retrieved 2026), not a final estimate. Values are percent changes at a seasonally adjusted annual rate, not year-over-year changes.",
@@ -209,7 +209,7 @@
   {
     "question_id": "Q024",
     "type": "数据判断",
-    "topic": "Reading CPI index levels and inflation rates",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第9版 > 第2章 宏观经济学数据 > Reading CPI index levels and inflation rates",
     "language": "en",
     "stem": "The table shows US Consumer Price Index data for mid-2026. An analyst makes two claims: (A) “The US experienced deflation in November 2026 because the seasonally adjusted CPI index fell from 337.476 in October to 337.196 in November.” (B) “Inflation remained stable over this period because the 12-month inflation rate was 3.72% in September and 3.73% in November.” (1) Explain what the figures show and evaluate each claim. (2) What does the difference between headline and core CPI suggest about inflation pressures? (3) What additional data or analysis would you need before concluding that inflation is accelerating or well contained?",
     "material": "Table: US CPI-U, 2026\nMonth | CPI-U index (SA, 1982–84=100) | CPI-U 12-month % change | Core CPI 12-month % change\n2026-07 | 332.813 | 3.30 | 2.47\n2026-08 | 334.131 | 3.35 | 2.45\n2026-09 | 336.298 | 3.72 | 2.57\n2026-10 | 337.476 | n.a. | n.a.\n2026-11 | 337.196 | 3.73 | 2.93\nNotes: CPI-U = Consumer Price Index for All Urban Consumers, all items; index is seasonally adjusted (SA) with base 1982–84 = 100. Core CPI = all items less food and energy. 12-month changes are year-over-year percentage changes. October 2026 12-month values are not available in this data snapshot (n.a.); monthly index levels are available. Index levels are from BLS/FRED (CPIAUCSL), 12-month changes from BLS series CUSR0000SA0 and CUSR0000SA0L1E.",
@@ -218,7 +218,7 @@
   {
     "question_id": "Q025",
     "type": "概念辨析",
-    "topic": "Behavioral finance: biases and limits to arbitrage",
+    "topic": "投资学 > 博迪等《投资学精要》第9版 > 第9章 行为金融学和技术分析 > Behavioral finance: biases and limits to arbitrage",
     "language": "en",
     "stem": "What is behavioral finance? Explain two behavioral biases discussed in the textbook (for example, overconfidence and loss aversion/prospect theory) and how each might affect investors' portfolio decisions or asset prices. What is meant by “limits to arbitrage,” and why are behavioral biases not always eliminated by rational arbitrageurs? Give an example of how a behavioral explanation differs from an efficient-markets explanation of a market anomaly.",
     "material": "",
@@ -227,7 +227,7 @@
   {
     "question_id": "Q026",
     "type": "概念辨析",
-    "topic": "Interest parity condition",
+    "topic": "货币银行学 > 米什金《货币金融学》第11版 > 第17章 外汇市场 > Interest parity condition",
     "language": "en",
     "stem": "Explain the interest parity condition. (a) By comparing the expected returns on domestic and foreign assets, explain why the condition says that the domestic interest rate equals the foreign interest rate plus the expected appreciation of the foreign currency. (b) What assumptions about capital mobility and asset substitutability are needed for the condition to hold? (c) Why might the condition fail to hold exactly in the short run? (d) What does the condition imply for how a change in foreign interest rates or in expected exchange rates affects the spot exchange rate?",
     "material": "",
@@ -236,7 +236,7 @@
   {
     "question_id": "Q027",
     "type": "财经材料",
-    "topic": "存款利率下调的传导与影响",
+    "topic": "货币银行学 > 米什金《货币金融学》第11版 > 第25章 货币政策的传导机制 > 存款利率下调的传导与影响",
     "language": "zh",
     "stem": "阅读材料，谈谈这次存款利率下调会对居民、银行和宏观经济产生什么影响，为什么。",
     "material": "【材料一】武汉市人民政府网站转载澎湃新闻《年内首次存款利率下调启动：3年期、5年期均下调0.25个百分点》（2025年5月20日）：“5月20日，建设银行、招商银行在其官方App或网站调整了人民币存款利率表。其中，活期存款下调0.05个百分点至0.05%，各期限定期存款挂牌利率下调0.15-0.25个百分点。具体来说，3个月、6个月、一年期、二年期定期存款挂牌利率均下调15个基点至0.65%、0.85%、0.95%和1.05%，三年期和五年期定期存款挂牌利率均下调25个基点至1.25%和1.30%……7天通知存款利率从0.45%下调至0.30%，1天通知存款利率保持在0.10%不变。”\n【材料二】同篇报道：“5月7日，中国人民银行行长潘功胜在国新办发布会宣布推出包括降准、降息在内的一揽子货币政策措施，潘功胜表示，下调政策利率0.1个百分点，经过市场化的利率传导，预计将带动贷款市场报价利率（LPR）随之下行0.1个百分点。同时，也将通过利率自律机制引导商业银行相应下调存款利率。”\n【材料三】中国农业银行《关于调整人民币存款挂牌利率的公告》（2025年5月20日）：“我行自2025年5月20日起调整人民币存款挂牌利率……注：上述利率为挂牌利率，请以实际交易利率为准。”",
@@ -245,7 +245,7 @@
   {
     "question_id": "Q028",
     "type": "财经材料",
-    "topic": "地方政府隐性债务置换一揽子方案",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第9版 > 第19章 政府债务和预算赤字 > 地方政府隐性债务置换一揽子方案",
     "language": "zh",
     "stem": "阅读材料，谈谈这一轮地方政府隐性债务置换会对地方政府、银行和宏观经济产生什么影响，为什么。",
     "material": "【材料一】新华社北京2024年11月8日电（记者罗沙、申铖）：“这次会议表决通过了《全国人民代表大会常务委员会关于批准<国务院关于提请审议增加地方政府债务限额置换存量隐性债务的议案>的决议》。议案提出……建议增加6万亿元地方政府债务限额置换存量隐性债务。”“新增债务限额全部安排为专项债务限额，一次报批，分三年实施。按此安排，2024年末地方政府专项债务限额将由29.52万亿元增加到35.52万亿元。”\n【材料二】新华社北京2024年11月8日电（记者申铖、王雨萧）：“8日，地方化债‘三箭齐发’：安排6万亿元债务限额置换地方政府存量隐性债务；从2024年开始，连续五年每年从新增地方政府专项债券中安排8000亿元专门用于化债，累计可置换隐性债务4万亿元；2029年及以后年度到期的棚户区改造隐性债务2万亿元，仍按原合同偿还。”“再加上这次全国人大常委会批准的6万亿元债务限额，直接增加地方化债资源10万亿元。”“上述三项政策协同发力，2028年之前，地方需消化的隐性债务总额从14.3万亿元大幅降至2.3万亿元，平均每年消化额从2.86万亿元减为4600亿元，不到原来的六分之一，化债压力大大减轻。”",
@@ -254,7 +254,7 @@
   {
     "question_id": "Q029",
     "type": "经典模型",
-    "topic": "菲利普斯曲线与反通货膨胀",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第9版 > 第14章 总供给与通货膨胀和失业之间的短期权衡 > 菲利普斯曲线与反通货膨胀",
     "language": "zh",
     "stem": "请用菲利普斯曲线与总供给—总需求框架回答：（1）写出包含预期通货膨胀、周期性失业和供给冲击的菲利普斯曲线方程，并说明它与短期总供给曲线的关系；（2）短期菲利普斯曲线和长期菲利普斯曲线形状有何不同？为什么长期不存在通货膨胀与失业之间的取舍？（3）假定经济处于高通胀、高通胀预期状态，央行想降低通胀。按照适应性预期和理性预期两种假设，反通胀的产出和失业代价有何不同？什么条件影响这一代价？（4）结合牺牲率说明：为什么央行信誉和政策制度会影响反通胀成本？",
     "material": "",
@@ -263,7 +263,7 @@
   {
     "question_id": "Q030",
     "type": "经典模型",
-    "topic": "Money supply process and the money multiplier",
+    "topic": "货币银行学 > 米什金《货币金融学》第11版 > 第14章 货币供给过程 > Money supply process and the money multiplier",
     "language": "en",
     "stem": "Explain the money supply process. (a) Define the monetary base and explain how the central bank can influence it. (b) Explain the process of multiple deposit creation. What is the simple deposit multiplier, and what does it assume? (c) Write down the money multiplier m in terms of the required reserve ratio rr, the excess reserve ratio e and the currency–deposit ratio c, and use it to explain how changes in these ratios and in the monetary base affect the money supply. (d) Why might a large increase in the monetary base fail to produce a proportional increase in the money supply during a financial crisis?",
     "material": "",
@@ -272,7 +272,7 @@
   {
     "question_id": "Q031",
     "type": "数据判断",
-    "topic": "CPI、核心CPI与PPI的读数与传导",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第9版 > 第2章 宏观经济学数据 > CPI、核心CPI与PPI的读数与传导",
     "language": "zh",
     "stem": "某同学整理了 2026 年 7—11 月我国 CPI、核心 CPI 和 PPI 的数据，如下表。请回答：（1）分别描述 CPI 同比、CPI 环比、核心 CPI 同比和 PPI 同比的变化，并说明“CPI 同比上涨、CPI 环比为负”是否矛盾。（2）有观点认为：“PPI 同比上涨 5.3%，而 CPI 同比只有 0.6%，说明上游涨价一定会很快传导到下游，形成全面通胀。”请评价这一观点。（3）核心 CPI 同比 0.8% 高于整体 CPI 同比 0.6%，这说明了什么？能否据此判断通胀压力在上升？（4）如果要判断 PPI 上涨向 CPI 的传导程度，还需要哪些数据和分析？",
     "material": "表：中国居民消费价格与工业生产者出厂价格（2026年7—11月，%）\n月份 | CPI同比 | CPI环比 | 核心CPI同比 | PPI同比\n2026-07 | 0.5 | -0.1 | 0.9 | 3.5\n2026-08 | 0.8 | 0.4 | 1.0 | 3.8\n2026-09 | 0.9 | 0.2 | 1.0 | 5.0\n2026-10 | 0.7 | 0.0 | 0.8 | 5.7\n2026-11 | 0.6 | -0.2 | 0.8 | 5.3\n注：CPI同比来自居民消费价格指数（上年同月=100）减100；CPI环比来自（上月=100）减100；核心CPI为不包括食品和能源的居民消费价格指数同比；PPI同比为工业生产者出厂价格指数（上年同月=100）减100。2026年起CPI使用新基期，涉及权数更新。",
@@ -281,7 +281,7 @@
   {
     "question_id": "Q032",
     "type": "数据判断",
-    "topic": "Social financing: stock, growth rate and cumulative flow",
+    "topic": "货币银行学 > 米什金《货币金融学》第11版 > 第2章 金融体系概览 > Social financing: stock, growth rate and cumulative flow",
     "language": "en",
     "stem": "The table shows China's social financing data for November 2026. Analyst A says: “The stock of social financing grew 7.0% year-on-year in November, so credit is expanding steadily.” Analyst B says: “The cumulative increment from January to November was 3.18 trillion yuan lower than a year earlier, so credit is contracting.” (1) Explain the difference between the stock, its year-on-year growth rate and the cumulative increment, and evaluate both statements. (2) What does the composition of the data (government bonds, RMB loans to the real economy, household loans) suggest about financing conditions? (3) Can you conclude from this table that monetary policy is loose or tight? What additional data or comparisons would you need? (4) What pitfalls arise when comparing the current year's cumulative flow with the same period of the previous year?",
     "material": "Table: China's social financing and selected components, 2026 (trillion yuan unless noted)\nIndicator | Value | Year-on-year change\nStock of social financing (end-Nov) | 470.67 | +7.0%\nRMB loans to the real economy (stock) | 279.39 | +4.5%\nGovernment bonds (stock) | 107.71 | +14.3%; 22.9% of social financing stock (+1.5 pp y/y)\nCumulative increment, Jan–Nov | 30.21 | −3.18 vs Jan–Nov 2025\nRMB loans to the real economy, Jan–Nov increment | 10.99 | −3.95 vs Jan–Nov 2025\nGovernment bonds net financing, Jan–Nov | 12.78 | −0.3692 vs Jan–Nov 2025\nCorporate bonds net financing, Jan–Nov | 3.07 | +0.8286 vs Jan–Nov 2025\nHousehold loans, Jan–Nov increment | −1.80 | (short-term −1.64; medium- and long-term −0.1658)\nNotes: Social financing stock = outstanding balance of funds obtained by the real economy from the financial system at end-November 2026; increment = flow during the period. Year-on-year changes of stocks are percentage growth rates; year-on-year changes of increments are differences in trillion yuan. Household loans is a component of RMB loans. Source: People's Bank of China, November 2026 Financial Statistics Report (2026-12-14).",
@@ -290,7 +290,7 @@
   {
     "question_id": "Q033",
     "type": "概念辨析",
-    "topic": "货币的职能",
+    "topic": "货币银行学 > 米什金《货币金融学》第11版 > 第3章 什么是货币 > 货币的职能",
     "language": "zh",
     "stem": "货币有哪些主要职能？请分别解释，并说明为什么“交易媒介”被认为是货币区别于其他资产的关键职能。在通货膨胀或恶性通货膨胀时期，货币的哪项职能最容易被削弱？为什么？请举一个例子说明。",
     "material": "",
@@ -299,7 +299,7 @@
   {
     "question_id": "Q034",
     "type": "概念辨析",
-    "topic": "名义利率、实际利率与费雪方程式",
+    "topic": "货币银行学 > 米什金《货币金融学》第11版 > 第4章 理解利率 > 名义利率、实际利率与费雪方程式",
     "language": "zh",
     "stem": "请区分名义利率、事前实际利率与事后实际利率，并写出费雪方程式。为什么说对经济决策真正重要的是实际利率而不是名义利率？如果名义利率为 8%、预期通货膨胀率为 10%，实际利率大约是多少？在这一情形下，借款人和贷款人的激励会怎样变化？为什么高通货膨胀时期可能出现“名义利率高但实际利率为负”的现象？",
     "material": "",
@@ -308,7 +308,7 @@
   {
     "question_id": "Q035",
     "type": "概念辨析",
-    "topic": "资产需求理论",
+    "topic": "货币银行学 > 米什金《货币金融学》第11版 > 第5章 利率行为 > 资产需求理论",
     "language": "zh",
     "stem": "请说明资产需求理论的四个主要决定因素，并判断在其他条件不变时，它们各自如何影响对某一资产的需求量。为什么这四个因素都强调“相对”比较？请用该理论解释：如果市场预期通货膨胀率上升，债券需求可能如何变化？",
     "material": "",
@@ -317,7 +317,7 @@
   {
     "question_id": "Q036",
     "type": "概念辨析",
-    "topic": "利率期限结构：预期理论、分割市场理论与流动性溢价理论",
+    "topic": "货币银行学 > 米什金《货币金融学》第11版 > 第6章 利率的风险结构与期限结构 > 利率期限结构：预期理论、分割市场理论与流动性溢价理论",
     "language": "zh",
     "stem": "什么是利率的期限结构？收益率曲线通常有哪些经验事实？请比较预期理论、分割市场理论和流动性溢价理论，说明它们各自能解释哪些事实、在哪些方面存在不足。根据流动性溢价理论，为什么长期利率通常高于短期利率？收益率曲线倒挂又可能反映什么？",
     "material": "",
@@ -326,7 +326,7 @@
   {
     "question_id": "Q037",
     "type": "概念辨析",
-    "topic": "常规货币政策工具与准备金市场",
+    "topic": "货币银行学 > 米什金《货币金融学》第11版 > 第15章 货币政策工具 > 常规货币政策工具与准备金市场",
     "language": "zh",
     "stem": "央行常用的货币政策工具有哪些？请比较公开市场操作、贴现政策（向银行发放贷款）、法定准备金率和准备金利息（如超额准备金利率）调节准备金市场与短期利率的机制、优点和局限。为什么准备金供给处于不同区间（准备金稀缺或充足）时，公开市场操作对短期利率的影响可能不同？为什么现代央行通常以短期利率而不是货币供给量作为主要操作目标？",
     "material": "",
@@ -335,7 +335,7 @@
   {
     "question_id": "Q038",
     "type": "概念辨析",
-    "topic": "Bond yields, holding-period returns and interest-rate risk",
+    "topic": "投资学 > 博迪等《投资学精要》第9版 > 第10章 债券价格与收益率 > Bond yields, holding-period returns and interest-rate risk",
     "language": "en",
     "stem": "Explain the following measures for a bond: coupon rate, current yield, yield to maturity (YTM), and realized holding-period (horizon) return. (a) Why is the current yield not a good measure of total return for a bond selling above or below par? (b) What does YTM assume about coupon reinvestment and holding to maturity, and why can the actual horizon return differ from YTM? (c) What is interest-rate risk and reinvestment risk? If two bonds have the same coupon rate and YTM, which one has greater interest-rate risk, and why? (d) What is the relationship among coupon rate, current yield and YTM for a premium bond and for a discount bond?",
     "material": "",
@@ -344,7 +344,7 @@
   {
     "question_id": "Q039",
     "type": "概念辨析",
-    "topic": "Law of one price and purchasing power parity",
+    "topic": "货币银行学 > 米什金《货币金融学》第11版 > 第17章 外汇市场 > Law of one price and purchasing power parity",
     "language": "en",
     "stem": "Explain the law of one price and the theory of purchasing power parity (PPP). (a) What assumptions underlie PPP? (b) What does PPP predict about the relationship between relative inflation rates, expected exchange-rate changes, and the real exchange rate? (c) Why does PPP seem to hold better in the long run than in the short run? Give two reasons why it fails to explain short-run exchange-rate movements well. (d) If a country has persistently higher inflation than its trading partners, what does PPP predict for its currency?",
     "material": "",
@@ -353,7 +353,7 @@
   {
     "question_id": "Q040",
     "type": "财经材料",
-    "topic": "存量房贷利率批量调整",
+    "topic": "货币银行学 > 米什金《货币金融学》第11版 > 第25章 货币政策的传导机制 > 存量房贷利率批量调整",
     "language": "zh",
     "stem": "阅读材料，谈谈这次存量房贷利率批量调整会对居民、银行和房地产市场产生什么影响，为什么。",
     "material": "【材料一】中国人民银行公告〔2024〕第11号（2024年9月29日）：“一、借款人申请商业性个人住房贷款时，可以选择固定利率或浮动利率作为定价方式。……合同约定为浮动利率的，利率以最近一个月贷款市场报价利率为定价基准加点形成（加点可为负值）……三、自2024年11月1日起，合同约定为浮动利率的，商业性个人住房贷款借款人可与银行业金融机构协商约定重定价周期。……四、自2024年11月1日起，浮动利率商业性个人住房贷款与全国新发放商业性个人住房贷款利率偏离达到一定幅度时，借款人可与银行业金融机构协商，由银行业金融机构新发放浮动利率商业性个人住房贷款置换存量贷款。”\n【材料二】中国人民银行有关负责人答记者问（2024年9月29日）：“房贷合同期限普遍较长，固定的加点幅度无法反映借款人信用、市场供需等因素变化，一旦市场形势发生转变，容易造成新老房贷利差扩大。”“商业银行将通过行业自律协调一致，对符合条件的存量房贷再开展一次批量调整，将利率降至全国新发放房贷利率附近。”“市场利率定价自律机制将发布倡议，引导商业银行于2024年10月31日前开展一次存量房贷利率批量调整。”\n【材料三】新华社（2024年11月13日）：“截至10月末，21家全国性银行共计对5366.7万笔、25.2万亿元存量房贷利率完成调降。”“存量房贷利率平均下降0.5个百分点左右，每年减少家庭利息支出1500亿元左右，惠及5000万户家庭。”",
@@ -362,7 +362,7 @@
   {
     "question_id": "Q041",
     "type": "财经材料",
-    "topic": "国家育儿补贴制度",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 国家育儿补贴制度",
     "language": "zh",
     "stem": "阅读材料，谈谈实施国家育儿补贴制度会对家庭、财政和人口发展产生什么影响，为什么。",
     "material": "【材料一】中共中央办公厅、国务院办公厅印发《育儿补贴制度实施方案》（2025年7月28日新华社受权发布）：“从2025年1月1日起，对符合法律法规规定生育的3周岁以下婴幼儿发放补贴，至其年满3周岁。”“育儿补贴按年发放，现阶段国家基础标准为每孩每年3600元。……对按照育儿补贴制度规定发放的育儿补贴免征个人所得税。”“中央财政自2025年起设立共同财政事权转移支付项目‘育儿补贴补助资金’……地方提标部分所需资金由地方财政自行承担。”\n【材料二】国务院新闻办发布会（2025年7月30日）：“中央财政将设立共同财政事权转移支付项目‘育儿补贴补助资金’，今年初步安排预算900亿元左右。……中央总体承担约90%。”“人口是一个慢变量，受到很多因素影响。包括育儿补贴在内的生育支持政策措施的作用需要长期观察，我们将在实施过程中持续跟踪、全面评估。”\n【材料三】中国网（2026年3月7日）：“我国为符合法律法规规定的2022年1月1日以后出生的婴幼儿，提供每月300元育儿补贴。一年12个月、连发3年，即10800元。截至目前，已有3300万家庭领到了育儿补贴。中央财政为此支付900多亿元，地方财政支付100多亿元。”",
@@ -371,7 +371,7 @@
   {
     "question_id": "Q042",
     "type": "财经材料",
-    "topic": "债券欺诈发行与中介机构责任",
+    "topic": "货币银行学 > 米什金《货币金融学》第11版 > 第10章 金融监管的经济学分析 > 债券欺诈发行与中介机构责任",
     "language": "zh",
     "stem": "阅读材料，谈谈恒大地产债券欺诈发行案会对投资者、中介机构和债券市场产生什么影响，为什么。",
     "material": "【材料】中国证监会（2024年5月31日）：“近日，证监会依法对恒大地产债券欺诈发行及信息披露违法案作出行政处罚决定，对恒大地产责令改正、给予警告并罚款41.75亿元，对恒大地产时任董事长、实际控制人许家印处以顶格罚款4700万元并采取终身证券市场禁入措施。”“证监会认定，2019年至2020年期间，恒大地产通过提前确认收入的方式虚增收入及利润，致使在交易所市场公开发行债券存在欺诈发行，所披露的相关年度报告存在虚假记载。同时，恒大地产还存在未按期披露定期报告、未按规定披露重大诉讼仲裁、未按规定披露未能清偿到期债务情况等行为。”“证监会依法对恒大地产欺诈发行债券行为按照其所募集资金的20%进行处罚，对其信息披露违法行为处以顶格罚款，为开展债券市场统一执法以来的最严尺度……同时，证监会正在推进对相关中介机构的调查。”",
@@ -380,7 +380,7 @@
   {
     "question_id": "Q043",
     "type": "财经材料",
-    "topic": "2026年中央经济工作会议与2027年政策取向",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第9版 > 第10章 经济波动导论 > 2026年中央经济工作会议与2027年政策取向",
     "language": "zh",
     "stem": "阅读材料，谈谈2026年中央经济工作会议释放了哪些政策信号，可能对2027年经济产生什么影响，为什么。",
     "material": "【材料一】新华社（2026年12月10日）：“中央经济工作会议12月9日至10日在北京举行。……会议指出，要实施更加积极有效的财政政策。保持适当的财政赤字、债务规模和财政支出强度。优化财政支出结构，加大对地方转移支付力度，兜牢基层‘三保’底线。……要实施适度宽松的货币政策。综合运用降准降息等多种货币政策工具，保持流动性充裕。……要强化就业优先政策。扩大就业容量，优化就业结构。加强对人工智能就业影响的监测评估和有效应对。……一是培育和激发内需潜力。……要整体优化扩大内需政策，推动消费扩容提质，促进投资止跌回稳。制定实施以高质量发展促进居民增收的政策措施。”\n【材料二】国家统计局（2026年12月15日）：“1—11月份，社会消费商品和服务零售总额同比增长2.5%……社会消费品零售总额460560亿元，同比增长1.0%。”“1—11月份，全国固定资产投资（不含农户）395107亿元，同比下降8.9%……分领域看，基础设施投资同比下降6.0%，制造业投资下降3.7%，房地产开发投资下降22.1%。民间投资同比下降12.1%……11月份，全国居民消费价格（CPI）同比上涨0.6%，环比下降0.2%……全国工业生产者出厂价格同比上涨5.3%。”",
@@ -389,7 +389,7 @@
   {
     "question_id": "Q044",
     "type": "财经材料",
-    "topic": "Securities, Funds and Insurance companies Swap Facility (SFISF)",
+    "topic": "货币银行学 > 米什金《货币金融学》第11版 > 第15章 货币政策工具 > Securities, Funds and Insurance companies Swap Facility (SFISF)",
     "language": "en",
     "stem": "Read the materials. What effects might the Securities, Funds and Insurance companies Swap Facility (SFISF) have on securities firms, the stock market and the broader economy? Explain why.",
     "material": "【材料】Material 1 (People's Bank of China, Open Market Operations Announcement [2024] No. 6, 10 October 2024; translated): “The People's Bank of China has decided to create the ‘Securities, Funds and Insurance companies Swap Facility (SFISF)’, supporting eligible securities, fund and insurance companies in using assets such as bonds, stock ETFs and CSI 300 constituent stocks as collateral to swap with the PBOC for high-grade liquid assets such as government bonds and central bank bills. The initial operation scale is 500 billion yuan, and the scale may be further expanded as appropriate.”\nMaterial 2 (China Securities Regulatory Commission, 18 October 2024; translated): “The swap term is one year and may be extended as appropriate. The swap rate is determined through bidding by participating institutions. Eligible collateral includes bonds, stock ETFs, CSI 300 constituent stocks and public REITs; discounts are set in tiers according to collateral risk. Funds obtained through this facility may only be invested in the capital market, for investment in stocks and stock ETFs and for market making. Currently 20 securities and fund companies are approved to participate, with initial applications exceeding 200 billion yuan.”\nMaterial 3 (PBOC, SFISF Operation Result Announcement [2026] No. 1, 3 November 2026; translated): “On 3 November 2026, the PBOC conducted an SFISF operation of 100 billion yuan, using a rate tender; 31 securities and fund companies submitted bids, and the winning rate was 10 basis points.”",
@@ -398,7 +398,7 @@
   {
     "question_id": "Q045",
     "type": "财经材料",
-    "topic": "China's foreign exchange reserves and FX market (November 2026)",
+    "topic": "货币银行学 > 米什金《货币金融学》第11版 > 第17章 外汇市场 > China's foreign exchange reserves and FX market (November 2026)",
     "language": "en",
     "stem": "Read the materials. What do they show about China's foreign exchange market and foreign reserves in November 2026, and what effects might exchange-rate movements and cross-border flows have on firms and the macro economy? Explain why.",
     "material": "【材料】Material 1 (State Administration of Foreign Exchange (SAFE), 7 December 2026; translated): “By the end of November 2026, China's foreign exchange reserves stood at US$3.3841 trillion, down US$21.0 billion from the end of October, a decrease of 0.62%. In November 2026, affected by macroeconomic data of major economies and major central banks' monetary policies and expectations, the US dollar index rose and major global financial asset prices were mixed. The combined effects of exchange-rate translation and asset-price changes led to the decline in foreign exchange reserves.”\nMaterial 2 (SAFE Deputy Administrator and Spokesperson Li Bin answering reporters on November 2026 FX market conditions, 15 December 2026; translated): “Since November, global technology stocks continued to adjust; affected by multiple factors, the US dollar index moved up and major non-US currencies depreciated against the US dollar, while the RMB exchange rate remained basically stable and China's foreign exchange market operated generally smoothly. ... In November, cross-border receipts and payments of non-bank sectors such as enterprises and individuals totaled US$1.66 trillion, up 14% month-on-month and 28% year-on-year. FX market turnover was US$4.8 trillion, up 27% month-on-month and 40% year-on-year. ... In November, the FX settlement ratio (FX income settled) of enterprises and individuals was 63.1%, flat month-on-month; the FX purchase ratio (FX expenditure purchased) was 61.1%, up 2 percentage points month-on-month, generally in line with the monthly average so far this year.”",
@@ -407,7 +407,7 @@
   {
     "question_id": "Q046",
     "type": "财经材料",
-    "topic": "Gold price swings and central bank gold purchases",
+    "topic": "货币银行学 > 米什金《货币金融学》第11版 > 第5章 利率行为 > Gold price swings and central bank gold purchases",
     "language": "en",
     "stem": "Read the materials. What factors may explain central banks' gold purchases and the sharp swings in the gold price in 2026? What effects might these developments have on China's foreign reserves and on investors? Explain why.",
     "material": "【材料】Material 1 (Beijing News, 7 December 2026; translated): “On 7 December, the central bank released data showing that at the end of November, gold reserves were 78.94 million ounces (about 2,455.31 tonnes), up 0.64 million ounces (about 19.91 tonnes) month-on-month, the 25th consecutive month of gold purchases ... China's current round of gold purchases began in November 2024; by the end of November 2026, cumulative purchases reached 6.14 million ounces (about 190.98 tonnes).”\nMaterial 2 (same article; translated): “In early November, the international gold price rebounded above US$4,000/oz; in mid-month it turned down and fell below US$3,500/oz, hitting a low near US$3,426/oz, a 15-month low and a drawdown of about 40% from the year's peak.” “In the third quarter, global central banks and other official institutions' gold reserves increased by a net 321 tonnes, up 42% year-on-year ... reserve diversification and risk management remain the core drivers of central bank gold purchases.”\nMaterial 3 (SAFE, 7 December 2026; translated): “By the end of November 2026, China's foreign exchange reserves stood at US$3.3841 trillion, down US$21.0 billion from the end of October, a decrease of 0.62%.”",
@@ -416,7 +416,7 @@
   {
     "question_id": "Q047",
     "type": "财经材料",
-    "topic": "Merger of Guotai Junan and Haitong Securities",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第9版 > 第29章 收购、兼并与剥离 > Merger of Guotai Junan and Haitong Securities",
     "language": "en",
     "stem": "Read the materials. What might be the motives and effects of the merger between Guotai Junan and Haitong Securities for the companies, their shareholders, employees and the securities industry? Explain why.",
     "material": "【材料】Material 1 (Guotai Junan, announcement on suspension for major asset restructuring, 6 September 2024; translated): “Guotai Junan Securities Co., Ltd. and Haitong Securities Co., Ltd. are planning a merger by share swap in which the company will issue A shares to all A-share shareholders of Haitong Securities and H shares to all H-share shareholders of Haitong Securities to absorb and merge Haitong Securities, and issue A shares to raise matching funds. ... The restructuring is conducive to building a first-class investment bank and promoting the high-quality development of the industry ... the suspension is expected to last no more than 25 trading days.”\nMaterial 2 (National Business Daily, 18 January 2025; translated): “On 17 January 2025, the CSRC approved Guotai Junan's absorption and merger of Haitong Securities by issuing 5.986 billion new shares, which means the securities firm with the largest net assets and net capital in China is about to emerge. ... As the first merger of leading securities firms since the implementation of the new ‘Nine National Guidelines’ for the capital market, the largest A+H dual-market absorption and merger in the history of China's capital market and the largest integration case of listed securities firms, the merger is regarded by the industry as an important move to build internationally competitive investment banks.”",
@@ -425,7 +425,7 @@
   {
     "question_id": "Q048",
     "type": "财经材料",
-    "topic": "The bond market 'tech board' and科技创新债券",
+    "topic": "货币银行学 > 米什金《货币金融学》第11版 > 第2章 金融体系概览 > The bond market 'tech board' and科技创新债券",
     "language": "en",
     "stem": "Read the materials. What is the bond market 'tech board', and how might it affect technology firms, venture capital institutions, investors and the bond market? Explain why.",
     "material": "【材料】Material 1 (PBOC and CSRC Announcement [2025] No. 8, 7 May 2025; translated): “Financial institutions, technology firms, private equity investment institutions and venture capital institutions (referred to as equity investment institutions) — these three types of institutions — may issue science and technology innovation bonds, with proceeds used to support investment and financing in science and technology. ... Equity investment institutions with rich investment experience, outstanding performance and excellent management teams may issue science and technology innovation bonds, with proceeds used for the establishment and expansion of private equity investment funds, etc.”\nMaterial 2 (Cailianshe, 9 December 2026, citing Wind; translated): “By the end of November 2026, the total issuance of science and technology innovation bonds in the whole market during the year reached 1.72 trillion yuan; among them, 136 equity investment institutions issued 258 bonds, raising 124.035 billion yuan, becoming the second-largest issuer group after technology firms.” “613 technology firms issued 1,453 bonds, raising 1.53 trillion yuan, accounting for nearly 90% of the total; 136 equity investment institutions accounted for about 7.2%; 24 financial institutions raised 63.36 billion yuan.” “Private institutions rely 100% on third-party guarantees ... policy credit enhancement tools have significantly improved the bond issuance environment for private venture capital ... the comprehensive guarantee fee rate has fallen from above 2% to about 1.5%, bringing the overall issuance cost of leading private institutions below 3%, and bond maturities have generally lengthened to 5–10 years.”",
@@ -434,7 +434,7 @@
   {
     "question_id": "Q049",
     "type": "经典模型",
-    "topic": "货币数量论与长期通货膨胀",
+    "topic": "货币银行学 > 米什金《货币金融学》第11版 > 第19章 货币数量论、通货膨胀与货币需求 > 货币数量论与长期通货膨胀",
     "language": "zh",
     "stem": "请说明货币数量论的基本内容：（1）写出货币流通速度、交易方程式和货币数量论方程，并说明各自的假设（如货币流通速度稳定、产出处于自然水平等）；（2）货币数量论如何解释长期通货膨胀？货币增长与通货膨胀在短期和长期的关系有何不同？（3）政府有哪几种方式为预算赤字融资？为什么预算赤字可能演变为通货膨胀型的货币政策？（4）货币数量论在解释现代通货膨胀时有哪些局限？",
     "material": "",
@@ -443,7 +443,7 @@
   {
     "question_id": "Q050",
     "type": "经典模型",
-    "topic": "汇率决定的资产市场模型",
+    "topic": "货币银行学 > 米什金《货币金融学》第11版 > 第17章 外汇市场 > 汇率决定的资产市场模型",
     "language": "zh",
     "stem": "请用汇率决定的资产市场模型回答：（1）长期汇率由哪些因素决定？购买力平价在其中起什么作用？（2）在短期，投资者如何在国内外资产之间配置？利息平价条件如何决定即期汇率？（3）本国利率上升、外国利率上升、市场预期本币未来升值，分别会如何影响即期汇率？请说明传导机制；（4）为什么汇率在短期内可能大幅波动并偏离购买力平价？",
     "material": "",
@@ -452,7 +452,7 @@
   {
     "question_id": "Q051",
     "type": "经典模型",
-    "topic": "货币政策传导机制",
+    "topic": "货币银行学 > 米什金《货币金融学》第11版 > 第25章 货币政策的传导机制 > 货币政策传导机制",
     "language": "zh",
     "stem": "请说明货币政策影响总需求和实体经济的传导机制：（1）传统利率渠道如何运作？其有效性的条件是什么（如投资对利率的敏感度、零利率下限）？（2）其他资产价格渠道包括哪些（汇率、托宾 q、财富效应）？分别说明传导链条。（3）信贷渠道包括银行贷款渠道和企业/家庭资产负债表渠道，它们为什么能解释“同样的货币供给变化有不同的实体效果”？（4）在什么情况下这些渠道会失效或减弱（如流动性陷阱、银行惜贷、企业资产负债表恶化）？",
     "material": "",
@@ -461,7 +461,7 @@
   {
     "question_id": "Q052",
     "type": "经典模型",
-    "topic": "Arbitrage Pricing Theory (APT)",
+    "topic": "投资学 > 博迪等《投资学精要》第9版 > 第7章 资本资产定价模型与套利定价理论 > Arbitrage Pricing Theory (APT)",
     "language": "en",
     "stem": "Explain the Arbitrage Pricing Theory (APT). (a) What are the key assumptions of APT, and how does it differ from the CAPM? (b) What is an arbitrage portfolio, and how does arbitrage enforce the APT pricing relation? (c) Write the single-factor and multi-factor APT expected-return relations; what is the role of factor loadings and factor risk premiums? (d) What are the strengths and limitations of APT compared with the CAPM, and why is APT harder to implement in practice?",
     "material": "",
@@ -470,7 +470,7 @@
   {
     "question_id": "Q053",
     "type": "经典模型",
-    "topic": "Binomial option pricing and risk-neutral valuation",
+    "topic": "投资学 > 博迪等《投资学精要》第9版 > 第16章 期权定价 > Binomial option pricing and risk-neutral valuation",
     "language": "en",
     "stem": "Explain the single-period binomial option pricing model. (a) Set up a one-step binomial tree and explain how to form a replicating portfolio (or use risk-neutral valuation) to price a European call option. (b) What is the risk-neutral probability p* = (e^{rT} − d)/(u − d), and why does the option price not depend on the real-world probability of an up move or on investors' risk preferences? (c) What happens to the binomial model as the number of steps increases, and how is it related to the Black–Scholes–Merton model? (d) How can the binomial model be extended to value American options and options on dividend-paying stocks?",
     "material": "",
@@ -479,7 +479,7 @@
   {
     "question_id": "Q054",
     "type": "经典模型",
-    "topic": "Dividend discount model and the constant-growth (Gordon) model",
+    "topic": "投资学 > 博迪等《投资学精要》第9版 > 第13章 权益估值 > Dividend discount model and the constant-growth (Gordon) model",
     "language": "en",
     "stem": "Explain the dividend discount model (DDM) and the constant-growth (Gordon) model. (a) Write the general DDM and the constant-growth formula V0 = D1/(k − g). What do k and g represent? (b) What are the model's assumptions and limitations? Why does the formula break down if g ≥ k? (c) What is the present value of growth opportunities (PVGO), and how does it relate to a firm's price-to-earnings ratio? (d) Suppose a firm increases its dividend payout ratio; how might that affect its stock price under the DDM? Explain.",
     "material": "",
@@ -488,7 +488,7 @@
   {
     "question_id": "Q055",
     "type": "经典模型",
-    "topic": "Markowitz portfolio theory, efficient frontier and the capital allocation line",
+    "topic": "投资学 > 博迪等《投资学精要》第9版 > 第6章 有效的多样化策略 > Markowitz portfolio theory, efficient frontier and the capital allocation line",
     "language": "en",
     "stem": "Explain Markowitz portfolio theory for risky assets. (a) What is the mean-variance criterion, and how do diversification and correlation affect portfolio risk? (b) What is the efficient frontier of risky portfolios, and why is it upward-sloping? (c) When a risk-free asset is introduced, what is the capital allocation line (CAL), and how is the optimal risky portfolio chosen? (d) Why do investors with different risk aversion hold different proportions of the risk-free asset and the optimal risky portfolio? Explain what is meant by “two-fund separation.”",
     "material": "",
@@ -497,7 +497,7 @@
   {
     "question_id": "Q056",
     "type": "数据判断",
-    "topic": "商业银行净息差、资产质量与资本充足",
+    "topic": "货币银行学 > 米什金《货币金融学》第11版 > 第9章 银行业与金融机构的管理 > 商业银行净息差、资产质量与资本充足",
     "language": "zh",
     "stem": "下表给出了我国商业银行 2021—2025 年的净息差、不良贷款率、拨备覆盖率和资本充足率。请回答：（1）这些指标分别衡量什么？表中各指标的变化说明了什么？（2）有观点认为：“2025 年净息差 1.42% 已经低于不良贷款率 1.50%，说明银行每赚 1 元还不够覆盖 1 元坏账，银行体系已经资不抵债。”请评价这一说法。（3）如果要判断银行体系的稳健性，还需要哪些数据或分析？（4）净息差持续下降可能对银行经营和货币政策传导产生什么影响？",
     "material": "表：中国商业银行主要监管指标（2021—2025 年，%）\n年度 | 净息差 | 不良贷款率 | 拨备覆盖率 | 资本充足率\n2021 | 2.08 | 1.73 | 196.91 | 15.13\n2022 | 1.91 | 1.63 | 205.85 | 15.17\n2023 | 1.69 | 1.59 | 205.14 | 15.06\n2024 | 1.52 | 1.50 | 211.19 | 15.70\n2025 | 1.42 | 1.50 | 205.21 | 15.46\n注：全国商业银行法人口径；净息差为年度值；不良贷款率、拨备覆盖率、资本充足率为年末值；资本充足率不含外国银行分行，2024 年起按新规口径计算；不同年份来源为监管发布或媒体、年报转述。",
@@ -506,7 +506,7 @@
   {
     "question_id": "Q057",
     "type": "数据判断",
-    "topic": "房价指数的同比、环比与城市比较",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第9版 > 第2章 宏观经济学数据 > 房价指数的同比、环比与城市比较",
     "language": "zh",
     "stem": "某同学整理了北京、上海 2026 年 9—11 月新建商品住宅和二手住宅价格指数，如下表。请回答：（1）表中指数是以上年同月=100还是以上月=100？如何换算成同比、环比涨跌幅？请描述两座城市新房和二手房价格的走势。（2）有同学说：“上海新房同比 103.1，说明上海房价比去年同期上涨 3.1%；北京新房同比 97.7，说明北京房价比去年同期下跌 2.3%，所以全国房价一涨一跌。”这句话哪些对、哪些需要补充或修正？（3）有同学根据 11 月北京二手房环比 99.6 说“北京二手房价格加速下跌”，能否得出这一结论？需要什么数据？（4）使用房价指数进行城市间或全国比较时应注意什么？",
     "material": "表：北京、上海新建商品住宅和二手住宅价格指数（2026年9—11月）\n月份 | 城市 | 新房同比 | 新房环比 | 二手房同比 | 二手房环比\n2026-09 | 北京 | 97.3 | 99.8 | 97.5 | 100.1\n2026-09 | 上海 | 102.8 | 100.2 | 100.8 | 100.5\n2026-10 | 北京 | 97.4 | 99.9 | 98.5 | 100.0\n2026-10 | 上海 | 102.7 | 100.2 | 102.2 | 100.5\n2026-11 | 北京 | 97.7 | 99.8 | 99.4 | 99.6\n2026-11 | 上海 | 103.1 | 100.4 | 103.3 | 100.3\n注：国家统计局 70 个大中城市住宅销售价格指数；同比指数以上年同月=100，环比指数以上月=100；减 100 得到涨跌幅（%）。2026 年定基指数在数据中为空，未列。",
@@ -515,7 +515,7 @@
   {
     "question_id": "Q058",
     "type": "数据判断",
-    "topic": "7天期逆回购利率与LPR的关系",
+    "topic": "货币银行学 > 米什金《货币金融学》第11版 > 第25章 货币政策的传导机制 > 7天期逆回购利率与LPR的关系",
     "language": "zh",
     "stem": "下表给出了 2023 年 8 月以来我国 7 天期逆回购操作利率与贷款市场报价利率（LPR）的调整情况。请回答：（1）表中不同利率分别是什么？它们之间是什么关系？（2）有同学说：“政策利率下调 10 个基点，房贷利率就会马上同幅下调 10 个基点。”请评价这一说法。（3）2024 年 2 月 5 年期以上 LPR 下调 25 个基点而 1 年期 LPR 不变，这说明了什么？（4）如果要判断降息对企业和居民融资成本的实际影响，还需要哪些数据？",
     "material": "表：7天期逆回购操作利率与LPR（2023年8月—2026年11月，%）\n日期 | 7天期逆回购操作利率 | 1年期LPR | 5年期以上LPR | 备注\n2023-08-21 | 1.80 | 3.45 | 4.20 | \n2024-02-20 | 1.80 | 3.45 | 3.95 | 5年期以上LPR单独下调25个基点\n2024-07-22 | 1.70 | 3.35 | 3.85 | 7天期逆回购利率于2024-07-22下调10个基点\n2024-10-21 | 1.50 | 3.10 | 3.60 | 7天期逆回购利率于2024-09-27下调至1.50\n2025-05-20 | 1.40 | 3.00 | 3.50 | 7天期逆回购利率于2025-05-08下调至1.40\n2026-11-20 | 1.40 | 3.00 | 3.50 | 2026-11-02起7天期逆回购改为固定数量、利率招标、多重价位中标\n注：LPR 由全国银行间同业拆借中心于每月20日公布（遇节假日顺延）；表中“日期”为LPR调整日；7天期逆回购操作利率为对应时点的公开市场操作利率。",
@@ -524,7 +524,7 @@
   {
     "question_id": "Q059",
     "type": "数据判断",
-    "topic": "公司盈利能力、现金流与财务结构",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第9版 > 第3章 财务报表分析与财务模型 > 公司盈利能力、现金流与财务结构",
     "language": "zh",
     "stem": "某同学整理了贵州茅台 2021—2025 年的部分财务指标，如下表。请回答：（1）表中数据反映公司盈利能力和财务结构如何？2025 年与 2024 年相比有哪些变化？（2）有观点说：“2025 年营业收入和净利润都下降了，毛利率也降到 91% 左右，说明公司盈利能力大幅恶化。”请评价这一观点。（3）2022 年和 2025 年经营现金流下降较多，能否说明公司经营出了问题？还需要了解什么？（4）如果要判断公司价值或投资价值，仅看这些指标还缺什么？",
     "material": "表：贵州茅台 2021—2025 年部分财务指标\n报告期 | 营业收入（亿元） | 归母净利润（亿元） | 毛利率（%） | 资产负债率（%） | 经营现金流净额（亿元） | 资本支出（亿元） | 经营现金流减资本支出（亿元）\n2021 | 1061.90 | 524.60 | 91.54 | 22.81 | 640.29 | 34.09 | 606.20\n2022 | 1241.00 | 627.17 | 91.87 | 19.47 | 366.99 | 53.07 | 313.92\n2023 | 1476.94 | 747.34 | 91.96 | 17.98 | 665.93 | 26.20 | 639.73\n2024 | 1708.99 | 862.28 | 91.93 | 19.04 | 924.64 | 46.79 | 877.85\n2025 | 1688.38 | 823.20 | 91.18 | 16.42 | 615.22 | 31.28 | 583.95\n注：数据来自公司年度报告（经东方财富披露镜像整理）；2025 年为 2026-04-17 披露的 2025 年报；金额为亿元，四舍五入；经营现金流减资本支出为派生列。",
@@ -533,7 +533,7 @@
   {
     "question_id": "Q060",
     "type": "数据判断",
-    "topic": "US Treasury yield curve and the 10Y–2Y spread",
+    "topic": "投资学 > 博迪等《投资学精要》第9版 > 第10章 债券价格与收益率 > US Treasury yield curve and the 10Y–2Y spread",
     "language": "en",
     "stem": "The table reports selected observations of US Treasury yields. (1) What does the 10Y–2Y spread measure, and what does a negative spread mean? Describe what happened to the spread over 2022–2026. (2) A commentator says: “The yield curve was inverted from 2022 to 2024, so a US recession was certain to follow.” Evaluate this claim: what is the typical historical relationship, and what are its limitations? (3) Between 2024 and 2026 the spread turned positive again—what could explain this (consider short-term rates, term premium and expectations)? (4) If you wanted to use the yield curve to predict growth or recession, what additional data or methods would you need?",
     "material": "Table: US Treasury yields (constant maturity, %)\nDate | 2-year yield | 10-year yield | 10Y−2Y spread (percentage points)\n2022-04-01 | 2.44 | 2.39 | −0.05\n2023-07-03 | 4.94 | 3.86 | −1.08\n2024-09-05 | 3.75 | 3.73 | −0.02\n2025-01-02 | 4.25 | 4.57 | +0.32\n2026-01-02 | 3.47 | 4.19 | +0.72\n2026-12-15 | 4.67 | 4.84 | +0.17\nNotes: The 10Y−2Y spread is the 10-year yield minus the 2-year yield in percentage points; a negative value means an inverted yield curve. Daily US Treasury constant-maturity yields; selected dates. Source: c_knowledge/02-指标与数据/历史数据/中美国债收益率_AKShare.csv (US Treasury data via AKShare mirror).",
@@ -542,7 +542,7 @@
   {
     "question_id": "Q061",
     "type": "数据判断",
-    "topic": "ChinaBond AAA credit spreads",
+    "topic": "投资学 > 博迪等《投资学精要》第9版 > 第10章 债券价格与收益率 > ChinaBond AAA credit spreads",
     "language": "en",
     "stem": "The table shows ChinaBond valuation-curve yields and credit spreads for AAA-rated bonds over five trading days in December 2026. (1) How are the spreads constructed, and what do the yields and spreads show? In particular, government bond yields fell while the AAA medium-term note (MTN) yield was roughly flat—what happened to the spread, and what could explain it? (2) An analyst says: “A wider credit spread means the default probability of these AAA issuers has increased.” Evaluate this statement. (3) What are the components of a credit spread, and why is the AAA MTN spread wider than the AAA bank bond spread? (4) What additional data would you need before concluding that overall credit risk in China has risen?",
     "material": "Table: ChinaBond yields and spreads (%, spreads in bp)\nDate | AAA MTN yield | AAA bank ordinary bond yield | Treasury yield | AAA MTN spread | AAA bank bond spread\n2026-12-10 | 1.6124 | 1.5058 | 1.1472 | 46.52 | 35.86\n2026-12-11 | 1.6119 | 1.4934 | 1.1347 | 47.72 | 35.87\n2026-12-14 | 1.6112 | 1.4862 | 1.1219 | 48.93 | 36.43\n2026-12-15 | 1.6106 | 1.4797 | 1.0878 | 52.28 | 39.19\n2026-12-16 | 1.6108 | 1.4806 | 1.0828 | 52.80 | 39.78\nNotes: ChinaBond valuation curves; AAA medium-term notes (MTN) and AAA ordinary bonds of commercial banks; spread = bond yield minus the same-day, same-maturity Treasury yield (bp); yields in %. AAA is the highest domestic credit rating; valuation curves are not transaction prices and the bonds are not risk-free.",
@@ -551,7 +551,7 @@
   {
     "question_id": "Q062",
     "type": "数据判断",
-    "topic": "China's balance of payments: current versus financial account",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第9版 > 第6章 开放的经济 > China's balance of payments: current versus financial account",
     "language": "en",
     "stem": "The table reports China's quarterly balance of payments data (BPM6, USD 100 million). (1) What do the current account and the capital and financial account measure? What pattern does the table show, and why do the two accounts roughly offset each other? (2) An analyst says: “A current account surplus means capital is flowing into the country, so the RMB should appreciate.” Is this correct? Explain the relationship between the current account, net capital flows and the exchange rate. (3) Can we conclude from this table that China is experiencing capital flight or strong capital inflows? Why or why not, and what additional data would you need? (4) What are the limitations of quarterly balance-of-payments data for judging short-run exchange-rate pressure?",
     "material": "Table: China's balance of payments (USD 100 million)\nQuarter | Current account | Capital and financial account\n2025Q2 | 1,251.3 | −1,272.7\n2025Q3 | 2,024.7 | −2,505.5\n2025Q4 | 2,438.2 | −2,348.1\n2026Q1 | 1,843.1 | −1,881.1\n2026Q2 | 1,937.2 | −1,571.3\nNotes: Quarterly BPM6 data from the State Administration of Foreign Exchange (SAFE); values in USD 100 million. The table lists only two accounts and does not show all components, net errors and omissions, or valuation effects; the sum of the two columns is not zero because of statistical discrepancies and other items not shown.",
@@ -560,7 +560,7 @@
   {
     "question_id": "Q063",
     "type": "数据判断",
-    "topic": "Euro area HICP: EA20 versus EA21 break",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第9版 > 第2章 宏观经济学数据 > Euro area HICP: EA20 versus EA21 break",
     "language": "en",
     "stem": "The table shows euro area HICP annual inflation rates from two series, EA20 and EA21. (1) What is the difference between the two series, and why must the 2025-12 and 2026-01 numbers not be compared directly? (2) Looking only at the EA21 series from January to November 2026, describe the path of euro-area inflation. What can and cannot be concluded about its causes? (3) An analyst says: “Inflation fell sharply from 2.0% in December 2025 to 1.7% in January 2026, then surged to 4.0% by October.” Identify the problems with this statement. (4) What data or methods would you need to measure the change in underlying inflation in 2026 consistently?",
     "material": "Table: Euro area HICP annual rate of change (%)\nSeries EA20 (euro area, 20 countries) | Series EA21 (euro area, 21 countries)\n2025-09: 2.2 | 2026-01: 1.7\n2025-10: 2.1 | 2026-02: 1.9\n2025-11: 2.1 | 2026-03: 2.6\n2025-12: 2.0 | 2026-07: 3.0\n(EA20 series ends) | 2026-08: 3.2\n | 2026-09: 3.8\n | 2026-10: 4.0\n | 2026-11: 3.7\nNotes: Eurostat HICP annual rate of change (%), EA20 and EA21 aggregates. From 2026 Eurostat adopts EA21 and a new classification; the EA20 series ends in December 2025 and the EA21 series begins in January 2026. The two series have different composition/definitions and are not directly comparable.",
@@ -569,10 +569,334 @@
   {
     "question_id": "Q064",
     "type": "数据判断",
-    "topic": "PBOC liquidity operations, net injection and DR007",
+    "topic": "货币银行学 > 米什金《货币金融学》第11版 > 第15章 货币政策工具 > PBOC liquidity operations, net injection and DR007",
     "language": "en",
     "stem": "The tables show the People's Bank of China's monthly liquidity operations (RMB 100 million) for November 2026, and monthly net injections with the DR007 repo rate for mid-2026. (1) Explain the difference between gross injection/withdrawal, net injection and the stock of liquidity. Why can a very large gross overnight reverse repo operation produce only a small net injection? (2) In November 2026, which tools contributed positive net injection and which contributed net withdrawal? What was the total net injection? (3) An analyst says: “The PBOC injected a net RMB 293.9 billion in November, so monetary policy was clearly easing.” Evaluate this claim. (4) How would you use DR007 and other data to judge whether liquidity conditions actually eased or tightened?",
     "material": "Table A: PBOC operations, November 2026 (RMB 100 million)\nTool | Injection | Withdrawal | Net injection\nMedium-term lending facility (MLF) | 8,000 | 10,000 | −2,000\nOther structural monetary policy tools | 11,046 | 5,199 | +5,847\nStanding lending facility (SLF) | 2 | 0 | +2\nPledged supplementary lending (PSL) | 1,168 | 123 | +1,045\nCentral treasury cash management | 4,000 | 2,800 | +1,200\nGovernment bond trading (open market) | 1,500 | 0 | +1,500\nOther-term reverse repo | 13,000 | 18,490 | −5,490\nOvernight reverse repo | 103,182 | 102,347 | +835\nTotal net injection (sum of listed tools) | | | +2,939\n\nTable B: Monthly net injection and DR007\nMonth | Total net injection (RMB 100 million) | Average DR007 (%)\n2026-07 | 6,878 | 1.418\n2026-08 | −4,086 | 1.399\n2026-09 | 5,564 | 1.399\n2026-10 | 6,817 | 1.341\n2026-11 | 2,939 | 1.371\n2026-12 (1–18 Dec) | n.a. | 1.291\nNotes: PBOC monthly tool data (injection, withdrawal, net injection); DR007 is the 7-day pledged repo rate (depositary institutions' weighted average); monthly DR007 averages are computed by the team from daily DR007 data. The 7-day reverse repo policy rate was 1.40% in November 2026 (unchanged since May 2025); on 2 November 2026 the PBOC changed its 7-day reverse repo operations to fixed-quantity, rate-based tender with multiple-price awards.",
     "source": "中国人民银行货币政策工具投放与回笼月度数据（2026-07至2026-11）；c_knowledge/02-指标与数据/历史数据/央行各项工具_月度流动性投放.csv、中国银行间质押式回购_全日DR007.csv；DR007月均为组内按日度数据计算；7天期逆回购操作利率见 中国7天期逆回购操作利率调整.csv"
+  },
+  {
+    "question_id": "Q065",
+    "type": "概念辨析",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第9版 > 第7章 失业 > 就业改善与失业率上升",
+    "language": "zh",
+    "stem": "在一个城市，新登记就业人数本月增加，调查失业率也上升。假设调查口径一致，这两件事能否同时发生？说明你需要比较的两类变化，并指出在什么条件下失业率会上升、什么条件下会下降。",
+    "material": "",
+    "source": "AI 模拟题 · 已审核 · 曼昆《宏观经济学》第9版 第7章 失业（书页140–162）"
+  },
+  {
+    "question_id": "Q066",
+    "type": "经典模型",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第9版 > 第7章 失业 > 失业流入流出与稳态失业率",
+    "language": "zh",
+    "stem": "假设劳动力总量恒定，每个月有一定比例的就业者失去岗位，同时有一定比例的失业者找到工作。请回答：（1）写出稳态失业率的表达式，并说明它如何由两个流动率决定；（2）如果失去岗位的概率暂时上升、一个月后就回到原水平，失业率会立即回到原水平吗？请说明调整过程；（3）哪些因素会改变这两个流动率？",
+    "material": "",
+    "source": "AI 模拟题 · 已审核 · 曼昆《宏观经济学》第9版 第7章 失业（书页140–162）"
+  },
+  {
+    "question_id": "Q067",
+    "type": "概念辨析",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第9版 > 第7章 失业 > Vacancy and skills mismatch",
+    "language": "en",
+    "stem": "Suppose vacancies and unemployment stay high in the same city. One explanation is slow job search (frictional unemployment) and another is that applicants lack the skills firms need (structural mismatch). How would you distinguish these explanations, and what would you look for after introducing a matching or training service?",
+    "material": "",
+    "source": "AI 模拟题 · 已审核 · 曼昆《宏观经济学》第9版 第7章 失业（书页140–162）"
+  },
+  {
+    "question_id": "Q068",
+    "type": "经典模型",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第9版 > 第26章 垄断行为 > 学生折扣与转售",
+    "language": "zh",
+    "stem": "同一家博物馆对学生和其他游客分别定价。假设两组观众的边际服务成本相同，请说明：（1）这种定价属于哪类价格歧视？（2）哪些条件使这种定价更有可能成立并提高利润？（3）如果学生票可以被无限制转卖给其他游客，会发生什么？（4）如果学生票需要额外身份核验，某天观察到学生折扣变小，可能的原因有哪些？",
+    "material": "",
+    "source": "AI 模拟题 · 已审核 · 范里安《微观经济学：现代观点》第9版 第26章 垄断行为（书页327–343）"
+  },
+  {
+    "question_id": "Q069",
+    "type": "概念辨析",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第9版 > 第26章 垄断行为 > 服务档位与自选",
+    "language": "zh",
+    "stem": "某网站知道用户大致分为轻度与重度两类，但无法逐一确认类型。它推出一份有使用上限的低价套餐和一份无上限的高价套餐。请说明：（1）这为什么可能实现价格歧视？属于哪一类？（2）设计菜单时要同时满足哪些约束？（3）如果重度用户对额度上限完全不在乎，原有套餐还能有效分离两类用户吗？为什么？",
+    "material": "",
+    "source": "AI 模拟题 · 已审核 · 范里安《微观经济学：现代观点》第9版 第26章 垄断行为（书页327–343）"
+  },
+  {
+    "question_id": "Q070",
+    "type": "经典模型",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第9版 > 第26章 垄断行为 > Revenue and output under segmented prices",
+    "language": "en",
+    "stem": "A monopolist serves two markets with the same constant marginal cost. It can either charge one common price or set separate prices when resale is impossible. (a) Explain how it chooses each market's price under separate pricing. (b) Why is profit under separate pricing at least as high as under uniform pricing? (c) Does a higher profit necessarily imply a higher total output? Explain. (d) How could admitting a previously unserved group change the comparison of welfare?",
+    "material": "",
+    "source": "AI 模拟题 · 已审核 · 范里安《微观经济学：现代观点》第9版 第26章 垄断行为（书页327–343）"
+  },
+  {
+    "question_id": "Q071",
+    "type": "概念辨析",
+    "topic": "投资学 > 博迪等《投资学精要》第9版 > 第8章 有效市场假说 > 公告反应与可交易性",
+    "language": "zh",
+    "stem": "一家公司的公开公告发布后，股价几乎立即跳涨。有人据此断言：“读到这条公告再买入就能获得超额收益。”请用半强式有效市场假说评价这个断言，并说明应当区分哪些时间点和概念。如果公告发布前股价已有明显异动，至少先检查哪两种解释？",
+    "material": "",
+    "source": "AI 模拟题 · 已审核 · 博迪等《投资学精要》第9版 第8章 有效市场假说（书页233–263）"
+  },
+  {
+    "question_id": "Q072",
+    "type": "数据判断",
+    "topic": "投资学 > 博迪等《投资学精要》第9版 > 第8章 有效市场假说 > 事件窗口和风险基准",
+    "language": "zh",
+    "stem": "某班级收集了一批公告，发现公告后第二天样本股票平均上涨 1%（模拟数据）。请回答：（1）这能直接说明存在公告后异常收益吗？为什么？（2）原始收益和异常收益有什么区别？正常收益基准如何确定？（3）请设计一个更接近事件研究的方法；（4）如果结论只在挑选过的某个事件窗口显著，应当怎样解释？",
+    "material": "模拟数据（非真实市场数据）：某班级收集了 40 家公司发布的业绩公告，计算公告后第 2 个交易日样本股票的平均原始收益率为 +1.0%。同期市场指数收益率为 +0.8%；样本中部分公司在同一周还发布了其他公告；未报告公告前估计期的收益、交易成本或统计检验。",
+    "source": "AI 模拟题 · 已审核 · 博迪等《投资学精要》第9版 第8章 有效市场假说（书页233–263）；模拟数据，非真实市场数据"
+  },
+  {
+    "question_id": "Q073",
+    "type": "数据判断",
+    "topic": "投资学 > 博迪等《投资学精要》第9版 > 第8章 有效市场假说 > Predictability after costs",
+    "language": "en",
+    "stem": "A researcher studies a trading rule based only on past prices. It earns a positive gross return in one sample, but loses money after transaction costs and performs poorly in a later out-of-sample period. (1) What does this evidence say about weak-form market efficiency? (2) What additional checks would you require before concluding that the market is inefficient? (3) How would you distinguish a risk premium from a genuinely exploitable pricing pattern?",
+    "material": "Simulated illustration (not real market data): a rule using only past prices has an average gross return of 1.8% per month in a 2015–2019 sample (t-statistic 2.6), but the same rule has an average net return of −0.3% per month after 0.2% one-way transaction costs, and its gross return in the 2020–2025 holdout sample is 0.1% per month (t-statistic 0.3).",
+    "source": "AI 模拟题 · 已审核 · 博迪等《投资学精要》第9版 第8章 有效市场假说（书页233–263）；模拟数据，非真实市场数据"
+  },
+  {
+    "question_id": "Q074",
+    "type": "经典模型",
+    "topic": "货币银行学 > 米什金《货币金融学》第11版 > 第14章 货币供给过程 > 基础货币相同，货币总量不同",
+    "language": "zh",
+    "stem": "假设两个经济体的基础货币规模相同、法定准备金率相同，其中一个经济体的居民更愿意持有现金，银行也保留更多超额准备金。在简单货币乘数框架下，请回答：（1）写出货币乘数与存款决定的公式，并说明各符号含义；（2）比较两地存款和货币供给的大小；（3）如果银行体系已经处于准备金充裕状态，这一框架对新增加准备金和放贷的推断需要怎样修正？",
+    "material": "",
+    "source": "AI 模拟题 · 已审核 · 米什金《货币金融学》第11版 第14章 货币供给过程（书页265–279）"
+  },
+  {
+    "question_id": "Q075",
+    "type": "概念辨析",
+    "topic": "货币银行学 > 米什金《货币金融学》第11版 > 第14章 货币供给过程 > 准备金与贷款的方向",
+    "language": "zh",
+    "stem": "观察到银行体系超额准备金增加，但企业新增贷款相对较低。请用银行资产负债表和行为约束解释这种组合如何出现，并提出两条需要补查的证据，以区分“银行不愿贷”和“企业不想借”。",
+    "material": "",
+    "source": "AI 模拟题 · 已审核 · 米什金《货币金融学》第11版 第14章 货币供给过程（书页265–279）"
+  },
+  {
+    "question_id": "Q076",
+    "type": "经典模型",
+    "topic": "货币银行学 > 米什金《货币金融学》第11版 > 第14章 货币供给过程 > A cash withdrawal and the banking system",
+    "language": "en",
+    "stem": "A household withdraws $1,000 in cash from a transaction deposit at a commercial bank. (a) At the instant of withdrawal, how do currency held by the public, bank reserves, and transaction deposits change? What happens to the monetary base? (b) Then explain how a persistent shift toward holding cash may affect deposit expansion in a simple multiplier model. (c) What additional change would allow a central bank to offset the effect on bank reserves?",
+    "material": "",
+    "source": "AI 模拟题 · 已审核 · 米什金《货币金融学》第11版 第14章 货币供给过程（书页265–279）"
+  },
+  {
+    "question_id": "Q077",
+    "type": "概念辨析",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第9版 > 第5章 净现值和投资评价的其他方法 > 净现值、内部收益率与投资决策",
+    "language": "zh",
+    "stem": "请说明净现值（NPV）法则和内部收益率（IRR）法则的决策规则及隐含的再投资假设。有同学说：“IRR 越高的项目越好，所以两个互斥项目冲突时应选 IRR 更高的那个。”请评价这一说法，并举一个规模不同或现金流时点不同导致冲突的例子。IRR 还可能遇到哪些问题？在什么条件下 NPV 与 IRR 的结论一致？",
+    "material": "",
+    "source": "罗斯等《公司理财》（原书第9版）第5章，书页90–110"
+  },
+  {
+    "question_id": "Q078",
+    "type": "经典模型",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第9版 > 第13章 风险、资本成本和资本预算 > 加权平均资本成本（WACC）与资本预算",
+    "language": "zh",
+    "stem": "请写出加权平均资本成本（WACC）的公式，说明债务成本、股权成本和资本结构权重分别如何估计，并解释为什么 WACC 可以作为评价项目现金流的折现率。使用 WACC 需要哪些前提？如果项目风险与公司整体风险不同、资本结构逐年变化，或存在税盾和财务困境成本，直接使用公司整体 WACC 会有什么问题？",
+    "material": "",
+    "source": "罗斯等《公司理财》（原书第9版）第13章，书页260–284"
+  },
+  {
+    "question_id": "Q079",
+    "type": "概念辨析",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第9版 > 第17章 资本结构：债务运用的制约因素 > Trade-off theory and pecking order",
+    "language": "en",
+    "stem": "Explain the trade-off theory and the pecking order theory of capital structure. (1) For each theory, identify the benefits and costs of debt that drive financing choices. (2) How do the theories differ in their predictions about the relation between profitability and leverage, and about how firms finance investment? (3) Give one empirical observation each theory explains well and one it struggles to explain. (4) Under what conditions would capital structure be irrelevant (Modigliani–Miller)?",
+    "material": "",
+    "source": "Ross, Westerfield & Jaffe, Corporate Finance (9th ed.), Ch. 17, pp. 346–368（罗斯等《公司理财》原书第9版第17章）"
+  },
+  {
+    "question_id": "Q080",
+    "type": "财经材料",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第9版 > 第19章 股利政策和其他支付政策 > 股票回购增持再贷款与上市公司回购",
+    "language": "zh",
+    "stem": "阅读材料，谈谈股票回购增持再贷款如何影响上市公司和资本市场。请回答：（1）材料中哪些是事实、哪些是政策安排或预测？（2）资金从央行到上市公司要经过哪些环节？为什么要求“专款专用、封闭运行”？再贷款利率和上市公司实际承担的贷款利率是什么关系？（3）公司借钱回购股票会怎样改变资本结构、每股收益、股东回报和信号含义？在什么条件下对公司有利，什么条件下可能有害？（4）如果要评估政策效果，“申请/签约额度”“累计发放”和“实际回购金额”这些口径有什么区别？",
+    "material": "材料一（2024-10-18，中国人民银行、金融监管总局、中国证监会通知）：设立股票回购增持再贷款，首期额度3000亿元，再贷款利率1.75%；由21家全国性金融机构向符合条件的上市公司和主要股东发放股票回购增持贷款，贷款利率原则上不超过2.25%；贷款资金“专款专用、封闭运行”，支持其回购和增持上市公司股票；政策当时为阶段性安排。\n材料二（2025-10-17，财联社据Wind统计）：新政发布以来，截至2025年10月17日，累计有754家上市公司披露回购增持专项贷款项目信息，涉及金额约1525亿元。\n材料三（2026-11-04，中国人民银行公告；界面新闻等报道）：自2026年11月4日起，股票回购增持再贷款由阶段性安排转为长期制度性安排，再贷款利率由1.25%下调至1%，支持对象为21家全国性银行和5家系统重要性城商行；截至2026年10月底，相关贷款签约金额约4400亿元，累计发放量超过2800亿元。",
+    "source": "中国人民银行、金融监管总局、中国证监会《关于设立股票回购增持再贷款有关事宜的通知》（2024-10-18）快照段落6:5、6:14、6:15、6:19；财联社《回购增持再贷款落地一周年：754家上市公司获贷款超1500亿》（2025-10-17）快照段落12:4；中国人民银行《中国人民银行加力实施股票回购增持再贷款政策》（2026-11-04）快照段落25:1–25:3；界面新闻（2026-11）快照段落10:5、10:17；c_knowledge/03-新闻知识库/原始新闻/回购增持再贷款与上市公司回购潮/"
+  },
+  {
+    "question_id": "Q081",
+    "type": "财经材料",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第9版 > 第20章 公众股的发行 > A-share market value and Hong Kong IPOs",
+    "language": "en",
+    "stem": "Read the materials and answer. (1) Both news items refer to RMB 100 trillion; what does each measure, and why can both be described as a record or 'first'? What questions would you ask before comparing them? (2) Explain the main functions of an IPO for a firm and for investors. What factors might explain the rebound in Hong Kong IPO fundraising in 2025–2026? (3) Does a rising aggregate stock market value mean the market is overvalued or inefficient? What are the limitations of aggregate market value as an indicator? (4) Distinguish facts from forecasts and opinions in the materials.",
+    "material": "Material 1 (Securities Times, 2025-08-18, intraday report): At 10:34 on 18 August 2025, the total market value of A-shares exceeded RMB 100 trillion, described by the reporter as the first time in A-share history based on real-time data. By press time, Agricultural Bank of China ranked first among A-share companies with a market value of RMB 2.19 trillion, followed by ICBC with RMB 2.02 trillion.\nMaterial 2 (China Securities Journal, 2025-07-01, citing Wind): As of 30 June 2025, the total market value of A-shares was RMB 100.02 trillion, a record high.\nMaterial 3 (Deloitte China, 2025-12-18; EY report via The Paper, 2026-11-26): Deloitte expected Hong Kong Exchanges and Clearing (HKEX) to rank first globally in 2025 IPO fundraising, with about HKD 286.3 billion raised from 114 new listings, helped by eight mega deals each raising over HKD 10 billion. EY estimated that HKEX's 2026 IPO fundraising would exceed HKD 430 billion (second globally), up about 50% year on year, with more than 140 listings.\nNotes: Chinese-language materials translated by the team for practice. Company market values are as reported in the original sources.",
+    "source": "证券时报网《见证历史！A股市值突破100万亿元大关》（2025-08-18）快照段落7:1、7:2；中国证券报《A股总市值站上100万亿元 创历史新高》（2025-07-01）快照段落5:3、5:18；德勤中国《中国内地及香港IPO市场2025年回顾与2026年前景展望》（2025-12-18）快照段落3:3、3:6、3:12；澎湃新闻《安永：预计今年A股IPO数量超170家，港交所募资额全球第二》（2026-11-26）快照段落6:2、6:18；c_knowledge/03-新闻知识库/原始新闻/A股总市值破百万亿与港股IPO/；英文材料为组内译写"
+  },
+  {
+    "question_id": "Q082",
+    "type": "财经材料",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第9版 > 第3章 财务报表分析与财务模型 > 年报业绩、审计意见与盈余质量",
+    "language": "en",
+    "stem": "Read the materials and answer. (1) Distinguish facts from claims and explain why the numbers from the two sources differ slightly. (2) Revenue grew 1.2% while net profit grew 2.6% in 2025—what could explain this divergence, and what data would you need to check? (3) What do non-standard audit opinions signal? Distinguish the types mentioned. (4) How would an investor or creditor assess the quality of earnings and the reliability of these annual reports?",
+    "material": "Material 1 (China Association for Public Companies, 2026-05-01; translated): In 2025, listed companies in the domestic stock market (Shanghai, Shenzhen and Beijing exchanges) reported combined revenue of RMB 73.01 trillion, up 1.2% year on year, and combined net profit of RMB 5.40 trillion, up 2.6%. More than 70% of companies were profitable; 3,235 companies had revenue growth, 2,425 had profit growth and 370 turned losses into profits. 3,711 companies proposed cash dividends for 2025 totaling RMB 2.43 trillion, with an average dividend payout ratio of 37.7%; 1,052 companies paid dividends more than once during the year.\nMaterial 2 (China Securities Regulatory Commission, 2026-08-14; translated): By 30 April 2026, 5,517 listed companies had disclosed their 2025 annual financial reports (Main Board 3,201; ChiNext 1,397; STAR Market 608; Beijing Stock Exchange 311). Among them, 214 received non-standard audit opinions: 109 unqualified opinions with emphasis-of-matter or going-concern paragraphs, 87 qualified opinions, and 18 disclaimers of opinion. The CSRC's review found that some companies had accounting or disclosure errors in areas such as revenue, financial instruments, long-term equity investments and business combinations, asset impairment, and R&D expenditure.",
+    "source": "中国上市公司协会《境内股票市场上市公司2025年经营业绩报告》（2026-05-01，雪球转载）快照段落8:8、8:9、8:42；中国证监会《上市公司2025年年度财务报告会计监管报告》（2026-08-14）快照段落1:4、1:5；c_knowledge/03-新闻知识库/原始新闻/上市公司2025年年报业绩/；英文材料为组内译写"
+  },
+  {
+    "question_id": "Q083",
+    "type": "数据判断",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第9版 > 第3章 财务报表分析与财务模型 > 四家上市公司盈利与杠杆比较",
+    "language": "zh",
+    "stem": "下表整理了四家 A 股上市公司 2024、2025 年年报的部分指标。请回答：（1）加权净资产收益率（ROE）和资产负债率分别衡量什么？能否直接按表中 ROE 或资产负债率给四家公司排序“谁更赚钱、谁风险更高”？为什么？（2）美的集团 2025 年归母净利润比 2024 年增加，但加权 ROE 反而下降，可能有哪些原因？还需要哪些数据才能确认？（3）招商银行净息差下降、不良贷款率略降，能说明什么、不能说明什么？还需要补查哪些指标？（4）中国平安资产负债率约 89.8%，是否意味着它无条件比美的集团（约 61.2%）风险更高？",
+    "material": "表：四家上市公司部分年报指标（2025 年年报期，2024 年为对照）\n公司 | 营业总收入（亿元） | 归母净利润（亿元） | 加权ROE（%） | 资产负债率（%） | 每股经营现金流（元） | ROIC（%）\n美的集团 | 4585.0 | 439.5 | 19.70（2024：21.29） | 61.2 | 7.02 | 12.36\n招商银行 | 3375.3 | 1501.8 | 13.44（2024：14.49） | 90.2 | 17.90 | —\n长江电力 | 862.4 | 345.0 | 15.90（2024：15.71） | 58.3 | 2.48 | 8.47\n中国平安 | 10505.1 | 1347.8 | 14.00（2024：13.80） | 89.8 | 36.37 | —\n补充（招商银行）：净息差 1.87%（2024：1.98%）；不良贷款率 0.94%（2024：0.95%）；拨备覆盖率未在表中列示。\n注：四家公司分属制造业、商业银行、公用事业和综合金融，业务模式与资本结构差异很大；ROIC 仅制造业和公用事业公司有披露；数据来源为东方财富披露镜像，口径见 c_knowledge/02-指标与数据/市场与行业指标字典.md。",
+    "source": "c_knowledge/02-指标与数据/历史数据/上市公司财务指标_四家公司披露镜像.csv（2024、2025 年年报期，东方财富披露镜像）；口径见 c_knowledge/02-指标与数据/市场与行业指标字典.md"
+  },
+  {
+    "question_id": "Q084",
+    "type": "数据判断",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第9版 > 第9章 股票估值 > Kweichow Moutai valuation multiples",
+    "language": "en",
+    "stem": "The table reports valuation data for Kweichow Moutai at year-ends 2021–2025. (1) Explain what P/E (TTM), static P/E, P/B, P/S and EV/EBITDA measure. Why do the two P/E measures differ, and which is generally more informative? (2) The share price fell from 2,050 to 1,377.18 yuan while P/E (TTM) fell from 51.4 to 19.2—what does this tell us about prices and earnings? Can a falling P/E alone prove the stock is undervalued? (3) Why is EV/EBITDA lower than P/E, and when is EV/EBITDA more appropriate than P/E? (4) What additional information and valuation methods would you use before making an investment judgment?",
+    "material": "Table: Kweichow Moutai (600519) year-end valuation data\nYear-end | Share price (yuan) | Total market value (RMB 100 million) | P/E (TTM) | Static P/E | P/B | P/S | EV/EBITDA\n2021 | 2,050.00 | 25,752.1 | 51.36 | 49.09 | 13.59 | 24.42 | n.a.\n2022 | 1,727.00 | 21,694.5 | 36.40 | 41.35 | 10.50 | 17.75 | n.a.\n2023 | 1,726.00 | 21,682.0 | 30.46 | 34.57 | 9.95 | 15.15 | 19.86\n2024 | 1,524.00 | 19,144.5 | 23.15 | 22.20 | 8.21 | 11.37 | 15.50\n2025 | 1,377.18 | 17,246.0 | 19.16 | 20.95 | 7.05 | 9.48 | 15.09\nNotes: P/E (TTM) and other ratios are from AKShare/Eastmoney-style data; static P/E is based on the latest completed fiscal year's earnings in the data source; EV/EBITDA for 2023–2025 uses valuation dates after annual-report disclosure (2024-04-08, 2025-04-07, 2026-04-20); 2021–2022 EV/EBITDA is not available in the source file because the cash-equivalent field is missing. Data are historical and not investment advice.",
+    "source": "c_knowledge/02-指标与数据/历史数据/贵州茅台估值_AKShare.csv（2021–2025 年末收盘价、总市值、PE、PB、PS）；c_knowledge/02-指标与数据/历史数据/贵州茅台简化EV_EBITDA.csv（2023–2025 年简化 EV/EBITDA）；口径见 c_knowledge/02-指标与数据/市场与行业指标字典.md"
+  },
+  {
+    "question_id": "Q085",
+    "type": "概念辨析",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第9版 > 第8章 斯勒茨基方程 > 斯勒茨基方程：替代效应与收入效应",
+    "language": "zh",
+    "stem": "请说明一种商品价格变化的总效应如何分解为替代效应和收入效应。以价格下降为例，说明斯勒茨基（Slutsky）分解中替代效应和收入效应各如何定义。为什么斯勒茨基分解要使用“补偿需求”？正常品、低档品和吉芬品的替代效应与收入效应方向有何不同？如果一种商品价格上升而需求量也上升，这一定违背需求定律吗？请说明条件。",
+    "material": "",
+    "source": "范里安《微观经济学：现代观点》（第9版）第8章，书页91–106"
+  },
+  {
+    "question_id": "Q086",
+    "type": "经典模型",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第9版 > 第28章 寡头垄断 > Cournot duopoly and reaction functions",
+    "language": "en",
+    "stem": "Consider a Cournot duopoly with a homogeneous product (or homogeneous service). Market inverse demand is P = a − b(q1 + q2), each firm has constant marginal cost c per unit and no fixed costs, and both firms choose quantities simultaneously. (a) Write each firm's profit and best-response (reaction) function. (b) Find the Cournot–Nash equilibrium quantities, price and profits. (c) Compare the outcome with monopoly and perfect competition. How does the number of firms affect price and total output? (d) State the key assumptions. How would the outcome change if firms competed in prices (Bertrand) with identical costs, or if one firm moved first (Stackelberg)?",
+    "material": "",
+    "source": "Varian, Intermediate Microeconomics: A Modern Approach (9th ed.), Ch. 28, pp. 352–369（范里安《微观经济学：现代观点》第9版第28章）"
+  },
+  {
+    "question_id": "Q087",
+    "type": "数据判断",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第9版 > 第6章 需求 > 需求价格弹性与总收益",
+    "language": "zh",
+    "stem": "下表是某电商对同一款产品连续四个月的价格与销量记录（模拟数据）。请回答：（1）用弧弹性公式计算 1—2 月的需求价格弹性，并解释含义；（2）根据销售额变化判断：这四个月中提价是否提高了总收益？价格与总收益的关系说明了什么？（3）2—3 月、3—4 月的弧弹性与 1—2 月是否相同？为什么弹性会变化？（4）能否据此断定“提价导致销量下降”？还需要排除哪些因素、如何设计更可靠的研究？",
+    "material": "模拟数据（非真实销售记录）：某电商同一产品在四个月中的平均成交价格与销量（其他条件大致相似，但仍可能有季节、促销和竞争变化）\n月份 | 平均价格（元） | 销量（万件） | 销售额（万元）\n1月 | 100 | 50.0 | 5,000\n2月 | 110 | 43.0 | 4,730\n3月 | 120 | 36.0 | 4,320\n4月 | 130 | 31.0 | 4,030\n注：弧弹性公式 e = (ΔQ/平均Q) ÷ (ΔP/平均P)，取绝对值判断弹性大小；销售额 = 价格 × 销量，单位为万元。数据为教学模拟，非真实调查。",
+    "source": "原创（模拟数据，非真实调查）"
+  },
+  {
+    "question_id": "Q088",
+    "type": "财经材料",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第9版 > 第29章 博弈论 > 价格战与“内卷式”竞争的博弈论解释",
+    "language": "zh",
+    "stem": "阅读材料，谈谈“内卷式”竞争。请回答：（1）结合材料说明“内卷式”竞争与正常价格竞争的区别；（2）用寡头或博弈论（如囚徒困境）解释：为什么企业可能竞相降价，即使全行业利润率下降？为什么市场自身不一定能让企业停止价格战？（3）评价材料中的治理思路：汽车行业价格合规指南与60天账期承诺分别针对什么？可能有什么效果和副作用？（4）区分材料中的事实、观点和推断。",
+    "material": "材料一（澎湃新闻 2026-03-30 报道）：市场监管总局 3 月 30 日发布关于进一步贯彻实施《中华人民共和国反不正当竞争法》的通知，提出综合整治“内卷式”竞争，重点防治平台经济、光伏、锂电池、新能源汽车等行业和领域。报道引乘联分会秘书长崔东树：2025 年我国汽车行业收入约 11.2 万亿元，同比增长 7.1%；汽车行业销售利润率为 4.1%，低于下游工业企业利润率 5.9% 的平均水平。\n材料二（市场监管总局《汽车行业价格行为合规指南》，2026-02-11 公告，2026-02-09 通过）：汽车生产企业应建立以生产成本为基础、市场供求为导向的定价策略；除依法降价处理积压商品外，以排挤竞争对手或独占市场为目的，整车及零部件出厂价格低于生产成本等行为存在重大法律风险。\n材料三（新华社 2026-09-10 报道）：国务院办公厅印发《关于加强中小企业回款难问题治理有关工作的通知》，引导大型企业特别是龙头企业带头承诺自货物、工程、服务交付之日起 60 日内以现金方式向中小企业支付账款；对故意拉长账期的大型企业，多部门联合约谈并督促整改，严格反不正当竞争执法。",
+    "source": "澎湃新闻《监管部门密集发文剑指“内卷式”竞争，规范新能源车行业秩序》（2026-03-30）快照段落18:3、18:6、18:10；国家市场监督管理总局《关于发布〈汽车行业价格行为合规指南〉的公告》（2026-02-11）快照段落4:6、4:18、4:26、4:27；新华社《国务院办公厅印发〈关于加强中小企业回款难问题治理有关工作的通知〉》（2026-09-10）快照段落7:1–7:3；c_knowledge/03-新闻知识库/原始新闻/整治内卷式竞争/"
+  },
+  {
+    "question_id": "Q089",
+    "type": "财经材料",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第9版 > 第27章 要素市场 > 延迟退休与劳动力供给",
+    "language": "en",
+    "stem": "Read the material and answer. (1) Distinguish facts from projections and opinions. (2) Using labor supply and factor-market reasoning, how might raising the statutory retirement age affect the labor supply, wages, and the pension system in the short run and the long run? (3) The policy adopts a gradual, flexible approach. What does flexibility mean in the material, and how might it affect different groups of workers? (4) What data and research design would you use to evaluate its effects, and how would you distinguish correlation from causation?",
+    "material": "Material (Xinhua, 2024-09-13; translated): The Standing Committee of the 14th National People's Congress adopted the Decision on Implementing the Gradual Delay of the Statutory Retirement Age, effective 1 January 2025. Over 15 years, the statutory retirement age will rise gradually from 60 to 63 for male employees, and from 50 and 55 to 55 and 58 for female employees. From 2030, the minimum contribution period for receiving a monthly basic pension will rise gradually from 15 to 20 years. Workers may voluntarily choose flexible early retirement (up to 3 years earlier, not below the original statutory ages of 50/55/60), or, by agreement with the employer, flexible delayed retirement of up to 3 years. The human resources minister cited a rise in average life expectancy to 78.6 years and 297 million people aged 60 or above in 2023 as reasons.\nNotes: Chinese-language material translated by the team for practice. 'Gradual and flexible' are the policy's stated principles.",
+    "source": "新华社《全国人民代表大会常务委员会关于实施渐进式延迟法定退休年龄的决定》（2024-09-13）快照段落1:3、1:5、1:6、1:9、1:12–1:14；新华社《延迟退休改革丨人力资源社会保障部：渐进式延迟法定退休年龄幅度较小、节奏平缓》（2024-09-13）快照段落4:1–4:5；c_knowledge/03-新闻知识库/原始新闻/渐进式延迟法定退休年龄/；英文材料为组内译写"
+  },
+  {
+    "question_id": "Q090",
+    "type": "财经材料",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第9版 > 第14章 消费者剩余 > 消费补贴、需求弹性与消费者剩余",
+    "language": "en",
+    "stem": "Read the materials and answer. (1) Distinguish facts from opinions and forecasts. (2) Using demand and subsidy analysis, explain how a percentage subsidy with a per-item cap affects price, quantity, consumer surplus and who really benefits (incidence). Why might the government also use fixed amount caps? (3) The materials suggest durables sales rose sharply during the program. Could this be partly 'borrowing demand from the future'? How would you evaluate whether the policy raised welfare rather than merely shifting the timing of purchases or crowding out other spending? (4) What are the fiscal costs and conditions for the policy to be effective?",
+    "material": "Material 1 (NDRC & MOF, 2025-12-30; translated): Under the 2026 trade-in program, consumers who scrap an old car and buy a new-energy passenger car receive a subsidy of 12% of the car price (max RMB 20,000); for a fuel car of 2.0L or less, 10% (max RMB 15,000). For six categories of home appliances meeting level-1 energy/water efficiency standards, the subsidy is 15% of the price, max RMB 1,500 per item; for four categories of digital products (unit price up to RMB 6,000), 15%, max RMB 500. National uniform standards apply.\nMaterial 2 (Ministry of Commerce, 2026-01-01; translated): In 2025, sales of trade-in-related goods exceeded RMB 2.6 trillion, benefiting over 360 million consumer visits: cars over 11.5 million units, home appliances over 129 million units, digital products over 91 million units, home renovation and kitchen/bath items over 120 million units, and e-bikes over 12.5 million units. From January to November 2025, retail sales of consumer goods grew 4.0% year on year, with trade-in programs boosting retail sales growth by over 1 percentage point.\nMaterial 3 (Securities Times interview, 2026-12-14; translated): Central 'national subsidy' funding was RMB 150 billion in 2024, RMB 300 billion in 2025 and RMB 250 billion in 2026. As of 30 November 2026, the 2026 trade-in program had driven over RMB 2.2 trillion of related sales. An interviewed professor noted that durable goods purchases are lumpy and long-cycle, so subsidies may bring forward future demand, while services consumption has a higher multiplier and less front-loading.\nNotes: Chinese materials translated by the team. Sales figures are official reported totals; interpretations about borrowing demand and multipliers are expert opinions.",
+    "source": "国家发展改革委、财政部《关于2026年实施大规模设备更新和消费品以旧换新政策的通知》（2025-12-30，发改环资〔2025〕1745号）快照段落2:13、2:15–2:17；商务部《2025年消费品以旧换新成效显著》（2026-01-01）快照段落5:1、5:2、5:5；证券时报《中央定调明年“国补”延续……专访罗弥》（2026-12-14）快照段落17:1、17:2、17:4、17:11；c_knowledge/03-新闻知识库/原始新闻/设备更新和消费品以旧换新/；英文材料为组内译写"
+  },
+  {
+    "question_id": "Q091",
+    "type": "概念辨析",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第6版 > 第1章 计量经济学的性质与经济数据 > Types of economic data and causal inference",
+    "language": "en",
+    "stem": "Explain the difference among cross-sectional, time series, and panel (longitudinal) data, and give an example of each from economics or finance. Why is a 'ceteris paribus' (other things equal) question different from a simple statement of correlation? What is the difference between an economic model and an econometric model, and what role does random sampling play in cross-sectional analysis?",
+    "material": "",
+    "source": "Wooldridge, Introductory Econometrics: A Modern Approach (6th ed.), Ch. 1, pp. 1–18（伍德里奇《计量经济学导论：现代观点》第6版第1章）"
+  },
+  {
+    "question_id": "Q092",
+    "type": "经典模型",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第6版 > 第15章 工具变量估计与两阶段最小二乘法 > 工具变量与两阶段最小二乘法",
+    "language": "zh",
+    "stem": "在回归模型 Y = β0 + β1X + u 中，若 X 与误差项 u 相关（内生性），OLS 估计有偏且不一致。请回答：（1）工具变量 Z 需要满足哪两个条件？为什么满足后可以得到 β1 的一致估计？（2）写出两阶段最小二乘法（2SLS）的两个阶段；（3）弱工具变量会带来什么问题？如何识别？（4）当工具变量个数多于内生变量个数时，过度识别检验能检验什么、不能检验什么？（5）举一个经济学中常见的工具变量例子，并说明它可能违反哪一个条件。",
+    "material": "",
+    "source": "伍德里奇《计量经济学导论：现代观点》（第6版）第15章，书页403–434"
+  },
+  {
+    "question_id": "Q093",
+    "type": "经典模型",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第6版 > 第8章 异方差性 > Heteroskedasticity and robust inference",
+    "language": "en",
+    "stem": "Explain heteroskedasticity in the linear regression model. (a) Define it and give an economic example. (b) What assumption of the classical linear model does it violate, and what are the consequences for OLS: unbiasedness, consistency, efficiency, the usual OLS standard errors, and t/F tests? (c) What is a heteroskedasticity-robust (White) covariance estimator and how does it affect inference? (d) How can heteroskedasticity be tested (e.g., Breusch–Pagan), and what should be done if it is found? (e) When might weighted least squares (WLS/FGLS) be more efficient?",
+    "material": "",
+    "source": "Wooldridge, Introductory Econometrics: A Modern Approach (6th ed.), Ch. 8, pp. 210–236（伍德里奇《计量经济学导论：现代观点》第6版第8章）"
+  },
+  {
+    "question_id": "Q094",
+    "type": "数据判断",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第6版 > 第13章 跨时横截面的混合：简单面板数据方法 > 双重差分与政策效果评估",
+    "language": "zh",
+    "stem": "下表是一项政策效果评估的教学模拟数据：处理组在相对期 0 开始受到政策处理，比较组未受处理；表中数值为某结果变量的组平均值。请回答：（1）说明双重差分（DID）的基本思路，并计算政策实施当期（相对期 0）的双重差分估计值；（2）表中的政策前数据是否支持平行趋势假设？平行趋势假设能否被数据完全证明？（3）相对期 1、2 的双重差分值说明了什么？（4）据此能否断定政策有因果效应？还可能有哪些威胁或混杂因素？需要哪些补充证据？",
+    "material": "教学模拟数据（非真实政策评估数据）：某结果变量的组平均值，按相对政策实施期排列\n相对期 | 处理组 | 比较组 | 两组差（处理−比较） | 相对基期的双重差分\n−3 | 87 | 78 | 9 | 0\n−2 | 90 | 81 | 9 | 0\n−1 | 93 | 84 | 9 | 0\n0 | 101 | 87 | 14 | 5\n1 | 107 | 90 | 17 | 8\n2 | 113 | 93 | 20 | 11\n注：资料类型为教学模拟；相对期 0 为政策开始期；表内“相对基期的双重差分”以政策前两组差（9）为基准计算。",
+    "source": "c_knowledge/02-指标与数据/历史数据/教学模拟_政策效果的双重差分.csv（教学模拟数据，不是真实政策评估）"
+  },
+  {
+    "question_id": "Q095",
+    "type": "数据判断",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第6版 > 第3章 多元回归分析：估计 > 遗漏变量偏误与多元回归系数解释",
+    "language": "en",
+    "stem": "The table reports three simulated OLS regressions of log hourly wages on education and other controls (n = 1,500; standard errors in parentheses). (1) Interpret the coefficient on education in Models (1), (2) and (3), including the units and the approximate percentage interpretation. (2) Why does the education coefficient fall from 0.085 to 0.055 as controls are added? Under what conditions would an omitted variable bias the coefficient upward or downward? (3) Can Model (3) be interpreted as the causal effect of education on wages? Explain what is still missing. (4) What research design or additional data would you use to identify a causal effect, and what robustness checks would you report?",
+    "material": "Simulated regression results (not real data). Dependent variable: log hourly wage. Standard errors in parentheses.\nVariable | Model (1) | Model (2) | Model (3)\nEducation (years) | 0.085 (0.006) | 0.078 (0.007) | 0.055 (0.009)\nExperience (years) | — | 0.032 (0.005) | 0.028 (0.005)\nExperience squared | — | −0.0005 (0.0002) | −0.0004 (0.0002)\nAbility test score (standardized) | — | — | 0.040 (0.004)\nIntercept | 1.20 (0.10) | 0.95 (0.12) | 0.80 (0.12)\nR-squared | 0.15 | 0.22 | 0.31\nNotes: simulated data for teaching; ability is measured by one test score and is observed only for this sample.",
+    "source": "原创（模拟回归结果，非真实调查）"
+  },
+  {
+    "question_id": "Q096",
+    "type": "数据判断",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第6版 > 第7章 含有定性信息的多元回归分析：二值（或虚拟）变量 > 虚拟变量与交互项的解释",
+    "language": "en",
+    "stem": "The table reports a simulated OLS regression of log monthly wages on a female dummy, a training-program dummy and their interaction (n = 800; standard errors in parentheses). (1) Interpret each coefficient, including the baseline group. (2) Why would including both a female dummy and a male dummy together with an intercept be a problem? (3) What does the interaction coefficient measure, and is the gender difference in the training effect statistically significant at the 5% level? (4) What omitted variables or design issues would you worry about before giving a causal interpretation to the training effect?",
+    "material": "Simulated regression results (not real data). Dependent variable: log monthly wage. Standard errors in parentheses.\nVariable | Coefficient (SE)\nIntercept | 2.10 (0.05)\nFemale (1 = female) | −0.12 (0.06)\nTraining (1 = completed training) | 0.15 (0.06)\nFemale × Training | 0.08 (0.09)\nR-squared | 0.22\nn | 800\nNotes: simulated data for teaching; variables are 0/1 dummies. The omitted baseline category is male workers without training.",
+    "source": "原创（模拟回归结果，非真实调查）"
+  },
+  {
+    "question_id": "Q097",
+    "type": "数据判断",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第6版 > 第10章 时间序列数据的基本回归分析 > 时间序列回归、趋势与伪回归",
+    "language": "en",
+    "stem": "The table reports two simulated time-series regressions using quarterly data from 2015Q1 to 2025Q4 (44 observations; standard errors in parentheses). Model A uses log levels; Model B uses first differences. (1) Why might Model A be a spurious regression despite its high R-squared and large t-statistic? (2) What does the Durbin–Watson statistic of 0.28 in Model A suggest, and why are the usual OLS standard errors and t-tests unreliable? (3) How would you test for unit roots and cointegration, and what would you conclude if the series are cointegrated? (4) Interpret Model B and compare the two models. (5) What other time-series problems should you check?",
+    "material": "Simulated time-series regression results (not real data). Dependent variable: log consumption (A) or change in log consumption (B). Sample: 2015Q1–2025Q4, quarterly.\nVariable | Model A: levels | Model B: first differences\nConstant | 0.45 (0.08) | 0.004 (0.002)\nlog income (A) / Δlog income (B) | 0.92 (0.02) | 0.35 (0.10)\nR-squared | 0.97 | 0.20\nDurbin–Watson | 0.28 | 1.85\nObservations | 44 | 43\nNotes: simulated data for teaching; Model A regresses log consumption on log income in levels; Model B regresses Δlog consumption on Δlog income. Standard errors in Model A are the usual (non-robust) OLS standard errors.",
+    "source": "原创（模拟数据，非真实调查）"
+  },
+  {
+    "question_id": "Q098",
+    "type": "财经材料",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第6版 > 第19章 完成一个实证项目 > 贷款贴息政策评估与因果识别",
+    "language": "zh",
+    "stem": "阅读材料，谈谈中小微企业贷款贴息政策。请回答：（1）材料中哪些是事实、哪些是政策安排或推断？（2）贴息降低了谁的资金成本？从财政、银行、企业到投资和就业的传导链条是什么？为什么固定资产贷款贴息 1.5 个百分点、流动资金贷款贴息 1 个百分点？（3）贷款贴息与降息、再贷款有什么区别？如何粗略估算这项政策的财政成本？（4）如果要评估这项政策对中小微企业投资或就业的因果效应，需要什么数据、对照组和识别策略？可能遇到哪些偏误？",
+    "material": "材料一（财政部等五部门《关于实施中小微企业贷款贴息政策的通知》，财金〔2026〕4号，2026-01-20）：对 2026 年 1 月 1 日起经办银行发放的、符合条件的中小微民营企业固定资产贷款和参与项目使用的新型政策性金融工具资金，中央财政按贷款本金给予年化 1.5 个百分点、期限不超过 2 年的贴息支持，单户贴息贷款规模上限 5000 万元；同一笔贷款不得重复享受中央财政其他贴息政策；适用对象不包括流动资金贷款。\n材料二（财政部、中国人民银行、金融监管总局《关于进一步做好财政金融协同促内需政策有关工作的通知》，财金〔2026〕71号，2026-08-21）：将符合条件的中小微民营企业新发放流动资金贷款纳入政策支持范围，中央财政按流动资金贷款本金给予年化 1 个百分点、期限不超过 2 年的贴息支持；单户在单家经办机构可享受贴息的贷款规模上限由每年 5000 万元提高至 7500 万元；经办机构范围扩大至 21 家全国性银行和金融监管评级 3A 及以上的城市商业银行、农村合作金融机构、民营银行、外资银行。",
+    "source": "财政部、国家发展改革委、工业和信息化部、中国人民银行、金融监管总局《关于实施中小微企业贷款贴息政策的通知》（财金〔2026〕4号，2026-01-20）快照段落1:5、1:7；财政部、中国人民银行、金融监管总局《关于进一步做好财政金融协同促内需政策有关工作的通知》（财金〔2026〕71号，2026-08-21）快照段落2:5、2:8、2:10；c_knowledge/03-新闻知识库/原始新闻/中小微企业贷款贴息/"
+  },
+  {
+    "question_id": "Q099",
+    "type": "财经材料",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第6版 > 第19章 完成一个实证项目 > 服务业贷款贴息的传导与评估",
+    "language": "en",
+    "stem": "Read the materials and answer. (1) Distinguish facts from claims and projections. (2) Explain the transmission mechanism of an interest subsidy for service-sector firms: whose cost falls, what real decisions may change, and why might the government cap the subsidized loan per firm? (3) Compare interest subsidies with a broad policy interest-rate cut: who bears the cost, who benefits, and under what conditions is each more effective? (4) How would you evaluate the policy's causal effects using firm or regional data? What data, comparison groups and identification threats should you consider?",
+    "material": "Material 1 (Ministry of Finance and eight other departments, 2025-08-12; translated): Under the service-sector loan interest subsidy plan (Caijin [2025] No. 81), for eligible loans to service-sector operating entities in eight consumption-related fields—catering and accommodation, health, elderly care, child care, housekeeping, culture and entertainment, tourism, and sports—the government subsidizes interest at 1 percentage point per year on loan principal for up to one year. The maximum subsidized loan per entity is RMB 1 million (implying a maximum subsidy of RMB 10,000 per entity). Central and provincial governments bear 90% and 10% respectively; the designated lenders are 21 national banks.\nMaterial 2 (Ministry of Finance, Ministry of Commerce, PBOC and financial regulator, 2026-01-19; translated): The policy implementation period is extended to 31 December 2026. For new loans issued in 2026, the maximum subsidized loan per entity rises to RMB 10 million, with a 1 percentage point annual subsidy for up to one year. Digital, green and retail consumption fields are added to the eight existing fields, and more banks (including qualified city commercial banks, rural commercial banks and foreign banks) may participate.\nNotes: Chinese materials translated by the team for practice. The materials do not report total disbursed subsidized loans or total fiscal spending.",
+    "source": "财政部等九部门《关于印发〈服务业经营主体贷款贴息政策实施方案〉的通知》（财金〔2025〕81号，2025-08-12）快照段落1:17–1:19、1:32；《关于优化实施服务业经营主体贷款贴息政策的通知》（落款2026-01-19）快照段落2:3–2:7、2:14；c_knowledge/03-新闻知识库/原始新闻/服务业经营主体贷款贴息/；英文材料为组内译写"
+  },
+  {
+    "question_id": "Q100",
+    "type": "财经材料",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第6版 > 第19章 完成一个实证项目 > 购房贷款贴息的传导与效果评估",
+    "language": "en",
+    "stem": "Read the materials and answer. (1) Distinguish facts from estimates and opinions. (2) Compare an interest subsidy on housing loans with a policy interest-rate cut: who bears the cost, how does it affect the effective interest rate for eligible households, and what is the time profile of the benefit? (3) Why does the policy restrict eligibility to first homes, floor area up to 120 square metres and total price up to RMB 1.5 million, and cap the subsidized loan at RMB 1 million per household? What are the redistribution and incentive effects? (4) Using economic reasoning, what effects might the policy have on housing demand and the property market, and how would you evaluate its causal effect with data?",
+    "material": "Material 1 (Ministry of Finance, PBOC and financial regulator, 2026-09-29; translated): The notice on implementing a residential housing loan interest subsidy (Caijin [2026] No. 95) applies nationwide from 1 October 2026 for a provisional period of one year. Eligible loans are new commercial personal housing loans for a first home (not refinancing existing loans), where the purchased home has a floor area of 120 square metres or less and a price of RMB 1.5 million or less. The government subsidizes interest at 1 percentage point per year on loan principal for up to 5 years, with a maximum subsidized loan of RMB 1 million per household; central and local governments bear 90% and 10% respectively. The subsidy is automatically deducted from monthly interest payments ('no application required').\nMaterial 2 (Official Q&A, 2026-09-29; translated): This is the first time the central government has subsidized commercial personal housing loans for relatively lower-income groups. For affordable housing and housing provident fund loans, existing policies apply and this subsidy is not stacked. At current first-home commercial mortgage rates, the 1 percentage point subsidy is equivalent to about one-third of the interest rate, for up to five years. For a long-term RMB 1 million commercial housing loan with monthly repayments, taking into account the declining loan balance, the subsidy could reduce the borrower's cumulative interest payments by nearly RMB 50,000 at most. The policy starts on 1 October and is tentatively set for one year; there is no overall cap on total funds, and budgets have been arranged.",
+    "source": "财政部、中国人民银行、金融监管总局《关于实施居民购房贷款贴息政策的通知》（财金〔2026〕95号，2026-09-29）快照段落1:3、1:6–1:10、1:16；三部门有关负责人答记者问（2026-09-29）快照段落2:4、2:6–2:9；c_knowledge/03-新闻知识库/原始新闻/居民购房贷款贴息政策/；英文材料为组内译写"
   }
 ]

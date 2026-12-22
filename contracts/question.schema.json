@@ -10,7 +10,7 @@
       "enum": ["概念辨析", "经典模型", "财经材料", "数据判断"],
       "description": "题型四选一"
     },
-    "topic": { "type": "string", "description": "主题或知识点，如 IS–LM 财政政策" },
+    "topic": { "type": "string", "description": "层级主题，用 ` > ` 分隔：科目 > 教材（版次） > 第N章 章名 > 具体知识点，如 宏观经济学 > 曼昆《宏观经济学》第9版 > 第12章 总需求Ⅱ：应用IS—LM模型 > IS–LM 财政政策与挤出效应" },
     "language": {
       "type": "string",
       "enum": ["zh", "en"],
