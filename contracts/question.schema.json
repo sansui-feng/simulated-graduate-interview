@@ -1,14 +1,24 @@
 {
-  "$comment": "待定稿：A 在 12/16-17 交首题时补全字段定义",
+  "$comment": "定稿 2026-12-16，A 岗维护；改动前先在群里说明",
   "title": "题目格式",
   "type": "object",
-  "required": ["question_id", "type", "topic", "stem", "source"],
+  "required": ["question_id", "type", "topic", "language", "stem", "source"],
   "properties": {
-    "question_id": { "type": "string", "description": "题目编号，全库唯一" },
-    "type": { "type": "string", "enum": ["概念辨析", "经典模型", "财经材料", "数据判断"] },
-    "topic": { "type": "string" },
+    "question_id": { "type": "string", "description": "题目编号，全库唯一，如 Q001" },
+    "type": {
+      "type": "string",
+      "enum": ["概念辨析", "经典模型", "财经材料", "数据判断"],
+      "description": "题型四选一"
+    },
+    "topic": { "type": "string", "description": "主题或知识点，如 IS–LM 财政政策" },
+    "language": {
+      "type": "string",
+      "enum": ["zh", "en"],
+      "description": "题目语言：中文 zh / 英文 en"
+    },
     "stem": { "type": "string", "description": "题干" },
     "material": { "type": "string", "description": "作答所需材料，可为空" },
-    "source": { "type": "string", "description": "材料出处" }
-  }
+    "source": { "type": "string", "description": "出处：教材章节+书页 / 公告 / 原创题标“原创”" }
+  },
+  "additionalProperties": false
 }
