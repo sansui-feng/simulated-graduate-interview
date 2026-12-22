@@ -12,6 +12,8 @@ import { reviewPage } from './00_页面/review-page.js';
 import { growthPage } from './00_页面/growth-page.js';
 import { settingsPage } from './00_页面/settings-page.js';
 import { h, info, link, modes, title } from './00_页面/page-elements.js';
+import { bindCameraFlow } from './02_交互流程/camera-flow.js';
+import { bindScheduleFlow } from './02_交互流程/schedule-flow.js';
 import { bindPracticeFlow } from './02_交互流程/practice-flow.js';
 import { createInterviewFlow } from './02_交互流程/interview-flow.js';
 import { createRecordingFlow } from './02_交互流程/recording-flow.js';
@@ -33,10 +35,11 @@ function render({ focus } = {}) {
   const [route, argument, questionId] = current();
   const settings = service.getSettings();
   const record = ['session', 'review'].includes(route) ? service.get(argument) : null;
+  camera.stopIfLeaving();
   applyTheme(settings);
   let page;
   if (route === 'choose') {
-    page = practiceSetupPage(modes[argument] ? argument : 'random', questionId, practice.filters, recording.state);
+    page = practiceSetupPage(modes[argument] ? argument : 'random', questionId, practice.filters, recording.state, camera.state);
   } else if (route === 'growth') page = growthPage(settings, argument);
   else if (route === 'settings') page = settingsPage(settings);
   else if (route === 'group-review') page = groupReviewPage(service.getGroup(argument));
@@ -46,7 +49,7 @@ function render({ focus } = {}) {
     return;
   }
   else if (route === 'session' && record && record.stage !== 'abandoned') {
-    page = practicePage(record, { mic: recording.state, pending, inputs: practice.inputs, message, interview: interview.state });
+    page = practicePage(record, { mic: recording.state, pending, inputs: practice.inputs, message, interview: interview.state, camera: camera.state });
   } else if (route === 'review' && record?.stage === 'complete') page = reviewPage(record);
   else if (route === 'session' || route === 'review') page = title('找不到这轮练习', '它可能来自另一台设备，或已被结束。') + link('返回首页', '');
   else page = homePage(settings);
@@ -54,9 +57,12 @@ function render({ focus } = {}) {
   app.innerHTML = `<header class="site-header"><div class="shell topbar"><a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">经</span><span>经金面试陪练</span></a>
     <nav aria-label="主导航">${Object.entries({ '': '练习', growth: '成长', settings: '设置' }).map(([key, name]) =>
       `<a href="#/${key}" ${key === section ? 'aria-current="page"' : ''}>${name}</a>`).join('')}</nav></div></header>
+    <aside class="shell practice-reminder" id="practice-reminder" aria-label="练习提醒" hidden></aside>
     <main id="main" class="shell main" tabindex="-1">${page}</main>
     <footer class="shell footer"><span>经金面试陪练</span><span>本地演示 · 同设备记录</span></footer>`;
   if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
+  camera.attach();
+  schedule.refresh();
 }
 
 function focusStage() {
@@ -84,6 +90,24 @@ const view = { current, isCurrent, navigate, render, focusStage, showError, clea
 const recording = createRecordingFlow(view, pending);
 const interview = createInterviewFlow(view, recording);
 const practice = bindPracticeFlow(app, view, recording, interview, pending);
+const schedule = bindScheduleFlow(app, view);
+const camera = bindCameraFlow(app, {
+  render,
+  inScope() {
+    const [route, argument] = current();
+    if (route === 'choose') return argument === 'mock';
+    if (route !== 'session') return false;
+    const record = service.get(argument);
+    return record?.mode === 'mock' && !['complete', 'abandoned'].includes(record.stage);
+  }
+});
+
+function revealSchedule() {
+  if (current().join('/') !== 'settings/plan') return;
+  const plan = document.querySelector('#practice-plan');
+  plan?.scrollIntoView({ block: 'start' });
+  plan?.querySelector('h2')?.focus({ preventScroll: true });
+}
 
 function enter() {
   clearError();
@@ -91,10 +115,23 @@ function enter() {
   recording.stopIfLeaving();
   window.scrollTo(0, 0);
   render({ focus: 'h1' });
+  revealSchedule();
   const record = current()[0] === 'session' ? practice.currentRecord() : null;
   if (record?.stage.endsWith('_running')) void practice.runGeneration(record);
   else interview.sync(record);
 }
+app.addEventListener('input', event => {
+  const field = event.target;
+  if (field.id === 'theme-search') {
+    const query = field.value.trim().toLowerCase();
+    field.form.querySelectorAll('[data-theme-id]').forEach(control => {
+      control.hidden = !control.dataset.search.toLowerCase().includes(query);
+    });
+  } else if (field.name === 'target' && field.form?.dataset.form === 'settings') {
+    previewSettingsTheme(field.form);
+  }
+});
+
 app.addEventListener('change', event => {
   const form = event.target.form;
   if (form?.dataset.form === 'settings') previewSettingsTheme(form);
@@ -115,6 +152,7 @@ document.querySelector('.skip').addEventListener('click', event => {
   document.querySelector('#main')?.focus();
 });
 render();
+revealSchedule();
 const existing = current()[0] === 'session' ? practice.currentRecord() : null;
 if (existing?.stage.endsWith('_running')) void practice.runGeneration(existing);
 else interview.sync(existing);

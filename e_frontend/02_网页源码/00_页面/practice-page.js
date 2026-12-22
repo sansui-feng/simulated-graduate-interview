@@ -1,4 +1,6 @@
+import { questionSourceLabel } from '../03_服务适配/question-source.js';
 import { practiceService as service, phaseOf } from '../03_服务适配/practice-service.js';
+import { cameraPanel } from './camera-panel.js';
 import { interviewPanel } from './interview-panel.js';
 import { button, formatTime, h, info, link, modes, title } from './page-elements.js';
 
@@ -11,12 +13,12 @@ function questionPanel(question) {
     ${question.material ? `<details class="material" ${long ? '' : 'open'}><summary>题目材料</summary>
       <div lang="${question.language === 'en' ? 'en' : 'zh-CN'}">${h(question.material)}</div>
       ${long ? button('收起材料', 'close-material', 'text-button') : ''}</details>` : ''}
-    <p class="source">题目出处 · ${h(question.source)}</p>
+    <p class="source">题源 · ${h(questionSourceLabel(question))}<br>出处 · ${h(question.source)}</p>
     ${button('去作答 ↓', 'to-answer', 'text-button mobile-jump')}
   </article>`;
 }
 
-function answerPanel(record, { mic, pending, inputs, message, interview }) {
+function answerPanel(record, { mic, pending, inputs, message, interview, camera }) {
   const { id, mode, stage } = record;
   const phase = phaseOf(record);
   const key = id + ':' + phase;
@@ -63,7 +65,7 @@ function answerPanel(record, { mic, pending, inputs, message, interview }) {
   return `<section class="panel answer" id="answer" tabindex="-1">
     <p class="overline">${revision ? '第 2 段 · 追问与重答' : '第 1 段 · 独立初答'}</p><h2 id="stage-title" tabindex="-1">${heading}</h2>
     ${revision ? `<aside class="followup"><strong>追问</strong><p>${h(record.followup)}</p></aside>` : ''}
-    ${body}${message ? info(h(message), 'error') : ''}
+    ${body}${mode === 'mock' ? cameraPanel(camera) : ''}${message ? info(h(message), 'error') : ''}
     ${button('↑ 回到题目', 'to-question', 'text-button mobile-jump')}
   </section>`;
 }

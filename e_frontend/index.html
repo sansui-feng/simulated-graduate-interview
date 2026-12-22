@@ -9,6 +9,23 @@
 <body>
   <a class="skip" href="#main">跳到内容</a>
   <div id="app"></div>
-  <script type="module" src="./02_网页源码/main.js"></script>
+  <script>
+    if (location.protocol === 'file:') {
+      const style = document.createElement('link');
+      style.rel = 'stylesheet';
+      style.href = './03_离线资源/practice.css';
+      document.head.append(style);
+
+      const script = document.createElement('script');
+      script.src = './03_离线资源/practice.js';
+      script.addEventListener('error', () => {
+        document.querySelector('#app').textContent = '离线资源缺失。请在仓库的 e_frontend 文件夹中打开 index.html，并保留旁边的 03_离线资源 文件夹。';
+      });
+      document.body.append(script);
+    }
+  </script>
+  <script type="module">
+    if (location.protocol !== 'file:') import('./02_网页源码/main.js');
+  </script>
 </body>
 </html>
