@@ -46,10 +46,10 @@ export function createInterviewFlow(view, recording) {
     }, 125);
   }
 
-  function startThinking(record, { auto = true } = {}) {
+  async function startThinking(record, { auto = true } = {}) {
     if (!canPrepare(record)) return null;
     cancelSpeech();
-    const next = service.startThinking(record.id, phaseOf(record));
+    const next = await service.startThinking(record.id, phaseOf(record));
     render({ focus: '#stage-title' });
     if (next.interview.thinkingDeadline[phaseOf(next)] <= Date.now()) {
       if (auto && recording.state.checked && document.visibilityState !== 'hidden') startAnswer(next);
@@ -59,11 +59,11 @@ export function createInterviewFlow(view, recording) {
     return next;
   }
 
-  function startAnswer(record) {
+  async function startAnswer(record) {
     if (!canPrepare(record)) return;
     const phase = phaseOf(record);
     const ready = record.interview.thinkingDeadline[phase] === undefined
-      ? startThinking(record, { auto: false }) : record;
+      ? await startThinking(record, { auto: false }) : record;
     cancelCountdown();
     return recording.beginRecording(ready);
   }
@@ -73,7 +73,7 @@ export function createInterviewFlow(view, recording) {
     const phase = phaseOf(record);
     if (record.interview.thinkingDeadline[phase] !== undefined) return;
     if (!window.speechSynthesis || typeof SpeechSynthesisUtterance !== 'function') {
-      startThinking(record);
+      void startThinking(record).catch(showError);
       return;
     }
     const phrase = phase === 'initial' ? record.question.stem : record.followup;
@@ -84,7 +84,7 @@ export function createInterviewFlow(view, recording) {
     render({ focus: '[data-action="skip-reading"]' });
     const finish = () => {
       if (state.reading?.id !== record.id || state.reading.phase !== phase || !isCurrent(record.id)) return;
-      try { startThinking(service.get(record.id)); } catch (error) { showError(error); }
+      void startThinking(service.get(record.id)).catch(showError);
     };
     utterance.onend = finish;
     utterance.onerror = finish;

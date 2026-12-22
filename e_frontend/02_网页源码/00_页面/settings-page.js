@@ -22,7 +22,6 @@ export function settingsPage(settings) {
         <button type="button" class="theme-swatch" data-action="preview-theme" data-theme-id="${id}" data-search="${h(item.name + ' ' + item.short)}" style="--swatch: ${item.accent}; --swatch-tint: ${item.tint}" aria-pressed="${preview === id}">
           <span aria-hidden="true"></span>${h(item.name)}</button>`).join('')}</div>
     </fieldset>
-    <label>每周练习目标（轮） <input name="weekly" type="number" min="1" max="30" required value="${settings.weekly}"></label>
     <div class="form-end"><button class="button primary">保存设置</button></div>
   </form>
   ${scheduleSettings(settings)}`;

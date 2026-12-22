@@ -86,7 +86,7 @@ export function bindScheduleFlow(app, view) {
       control.disabled = true;
       try {
         const start = () => service.startPlanned(id, week);
-        const route = navigator.locks ? await navigator.locks.request('lingnan-interview-study-start', start) : start();
+        const route = navigator.locks ? await navigator.locks.request('lingnan-interview-study-start', start) : await start();
         if (control.isConnected) navigate(route);
       } catch (error) {
         if (control.isConnected) {
