@@ -9,8 +9,9 @@ from concurrent.futures import ThreadPoolExecutor, wait
 from contextlib import contextmanager
 from pathlib import Path
 
+from .question_bank import PUBLIC_FIELDS, load_questions
+
 MAX_ANSWER = 8000
-HERE = Path(__file__).resolve().parent
 
 
 class Problem(Exception):
@@ -34,15 +35,17 @@ class DemoProvider:
         if fail:
             raise TimeoutError("Configured simulated timeout")
         # Explicit demonstration branch; not a real model, scoring, or analysis.
-        initial = context["initial_answer"]
+        english = context["question"].get("language") == "en"
         if stage == "initial":
-            if context["question"]["question_id"] == "Q002-DEMO":
-                text = "【演示追问】哪些是材料里的观察，哪些只是预测？如果需求偏弱，你的机制是否仍成立？"
-            elif "利率" in initial:
-                text = "【演示追问】你提到了利率。请补充说明：利率变化通过什么机制影响私人投资？"
-            else:
-                text = "【演示追问】先用一句话复述问题，再说清政策冲击如何传到结果。"
+            text = ("[Demo] What assumption or evidence supports your main point?" if english
+                    else "【演示追问】你的主要判断依赖什么条件或证据？")
             return {"followup": text, "citation_ids": []}
+        if english:
+            return {
+                "feedback": "[Demo] Compare your original answer and revision. This is not a grade.",
+                "gap": "[Demo] Check your reasoning, assumptions and evidence.",
+                "citation_ids": [],
+            }
         return {
             "feedback": "【演示反馈】此处用于展示初答、追问与重答的复盘，不评定正确性或成绩。",
             "gap": "【演示补差】请核对每一步传导及结论成立的条件。未查到依据时，不生成出处。",
@@ -63,8 +66,7 @@ class PracticeService:
         self.provider_mode = "demo" if isinstance(self.provider, DemoProvider) else "custom"
         self.retrieve = retrieve if retrieve is not None else demo_retrieval
         self.rules = rules if rules is not None else {"id": "demo-rules-v1", "stage_limit": 1}
-        self.questions = (questions if questions is not None else
-                          json.loads((HERE / "questions_demo.json").read_text(encoding="utf-8")))
+        self.questions = load_questions() if questions is None else questions
         if not self.questions or any(
             not isinstance(q, dict)
             or not all(isinstance(q.get(k), str) and q[k].strip() for k in ("question_id", "type", "topic", "stem", "source"))
@@ -127,9 +129,8 @@ class PracticeService:
                     return 200, self.view(self.expire(conn, row))
             pid = uuid.uuid4().hex
             # Always save the presented snapshot; do not serialize private rubric/answer keys.
-            keys = ("question_id", "type", "topic", "language", "stem", "material", "source")
             picked = random.choice(self.questions)
-            question = json.dumps({k: picked.get(k, {"language": "zh", "material": ""}.get(k)) for k in keys}, ensure_ascii=False)
+            question = json.dumps({k: picked.get(k, {"language": "zh", "material": ""}.get(k)) for k in PUBLIC_FIELDS}, ensure_ascii=False)
             now = time.time()
             conn.execute("INSERT INTO practice (id,request_id,question,stage,created_at,updated_at) VALUES (?,?,?,'awaiting_initial',?,?)",
                          (pid, request_id, question, now, now))
@@ -232,7 +233,7 @@ class PracticeService:
     def _generate(self, ctx):
         retrieval = self.retrieve(ctx, self.rules)
         status = retrieval["status"]
-        if status not in {"found", "not_found", "error"}:
+        if status not in {"found", "not_found", "error", "skipped"}:
             raise ValueError("invalid retrieval status")
         allowed = {}
         if status == "found":
@@ -247,12 +248,22 @@ class PracticeService:
                     "id": citation_id, "source_hit_id": hit.get("id"), "snippet": hit["text"],
                     "supports": hit.get("supports"), "citation": hit["source"],
                 }
+                if "text_kind" in hit:
+                    allowed[citation_id]["text_kind"] = hit["text_kind"]
             if not allowed:
                 status = "error"
         gap = retrieval.get("gap")
-        if status == "error":
+        if status == "error" and not gap:
             gap = "检索未能提供可核验的资料。"
-        provider_result = self.provider.generate({**ctx, "retrieval": {"status": status, "hits": list(allowed.values()), "gap": gap}})
+        evidence = {"status": status, "gap": gap}
+        for field in ("evidence_gaps", "pending_review_count"):
+            if field in retrieval:
+                evidence[field] = retrieval[field]
+        if status == "error" and isinstance(retrieval.get("error"), dict):
+            evidence["error"] = {"code": retrieval["error"].get("code", "retrieval_unavailable")}
+        provider_result = self.provider.generate({
+            **ctx, "retrieval": {**evidence, "hits": list(allowed.values())}
+        })
         required = ("followup",) if ctx["stage"] == "initial" else ("feedback", "gap")
         result = {}
         for k in required:
@@ -265,7 +276,7 @@ class PracticeService:
         verifiable = {**prior, **allowed}
         if not isinstance(used, list) or any(not isinstance(v, str) or v not in verifiable for v in used):
             raise ValueError("provider references unsupported sources")
-        result["evidence"] = {"status": status, "gap": gap, "sources": [verifiable[v] for v in dict.fromkeys(used)]}
+        result["evidence"] = {**evidence, "sources": [verifiable[v] for v in dict.fromkeys(used)]}
         return result
 
     def view(self, row):

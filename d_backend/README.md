@@ -6,7 +6,7 @@
 
 ## 本机联调
 
-这个版本只运行单轮练习接口，使用两道原创演示题、模拟追问和固定反馈。无需密钥或第三方依赖，不访问外部模型。演示结果不能用于打分。以下是当前实现的联调示例，公共契约待 D、E 对齐。
+服务启动时读取 [A 岗正式题库](../a_questions/题库_v1.0.json)，当前共 64 道，中英文各 32 道。随机抽取完整题面，追问与反馈仍为同语言的本地模拟文本。无需密钥或第三方依赖，不访问外部模型。演示结果不能用于打分。以下是当前实现的联调示例，公共契约待 D、E 对齐。
 
 在仓库根目录用 Python 3.10 或更高版本启动。
 
@@ -28,6 +28,12 @@ practice_post "$base/$id/revision" '{"answer":"这是补充回答。"}'
 curl -fsS "$base/$id"
 ```
 
+## 题库和回看
+
+默认按模块位置读取 JSON，无需复制题目。缺文件、空库、题号冲突、非法语言或题型、非公开字段都会使加载失败，不自动退回演示题。保留 `questions_demo.json` 仅作独立测试素材。A 更新题库后重启服务，新练习才使用更新后的内容。
+
+`question` 保存七个公开字段，含原始 `question_id`、`language`、整道 `stem`、`material` 和 `source`。不读取带有解题思路的 Markdown。已有记录及重复抽题请求沿用当时的题面快照，旧演示记录也可以继续回看。需要检查正式题库时，请使用新数据库或新的抽题请求键。
+
 ## 等待、失败与恢复
 
 - 抽题返回 201。可传 `client_request_id`，格式为 `[A-Za-z0-9_-]{8,128}`。同一请求键重发返回原练习。用新键或空对象另抽一题。
@@ -40,3 +46,27 @@ curl -fsS "$base/$id"
 ## 测试
 
 在仓库根目录执行 `python3 -B -m unittest discover -s d_backend/tests -v`。测试使用临时库和本机随机端口，覆盖两阶段超时、断线、并发、重启、回看和合成引用核验。
+
+## 可选的 C 岗资料核对
+
+默认启动保持原来的模拟响应。需要真实的本地检索时，从仓库根目录执行以下命令。首次使用教材先按 [C 岗说明](../c_knowledge/README.md) 建立本地索引。索引不提交，公告、数据和新闻可直接读取。
+
+```sh
+python3 -B c_knowledge/01-教材知识库/scripts/build_textbook_index.py
+python3 -B -m d_backend.server --with-knowledge --db "$(mktemp -d)/practice.sqlite3"
+```
+
+生成仍使用演示规则，`mode` 保持 `demo`。只在重答时按需检索，初答的 `evidence.initial.status` 为 `skipped`。本地演示从重答提取明确的资料请求，也可按 IS–LM 或信贷传导相关题目查询宏观教材。此策略只演示部分意图，不能保证所有题目都有可核验引用。没有匹配意图时跳过。B 岗接入时可替换 `KnowledgeAdapter(plan=...)` 的查询策略，返回 C 的参数字典，或用 `None` 表示跳过。调用方不能指定本地路径。
+
+| 合成重答示例 | 核对位置 |
+|---|---|
+| 核对 IS–LM 财政扩张的传导机制。 | 教材章节、页码和核验状态 |
+| 核对 2026-12-16 全日 DR007。 | 数据来源、日期、单位与定位 |
+| 核对 2026-11 社融公告。 | 原始公告及其链接 |
+| 核对个人消费贷款贴息上限。 | 已核新闻段落及事件证据缺口 |
+| 核对 2025-12-16 全日 DR007。 | 未命中，不生成引用 |
+
+- 读取 `evidence.revision`。只保留生成器选中的片段，演示时最多一条。每条保留 `source_hit_id`、`text_kind`、`snippet`、`supports` 和完整的 `citation`，包括 `urls[]` 与 `locator`。回看读取持久化快照。
+- 新闻只有 `source_checked` 才能进入候选引用。其余段落从生成上下文中滤除，用 `pending_review_count` 标记数量。全部待核时为 `not_found`。另保留 `evidence_gaps`，它描述事件材料的缺口，与本次查询的 `gap` 含义不同。
+- 教材保留原页核验标记，未核对时提示回查。检索 `error.code` 如 `index_missing` 或 `invalid_period` 与生成失败分开处理；即便缺少资料，演示流程仍能复盘。命中不能证明学生的判断正确。
+- `python3 -B -m unittest discover -s d_backend/tests -v` 只用合成夹具。建好教材索引后，另运行 `python3 -B -m d_backend.tests.knowledge_smoke`，复核 C 的四条基准样例及七轮本机 HTTP。比对以当前资料版本为准，资料更新后应核实样例是否同步。
