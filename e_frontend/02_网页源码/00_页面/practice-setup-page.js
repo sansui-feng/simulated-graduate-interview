@@ -1,4 +1,5 @@
 import { practiceService as service } from '../03_服务适配/practice-service.js';
+import { maxQuestionsPerSession } from '../03_服务适配/study-schedule.js';
 import { cameraPanel } from './camera-panel.js';
 import { topicPanel } from './topic-panel.js';
 import { button, h, link, modes, option, title } from './page-elements.js';
@@ -7,7 +8,7 @@ export function practiceSetupPage(mode, questionId, filters, mic, camera) {
   const [name, , description] = modes[mode];
   const replay = mode === 'mock' ? service.getQuestion(questionId) : null;
   const count = service.countQuestions(mode === 'topic' ? filters : {});
-  const availableSizes = [1, 2, 3, 4, 5].filter(size => size <= count);
+  const availableSizes = Array.from({ length: Math.min(maxQuestionsPerSession, count) }, (_, index) => index + 1);
   const picked = String(Math.min(filters.questionCount, availableSizes.at(-1) ?? 1));
   const thinkingOptions = [0, 15, 30, 45, 60, 90];
   return `${link('← 返回首页', '', 'back-link')}${title(name, description, '开始一轮练习')}

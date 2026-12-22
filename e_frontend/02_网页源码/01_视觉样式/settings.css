@@ -29,7 +29,7 @@ label.theme-choice { display: flex; align-items: center; gap: 6px; min-height: 4
 .theme-current #theme-crest:empty, .theme-current p:empty { display: none; }
 #theme-motto { font-size: .85rem; }
 .theme-color-value { padding: 2px 7px; border: 1px solid currentColor; font: .83rem var(--mono-font); }
-#settings-status { margin-inline-end: auto; color: var(--accent); }
+#settings-status { min-height: 1.4em; margin: 7px 0 0; color: var(--accent); }
 @media (max-width: 550px) {
   .school-options, .rgb-controls { grid-template-columns: minmax(0, 1fr); }
   .school-picker-control .button { padding-inline: 8px; }

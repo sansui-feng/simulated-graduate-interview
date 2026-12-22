@@ -4,14 +4,21 @@ import { cameraPanel } from './camera-panel.js';
 import { interviewPanel } from './interview-panel.js';
 import { button, formatTime, h, info, link, modes, sectionNav, title } from './page-elements.js';
 
+import { questionMaterial, questionStem } from './question-content.js';
+import { topicName } from '../03_服务适配/topic-catalog.js';
+
 function questionPanel(question) {
-  const long = question.material.length > 420;
-  return `<article class="panel question jump-target" id="question" tabindex="-1">
-    <div class="tags"><span>${h(question.type)}</span><span>${question.language === 'en' ? '英文' : '中文'}</span><span class="qid">${h(question.question_id)}</span></div>
-    <h2>${h(question.topic)}</h2>
-    <div class="stem" lang="${question.language === 'en' ? 'en' : 'zh-CN'}">${h(question.stem)}</div>
+  const long = (question.material?.length ?? 0) > 420;
+  const name = topicName(question.topic);
+  return `<article class="panel question jump-target reading-card" id="question" tabindex="-1" aria-labelledby="question-title">
+    <header class="reading-head">
+      <div class="tags"><span>${h(question.type)}</span><span>${question.language === 'en' ? '英文' : '中文'}</span><span class="qid">${h(question.question_id)}</span></div>
+      <h2 id="question-title">${h(name)}</h2>
+      ${name !== question.topic ? `<p class="topic-line">${h(question.topic.split(' > ').slice(0, -1).join(' / '))}</p>` : ''}
+    </header>
+    ${questionStem(question.stem, question.language)}
     ${question.material ? `<details class="material jump-target" id="question-material" tabindex="-1" ${long ? '' : 'open'}><summary>题目材料</summary>
-      <div lang="${question.language === 'en' ? 'en' : 'zh-CN'}">${h(question.material)}</div>
+      ${questionMaterial(question.material, question.language)}
       ${long ? button('收起材料', 'close-material', 'text-button') : ''}</details>` : ''}
     <p class="source">题源 · ${h(questionSourceLabel(question))}<br>出处 · ${h(question.source)}</p>
     ${button('去作答 ↓', 'to-answer', 'text-button mobile-jump')}
@@ -59,12 +66,12 @@ function answerPanel(record, { mic, pending, inputs, message, interview, camera 
         <p class="small muted">当前使用预置转写，提交前可以编辑。</p></div>` : ''}
       <form data-form="answer"><label class="answer-label" for="answer-text">${method === 'voice' ? '转写与编辑' : '你的回答'}</label>
       <textarea id="answer-text" name="answer" rows="7" maxlength="8000" required placeholder="先讲结论，再解释理由和适用条件。" ${active || working ? 'disabled' : ''}>${h(text)}</textarea>
-      <div class="form-end"><span class="small muted" id="draft-status">${text ? '草稿已保存在本浏览器' : '输入后自动保存草稿'}</span>
-        <button class="button primary" ${active || working || !text.trim() ? 'disabled' : ''}>提交${heading} <span aria-hidden="true">→</span></button></div></form>`;
+      <div class="form-end"><span class="small muted" id="draft-status" role="status">${text ? '草稿已保存在本浏览器' : '输入后自动保存草稿'}</span>
+        <button type="submit" class="button primary" ${active || working || !text.trim() ? 'disabled' : ''}>提交${heading} <span aria-hidden="true">→</span></button></div></form>`;
   }
-  return `<section class="panel answer jump-target" id="answer" tabindex="-1">
-    <p class="overline">${revision ? '第 2 段 · 追问与重答' : '第 1 段 · 独立初答'}</p><h2 id="stage-title" tabindex="-1">${heading}</h2>
-    ${revision ? `<aside class="followup"><strong>追问</strong><p>${h(record.followup)}</p></aside>` : ''}
+  return `<section class="panel answer jump-target" id="answer" tabindex="-1" aria-labelledby="stage-title">
+    <header class="reading-head"><p class="overline">${revision ? '第 2 段 · 追问与重答' : '第 1 段 · 独立初答'}</p><h2 id="stage-title" tabindex="-1">${heading}</h2></header>
+    ${revision ? `<aside class="followup"><h3>追问</h3><p>${h(record.followup)}</p></aside>` : ''}
     ${body}${mode === 'mock' ? cameraPanel(camera) : ''}${message ? info(h(message), 'error') : ''}
     ${button('↑ 回到题目', 'to-question', 'text-button mobile-jump')}
   </section>`;

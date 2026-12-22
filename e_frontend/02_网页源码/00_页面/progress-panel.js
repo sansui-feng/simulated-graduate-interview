@@ -1,3 +1,4 @@
+import { topicName } from '../03_服务适配/topic-catalog.js';
 import { h, link, modes } from './page-elements.js';
 import { offsetWeek, scheduleWeek } from '../03_服务适配/study-schedule.js';
 
@@ -66,6 +67,6 @@ export function recordList(records, empty, zone = ZONE) {
     const complete = record.stage === 'complete';
     const date = formatDate(complete ? record.completedAt : record.createdAt);
     const route = (complete ? 'review/' : 'session/') + record.id;
-    return `<li><a href="#/${route}"><div><strong>${h(record.question.topic)}</strong><span>${modes[record.mode][0]} · ${date}</span></div><b>${complete ? '查看复盘' : '继续练习'} <span aria-hidden="true">→</span></b></a></li>`;
+    return `<li><a href="#/${route}"><div><strong>${h(topicName(record.question.topic))}</strong><span>${modes[record.mode][0]} · ${date}</span></div><b>${complete ? '查看复盘' : '继续练习'} <span aria-hidden="true">→</span></b></a></li>`;
   }).join('')}</ul>`;
 }

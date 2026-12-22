@@ -1,5 +1,6 @@
 export const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
-export const questionCounts = [1, 2, 3, 5];
+export const maxQuestionsPerSession = 5;
+export const validQuestionCount = count => Number.isInteger(count) && count >= 1 && count <= maxQuestionsPerSession;
 export const browserTimeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
 export const maxWeeklySessions = 7;
 const day = 24 * 60 * 60 * 1000;
@@ -43,9 +44,10 @@ export function validateSchedule(slots, zone) {
   for (const slot of slots) {
     if (!slot || typeof slot.id !== 'string' || !/^[a-z0-9-]{1,80}$/i.test(slot.id) ||
         !Number.isInteger(slot.weekday) || slot.weekday < 0 || slot.weekday > 6 ||
-        !/^([01]\d|2[0-3]):[0-5]\d$/.test(slot.time) || !questionCounts.includes(slot.questionCount)) {
+        !/^([01]\d|2[0-3]):[0-5]\d$/.test(slot.time)) {
       throw new Error('请检查每个时段的星期、时刻和题量。');
     }
+    if (!validQuestionCount(slot.questionCount)) throw new Error('请填写有效的正整数题量，超出时请减少题量。');
     const time = slot.weekday + '/' + slot.time;
     if (ids.has(slot.id) || times.has(time)) throw new Error('同一天同一时刻只安排一场练习。');
     ids.add(slot.id);

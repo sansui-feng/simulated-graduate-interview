@@ -4,8 +4,8 @@ import { scheduleSettings } from './schedule-panel.js';
 import { schoolCrest } from './school-identity.js';
 
 const themeChoices = [
-  ['auto', '跟随目标院校'], ['school', '指定院校配色'], ['lingnan', '岭南学院'],
-  ['neutral', '通用主题'], ['custom', '自定义']
+  ['auto', '跟随目标院校'], ['school', '指定其他配色'],
+  ['neutral', '通用主题'], ['custom', '自定义配色']
 ];
 export const rgbChannels = [['red', '红色 R'], ['green', '绿色 G'], ['blue', '蓝色 B']];
 
@@ -14,7 +14,7 @@ export function settingsPage(settings) {
   const theme = getTheme(settings);
   const selected = targetSchool(settings.target);
   const schools = Object.entries(schoolThemes);
-  const chosen = Object.hasOwn(schoolThemes, settings.theme) ? 'school' : settings.theme;
+  const chosen = settings.theme === 'lingnan' || Object.hasOwn(schoolThemes, settings.theme) ? 'school' : settings.theme;
   const choice = themeChoices.some(([key]) => key === chosen) ? chosen : 'auto';
   const personal = customThemeSettings(settings.customTheme);
   return `${title('练习设置')}
@@ -46,7 +46,7 @@ export function settingsPage(settings) {
         ${themeChoices.map(([value, label]) => `<label class="theme-choice"><input type="radio" name="themeMode" value="${value}" ${choice === value ? 'checked' : ''}><span>${label}</span></label>`).join('')}
       </fieldset>
       <div class="school-theme-field" ${choice === 'school' ? '' : 'hidden'}>
-        <label>院校配色 <select name="schoolTheme">${schools.map(([key, item]) => option(key, item.name, settings.theme)).join('')}</select></label>
+        <label>院校配色 <select name="schoolTheme">${option('lingnan', '中山大学岭南学院', settings.theme)}${schools.map(([key, item]) => option(key, item.name, settings.theme)).join('')}</select></label>
       </div>
       <div class="custom-theme-fields" ${choice === 'custom' ? '' : 'hidden'}>
         <label>校训（选填） <input name="motto" maxlength="100" value="${h(personal.motto)}" placeholder="输入想在首页展示的校训"></label>
@@ -61,10 +61,10 @@ export function settingsPage(settings) {
         <output id="theme-rgb" class="theme-color-value" ${choice === 'custom' ? '' : 'hidden'}>${h(theme.detail ?? theme.accent)}</output>
       </div>
       <div class="form-end">
-        <p id="settings-status" class="small" role="status"></p>
         ${button('撤销修改', 'reset-theme', 'button secondary')}
         <button type="submit" class="button primary">保存设置</button>
       </div>
+      <p id="settings-status" class="small" role="status"></p>
     </section>
   </form>
   ${scheduleSettings(settings)}`;

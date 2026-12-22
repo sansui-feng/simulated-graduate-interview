@@ -8,7 +8,7 @@ function editedSlots(form) {
     id: row.dataset.slot,
     weekday: Number(row.querySelector('[name="weekday"]').value),
     time: row.querySelector('[name="time"]').value,
-    questionCount: Number(row.querySelector('[name="questionCount"]').value),
+    questionCount: row.querySelector('[name="questionCount"]').value,
     reminder: row.querySelector('[name="reminder"]').checked
   }));
 }
@@ -56,7 +56,10 @@ export function bindScheduleFlow(app, view) {
     if (form.dataset.form !== 'schedule') return;
     event.preventDefault();
     try {
-      const schedule = service.saveSchedule(editedSlots(form), form.dataset.zone);
+      const slots = editedSlots(form).map(slot => ({
+        ...slot, questionCount: /^[0-9]+$/.test(slot.questionCount) ? Number(slot.questionCount) : NaN
+      }));
+      const schedule = service.saveSchedule(slots, form.dataset.zone);
       form.querySelector('[data-action="download-calendar"]').disabled = !schedule.slots.some(slot => slot.reminder);
       form.querySelector('#schedule-status').textContent = schedule.slots.length ? '练习计划已保存。' : '练习计划已暂停。';
       refresh();

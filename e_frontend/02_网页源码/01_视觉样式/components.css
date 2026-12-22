@@ -37,11 +37,11 @@ summary { cursor: pointer; }
 
 /* 标签、题目材料和加载状态 */
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.stem, .material div, .answer-copy { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.75; }
+.stem, .material-text, .material > div:not(.material-content, .review-question-content), .answer-copy { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.75; }
 .material { margin-top: 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); }
 .material summary { padding: 9px 12px; font-weight: 650; }
-.material div { padding: 0 12px 11px; }
-.material div p + p { margin-top: 5px; }
+.material > div { padding: 0 12px 11px; }
+.material > div p + p { margin-top: 5px; }
 .source { color: var(--muted); font-size: .84rem; margin-top: 14px; }
 .spinner { display: inline-block; width: 13px; height: 13px; margin-inline-end: 8px; border: 2px solid var(--accent); border-inline-end-color: transparent; border-radius: 50%; animation: spin .75s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -54,6 +54,7 @@ summary { cursor: pointer; }
 /* 长题和复盘的页内目录 */
 .section-nav { position: sticky; z-index: 3; top: 0; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; margin-bottom: 15px; padding: 4px 9px; border-block: 1px solid var(--line); background: var(--bg); }
 .section-nav .text-button { min-height: 40px; padding: 4px 6px; text-decoration: none; }
+.section-nav [aria-current="location"] { box-shadow: inset 0 -2px var(--accent); font-weight: 750; }
 .section-nav .text-button:hover { background: var(--tint); text-decoration: underline; }
 .jump-target { scroll-margin-top: 82px; }
 [hidden] { display: none !important; }

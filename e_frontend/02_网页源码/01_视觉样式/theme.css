@@ -16,7 +16,7 @@
   --radius: 2px;
   --mono-font: ui-monospace, "Cascadia Mono", Consolas, monospace;
   font: 16px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-  --heading-font: "Songti SC", "Noto Serif CJK SC", SimSun, Georgia, serif;
+  --heading-font: "Songti SC", "STSongti-SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
   color: var(--ink);
   background: var(--bg);
 }

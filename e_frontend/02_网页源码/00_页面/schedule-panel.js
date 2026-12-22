@@ -1,4 +1,4 @@
-import { maxWeeklySessions, occurrenceLabel, questionCounts, scheduleDraft, weekdays } from '../03_服务适配/study-schedule.js';
+import { maxWeeklySessions, occurrenceLabel, scheduleDraft, weekdays } from '../03_服务适配/study-schedule.js';
 import { button, h, link, option } from './page-elements.js';
 
 export function scheduleRows(slots) {
@@ -7,8 +7,7 @@ export function scheduleRows(slots) {
     <label>星期 <select name="weekday">${[1, 2, 3, 4, 5, 6, 0].map(value =>
       option(String(value), weekdays[value], String(slot.weekday))).join('')}</select></label>
     <label>时间 <input type="time" name="time" value="${h(slot.time)}" required></label>
-    <label>题量 <select name="questionCount">${questionCounts.map(value =>
-      option(String(value), value + ' 题', String(slot.questionCount))).join('')}</select></label>
+    <label>题量 <input name="questionCount" type="text" inputmode="numeric" pattern="[0-9]+" value="${h(slot.questionCount)}" required></label>
     <label class="check"><input type="checkbox" name="reminder" ${slot.reminder ? 'checked' : ''}>提醒</label>
     ${button('移除', 'remove-slot', 'text-button', `aria-label="移除第 ${index + 1} 场"`)}
   </fieldset>`).join('');

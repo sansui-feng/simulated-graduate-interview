@@ -183,3 +183,28 @@ progress::-moz-progress-bar { background: var(--accent); }
 .camera-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .camera-error { margin-top: 5px; color: var(--error); }
 @media (max-width: 575px) { .camera-panel video { width: min(100%, 174px); } }
+
+/* 作答页的阅读分区与材料 */
+.question.reading-card { border-top: 1px solid var(--line); border-inline-start: 3px solid var(--accent); }
+.reading-head { padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+.topic-line { margin-top: 6px; color: var(--muted); font-size: .82rem; }
+.question-parts { display: grid; gap: 12px; list-style: none; margin: 12px 0 0; padding: 0; }
+.question-parts li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; }
+.question-parts li > span { color: var(--accent); font-weight: 700; }
+.material-content { min-width: 0; }
+.material-content > * + * { margin-top: 12px; }
+.material-table-scroll { max-width: 100%; overflow-x: auto; }
+.material-table-scroll table { width: 100%; min-width: 21rem; border-collapse: collapse; font-size: .9rem; line-height: 1.58; font-variant-numeric: tabular-nums; }
+.material-table-scroll caption { text-align: left; padding: 0 0 7px; font-weight: 700; }
+.material-table-scroll th, .material-table-scroll td { padding: 7px 9px; text-align: left; border: 1px solid var(--line); overflow-wrap: anywhere; }
+.material-table-scroll th { background: var(--tint); }
+.material-table-scroll td { background: var(--paper); }
+.review-question-content > .material-content { margin-top: 12px; }
+.draft-error { color: var(--error); }
+.answer .reading-head h2 { margin-bottom: 0; }
+.mode-dialog { width: min(720px, calc(100% - 32px)); max-height: min(85vh, 640px); padding: clamp(16px, 3vw, 25px); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--radius); }
+.mode-dialog::backdrop { background: rgb(16 25 45 / 53%); }
+.mode-dialog .mode-grid { margin-top: 16px; }
+@media (min-width: 960px) and (min-height: 710px) {
+  .practice-grid .answer { position: sticky; top: 68px; }
+}

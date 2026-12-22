@@ -1,6 +1,6 @@
 import { rgbChannels } from '../00_页面/settings-page.js';
 import { schoolCrest } from '../00_页面/school-identity.js';
-import { applyTheme, getTheme, targetSchool, themeFor } from '../01_视觉样式/school-themes.js';
+import { applyTheme, getTheme, schoolThemes, targetSchool, themeFor } from '../01_视觉样式/school-themes.js';
 import { practiceService as service } from '../03_服务适配/practice-service.js';
 
 function formSettings(form) {
@@ -65,10 +65,13 @@ function showSchools(picker, open, query = '') {
 
 function chooseSchool(picker, option) {
   const field = picker.querySelector('input');
-  field.value = option.querySelector('span').textContent;
+  const school = schoolThemes[option.dataset.schoolId];
+  if (!school) return;
+  field.value = school.name;
   field.focus();
   showSchools(picker, false);
   preview(field.form);
+  field.form.querySelector('#settings-status').textContent = '已选择' + school.name + '。';
 }
 
 export function bindSettingsFlow(app) {
@@ -87,7 +90,8 @@ export function bindSettingsFlow(app) {
   });
 
   app.addEventListener('change', event => {
-    if (event.target.form?.dataset.form === 'settings') updatePreview(event.target);
+    const field = event.target;
+    if (field.form?.dataset.form === 'settings' && field.name !== 'target') updatePreview(field);
   });
 
   app.addEventListener('keydown', event => {
@@ -112,6 +116,10 @@ export function bindSettingsFlow(app) {
       const next = index < 0 && delta < 0 ? options.length - 1 : Math.min(options.length - 1, Math.max(0, index + delta));
       setActive(picker, options[next]);
     }
+  });
+
+  app.addEventListener('mousedown', event => {
+    if (event.button === 0 && event.target.closest('[data-school-id]')) event.preventDefault();
   });
 
   app.addEventListener('focusout', event => {

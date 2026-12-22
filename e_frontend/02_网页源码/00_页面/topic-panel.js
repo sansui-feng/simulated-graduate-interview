@@ -1,3 +1,4 @@
+import { topicName } from '../03_服务适配/topic-catalog.js';
 import { practiceService as service } from '../03_服务适配/practice-service.js';
 import { button, h, option } from './page-elements.js';
 
@@ -24,7 +25,7 @@ export function topicPanel(filters) {
         <div class="filters">
           <label>语言 <select name="language">${option('', '全部语言', filters.language)}${option('zh', '中文', filters.language)}${option('en', '英文', filters.language)}</select></label>
           <label>题型 <select name="type">${option('', '全部题型', filters.type)}${types.map(item => option(item, item, filters.type)).join('')}</select></label>
-          ${filters.chapterId ? `<label>知识点 <select name="topic">${option('', '整章', filters.topic)}${topics.map(item => option(item, item, filters.topic)).join('')}</select></label>` : ''}
+          ${filters.chapterId ? `<label>知识点 <select name="topic">${option('', '整章', filters.topic)}${topics.map(item => option(item, topicName(item), filters.topic)).join('')}</select></label>` : ''}
         </div>
       </details>
       <p id="filter-result" role="status">${count ? `找到 ${count} 道题目` : '没有符合条件的题目。可以换一个章节，或调整语言和题型。'}</p>

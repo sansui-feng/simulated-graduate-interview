@@ -15,6 +15,7 @@ import { growthPage } from './00_页面/growth-page.js';
 import { settingsPage } from './00_页面/settings-page.js';
 import { h, info, link, modes, title } from './00_页面/page-elements.js';
 import { bindCameraFlow } from './02_交互流程/camera-flow.js';
+import { bindSectionFlow } from './02_交互流程/section-flow.js';
 import { bindSettingsFlow } from './02_交互流程/settings-flow.js';
 import { bindScheduleFlow } from './02_交互流程/schedule-flow.js';
 import { bindPracticeFlow } from './02_交互流程/practice-flow.js';
@@ -37,6 +38,7 @@ function clearError() {
 function render({ focus } = {}) {
   const [route, argument, questionId] = current();
   const settings = service.getSettings();
+  const storageNotice = service.getStorageNotice();
   const record = ['session', 'review'].includes(route) ? service.get(argument) : null;
   camera.stopIfLeaving();
   applyTheme(settings);
@@ -61,11 +63,12 @@ function render({ focus } = {}) {
     <nav aria-label="主导航">${Object.entries({ '': '练习', growth: '成长', settings: '设置' }).map(([key, name]) =>
       `<a href="#/${key}" ${key === section ? 'aria-current="page"' : ''}>${name}</a>`).join('')}</nav></div></header>
     <aside class="shell practice-reminder" id="practice-reminder" aria-label="练习提醒" hidden></aside>
-    <main id="main" class="shell main" tabindex="-1">${page}</main>
+    <main id="main" class="shell main" tabindex="-1">${storageNotice ? info(h(storageNotice), 'error') : ''}${page}</main>
     <footer class="shell footer"><span>经金面试陪练</span><span>本地演示 · 同设备记录</span></footer>`;
   if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
   camera.attach();
   schedule.refresh();
+  sections.refresh();
 }
 
 function focusStage() {
@@ -94,6 +97,7 @@ const recording = createRecordingFlow(view, pending);
 const interview = createInterviewFlow(view, recording);
 const practice = bindPracticeFlow(app, view, recording, interview, pending);
 const schedule = bindScheduleFlow(app, view);
+const sections = bindSectionFlow(app);
 const camera = bindCameraFlow(app, {
   render,
   inScope() {
@@ -124,17 +128,6 @@ function enter() {
   else interview.sync(record);
 }
 bindSettingsFlow(app);
-app.addEventListener('click', event => {
-  const jump = event.target.closest('[data-section-jump]');
-  if (!jump) return;
-  const section = document.getElementById(jump.dataset.sectionJump);
-  if (!section) return;
-  if (section instanceof HTMLDetailsElement) section.open = true;
-  section.focus({ preventScroll: true });
-  const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
-  section.scrollIntoView({ block: 'start', behavior });
-});
-
 window.addEventListener('hashchange', enter);
 window.addEventListener('pageshow', event => { if (event.persisted) enter(); });
 window.addEventListener('pagehide', interview.dispose);

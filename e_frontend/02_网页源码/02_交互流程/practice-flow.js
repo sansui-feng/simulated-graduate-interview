@@ -25,16 +25,23 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
     const answer = clip?.transcribed ? { text, input: 'voice', duration: clip.duration, demo: clip.demo } : { text, input: 'text' };
     pending.add(key);
     clearError();
+    let keepForm = false;
     try {
       const submission = service.submit(record.id, phase, answer);
-      render({ focus: '#stage-title' });
+      if (service.get(record.id)?.stage.endsWith('_running')) render({ focus: '#stage-title' });
       await submission;
       mic.clips.delete(key);
     } catch (error) {
-      if (isCurrent(record.id)) showError(error);
+      if (isCurrent(record.id)) {
+        keepForm = form.isConnected;
+        if (keepForm) {
+          form.querySelector('#draft-status').textContent = '提交失败。当前作答仍在输入框中，可重新提交。';
+          form.querySelector('#draft-status').classList.add('draft-error');
+        } else showError(error);
+      }
     } finally {
       pending.delete(key);
-      if (isCurrent(record.id)) focusStage();
+      if (!keepForm && isCurrent(record.id)) focusStage();
     }
   }
 
@@ -90,11 +97,15 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
     const record = currentRecord();
     try {
       service.draft(record.id, phaseOf(record), field.value);
-      field.form.querySelector('#draft-status').textContent = '草稿已保存在本浏览器';
-      field.form.querySelector('button').disabled = !field.value.trim();
+      const status = field.form.querySelector('#draft-status');
+      status.textContent = '草稿已保存在本浏览器';
+      status.classList.remove('draft-error');
     } catch {
-      field.form.querySelector('#draft-status').textContent = '浏览器存储不可用，草稿未保存';
+      const status = field.form.querySelector('#draft-status');
+      status.textContent = '当前草稿未能保存，请保留答案后再离开。';
+      status.classList.add('draft-error');
     }
+    field.form.querySelector('button[type="submit"]').disabled = !field.value.trim();
   });
 
   app.addEventListener('change', event => {
@@ -121,7 +132,10 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
           filters.topic = '';
           render({ focus: '[data-action="select-subject"][aria-pressed="true"]' });
           break;
-        case 'random': control.disabled = true; start({ mode: 'random' }); break;
+        case 'choose-mode':
+          control.focus({ preventScroll: true });
+          document.querySelector('#mode-dialog')?.showModal();
+          break;
         case 'next': control.disabled = true; start({ mode: 'random', excludeId: record.question.question_id }); break;
         case 'repeat':
           if (record.mode === 'mock') {
