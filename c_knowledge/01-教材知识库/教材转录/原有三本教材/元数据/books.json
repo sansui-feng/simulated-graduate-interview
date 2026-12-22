@@ -1,0 +1,32 @@
+[
+  {
+    "key": "varian",
+    "author": "范里安",
+    "title": "微观经济学：现代观点",
+    "edition": "第9版",
+    "source_file": "inputs/范里安《微观经济学：现代观点（第9版）》(1).pdf",
+    "pdf_pages": 591,
+    "page_offset": 30,
+    "chapter_count": 41
+  },
+  {
+    "key": "mankiw",
+    "author": "曼昆",
+    "title": "宏观经济学",
+    "edition": "第九版",
+    "source_file": "inputs/宏观经济学（第九版） (N·格里高利·曼昆) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+    "pdf_pages": 505,
+    "page_offset": 20,
+    "chapter_count": 22
+  },
+  {
+    "key": "wooldridge",
+    "author": "伍德里奇",
+    "title": "计量经济学导论：现代观点",
+    "edition": "第6版",
+    "source_file": "inputs/伍德里奇《计量经济学导论（第6版）》.pdf",
+    "pdf_pages": 701,
+    "page_offset": 16,
+    "chapter_count": 29
+  }
+]
