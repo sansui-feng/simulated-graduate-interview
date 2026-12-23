@@ -3,6 +3,7 @@ import wave
 import json, os, random, re, sqlite3, tempfile, subprocess, shutil, time, uuid, threading
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
+from .catalog import checked_index, topic_matches
 from .service import PracticeService, Problem, PUBLIC_FIELDS
 P=Path(__file__).resolve().parent
 def bad(msg,code="invalid_request",status=400): raise Problem(status,code,msg)
@@ -19,7 +20,11 @@ class Studio(PracticeService):
     def __init__(self,*a,asr_model=None,**kw):
         super().__init__(*a,**kw)
         self.catalog=obj((P/'e_catalog.json').read_text())
-        self.index={qid:(s['id'],c['id']) for s in self.catalog['subjects'] for c in s['chapters'] for qid in c['questionIds']}
+        try:
+            self.index=checked_index(self.catalog,self.questions)
+        except ValueError:
+            super().close()
+            raise
         self.by_id={q['question_id']:q for q in self.questions}
         self.asr_model=Path(asr_model) if asr_model else None
         self.executor=ThreadPoolExecutor(max_workers=1,thread_name_prefix="offline-asr")
@@ -38,7 +43,8 @@ class Studio(PracticeService):
         c.execute("UPDATE de_clip SET data=NULL,status='expired',error='recording_expired' WHERE data IS NOT NULL AND created < ? AND status NOT IN ('transcribing','queued')",(now()-3600000,))
     def match(self,o):
         if any(not isinstance(o.get(k,''),str) for k in FILTERS): bad("筛选值须为文本")
-        return [q for q in self.questions if all(not o.get(k) or q.get(k)==o[k] for k in ('language','topic','type')) and
+        return [q for q in self.questions if all(not o.get(k) or q.get(k)==o[k] for k in ('language','type')) and
+                (not o.get('topic') or topic_matches(q['topic'],o['topic'])) and
                 (not o.get('subjectId') or self.index.get(q['question_id'],(None,None))[0]==o['subjectId']) and
                 (not o.get('chapterId') or self.index.get(q['question_id'],(None,None))[1]==o['chapterId']) and
                 (not o.get('questionId') or q['question_id']==o['questionId']) and q['question_id']!=o.get('excludeId')]

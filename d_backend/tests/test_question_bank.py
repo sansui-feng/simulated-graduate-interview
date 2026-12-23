@@ -19,10 +19,10 @@ class QuestionBankTests(unittest.TestCase):
         self.bank = json.loads(BANK_PATH.read_text(encoding="utf-8"))
 
     def test_v1_bank_and_all_snapshots(self):
-        self.assertEqual(len(self.bank), 64)
-        self.assertEqual({q["question_id"] for q in self.bank}, {f"Q{i:03d}" for i in range(1, 65)})
-        self.assertEqual(Counter((q["type"], q["language"]) for q in self.bank),
-                         {(kind, lang): 8 for kind in TYPES for lang in ("zh", "en")})
+        self.assertEqual(len(self.bank), 100)
+        self.assertEqual({q["question_id"] for q in self.bank}, {f"Q{i:03d}" for i in range(1, 101)})
+        self.assertEqual(Counter(q["type"] for q in self.bank), {kind: 25 for kind in TYPES})
+        self.assertEqual(Counter(q["language"] for q in self.bank), {"zh": 50, "en": 50})
         service = PracticeService(self.db)
         self.addCleanup(service.close)
         self.assertEqual(service.questions, self.bank)
