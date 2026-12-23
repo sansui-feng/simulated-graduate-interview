@@ -1,5 +1,5 @@
 import { questionSourceLabel } from '../03_服务适配/question-source.js';
-import { practiceService as service, phaseOf } from '../03_服务适配/practice-service.js';
+import { practiceService as service, online, phaseOf } from '../03_服务适配/practice-service.js';
 import { cameraPanel } from './camera-panel.js';
 import { interviewPanel } from './interview-panel.js';
 import { button, formatTime, h, info, link, modes, sectionNav, title } from './page-elements.js';
@@ -29,7 +29,7 @@ function answerPanel(record, { mic, pending, inputs, message, interview, camera 
   const { id, mode, stage } = record;
   const phase = phaseOf(record);
   const key = id + ':' + phase;
-  const locked = Boolean(record.locked[phase]);
+  const locked = Boolean(record.locked[phase] || (online && mode==='mock' && mic.clips.get(key)?.blob));
   const active = mic.active?.key === key;
   const working = pending.has(key);
   const method = inputs.get(key) ?? 'text';
@@ -41,16 +41,18 @@ function answerPanel(record, { mic, pending, inputs, message, interview, camera 
   if (stage.endsWith('_running')) {
     body = info(`<span class="spinner" aria-hidden="true"></span>${revision ? '正在生成复盘反馈…' : '正在生成追问…'}`);
   } else if (stage.endsWith('_failed')) {
-    body = info('生成复盘失败，重答已保存。可以用原作答重试。', 'error') +
-      button('重试生成', 'retry', 'button primary', working ? 'disabled' : '');
+    body = info('生成失败，已保存本阶段作答。可以在同一练习重试。', 'error') +
+      button('重试生成', 'retry', 'button primary', working || (online && !record.retryable) ? 'disabled' : '');
   } else if (mode === 'mock' && record.interview && !locked && !active && !working) {
-    body = interviewPanel(record, phase, interview);
+    body = online && record.interview.answerDeadline[phase] && record.interview.answerDeadline[phase] <= Date.now()
+      ? info('录音未上传前关页，不会产生可恢复的音频。原时限已到，可结束本轮重开。','error')+button('结束本轮','abandon','button secondary')
+      : interviewPanel(record, phase, interview)+(online && record.interview.answerDeadline[phase] ? button('结束本轮','abandon','text-button') : '');
   } else if (mode === 'mock') {
     body = `<div class="recorder"><div class="recorder-label"><span class="led ${active ? 'live' : ''}"></span>${active ? '正在录音' : locked ? '本段录音已锁定' : '等待开始'}</div>
       <div class="timer" id="timer">${formatTime(active ? Math.max(0, Math.ceil((mic.active.deadline - Date.now()) / 1000)) : locked ? 0 : timing)}</div>
       <p class="muted small">${active ? '结束作答后会自动提交。' : '语音作答 · 自动提交'}</p>
       ${working ? info(locked ? '正在处理录音并转写…' : '正在开启麦克风…') : active ? button('结束作答', 'stop-recording', 'button primary') :
-        locked ? mic.clips.has(key) ? button('用原录音重试', 'retry-audio', 'button primary') +
+        locked ? (mic.clips.has(key) || online && record.clips?.[phase]?.status!=='expired') ? button('用原录音重试', 'retry-audio', 'button primary') +
           button('结束本轮', 'abandon', 'text-button') : info('当前页面已无法取回这段录音，请重新开一轮。', 'error') +
           button('结束本轮', 'abandon', 'button secondary') :
           button('开始录音', 'record', 'button primary')}</div>`;
@@ -62,8 +64,8 @@ function answerPanel(record, { mic, pending, inputs, message, interview, camera 
       ${method === 'voice' ? `<div class="voice-controls">
         ${active ? button('停止并转写', 'stop-recording', 'button secondary') + button('取消录音', 'cancel-recording', 'text-button') :
           working ? '<span>正在处理录音…</span>' : button('开始录音', 'record') +
-          (mic.clips.has(key) && !mic.clips.get(key).transcribed ? button('重试转写', 'retry-audio', 'text-button') : '')}
-        <p class="small muted">当前使用预置转写，提交前可以编辑。</p></div>` : ''}
+          ((mic.clips.has(key) && !mic.clips.get(key).transcribed || online && record.clips?.[phase]?.status==='failed') ? button('重试转写', 'retry-audio', 'text-button') : '')}
+        <p class="small muted">${online?'使用本机离线转写；录音仅在本机处理，成功后移除原音，失败暂存最多约一小时（服务运行时清理），文本可编辑。':'当前使用预置转写，提交前可以编辑。'}</p></div>` : ''}
       <form data-form="answer"><label class="answer-label" for="answer-text">${method === 'voice' ? '转写与编辑' : '你的回答'}</label>
       <textarea id="answer-text" name="answer" rows="7" maxlength="8000" required placeholder="先讲结论，再解释理由和适用条件。" ${active || working ? 'disabled' : ''}>${h(text)}</textarea>
       <div class="form-end"><span class="small muted" id="draft-status" role="status">${text ? '草稿已保存在本浏览器' : '输入后自动保存草稿'}</span>

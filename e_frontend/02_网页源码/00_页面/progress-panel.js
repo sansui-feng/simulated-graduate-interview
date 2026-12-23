@@ -11,7 +11,7 @@ function dayOffset(key, offset) {
   return date.toISOString().slice(0, 10);
 }
 
-export function progress(records, groups, settings, now = Date.now()) {
+export function progress(records, settings, groups, now = Date.now()) {
   const zone = settings.schedule?.zone ?? ZONE;
   const { today, week: start } = scheduleWeek(now, zone);
   const end = offsetWeek(start, 1);
@@ -20,21 +20,21 @@ export function progress(records, groups, settings, now = Date.now()) {
   const complete = records.filter(record => record.stage === 'complete' && record.completedAt);
   const byDay = new Map();
   const week = [];
-  let weekSessions = 0;
+  const sessions = new Set();
   for (const record of complete) {
     const day = dayKey(record.completedAt);
     byDay.set(day, (byDay.get(day) ?? 0) + 1);
     if (!inWeek(day)) continue;
     week.push(record);
-    if (!record.groupId) weekSessions++;
+    if (!record.groupId) sessions.add(record.sessionId ?? record.id);
   }
   for (const group of groups) {
-    if (!group.size || group.completed.length !== group.size) continue;
+    if (group.size <= 1 || group.completed.length !== group.size) continue;
     const finishedAt = Math.max(...group.completed.map(record => record.completedAt ?? 0));
-    if (finishedAt && inWeek(dayKey(finishedAt))) weekSessions++;
+    if (finishedAt && inWeek(dayKey(finishedAt))) sessions.add(group.id);
   }
   return {
-    records, complete, byDay, today, start, zone, week, weekSessions,
+    records, complete, byDay, today, start, zone, week, weekSessions: sessions.size,
     month: complete.filter(r => dayKey(r.completedAt).startsWith(today.slice(0, 7)))
   };
 }

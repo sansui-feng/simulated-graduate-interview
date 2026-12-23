@@ -1,4 +1,4 @@
-import { practiceService as service, phaseOf } from '../03_服务适配/practice-service.js';
+import { practiceService as service, online, phaseOf } from '../03_服务适配/practice-service.js';
 import { openRecorder } from '../03_服务适配/browser-recorder.js';
 import { formatTime } from '../00_页面/page-elements.js';
 
@@ -44,7 +44,9 @@ export function createRecordingFlow(view, pending) {
         await recorder.stop();
         return;
       }
-      const deadline = record.mode === 'mock' ? recorder.started + record[phase + 'Seconds'] * 1000 : Infinity;
+      const authoritative = online && record.mode==='mock' ? await service.startAudio(record.id,phase).catch(async e=>{await recorder.stop();throw e}) : null;
+      if(authoritative!==null && authoritative <= Date.now()){await recorder.stop();throw new Error('本段时限已到，且没有已上传录音。请结束本轮，重新开始。')}
+      const deadline = authoritative ?? (record.mode === 'mock' ? recorder.started + record[phase + 'Seconds'] * 1000 : Infinity);
       mic.clips.delete(key);
       mic.active = { key, record, phase, recorder, deadline };
       if (Number.isFinite(deadline)) {
@@ -63,17 +65,17 @@ export function createRecordingFlow(view, pending) {
     }
   }
 
-  async function processAudio(record, phase, clip) {
+  async function processAudio(record, phase, clip, retry=false) {
     const key = record.id + ':' + phase;
-    const result = await service.transcribe({ blob: clip.blob, language: record.question.language });
+    const result = await service.transcribe({ blob: clip?.blob, language: record.question.language, pid:record.id, phase, token:clip?.token,retry });
     if (record.mode === 'mock') {
-      const saved = await service.submit(record.id, phase, { ...result, input: 'voice', duration: clip.duration });
+      const saved = await service.submit(record.id, phase, { ...result, input: 'voice', duration: result.duration ?? clip?.duration });
       mic.clips.delete(key);
       return saved;
     }
     const text = service.get(record.id).drafts[phase];
     service.draft(record.id, phase, [text, result.text].filter(Boolean).join('\n').slice(0, 8000));
-    mic.clips.set(key, { duration: clip.duration, demo: result.demo, transcribed: true });
+    mic.clips.set(key, { duration: result.duration ?? clip?.duration, demo: result.demo, transcribed: true });
   }
 
   async function stopRecording(cancelled = false) {
@@ -90,6 +92,7 @@ export function createRecordingFlow(view, pending) {
     try {
       const clip = await recorder.stop();
       if (cancelled && record.mode !== 'mock') return;
+      clip.token ??= crypto.randomUUID().replaceAll('-','');
       mic.clips.set(key, clip);
       await processAudio(record, phase, clip);
     } catch (error) {
@@ -104,12 +107,12 @@ export function createRecordingFlow(view, pending) {
     const phase = phaseOf(record);
     const key = record.id + ':' + phase;
     const clip = mic.clips.get(key);
-    if (!clip || pending.has(key)) return;
+    if ((!clip && (!online || !record.clips?.[phase])) || pending.has(key)) return;
     clearError();
     pending.add(key);
     render();
     try {
-      await processAudio(record, phase, clip);
+      await processAudio(record, phase, clip, true);
     } catch (error) {
       if (isCurrent(record.id)) showError(error);
     } finally {

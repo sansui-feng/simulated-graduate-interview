@@ -1,5 +1,5 @@
 import { questionSourceLabel } from '../03_服务适配/question-source.js';
-import { practiceService as service } from '../03_服务适配/practice-service.js';
+import { practiceService as service, online } from '../03_服务适配/practice-service.js';
 import { button, h, link, modes, safeLink, sectionNav, title } from './page-elements.js';
 import { questionMaterial, questionStem } from './question-content.js';
 import { topicName } from '../03_服务适配/topic-catalog.js';
@@ -25,10 +25,11 @@ export function reviewPage(record) {
     <section class="panel response review-followup"><h2>追问</h2><p class="answer-copy">${h(record.followup)}</p></section>
     ${answerCard('重答', record.answers.revision)}
   </div>
-  <section class="panel response jump-target" id="review-feedback" tabindex="-1"><h2>反馈与分项评价</h2><p class="small muted">本地演示反馈</p><p>${h(record.feedback)}</p>
+  <section class="panel response jump-target" id="review-feedback" tabindex="-1"><h2>反馈与分项评价</h2><p class="small muted">${online ? '本机规则演示，非正式模型或 B 岗评分。' : '本地演示反馈'}</p><p>${h(record.feedback)}</p>
     <dl class="scores">${service.scores(record.id).map(item => `<div><dt>${h(item.title)} <span>${h(item.status)}</span></dt><dd>${h(item.detail)}</dd></div>`).join('')}</dl></section>
   <section class="panel response jump-target" id="review-material" tabindex="-1"><h2>知识点与相关资料</h2><p class="muted">知识点 · ${h(topicName(record.question.topic))} · ${h(questionSourceLabel(record.question))}</p>
-    ${evidence.length ? evidence.map(item => `<details class="material"><summary>${h(item.title)}</summary><div><p>${h(item.summary)}</p><p class="small muted">${h(item.locator)}</p>${safeLink(item.url) ? `<a class="quiet-link" href="${h(item.url)}" target="_blank" rel="noopener noreferrer">查看来源 ↗</a>` : ''}</div></details>`).join('') : '<p class="empty">本轮暂无可引用资料。</p>'}
+    ${evidence.length ? evidence.map(item => `<details class="material"><summary>${h(item.title)}</summary><div><p>${h(item.summary)}</p><p class="small muted">${h(item.locator)}</p>${(item.urls ?? [item.url]).filter(safeLink).map((url, index) => `<a class="quiet-link" href="${h(url)}" target="_blank" rel="noopener noreferrer">查看来源 ${index + 1} ↗</a>`).join(' ')}</div></details>`).join('') : '<p class="empty">本轮暂无可引用资料。</p>'}
+    ${online && record.evidenceState ? `<p class="small muted">检索状态：${h(({ found: '已找到可核对资料', not_found: '未命中', error: '资料服务暂不可用', skipped: '本题未触发检索' })[record.evidenceState.status] ?? record.evidenceState.status)}。 ${h(record.evidenceState.gap)} ${h((record.evidenceState.evidence_gaps ?? []).filter(value => typeof value === 'string').join('；'))}</p>` : ''}
     <details class="material"><summary>回看完整题面</summary>
       <div class="review-question-content">
         ${questionStem(record.question.stem, record.question.language)}

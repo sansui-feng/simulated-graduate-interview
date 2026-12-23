@@ -38,7 +38,7 @@ python -c "import json; q=json.load(open('a_questions/题库_v1.0.json',encoding
 - Q077–Q100 中：教材题页码按 C 岗教材元数据（罗斯、范里安、伍德里奇）标注；财经材料题引用 C 岗新闻库快照段落；数据题 Q083/Q084 来自 C 岗 CSV，Q087、Q095–Q097 为教学模拟数据（题面已标明）。
 
 未完成 / 未跑过：
-- 本轮改动已提交到本地分支 `feat/a-topic-taxonomy` 并推送，PR 需在 GitHub 网页创建（本机无 `gh` 命令行）；合并前请先在群里说明 `contracts/` 三处公共文件改动。
+- 本轮改动已推送到远程分支 `feat/a-topic-taxonomy`，并已合并最新 `main`（`a2858d3`）；PR 需在 GitHub 网页创建（本机无 `gh` 命令行，浏览器未登录 GitHub）；合并前请先在群里说明 `contracts/` 三处公共文件改动。
 - D 后端仍按旧 `topic` 字符串读取/展示；需要 D 确认筛选是否按层级前缀匹配、是否读取 `origin`/`review_status` 等现场出题字段，以及是否同步 E 的章节映射（现场生成流程见 `a_questions/出题流程_SOP_v1.0.md`，需 D 接真实模型）。
 - E 的 `topic-catalog.js` 和 `questionChapterIds` 中 Q005、Q008 的章节归属未改（属 E 岗文件）。
 - B 尚未复核 Q065–Q076 的追问/难度；C 尚未复核新增财经材料与教材页码。

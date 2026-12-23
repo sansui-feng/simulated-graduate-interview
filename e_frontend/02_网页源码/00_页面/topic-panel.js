@@ -1,5 +1,5 @@
 import { topicName } from '../03_服务适配/topic-catalog.js';
-import { practiceService as service } from '../03_服务适配/practice-service.js';
+import { practiceService as service, online } from '../03_服务适配/practice-service.js';
 import { button, h, option } from './page-elements.js';
 
 export function topicPanel(filters) {
@@ -10,7 +10,7 @@ export function topicPanel(filters) {
   const count = service.countQuestions(filters);
   return `<div class="topic-layout">
     <aside class="subject-list" aria-label="科目">
-      <h2>科目</h2>
+      <h2>科目</h2>${online?'<p class="small muted">章节为 E 暂定映射，未按学校或年份标注。</p>':''}
       <div>${[{ id: '', name: '全部科目' }, ...subjects].map(item =>
         button(`${h(item.name)}<small>${service.countQuestions({ ...scope, subjectId: item.id })}</small>`,
           'select-subject', 'subject-choice', `data-id="${h(item.id)}" aria-pressed="${filters.subjectId === item.id}"`)).join('')}</div>

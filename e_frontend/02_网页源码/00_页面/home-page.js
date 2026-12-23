@@ -7,7 +7,7 @@ import { progress, progressCard, recordList } from './progress-panel.js';
 
 export function homePage(settings) {
   const groups = service.listGroups();
-  const data = progress(service.list(), groups, settings);
+  const data = progress(service.list(), settings, groups);
   const id = themeFor(settings) === 'custom' ? 'custom' : targetSchool(settings.target);
   const identity = getTheme({ ...settings, theme: id });
   const crest = schoolCrest(id, identity.name);
