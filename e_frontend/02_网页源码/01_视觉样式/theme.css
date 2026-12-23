@@ -1,19 +1,22 @@
 :root {
   color-scheme: light;
   --navy: #10192d;
-  --bg: #f8f7f3;
+  --bg: #f8f6f0;
   --paper: #fff;
-  --ink: #1a242e;
-  --muted: #515c65;
-  --line: #dedbd3;
+  --ink: #24221e;
+  --muted: #655e54;
+  --line: #dcd5c8;
+  --strong-line: #a79f92;
+  --error: #991d28;
   --accent: #a5181e;
   --accent-deep: #731317;
   --accent-detail: #a5181e;
   --tint: #faeeeb;
   --focus: #254fab;
-  --radius: 6px;
+  --radius: 2px;
+  --mono-font: ui-monospace, "Cascadia Mono", Consolas, monospace;
   font: 16px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-  --heading-font: "Songti SC", "Noto Serif CJK SC", SimSun, Georgia, serif;
+  --heading-font: "Songti SC", "STSongti-SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;
   color: var(--ink);
   background: var(--bg);
 }

@@ -1,8 +1,8 @@
 import questionBank from '../../../a_questions/题库_v1.0.json';
 import { phaseOf } from './practice-record.js';
 import { isPublishedQuestion } from './question-source.js';
-import { chapterForQuestion, topicCatalog } from './topic-catalog.js';
-import { offsetWeek, scheduleWeek, slotOccurrence, validateSchedule } from './study-schedule.js';
+import { chapterForQuestion, topicCatalog, topicName } from './topic-catalog.js';
+import { offsetWeek, scheduleWeek, slotOccurrence, validQuestionCount, validateSchedule } from './study-schedule.js';
 
 const KEY = 'lingnan-interview-v1';
 const defaults = { target: '中山大学岭南学院', theme: 'auto', weekly: 3, rhythm: '' };
@@ -20,11 +20,20 @@ const demoEvidence = {
 };
 
 function load() {
+  let raw;
   try {
-    return JSON.parse(localStorage.getItem(KEY)) ?? {};
+    raw = localStorage.getItem(KEY);
   } catch {
-    return {};
+    throw new Error('无法访问本浏览器的练习记录。请检查站点存储权限。');
   }
+  if (raw === null) return {};
+  try {
+    const state = JSON.parse(raw);
+    if (state && typeof state === 'object' && !Array.isArray(state)) return state;
+  } catch {
+    // Keep the original stored data when it cannot be decoded.
+  }
+  throw new Error('本机练习记录暂时无法读取。现有数据仍保留。');
 }
 
 export function createLocalService(bank = questionBank, { delay = 550, questionChapterIds = {} } = {}) {
@@ -32,13 +41,28 @@ export function createLocalService(bank = questionBank, { delay = 550, questionC
   const chaptersById = new Map(topicCatalog.flatMap(subject =>
     subject.chapters.map(chapter => [chapter.id, { subject, chapter }])
   ));
-  const classificationFor = id => chaptersById.get(questionChapterIds[id]) ?? chapterForQuestion(id);
+  const questionById = new Map(questions.map(question => [question.question_id, question]));
+  const classificationFor = id => chaptersById.get(questionChapterIds[id]) ?? chapterForQuestion(questionById.get(id));
   const types = [...new Set(questions.map(question => question.type))];
   const topics = [...new Set(questions.map(question => question.topic))].sort((a, b) => a.localeCompare(b, 'zh'));
-  const read = () => ({ settings: defaults, records: {}, groups: {}, plannedRuns: {}, review: [], ...load() });
-  const persist = state => localStorage.setItem(KEY, JSON.stringify(state));
+  function read(forUpdate = false) {
+    const empty = { settings: defaults, records: {}, groups: {}, plannedRuns: {}, review: [] };
+    try {
+      return { ...empty, ...load() };
+    } catch (error) {
+      if (forUpdate) throw error;
+      return empty;
+    }
+  }
+  function persist(state) {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+    } catch {
+      throw new Error('本浏览器未能保存练习。请检查存储权限或可用空间。');
+    }
+  }
   const update = fn => {
-    const state = read();
+    const state = read(true);
     const result = fn(state);
     persist(state);
     return structuredClone(result);
@@ -50,7 +74,7 @@ export function createLocalService(bank = questionBank, { delay = 550, questionC
     return questions.filter(question => {
       const classification = classificationFor(question.question_id);
       return (!language || question.language === language) && (!type || question.type === type) &&
-        (!topic || question.topic === topic) && (!subjectId || classification?.subject.id === subjectId) &&
+        (!topic || question.topic === topic || topicName(question.topic) === topic) && (!subjectId || classification?.subject.id === subjectId) &&
         (!chapterId || classification?.chapter.id === chapterId);
     });
   }
@@ -86,7 +110,7 @@ export function createLocalService(bank = questionBank, { delay = 550, questionC
     const pool = candidateQuestions(options);
     if (!pool.length) throw new Error('当前条件下没有题目，请修改筛选。');
     const size = options.mode === 'mock' || options.questionId ? 1 : options.questionCount ?? 1;
-    if (!Number.isInteger(size) || size < 1 || size > 5 || pool.length < size) {
+    if (!validQuestionCount(size) || pool.length < size) {
       throw new Error('当前题量不足，请降低本场题数或放宽筛选。');
     }
     const selected = [];
@@ -227,8 +251,8 @@ export function createLocalService(bank = questionBank, { delay = 550, questionC
         const question = record.question;
         const excerpt = record.answers.initial.text.trim().slice(0, 42);
         record.followup = question.language === 'en'
-          ? 'You mentioned “' + excerpt + '”. Which assumption connects your argument to ' + question.topic + ', and when might the result change?'
-          : '你提到「' + excerpt + '」。围绕' + question.topic + '，请补充一个关键假设，并说明它变化时结论会怎样。';
+          ? 'You mentioned “' + excerpt + '”. Which assumption connects your argument to ' + topicName(question.topic) + ', and when might the result change?'
+          : '你提到「' + excerpt + '」。围绕' + topicName(question.topic) + '，请补充一个关键假设，并说明它变化时结论会怎样。';
         record.stage = 'awaiting_revision';
       } else {
         record.stage = 'complete';
@@ -265,7 +289,7 @@ export function createLocalService(bank = questionBank, { delay = 550, questionC
     nextInGroup,
     endGroup,
     countQuestions: (filters = {}) => matchingQuestions(filters).length,
-    getQuestion: id => questions.find(q => q.question_id === id),
+    getQuestion: id => questionById.get(id),
     getQuestionFilters: (filters = {}) => ({
       types,
       topics: filters.chapterId ? matchingQuestions({ chapterId: filters.chapterId }).map(question => question.topic) : topics
@@ -273,6 +297,14 @@ export function createLocalService(bank = questionBank, { delay = 550, questionC
     getCatalog: () => topicCatalog,
     getChapter: id => classificationFor(id)?.chapter ?? null,
     list: () => Object.values(read().records).sort((a, b) => b.createdAt - a.createdAt),
+    getStorageNotice() {
+      try {
+        load();
+        return '';
+      } catch (error) {
+        return error.message;
+      }
+    },
     getSettings: () => ({ ...defaults, ...read().settings }),
     saveSettings: settings => update(state => state.settings = { ...state.settings, ...settings }),
     getReview: () => read().review,

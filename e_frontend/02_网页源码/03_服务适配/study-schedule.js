@@ -1,6 +1,8 @@
 export const weekdays = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
-export const questionCounts = [1, 2, 3, 5];
+export const maxQuestionsPerSession = 5;
+export const validQuestionCount = count => Number.isInteger(count) && count >= 1 && count <= maxQuestionsPerSession;
 export const browserTimeZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
+export const maxWeeklySessions = 7;
 const day = 24 * 60 * 60 * 1000;
 const wallClocks = new Map();
 const weekdayOrder = [1, 3, 6, 2, 4, 5, 0];
@@ -8,6 +10,13 @@ const weekdayOrder = [1, 3, 6, 2, 4, 5, 0];
 export function defaultSlot(index) {
   return { id: crypto.randomUUID(), weekday: weekdayOrder[index], time: index === 2 ? '10:00' : '20:30',
     questionCount: index === 2 ? 1 : 2, reminder: true, sequence: 0 };
+}
+
+export function scheduleDraft(settings) {
+  if (settings.schedule) return settings.schedule;
+  const legacyGoal = Number(settings.weekly);
+  const count = Number.isInteger(legacyGoal) && legacyGoal >= 1 && legacyGoal <= maxWeeklySessions ? legacyGoal : 3;
+  return { slots: Array.from({ length: count }, (_, index) => defaultSlot(index)), zone: browserTimeZone() };
 }
 
 function wallClock(zone) {
@@ -26,7 +35,7 @@ function asWallTime(value, zone) {
 }
 
 export function validateSchedule(slots, zone) {
-  if (!Array.isArray(slots) || slots.length > 7 || typeof zone !== 'string' || !zone) {
+  if (!Array.isArray(slots) || slots.length > maxWeeklySessions || typeof zone !== 'string' || !zone) {
     throw new Error('请设置 0 至 7 个练习时段。');
   }
   wallClock(zone);
@@ -35,9 +44,10 @@ export function validateSchedule(slots, zone) {
   for (const slot of slots) {
     if (!slot || typeof slot.id !== 'string' || !/^[a-z0-9-]{1,80}$/i.test(slot.id) ||
         !Number.isInteger(slot.weekday) || slot.weekday < 0 || slot.weekday > 6 ||
-        !/^([01]\d|2[0-3]):[0-5]\d$/.test(slot.time) || !questionCounts.includes(slot.questionCount)) {
+        !/^([01]\d|2[0-3]):[0-5]\d$/.test(slot.time)) {
       throw new Error('请检查每个时段的星期、时刻和题量。');
     }
+    if (!validQuestionCount(slot.questionCount)) throw new Error('请填写有效的正整数题量，超出时请减少题量。');
     const time = slot.weekday + '/' + slot.time;
     if (ids.has(slot.id) || times.has(time)) throw new Error('同一天同一时刻只安排一场练习。');
     ids.add(slot.id);

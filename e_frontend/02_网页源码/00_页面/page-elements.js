@@ -1,5 +1,5 @@
 export const modes = {
-  random: ['随机练习', '↝', '从经金题库抽一题，走完初答、追问和重答。'],
+  random: ['随机练习', '↝', '从经金题库随机抽题，走完初答、追问和重答。'],
   topic: ['专题练习', '▤', '按知识点、题型和语言筛选，集中练一个方向。'],
   mock: ['模拟面试', '◉', '两段限时口答。停录后锁定，自动进入下一环节。']
 };
@@ -19,4 +19,9 @@ export const title = (heading, description = '', label = '') =>
 
 export function option(value, label, selected) {
   return `<option value="${h(value)}" ${value === selected ? 'selected' : ''}>${h(label)}</option>`;
+}
+
+export function sectionNav(items) {
+  return `<nav class="section-nav" aria-label="本页目录">${items.map(([id, label]) =>
+    `<button type="button" class="text-button" data-section-jump="${h(id)}">${h(label)}</button>`).join('')}</nav>`;
 }

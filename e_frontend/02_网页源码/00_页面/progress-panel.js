@@ -1,23 +1,9 @@
+import { topicName } from '../03_服务适配/topic-catalog.js';
 import { h, link, modes } from './page-elements.js';
+import { offsetWeek, scheduleWeek } from '../03_服务适配/study-schedule.js';
 
-import {browserTimeZone,scheduleWeek} from '../03_服务适配/study-schedule.js';
 const ZONE = 'Asia/Shanghai';
 const weekdays = ['一', '二', '三', '四', '五', '六', '日'];
-const formatDate = value => new Intl.DateTimeFormat('zh-CN', { timeZone: ZONE, month: 'short', day: 'numeric' }).format(value);
-
-function dayKey(value = Date.now()) {
-  const parts = new Intl.DateTimeFormat('en', {
-    timeZone: ZONE, year: 'numeric', month: '2-digit', day: '2-digit'
-  }).formatToParts(new Date(value));
-  const get = type => parts.find(part => part.type === type).value;
-  return [get('year'), get('month'), get('day')].join('-');
-}
-
-function weekStart(key = dayKey()) {
-  const date = new Date(key + 'T00:00:00Z');
-  date.setUTCDate(date.getUTCDate() - (date.getUTCDay() + 6) % 7);
-  return date.toISOString().slice(0, 10);
-}
 
 function dayOffset(key, offset) {
   const date = new Date(key + 'T00:00:00Z');
@@ -25,24 +11,31 @@ function dayOffset(key, offset) {
   return date.toISOString().slice(0, 10);
 }
 
-export function progress(records, settings={}, groups=[], now=Date.now()) {
-  const zone=settings.schedule?.zone??browserTimeZone();const key=v=>scheduleWeek(v,zone).today;const today=key(now);
-  const start = weekStart(today);
-  const end = dayOffset(start, 7);
+export function progress(records, settings, groups, now = Date.now()) {
+  const zone = settings.schedule?.zone ?? ZONE;
+  const { today, week: start } = scheduleWeek(now, zone);
+  const end = offsetWeek(start, 1);
+  const dayKey = value => scheduleWeek(value, zone).today;
+  const inWeek = date => date >= start && date < end;
   const complete = records.filter(record => record.stage === 'complete' && record.completedAt);
   const byDay = new Map();
+  const week = [];
+  const sessions = new Set();
   for (const record of complete) {
-    const day = key(record.completedAt);
+    const day = dayKey(record.completedAt);
     byDay.set(day, (byDay.get(day) ?? 0) + 1);
+    if (!inWeek(day)) continue;
+    week.push(record);
+    if (!record.groupId) sessions.add(record.sessionId ?? record.id);
+  }
+  for (const group of groups) {
+    if (group.size <= 1 || group.completed.length !== group.size) continue;
+    const finishedAt = Math.max(...group.completed.map(record => record.completedAt ?? 0));
+    if (finishedAt && inWeek(dayKey(finishedAt))) sessions.add(group.id);
   }
   return {
-    records,complete,byDay,today,start,
-    weekSessions:new Set([
-      ...complete.filter(r=>!r.groupId).map(r=>({id:r.sessionId??r.id,at:r.completedAt})),
-      ...groups.filter(g=>g.size>1&&g.completed.length===g.size).map(g=>({id:g.id,at:Math.max(...g.completed.map(r=>r.completedAt))}))
-    ].filter(s=>key(s.at)>=start&&key(s.at)<end).map(s=>s.id)).size,
-    week: complete.filter(r => key(r.completedAt) >= start && key(r.completedAt) < end),
-    month: complete.filter(r => key(r.completedAt).startsWith(today.slice(0, 7)))
+    records, complete, byDay, today, start, zone, week, weekSessions: sessions.size,
+    month: complete.filter(r => dayKey(r.completedAt).startsWith(today.slice(0, 7)))
   };
 }
 
@@ -55,20 +48,25 @@ function weekDays(data) {
 }
 
 export function progressCard(data, settings) {
-  const number=data.weekSessions,total=settings.schedule?.slots.length;
-  return `<section class="panel week-card" aria-label="本周目标"><div class="section-line"><h2>本周目标</h2>${link('调整','settings/plan','quiet-link')}</div>
-  <p class="tally"><strong>${total===undefined?'尚未设置计划':!total?'计划已暂停':'完成 '+number+' / '+total+' 场'}</strong></p>
-  <p class="small muted">${total ? '' : '本周已完成 '+number+' 场 · '}已练 ${data.week.length} 题</p>
-  ${total?'<progress value="'+Math.min(number,total)+'" max="'+total+'" aria-label="本周练习进度"></progress>':''}
-  ${weekDays(data)}</section>`;
+  const goal = settings.schedule?.slots.length;
+  const number = data.weekSessions;
+  return `<section class="panel week-card" aria-label="本周目标">
+    <div class="section-line"><h2>本周目标</h2>${link('调整计划', 'settings/plan', 'quiet-link')}</div>
+    <p class="tally">完成 <strong>${number}</strong><span>${goal ? ` / ${goal}` : ''} 场</span></p>
+    <p class="week-question-count">已练 ${data.week.length} 题</p>
+    ${goal ? `<progress value="${Math.min(number, goal)}" max="${goal}" aria-label="本周练习进度"></progress>` : ''}
+    ${weekDays(data)}
+    <p class="small muted">${goal ? (number >= goal ? '已达成本周目标。' : `距周目标还差 ${goal - number} 场。`) : goal === 0 ? '练习计划已暂停。' : '设置计划后可查看周目标。'}</p>
+  </section>`;
 }
 
-export function recordList(records, empty) {
+export function recordList(records, empty, zone = ZONE) {
   if (!records.length) return `<p class="empty">${empty}</p>`;
+  const formatDate = new Intl.DateTimeFormat('zh-CN', { timeZone: zone, month: 'short', day: 'numeric' }).format;
   return `<ul class="record-list">${records.map(record => {
     const complete = record.stage === 'complete';
     const date = formatDate(complete ? record.completedAt : record.createdAt);
     const route = (complete ? 'review/' : 'session/') + record.id;
-    return `<li><a href="#/${route}"><div><strong>${h(record.question.topic)}</strong><span>${modes[record.mode][0]} · ${date}</span></div><b>${complete ? '查看复盘' : '继续练习'} <span aria-hidden="true">→</span></b></a></li>`;
+    return `<li><a href="#/${route}"><div><strong>${h(topicName(record.question.topic))}</strong><span>${modes[record.mode][0]} · ${date}</span></div><b>${complete ? '查看复盘' : '继续练习'} <span aria-hidden="true">→</span></b></a></li>`;
   }).join('')}</ul>`;
 }

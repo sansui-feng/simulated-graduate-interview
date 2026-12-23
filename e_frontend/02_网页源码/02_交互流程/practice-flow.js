@@ -1,4 +1,4 @@
-import { practiceService as service, phaseOf } from '../03_服务适配/practice-service.js';
+import { practiceService as service, online, phaseOf } from '../03_服务适配/practice-service.js';
 
 export function bindPracticeFlow(app, view, recording, interview, pending) {
   const { current, navigate, render, focusStage, showError, clearError, isCurrent } = view;
@@ -25,16 +25,23 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
     const answer = clip?.transcribed ? { text, input: 'voice', duration: clip.duration, demo: clip.demo } : { text, input: 'text' };
     pending.add(key);
     clearError();
+    let keepForm = false;
     try {
       const submission = service.submit(record.id, phase, answer);
-      render({ focus: '#stage-title' });
+      if (online || service.get(record.id)?.stage.endsWith('_running')) render({ focus: '#stage-title' });
       await submission;
       mic.clips.delete(key);
     } catch (error) {
-      if (isCurrent(record.id)) showError(error);
+      if (isCurrent(record.id)) {
+        keepForm = form.isConnected;
+        if (keepForm) {
+          form.querySelector('#draft-status').textContent = '提交失败。当前作答仍在输入框中，可重新提交。';
+          form.querySelector('#draft-status').classList.add('draft-error');
+        } else showError(error);
+      }
     } finally {
       pending.delete(key);
-      if (isCurrent(record.id)) focusStage();
+      if (!keepForm && isCurrent(record.id)) focusStage();
     }
   }
 
@@ -57,32 +64,27 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
 
   app.addEventListener('submit', async event => {
     const form = event.target;
-    if (!['answer', 'choose', 'settings'].includes(form.dataset.form)) return;
+    if (!['answer', 'choose'].includes(form.dataset.form)) return;
     event.preventDefault();
     if (form.dataset.form === 'answer') { void submitAnswer(currentRecord(), form); return; }
     const values = Object.fromEntries(new FormData(form));
     try {
-      if (form.dataset.form === 'settings') {
-        service.saveSettings({ ...values, target: values.target.trim() });
-        navigate('');
-      } else if (form.dataset.form === 'choose') {
-        const mode = form.dataset.mode;
-        if (mode === 'mock' && !mic.checked) return;
-        const options = mode === 'topic' ? { subjectId: filters.subjectId, chapterId: filters.chapterId, language: filters.language, type: filters.type, topic: filters.topic } :
-          mode === 'mock' ? {
-            initialSeconds: Number(values.initialSeconds), revisionSeconds: Number(values.revisionSeconds),
-            initialThinking: Number(values.initialThinking), revisionThinking: Number(values.revisionThinking)
-          } : {};
-        const submit = form.querySelector('button[type="submit"], #start-practice');
-        submit.disabled = true;
-        try {
-          await start({ ...options, mode, questionId: mode === 'mock' ? current()[2] : undefined,
-            questionCount: Number(values.questionCount ?? 1), failOnce: values.failOnce === 'on' });
-          filters.failOnce = false;
-        } catch (error) {
-          submit.disabled = false;
-          throw error;
-        }
+      const mode = form.dataset.mode;
+      if (mode === 'mock' && !mic.checked) return;
+      const options = mode === 'topic' ? { subjectId: filters.subjectId, chapterId: filters.chapterId, language: filters.language, type: filters.type, topic: filters.topic } :
+        mode === 'mock' ? {
+          initialSeconds: Number(values.initialSeconds), revisionSeconds: Number(values.revisionSeconds),
+          initialThinking: Number(values.initialThinking), revisionThinking: Number(values.revisionThinking)
+        } : {};
+      const submit = form.querySelector('button[type="submit"], #start-practice');
+      submit.disabled = true;
+      try {
+        await start({ ...options, mode, questionId: mode === 'mock' ? current()[2] : undefined,
+          questionCount: Number(values.questionCount ?? 1), failOnce: values.failOnce === 'on' });
+        filters.failOnce = false;
+      } catch (error) {
+        submit.disabled = false;
+        throw error;
       }
     } catch (error) {
       showError(error);
@@ -95,11 +97,15 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
     const record = currentRecord();
     try {
       service.draft(record.id, phaseOf(record), field.value);
-      field.form.querySelector('#draft-status').textContent = '草稿已保存在本浏览器';
-      field.form.querySelector('button').disabled = !field.value.trim();
+      const status = field.form.querySelector('#draft-status');
+      status.textContent = '草稿已保存在本浏览器';
+      status.classList.remove('draft-error');
     } catch {
-      field.form.querySelector('#draft-status').textContent = '浏览器存储不可用，草稿未保存';
+      const status = field.form.querySelector('#draft-status');
+      status.textContent = '当前草稿未能保存，请保留答案后再离开。';
+      status.classList.add('draft-error');
     }
+    field.form.querySelector('button[type="submit"]').disabled = !field.value.trim();
   });
 
   app.addEventListener('change', event => {
@@ -126,7 +132,10 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
           filters.topic = '';
           render({ focus: '[data-action="select-subject"][aria-pressed="true"]' });
           break;
-        case 'random': control.disabled = true; await start({ mode: 'random' }); break;
+        case 'choose-mode':
+          control.focus({ preventScroll: true });
+          document.querySelector('#mode-dialog')?.showModal();
+          break;
         case 'next': control.disabled = true; await start({ mode: 'random', excludeId: record.question.question_id }); break;
         case 'repeat':
           if (record.mode === 'mock') {

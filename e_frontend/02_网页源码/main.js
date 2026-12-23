@@ -2,8 +2,10 @@ import './01_视觉样式/theme.css';
 import './01_视觉样式/base.css';
 import './01_视觉样式/components.css';
 import './01_视觉样式/pages.css';
+import './01_视觉样式/settings.css';
 
-import { applyTheme, previewSettingsTheme } from './01_视觉样式/school-themes.js';
+
+import { applyTheme } from './01_视觉样式/school-themes.js';
 import { homePage } from './00_页面/home-page.js';
 import { practiceSetupPage } from './00_页面/practice-setup-page.js';
 import { practicePage } from './00_页面/practice-page.js';
@@ -13,6 +15,8 @@ import { growthPage } from './00_页面/growth-page.js';
 import { settingsPage } from './00_页面/settings-page.js';
 import { h, info, link, modes, title } from './00_页面/page-elements.js';
 import { bindCameraFlow } from './02_交互流程/camera-flow.js';
+import { bindSectionFlow } from './02_交互流程/section-flow.js';
+import { bindSettingsFlow } from './02_交互流程/settings-flow.js';
 import { bindScheduleFlow } from './02_交互流程/schedule-flow.js';
 import { bindPracticeFlow } from './02_交互流程/practice-flow.js';
 import { createInterviewFlow } from './02_交互流程/interview-flow.js';
@@ -34,6 +38,7 @@ function clearError() {
 function render({ focus } = {}) {
   const [route, argument, questionId] = current();
   const settings = service.getSettings();
+  const storageNotice = service.getStorageNotice?.();
   const record = ['session', 'review'].includes(route) ? service.get(argument) : null;
   camera.stopIfLeaving();
   applyTheme(settings);
@@ -58,11 +63,12 @@ function render({ focus } = {}) {
     <nav aria-label="主导航">${Object.entries({ '': '练习', growth: '成长', settings: '设置' }).map(([key, name]) =>
       `<a href="#/${key}" ${key === section ? 'aria-current="page"' : ''}>${name}</a>`).join('')}</nav></div></header>
     <aside class="shell practice-reminder" id="practice-reminder" aria-label="练习提醒" hidden></aside>
-    <main id="main" class="shell main" tabindex="-1">${page}</main>
-    <footer class="shell footer"><span>经金面试陪练</span><span>${online ? '本机 HTTP 联调 · AI 反馈为演示' : '纯前端离线演示 · 无真实转写/生成'}</span></footer>`;
+    <main id="main" class="shell main" tabindex="-1">${storageNotice ? info(h(storageNotice), 'error') : ''}${page}</main>
+    <footer class="shell footer"><span>经金面试陪练</span><span>${online ? '本机 HTTP 联调 · AI 反馈为演示' : '本地演示 · 同设备记录'}</span></footer>`;
   if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
   camera.attach();
   schedule.refresh();
+  sections.refresh();
 }
 
 function focusStage() {
@@ -91,6 +97,7 @@ const recording = createRecordingFlow(view, pending);
 const interview = createInterviewFlow(view, recording);
 const practice = bindPracticeFlow(app, view, recording, interview, pending);
 const schedule = bindScheduleFlow(app, view);
+const sections = bindSectionFlow(app);
 const camera = bindCameraFlow(app, {
   render,
   inScope() {
@@ -120,29 +127,7 @@ function enter() {
   if (record?.stage.endsWith('_running')) void practice.runGeneration(record);
   else recover(record);
 }
-app.addEventListener('input', event => {
-  const field = event.target;
-  if (field.id === 'theme-search') {
-    const query = field.value.trim().toLowerCase();
-    field.form.querySelectorAll('[data-theme-id]').forEach(control => {
-      control.hidden = !control.dataset.search.toLowerCase().includes(query);
-    });
-  } else if (field.name === 'target' && field.form?.dataset.form === 'settings') {
-    previewSettingsTheme(field.form);
-  }
-});
-
-app.addEventListener('change', event => {
-  const form = event.target.form;
-  if (form?.dataset.form === 'settings') previewSettingsTheme(form);
-});
-app.addEventListener('click', event => {
-  const control = event.target.closest('[data-action="preview-theme"]');
-  if (!control) return;
-  control.form.elements.theme.value = control.dataset.themeId;
-  previewSettingsTheme(control.form);
-});
-
+bindSettingsFlow(app);
 window.addEventListener('hashchange', enter);
 window.addEventListener('pageshow', event => { if (event.persisted) enter(); });
 window.addEventListener('pagehide', interview.dispose);

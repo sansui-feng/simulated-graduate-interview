@@ -1,4 +1,4 @@
-// 本地演示分类。章名来自 C 岗教材目录，题号关联待 A、C 复核。
+// 教材目录保持稳定的 ID，正式题目的章节归属来自 A 岗题库。旧题兼容早期分类。
 const books = [
   { id: "macroeconomics", name: "宏观经济学", bookId: "mankiw-9", book: "曼昆《宏观经济学》第 9 版",
     chapters: [
@@ -62,7 +62,7 @@ const books = [
       [35, "外部效应", "Q010"],
       [36, "信息技术"],
       [37, "公共物品"],
-      [38, "不对称信息", "Q008"]
+      [38, "不对称信息"]
     ] },
   { id: "investments", name: "投资学", bookId: "bodie-9", book: "博迪等《投资学精要》第 9 版",
     chapters: [
@@ -75,8 +75,8 @@ const books = [
       [7, "资本资产定价模型与套利定价理论", "Q018", "Q052"],
       [8, "有效市场假说", "Q006"],
       [9, "行为金融学和技术分析", "Q025"],
-      [10, "债券价格与收益率", "Q005", "Q038", "Q060", "Q061"],
-      [11, "债券投资组合的管理"],
+      [10, "债券价格与收益率", "Q038", "Q060", "Q061"],
+      [11, "债券投资组合的管理", "Q005"],
       [12, "宏观经济分析和行业分析"],
       [13, "权益估值", "Q054"],
       [14, "财务报表分析"],
@@ -98,7 +98,7 @@ const books = [
       [5, "利率行为", "Q035", "Q046"],
       [6, "利率的风险结构与期限结构", "Q036"],
       [7, "股票市场、理性预期理论与有效市场假说"],
-      [8, "金融结构的经济学分析"],
+      [8, "金融结构的经济学分析", "Q008"],
       [9, "银行业与金融机构的管理", "Q056"],
       [10, "金融监管的经济学分析", "Q042"],
       [11, "银行业:结构与竞争"],
@@ -192,4 +192,19 @@ const questionIndex = new Map(topicCatalog.flatMap(subject => subject.chapters.f
   chapter.questionIds.map(id => [id, { subject, chapter }])
 )));
 
-export const chapterForQuestion = id => questionIndex.get(id);
+const subjectsByName = new Map(topicCatalog.map(subject => [subject.name, subject]));
+
+const topicParts = topic => String(topic ?? '').split(/\s+>\s+/);
+export const topicName = topic => topicParts(topic).at(-1);
+
+export function chapterForQuestion(question) {
+  if (!question) return undefined;
+  const parts = topicParts(question.topic);
+  if (parts.length < 3) return questionIndex.get(question.question_id);
+  const subject = subjectsByName.get(parts[0]);
+  if (!subject) return undefined;
+  const number = parts[2].match(/^第\s*(\d+)\s*章/)?.[1];
+  const id = subject.id === 'policy-cases' ? 'policy-cases-policy' : subject.bookId + '-ch' + number;
+  const chapter = subject.chapters.find(item => item.id === id);
+  return chapter ? { subject, chapter } : undefined;
+}
