@@ -22,7 +22,7 @@
 .school-identity-name { font-size: .82rem; }
 .school-target-name { font: 700 clamp(1.18rem, 2.7vw, 1.75rem)/1.4 var(--heading-font); }
 .school-motto { margin-top: 3px; font-size: .85rem; }
-.school-crest { display: block; flex: 0 0 auto; width: 60px; height: 60px; padding: 5px; background: #fff; object-fit: contain; border-radius: var(--radius); }
+.school-crest { display: block; flex: 0 0 auto; width: 60px; height: 60px; object-fit: contain; }
 .week-question-count { color: var(--muted); font-size: .88rem; margin-bottom: 10px; }
 .week-card { padding: 23px; border-top: 3px solid var(--accent); }
 .tally { display: flex; gap: 3px; align-items: baseline; margin-block: 8px; color: var(--muted); font-variant-numeric: tabular-nums; }

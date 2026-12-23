@@ -6,7 +6,13 @@
 .school-options li { display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 6px 8px; border: 1px solid var(--line); background: var(--paper); cursor: pointer; }
 .school-options li:hover, .school-options [aria-selected="true"] { border-color: var(--accent); background: var(--tint); }
 .school-options .school-active { outline: 2px solid var(--focus); outline-offset: -2px; }
-.school-options .school-crest { width: 32px; height: 32px; padding: 0; background: transparent; }
+.school-options .school-crest {
+  width: 34px;
+  height: 34px;
+  padding: 3px;
+  background: var(--crest-base, var(--accent-deep));
+  border-radius: var(--radius);
+}
 .school-options li > span:first-of-type { overflow-wrap: anywhere; }
 .school-color { flex: 0 0 10px; height: 10px; margin-inline-start: auto; background: var(--swatch); }
 .theme-choices, .rgb-controls { min-width: 0; border: 0; margin: 0; padding: 0; }

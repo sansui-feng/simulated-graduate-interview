@@ -31,7 +31,7 @@ export function settingsPage(settings) {
         </div>
         <div id="school-browser" class="school-browser" hidden>
           <ul id="school-options" class="school-options" role="listbox" aria-label="内置院校">${schools.map(([key, item]) => `
-            <li id="school-${key}" role="option" aria-selected="${selected === key || (selected === 'lingnan' && key === 'sysu')}" data-school-id="${key}" data-search="${h(schoolSearchText(key))}">
+            <li id="school-${key}" role="option" aria-selected="${selected === key || (selected === 'lingnan' && key === 'sysu')}" data-school-id="${key}" data-search="${h(schoolSearchText(key))}" style="--crest-base:${item.deep}">
               ${schoolCrest(key, item.name, true)}<span>${h(item.name)}</span><span class="school-color" aria-hidden="true" style="--swatch:${item.accent}"></span>
             </li>`).join('')}</ul>
           <p class="small muted" id="school-empty" role="status" hidden>没有匹配的内置院校，可以保存你输入的学校或学院。</p>
