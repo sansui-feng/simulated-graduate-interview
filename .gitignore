@@ -27,3 +27,6 @@ dist/
 *.log
 .DS_Store
 Thumbs.db
+
+# 本机单人联调数据（不得发布）
+.local-studio/
