@@ -1,3 +1,4 @@
+import { preferred } from '../00_页面/interview-track.js';
 import questionBank from '../../../a_questions/题库_v1.0.json';
 import { phaseOf } from './practice-record.js';
 import { isPublishedQuestion } from './question-source.js';
@@ -88,7 +89,7 @@ export function createLocalService(bank = questionBank, { delay = 550, questionC
   function addRecord(state, question, options, groupId = null) {
     const id = crypto.randomUUID();
     const record = {
-      id, question, groupId, mode: options.mode ?? 'random', stage: 'awaiting_initial',
+      id, question, groupId, interviewTrack: options.interview_track ?? null, mode: options.mode ?? 'random', stage: 'awaiting_initial',
       createdAt: Date.now(), initialSeconds: options.initialSeconds ?? 90,
       revisionSeconds: options.revisionSeconds ?? 60,
       answers: {}, drafts: {}, locked: {}, evidence: [],
@@ -107,6 +108,7 @@ export function createLocalService(bank = questionBank, { delay = 550, questionC
   }
 
   function createInState(state, options) {
+    options = {...options, interview_track: options.interview_track || preferred()};
     const pool = candidateQuestions(options);
     if (!pool.length) throw new Error('当前条件下没有题目，请修改筛选。');
     const size = options.mode === 'mock' || options.questionId ? 1 : options.questionCount ?? 1;
@@ -253,6 +255,11 @@ export function createLocalService(bank = questionBank, { delay = 550, questionC
         record.followup = question.language === 'en'
           ? 'You mentioned “' + excerpt + '”. Which assumption connects your argument to ' + topicName(question.topic) + ', and when might the result change?'
           : '你提到「' + excerpt + '」。围绕' + topicName(question.topic) + '，请补充一个关键假设，并说明它变化时结论会怎样。';
+        if (record.interviewTrack === 'professional') {
+          record.followup = question.language === 'en'
+            ? 'You mentioned “' + excerpt + '”. What would you recommend in practice, and which constraint might change that decision?'
+            : '你提到「' + excerpt + '」。如果你要作出实际决策，你会怎么做？哪项约束可能改变这个判断？';
+        }
         record.stage = 'awaiting_revision';
       } else {
         record.stage = 'complete';
@@ -290,6 +297,7 @@ export function createLocalService(bank = questionBank, { delay = 550, questionC
     endGroup,
     countQuestions: (filters = {}) => matchingQuestions(filters).length,
     getQuestion: id => questionById.get(id),
+    listQuestions: () => questions.slice(),
     getQuestionFilters: (filters = {}) => ({
       types,
       topics: filters.chapterId ? matchingQuestions({ chapterId: filters.chapterId }).map(question => question.topic) : topics

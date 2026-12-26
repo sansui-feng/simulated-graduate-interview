@@ -1,3 +1,4 @@
+import { preferred } from '../00_页面/interview-track.js';
 /* Single-device experimental adapter. Only unsent drafts/preferences stay in this browser. */
 import {bindHttpPlanner} from './http-study-plan.js';
 import { phaseOf } from './practice-record.js';
@@ -26,6 +27,7 @@ export function httpService(){
     const evSources=(ev?.sources??[]).map(s=>({title:s.citation?.title??'来源',summary:s.snippet,locator:s.citation?.locator??'待定位',urls:[...new Set([...(s.citation?.urls??[]),s.citation?.url].filter(Boolean))],reviewStatus:s.citation?.review_status}));
     const cfg=x.config??{},tim=x.deadlines??{},stage=x.abandoned?'abandoned':x.stage;
     const out={id:x.id,question:x.question,mode:x.practice_mode??'random',providerMode:x.provider_mode??x.mode,groupId:cfg.questionCount>1?x.session_id:null,sessionId:x.session_id,
+      interviewTrack:x.interview_track??cfg.interview_track??null,trackReview:stage==='complete'?(x.track_review??null):null,
       stage,retryable:x.retryable,followup:x.followup,feedback:x.feedback,gap:x.gap,answers:phaseAnswers,drafts,locked:clips,clips,evidence:evSources,evidenceState:ev,
       createdAt:x.created_at,completedAt:x.completed_at,initialSeconds:cfg.initialSeconds,revisionSeconds:cfg.revisionSeconds,position:x.position,
       interview:x.practice_mode==='mock'?{thinkingSeconds:{initial:cfg.initialThinking,revision:cfg.revisionThinking},thinkingDeadline:{initial:tim.initial_think,revision:tim.revision_think},answerDeadline:{initial:tim.initial_answer,revision:tim.revision_answer}}:null};
@@ -44,10 +46,10 @@ export function httpService(){
       for(const s of subjects)for(const c of s.chapters)for(const q of c.questionIds)classes.set(q,{s,c});await refresh()},
     get:id=>records.get(id),list:()=>[...records.values()].sort((a,b)=>b.createdAt-a.createdAt),getGroup:id=>group(groups.get(id)),listGroups:()=>[...groups.values()].map(group),
     getSettings:pref,saveSettings:x=>save('settings',{...pref(),...x}),getReview:()=>local('review',[]),toggleReview(q){let a=api.getReview();return save('review',a.includes(q)?a.filter(i=>i!==q):[...a,q])},
-    getCatalog:()=>subjects,getChapter:id=>classes.get(id)?.c,getQuestion:id=>questions.find(q=>q.question_id===id),
+    getCatalog:()=>subjects,getChapter:id=>classes.get(id)?.c,getQuestion:id=>questions.find(q=>q.question_id===id),listQuestions:()=>questions.slice(),
     countQuestions:(f={})=>questions.filter(q=>matches(q,f)).length,
     getQuestionFilters:(f={})=>({types:[...new Set(questions.map(q=>q.type))],topics:[...new Set(questions.filter(q=>!f.chapterId||classes.get(q.question_id)?.c.id===f.chapterId).map(q=>q.topic))]}),
-    async create({mode,failOnce,...options}={}){const req={...options,practice_mode:mode??'random'};const sig=JSON.stringify(req);const saved=local('pendingCreate',{});const key=saved.sig===sig?saved.key:id();save('pendingCreate',{sig,key});try{const x=await request('/x/sessions',{...req,client_request_id:key});await refresh();save('pendingCreate',{});return records.get(x.id)}catch(e){if(e.status&&e.status<500)save('pendingCreate',{});throw e}},
+    async create({mode,failOnce,...options}={}){const req={...options,interview_track:options.interview_track??preferred(),practice_mode:mode??'random'};const sig=JSON.stringify(req);const saved=local('pendingCreate',{});const key=saved.sig===sig?saved.key:id();save('pendingCreate',{sig,key});try{const x=await request('/x/sessions',{...req,client_request_id:key});await refresh();save('pendingCreate',{});return records.get(x.id)}catch(e){if(e.status&&e.status<500)save('pendingCreate',{});throw e}},
     async nextInGroup(sid){const x=await request('/x/sessions/'+sid+'/next',{});await refresh();return records.get(x.id)},
     async endGroup(sid){await request('/x/sessions/'+sid+'/end',{});await refresh()},
     async abandon(pid){return api.endGroup(records.get(pid).sessionId)},

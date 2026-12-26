@@ -1,3 +1,4 @@
+import { alternate, preferred, remember, onSetupInput, onSetupChange } from '../00_页面/interview-track.js';
 import { practiceService as service, online, phaseOf } from '../03_服务适配/practice-service.js';
 
 export function bindPracticeFlow(app, view, recording, interview, pending) {
@@ -79,8 +80,9 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
       const submit = form.querySelector('button[type="submit"], #start-practice');
       submit.disabled = true;
       try {
-        await start({ ...options, mode, questionId: mode === 'mock' ? current()[2] : undefined,
-          questionCount: Number(values.questionCount ?? 1), failOnce: values.failOnce === 'on' });
+        await start({ ...options, mode, interview_track: values.interview_track || preferred(),
+          questionId: mode === 'mock' ? current()[2] : mode === 'random' ? values.demo_question || undefined : undefined,
+          questionCount: values.demo_question ? 1 : Number(values.questionCount ?? 1), failOnce: values.failOnce === 'on' });
         filters.failOnce = false;
       } catch (error) {
         submit.disabled = false;
@@ -93,6 +95,7 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
 
   app.addEventListener('input', event => {
     const field = event.target;
+    onSetupInput(field);
     if (field.id !== 'answer-text') return;
     const record = currentRecord();
     try {
@@ -110,6 +113,7 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
 
   app.addEventListener('change', event => {
     const field = event.target;
+    onSetupChange(field);
     if (field.form?.dataset.form !== 'choose' || !(field.name in filters)) return;
     filters[field.name] = field.type === 'checkbox' ? field.checked : field.value;
     if (field.form.dataset.mode !== 'topic' || field.type === 'checkbox' || field.name === 'questionCount') return;
@@ -136,13 +140,21 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
           control.focus({ preventScroll: true });
           document.querySelector('#mode-dialog')?.showModal();
           break;
-        case 'next': control.disabled = true; await start({ mode: 'random', excludeId: record.question.question_id }); break;
+        case 'next': control.disabled = true; await start({ mode: 'random', interview_track: record.interviewTrack || preferred(), excludeId: record.question.question_id }); break;
+        case 'repeat-other-track': {
+          if (!record || !['academic','professional'].includes(record.interviewTrack)) break;
+          const track = alternate(record.interviewTrack);
+          control.disabled = true;
+          await start({mode: 'random', questionId: record.question.question_id, interview_track: track, questionCount: 1});
+          break;
+        }
         case 'repeat':
           if (record.mode === 'mock') {
+            remember(record.interviewTrack);
             navigate('choose/mock/' + record.question.question_id);
           } else {
             control.disabled = true;
-            await start({ mode: record.mode, questionId: record.question.question_id });
+            await start({ mode: record.mode, interview_track: record.interviewTrack || preferred(), questionId: record.question.question_id });
           }
           break;
         case 'saved-repeat': control.disabled = true; await start({ mode: 'topic', questionId: id }); break;

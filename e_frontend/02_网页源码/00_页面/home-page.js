@@ -26,7 +26,7 @@ export function homePage(settings) {
   return `<section class="hero">
     <div class="hero-body">
       <p class="overline">经管保研 · 专业面试</p>
-      <h1 tabindex="-1">经金面试陪练</h1>
+      <h1 tabindex="-1">经纬·问鼎</h1>
       <p class="hero-copy">练习用一段完整口答讲清结论、理由和条件。</p>
       ${primary}
     </div>

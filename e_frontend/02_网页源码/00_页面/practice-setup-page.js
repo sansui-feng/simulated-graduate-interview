@@ -1,3 +1,4 @@
+import { setup } from './interview-track.js';
 import { practiceService as service, online } from '../03_服务适配/practice-service.js';
 import { maxQuestionsPerSession } from '../03_服务适配/study-schedule.js';
 import { cameraPanel } from './camera-panel.js';
@@ -13,6 +14,7 @@ export function practiceSetupPage(mode, questionId, filters, mic, camera) {
   const thinkingOptions = [0, 15, 30, 45, 60, 90];
   return `${link('← 返回首页', '', 'back-link')}${title(name, description, '开始一轮练习')}
   <form class="panel form-panel ${mode === 'topic' ? 'topic-form' : ''}" data-form="choose" data-mode="${mode}">
+    ${setup(mode, service.listQuestions())}
     ${mode === 'topic' ? topicPanel(filters) : ''}
     ${mode === 'random' ? `<h2>从题库随机抽题</h2><p class="muted">${service.countQuestions()} 道题涵盖经典模型、概念辨析、财经材料和数据判断。</p>` : ''}
     ${mode === 'mock' ? `<h2>面试设置</h2><p class="muted">${online ? (service.asrAvailable()?'使用本机离线转写；停录并识别成功后自动提交。':'本机没有可用的离线转写引擎或模型，模拟面试不能完整进行；可改用随机或专题文字练习。'):'初答和重答均使用麦克风。停录后自动提交本段作答。'}</p>

@@ -1,3 +1,5 @@
+import { online } from '../03_服务适配/practice-service.js';
+import { modelSettings } from './model-settings.js';
 import { customThemeSettings, getTheme, schoolSearchText, schoolThemes, targetSchool, themeFor } from '../01_视觉样式/school-themes.js';
 import { button, h, option, sectionNav, title } from './page-elements.js';
 import { scheduleSettings } from './schedule-panel.js';
@@ -67,5 +69,6 @@ export function settingsPage(settings) {
       <p id="settings-status" class="small" role="status"></p>
     </section>
   </form>
-  ${scheduleSettings(settings)}`;
+  ${scheduleSettings(settings)}
+  ${online ? modelSettings() : ''}`;
 }
