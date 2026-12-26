@@ -1,12 +1,17 @@
-import { rgbChannels } from '../00_页面/settings-page.js';
+import { setCampusBackground } from '../01_视觉样式/campus-backgrounds.js';
+import { customProgram, programFields, rgbChannels } from '../00_页面/settings-page.js';
 import { schoolCrest } from '../00_页面/school-identity.js';
 import { applyTheme, getTheme, schoolThemes, targetSchool, themeFor } from '../01_视觉样式/school-themes.js';
 import { practiceService as service } from '../03_服务适配/practice-service.js';
 
 function formSettings(form) {
   const fields = form.elements;
+  const target = fields.target.value.trim();
+  const school = targetSchool(target);
   return {
-    target: fields.target.value.trim(),
+    target: schoolThemes[school]?.name ?? target,
+    targetProgram: target ? (fields.programChoice && fields.programChoice.value !== customProgram
+      ? fields.programChoice.value : fields.customProgram?.value.trim() ?? '') : '',
     theme: fields.themeMode.value === 'school' ? fields.schoolTheme.value : fields.themeMode.value,
     customTheme: {
       motto: fields.motto.value.trim(),
@@ -20,6 +25,7 @@ function preview(form) {
   const theme = getTheme(settings);
   const id = themeFor(settings);
   applyTheme(settings);
+  setCampusBackground(form.querySelector('.theme-current'), settings);
   form.querySelector('.school-theme-field').hidden = form.elements.themeMode.value !== 'school';
   form.querySelector('.custom-theme-fields').hidden = id !== 'custom';
   form.querySelector('#theme-name').textContent = theme.name;
@@ -35,8 +41,22 @@ function preview(form) {
   rgbChannels.forEach(([key], index) => { form.querySelector('#value-' + key).value = settings.customTheme.rgb[index]; });
   const school = targetSchool(settings.target);
   form.querySelectorAll('[data-school-id]').forEach(option => {
-    option.setAttribute('aria-selected', String(option.dataset.schoolId === school || (school === 'lingnan' && option.dataset.schoolId === 'sysu')));
+    option.setAttribute('aria-selected', String(option.dataset.schoolId === school));
   });
+}
+
+function targetKey(target) {
+  const school = targetSchool(target);
+  return school === 'neutral' ? 'custom:' + target.trim() : school;
+}
+
+function updateProgramFields(form, project = '', force = false) {
+  const field = form.querySelector('#target-program-fields');
+  const target = form.elements.target.value;
+  const key = targetKey(target);
+  if (!force && field.dataset.targetKey === key) return;
+  field.dataset.targetKey = key;
+  field.innerHTML = programFields(target, project);
 }
 
 function setActive(picker, option) {
@@ -67,11 +87,14 @@ function chooseSchool(picker, option) {
   const field = picker.querySelector('input');
   const school = schoolThemes[option.dataset.schoolId];
   if (!school) return;
+  const program = field.form.querySelector('#target-program-fields');
+  program.dataset.targetKey ??= targetKey(field.value);
   field.value = school.name;
   field.focus();
   showSchools(picker, false);
+  updateProgramFields(field.form);
   preview(field.form);
-  field.form.querySelector('#settings-status').textContent = '已选择' + school.name + '。';
+  field.form.querySelector('#settings-status').textContent = '已选择' + school.name + '，可继续选择目标项目。';
 }
 
 export function bindSettingsFlow(app) {
@@ -82,16 +105,33 @@ export function bindSettingsFlow(app) {
     setStatus(field.form);
   }
 
+  function rememberTarget(field) {
+    const program = field.form.querySelector('#target-program-fields');
+    if (!program.hasAttribute('data-target-key')) program.dataset.targetKey = targetKey(field.defaultValue);
+  }
+
   app.addEventListener('input', event => {
     const field = event.target;
     if (field.form?.dataset.form !== 'settings') return;
-    if (field.name === 'target') showSchools(field.closest('[data-school-picker]'), true, field.value);
+    if (field.name === 'target') {
+      rememberTarget(field);
+      showSchools(field.closest('[data-school-picker]'), true, field.value);
+      updateProgramFields(field.form);
+    }
     updatePreview(field);
   });
 
   app.addEventListener('change', event => {
     const field = event.target;
-    if (field.form?.dataset.form === 'settings' && field.name !== 'target') updatePreview(field);
+    if (field.form?.dataset.form !== 'settings' || field.name === 'target') return;
+    if (field.name === 'programChoice') {
+      const custom = field.form.elements.customProgram;
+      const visible = field.value === customProgram;
+      custom.disabled = !visible;
+      custom.closest('label').hidden = !visible;
+      if (visible) custom.focus();
+    }
+    updatePreview(field);
   });
 
   app.addEventListener('keydown', event => {
@@ -142,14 +182,18 @@ export function bindSettingsFlow(app) {
       field.focus();
       showSchools(picker, field.getAttribute('aria-expanded') === 'false');
     } else if (action === 'other-school') {
+      rememberTarget(field);
       field.value = '';
+      updateProgramFields(field.form);
       field.focus();
       showSchools(picker, false);
       updatePreview(field);
     } else if (action === 'reset-theme') {
       field.form.reset();
+      let project = field.form.querySelector('#target-program-fields').dataset.originalProject;
       if (savedSettings?.form === field.form) {
-        const { target, themeMode, schoolTheme, motto, rgb } = savedSettings;
+        const { target, targetProgram, themeMode, schoolTheme, motto, rgb } = savedSettings;
+        project = targetProgram;
         const fields = field.form.elements;
         fields.target.value = target;
         fields.themeMode.value = themeMode;
@@ -157,6 +201,7 @@ export function bindSettingsFlow(app) {
         fields.motto.value = motto;
         rgbChannels.forEach(([key], index) => { fields[key].value = rgb[index]; });
       }
+      updateProgramFields(field.form, project, true);
       preview(field.form);
       setStatus(field.form, '已恢复上次保存的设置。');
     }
@@ -171,7 +216,7 @@ export function bindSettingsFlow(app) {
       service.saveSettings(settings);
       form.elements.target.value = settings.target;
       form.elements.motto.value = settings.customTheme.motto;
-      savedSettings = { form, target: settings.target, themeMode: form.elements.themeMode.value,
+      savedSettings = { form, target: settings.target, targetProgram: settings.targetProgram, themeMode: form.elements.themeMode.value,
         schoolTheme: form.elements.schoolTheme.value, ...settings.customTheme };
       preview(form);
       setStatus(form, '练习设置已保存。');

@@ -17,6 +17,7 @@
 .hero .primary { margin-top: 22px; color: var(--accent-deep); background: #fff; }
 .hero .primary:hover { background: var(--tint); }
 .hero :focus-visible { outline-color: #fff; }
+.hero h1:focus { outline: none; }
 .home-overview { align-items: stretch; margin-top: 20px; }
 .school-identity { display: flex; align-items: center; gap: 14px; border-top: 1px solid #ffffff70; padding-top: 16px; min-width: 0; }
 .school-identity-name { font-size: .82rem; }
@@ -208,3 +209,13 @@ progress::-moz-progress-bar { background: var(--accent); }
 @media (min-width: 960px) and (min-height: 710px) {
   .practice-grid .answer { position: sticky; top: 68px; }
 }
+
+.hero[data-campus-photo]:not([data-campus-photo=""]) {
+  background: linear-gradient(108deg, color-mix(in srgb, var(--accent-deep) 94%, #10131b),
+    color-mix(in srgb, var(--accent-deep) 67%, transparent) 62%,
+    color-mix(in srgb, var(--accent-deep) 78%, transparent)),
+    var(--campus-photo) center 52% / cover;
+}
+.school-identity > div, .school-target-name, .school-target-program { min-width: 0; overflow-wrap: anywhere; }
+.school-target-program { margin-top: 4px; font-weight: 650; }
+.school-project-link { color: inherit; font-size: .88rem; text-underline-offset: 4px; }

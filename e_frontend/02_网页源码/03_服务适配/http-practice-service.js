@@ -1,3 +1,4 @@
+import { migrateTarget } from './target-programs.js';
 import { preferred } from '../00_页面/interview-track.js';
 /* Single-device experimental adapter. Only unsent drafts/preferences stay in this browser. */
 import {bindHttpPlanner} from './http-study-plan.js';
@@ -16,7 +17,7 @@ async function request(path,body,headers={}) {
 export function httpService(){
   let questions=[],subjects=[],records=new Map(),groups=new Map(),asr=false,asrMessage='',coach={mode:"unknown"};
   const classes=new Map();
-  const pref=()=>({...{target:'中山大学岭南学院',theme:'auto',weekly:3,rhythm:''},...local('settings',{})});
+  const pref=()=>migrateTarget({...{target:'中山大学',theme:'auto',weekly:3,rhythm:''},...local('settings',{})});
   function mapRecord(x){
     const clips=x.recordings??{}, phaseAnswers={},drafts=local('draft:'+x.id,{});
     for(const [p,txt] of [['initial',x.initial_answer],['revision',x.revised_answer]])if(txt!=null){

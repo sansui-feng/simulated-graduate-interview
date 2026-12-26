@@ -40,3 +40,11 @@ label.theme-choice { display: flex; align-items: center; gap: 6px; min-height: 4
   .school-options, .rgb-controls { grid-template-columns: minmax(0, 1fr); }
   .school-picker-control .button { padding-inline: 8px; }
 }
+
+.target-program-fields { display: grid; gap: 6px; margin-top: 18px; }
+.target-program-fields select { max-width: 100%; }
+.custom-program-field:not([hidden]) { display: grid; gap: 6px; margin-top: 4px; }
+.theme-current[data-campus-photo]:not([data-campus-photo=""]) {
+  background: linear-gradient(120deg, var(--accent-deep) 4%, color-mix(in srgb, var(--accent-deep) 76%, transparent)),
+    var(--campus-photo) center 52% / cover;
+}
