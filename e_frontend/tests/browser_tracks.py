@@ -69,6 +69,8 @@ def run(dest, setup_only=False):
                         badge=page.locator('.jw-badge strong')
                         expect(badge).to_have_text(cn)
                         expect(page.locator('.qid')).to_have_text('Q098')
+                        expect(page.locator('[data-action=input-voice]')).to_be_disabled()
+                        expect(page.locator('#answer')).to_contain_text('你可以继续用文字作答')
                         pid=page.url.rsplit('/',1)[1]
                         assert posted[-1]['interview_track']==key and posted[-1]['questionId']=='Q098'
                         expect(page.locator('#review-direction')).to_have_count(0)

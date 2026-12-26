@@ -1,3 +1,4 @@
+import { setCampusBackground } from './01_视觉样式/campus-backgrounds.js';
 import { loadModelSettings } from './00_页面/model-settings.js';
 import './01_视觉样式/interview-track.css';
 import { afterSetupRender } from './00_页面/interview-track.js';
@@ -75,6 +76,7 @@ function render({ focus } = {}) {
     try { const coach = await service.refreshCoach(); if (footer?.isConnected) footer.textContent = '本机 HTTP · ' + coachLabel(coach); }
     catch { if (footer?.isConnected) footer.textContent = '设置已应用，请刷新核对当前生成服务'; }
   });
+  app.querySelectorAll('[data-campus-background]').forEach(element => setCampusBackground(element, settings));
   if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
   camera.attach();
   schedule.refresh();

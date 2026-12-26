@@ -1,3 +1,4 @@
+import { migrateTarget } from './target-programs.js';
 import { preferred } from '../00_页面/interview-track.js';
 import questionBank from '../../../a_questions/题库_v1.0.json';
 import { phaseOf } from './practice-record.js';
@@ -6,7 +7,7 @@ import { chapterForQuestion, topicCatalog, topicName } from './topic-catalog.js'
 import { offsetWeek, scheduleWeek, slotOccurrence, validQuestionCount, validateSchedule } from './study-schedule.js';
 
 const KEY = 'lingnan-interview-v1';
-const defaults = { target: '中山大学岭南学院', theme: 'auto', weekly: 3, rhythm: '' };
+const defaults = { target: '中山大学', theme: 'auto', weekly: 3, rhythm: '' };
 
 // These three examples match topic coverage in C's retrieval-smoke fixture.
 const demoEvidence = {
@@ -313,7 +314,7 @@ export function createLocalService(bank = questionBank, { delay = 550, questionC
         return error.message;
       }
     },
-    getSettings: () => ({ ...defaults, ...read().settings }),
+    getSettings: () => migrateTarget({ ...defaults, ...read().settings }),
     saveSettings: settings => update(state => state.settings = { ...state.settings, ...settings }),
     getReview: () => read().review,
     abandon(id) {

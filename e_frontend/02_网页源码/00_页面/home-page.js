@@ -23,7 +23,7 @@ export function homePage(settings) {
   const choices = Object.entries(modes).map(([key, [name, icon, description]]) => `
     <a class="panel mode-card" href="#/choose/${key}"><span class="mode-icon" aria-hidden="true">${icon}</span>
     <h3>${name}</h3><p>${description}</p><span class="mode-arrow" aria-hidden="true">→</span></a>`).join('');
-  return `<section class="hero">
+  return `<section class="hero" data-campus-background>
     <div class="hero-body">
       <p class="overline">经管保研 · 专业面试</p>
       <h1 tabindex="-1">经纬·问鼎</h1>
@@ -33,6 +33,7 @@ export function homePage(settings) {
     <div class="school-identity">
       ${crest}
       <div><p class="school-identity-name">目标院校</p><p class="school-target-name">${h(settings.target || '待设置')}</p>
+      <p class="school-target-program">${settings.targetProgram ? h(settings.targetProgram) : link('选择目标项目', 'settings', 'school-project-link')}</p>
       ${identity.motto ? `<p class="school-motto">${h(identity.mottoLabel ? identity.mottoLabel + ' · ' : '')}${h(identity.motto)}</p>` : ''}</div>
     </div>
   </section>

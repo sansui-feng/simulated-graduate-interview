@@ -7,7 +7,7 @@ export function createRecordingFlow(view, pending) {
   const mic = { checked: false, pending: false, active: null, timer: 0, clips: new Map() };
 
   async function checkMic() {
-    if (mic.pending) return;
+    if (mic.pending || (online && !service.asrAvailable())) return;
     mic.pending = true;
     const route = location.hash;
     const checker = document.querySelector('[data-action="check-mic"]');
@@ -32,6 +32,10 @@ export function createRecordingFlow(view, pending) {
   }
 
   async function beginRecording(record) {
+    if (online && !service.asrAvailable()) {
+      showError(new Error(service.asrMessage()));
+      return;
+    }
     const phase = phaseOf(record);
     const key = record.id + ':' + phase;
     if (mic.active || pending.has(key) || record.stage !== 'awaiting_' + phase || record.locked[phase]) return;
