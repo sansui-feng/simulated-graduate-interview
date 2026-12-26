@@ -1,4 +1,5 @@
 import { badge, swapButton, review } from './interview-track.js';
+import { learningPlaceholder } from './learning-extension.js';
 import { coachLabel, recordCoach } from '../03_服务适配/coach-label.js';
 import { questionSourceLabel } from '../03_服务适配/question-source.js';
 import { practiceService as service, online } from '../03_服务适配/practice-service.js';
@@ -31,7 +32,7 @@ export function reviewPage(record) {
   const directionReview = review(record);
   return `${link('← 练习首页', '', 'back-link')}${title('练习复盘', h(topicName(record.question.topic)), modes[record.mode][0] + ' · 已完成')}
   ${badge(record.interviewTrack)}
-  ${sectionNav([['review-answers', '作答回看'], ['review-feedback', '反馈'], ...(directionReview ? [['review-direction', '方向参考']] : []), ['review-material', '相关资料']])}
+  ${sectionNav([['review-answers', '作答回看'], ['review-feedback', '反馈'], ...(directionReview ? [['review-direction', '方向参考']] : []), ['review-material', '相关资料'], ['learning-extension', '财经视频']])}
   ${replayLinks(record)}
   <section class="review-lead panel"><div><p class="overline">下次练习重点</p><h2>${h(record.evidenceByPhase?.revision?.coach?.improvement_task?.title || record.gap)}</h2></div>
     <div class="actions">${button('同题重练', 'repeat', 'button primary')}${swapButton(record.interviewTrack)}${button(saved ? '已加入待重练' : '加入待重练', 'save-review', 'button secondary', `aria-pressed="${saved}"`)}</div></section>
@@ -60,6 +61,7 @@ export function reviewPage(record) {
       </div>
     </details>
   </section>
+  ${learningPlaceholder()}
   <div class="actions">
     ${group ? `${canContinue ? button('继续本场 →', 'next-in-group', 'button primary', groupAttrs) : ''}
       ${link(group.endedAt ? '查看整场复盘' : '查看本场进度', 'group-review/' + group.id)}` :
