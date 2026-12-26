@@ -1,6 +1,8 @@
 import { loadModelSettings } from './00_页面/model-settings.js';
 import './01_视觉样式/interview-track.css';
 import { afterSetupRender } from './00_页面/interview-track.js';
+import { createLearningController } from './00_页面/learning-extension.js';
+import './01_视觉样式/learning-extension.css';
 import './01_视觉样式/theme.css';
 import './01_视觉样式/base.css';
 import './01_视觉样式/components.css';
@@ -34,6 +36,7 @@ let message = '';
 const current = () => location.hash.slice(2).split('/');
 const isCurrent = id => current()[0] === 'session' && current()[1] === id;
 const navigate = route => { location.hash = '#/' + route; };
+const learning = createLearningController(app,{online,isVisible:id=>{const [route,argument]=current();return ['session','review'].includes(route)&&argument===id},onVisibilityChange:()=>sections.refresh()});
 
 function clearError() {
   message = '';
@@ -69,6 +72,7 @@ function render({ focus } = {}) {
     <aside class="shell practice-reminder" id="practice-reminder" aria-label="练习提醒" hidden></aside>
     <main id="main" class="shell main" tabindex="-1">${storageNotice ? info(h(storageNotice), 'error') : ''}${page}</main>
     <footer class="shell footer"><span>经纬·问鼎</span><span data-coach-status>${online ? h('本机 HTTP · ' + coachLabel(service.coachProvider())) : '本地演示 · 同设备记录'}</span></footer>`;
+  learning.mount(record);
   if (route === 'choose') afterSetupRender();
   if (route === 'settings' && online) void loadModelSettings(app, async () => {
     const footer = app.querySelector('[data-coach-status]');
@@ -142,6 +146,7 @@ window.addEventListener('hashchange', enter);
 window.addEventListener('pageshow', event => { if (event.persisted) enter(); });
 window.addEventListener('pagehide', interview.dispose);
 window.addEventListener('pagehide', recording.dispose);
+window.addEventListener('pagehide', learning.dispose);
 document.querySelector('.skip').addEventListener('click', event => {
   event.preventDefault();
   document.querySelector('#main')?.focus();

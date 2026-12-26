@@ -23,5 +23,5 @@ export function option(value, label, selected) {
 
 export function sectionNav(items) {
   return `<nav class="section-nav" aria-label="本页目录">${items.map(([id, label]) =>
-    `<button type="button" class="text-button" data-section-jump="${h(id)}">${h(label)}</button>`).join('')}</nav>`;
+    `<button type="button" class="text-button" data-section-jump="${h(id)}"${id === 'learning-extension' ? ' hidden' : ''}>${h(label)}</button>`).join('')}</nav>`;
 }
