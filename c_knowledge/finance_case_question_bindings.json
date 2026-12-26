@@ -1,0 +1,446 @@
+{
+  "scope": "仅人工对照现有题目真实题干和考点建立绑定。不得按科目或关键词模糊兜底；题干变化须重新核验。",
+  "bindings": [
+    {
+      "question_id": "Q009",
+      "subject": "宏观经济学",
+      "topic": "李嘉图等价与政府债务",
+      "stem_sha256": "73fdc656fefab76fcce9741eeb939066196bb06503e62645e7f9f4975bb87542",
+      "video_id": "BV1LW4y1Q75v",
+      "reason": "政府发行债券与偿债约束是共同考点；视频不证明李嘉图等价命题。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q011",
+      "subject": "宏观经济学",
+      "topic": "财政贴息与居民消费信贷",
+      "stem_sha256": "1324a202675d5833197490262115b121de7b0eb76710a97a820b51774bdfdfb7",
+      "video_id": "BV1S3411g7Gh",
+      "reason": "借款成本与居民消费需求；具体贴息资格和额度以题给政策为准。",
+      "start_seconds": 665
+    },
+    {
+      "question_id": "Q012",
+      "subject": "宏观经济学",
+      "topic": "超长期特别国债与财政扩张",
+      "stem_sha256": "fea5ef06868a59da4f4bdfdacd83b9ab8f76666968da980cbc7d907ca7a700ac",
+      "video_id": "BV1LW4y1Q75v",
+      "reason": "国债融资的经济动因；美国历史讨论不等于中国特别国债的政策依据。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q013",
+      "subject": "货币银行学",
+      "topic": "Monetary policy tightening and transmission",
+      "stem_sha256": "de5242c4d4e00aebf6a31aceaa3975b3226e7c314aa0bebf176b8deb41b71d66",
+      "video_id": "BV1uC4y1q79G",
+      "reason": "美联储利率决策与货币政策传导机制；不用于验证题给当期决议。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q016",
+      "subject": "宏观经济学",
+      "topic": "蒙代尔—弗莱明模型与汇率制度",
+      "stem_sha256": "52a8bff38e2524ab56c45aed977b76c93a843666412bb7a914ece93355f1000d",
+      "video_id": "BV1hN596zEas",
+      "reason": "历史国际资本流动与汇率危机案例，辅助理解开放经济政策约束；不证明模型方程。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q024",
+      "subject": "宏观经济学",
+      "topic": "Reading CPI index levels and inflation rates",
+      "stem_sha256": "fc0185bcea23dbeb1398922f5c02e66144c696b4062b9a08cea53cb1ad760f9e",
+      "video_id": "BV1KP4y1678m",
+      "reason": "帮助区分通胀、价格水平与价格变化概念；不替代2026年CPI统计口径。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q026",
+      "subject": "货币银行学",
+      "topic": "Interest parity condition",
+      "stem_sha256": "4c2c0afce34adfa7021b540d6461b0c47959b75b04f9c117a08b8d251087694d",
+      "video_id": "BV1ub421J7jv",
+      "reason": "汇率价格决定因素与利率的联系是题目延伸；利率平价需单独推导。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q027",
+      "subject": "货币银行学",
+      "topic": "存款利率下调的传导与影响",
+      "stem_sha256": "18157c73225e151ffdf6a0df85644d39241199ade6a9a4804f5b74d91f4181bb",
+      "video_id": "BV1S3411g7Gh",
+      "reason": "利率变化、居民与金融市场的关系；不证明具体存款利率下调幅度。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q031",
+      "subject": "宏观经济学",
+      "topic": "CPI、核心CPI与PPI的读数与传导",
+      "stem_sha256": "17191c77db4f2b50b706e652bac55e8fe209a85355b342a3315b14e1d12aeafc",
+      "video_id": "BV1KP4y1678m",
+      "reason": "通胀与价格变化概念相关；PPI向CPI传导需按题给数据另行验证。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q033",
+      "subject": "货币银行学",
+      "topic": "货币的职能",
+      "stem_sha256": "33f964aaf928cb3a6b61b1e34694455b068e4ec38674a4eb4d586ce76307700b",
+      "video_id": "BV1io4y167Ga",
+      "reason": "土耳其高通胀历史案例可用于讨论货币储值功能；不作为当期统计数据。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q034",
+      "subject": "货币银行学",
+      "topic": "名义利率、实际利率与费雪方程式",
+      "stem_sha256": "1554bd470ebdb022e4526bd61e9d3827d5ce0b979cce4ff369962a75ae0c5f15",
+      "video_id": "BV1S3411g7Gh",
+      "reason": "名义利率与经济决策的相关概念；不代替费雪方程式的计算。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q037",
+      "subject": "货币银行学",
+      "topic": "常规货币政策工具与准备金市场",
+      "stem_sha256": "aab584519ada7f1860c1e2b610206c67035bdc99166819890e897f696a94152b",
+      "video_id": "BV1uC4y1q79G",
+      "reason": "中央银行运作和货币政策机制是题目核心；中国、美国工具规则不能直接等同。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q038",
+      "subject": "投资学",
+      "topic": "Bond yields, holding-period returns and interest-rate risk",
+      "stem_sha256": "b113b57ddf89568cef8ff7b80a7c95f40d9d2aba9576417ac54a2561ef51f04a",
+      "video_id": "BV1Zs4y1H7rj",
+      "reason": "银行债券持仓面临利率变化的案例，可引出利率风险；不代替债券收益率计算。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q040",
+      "subject": "货币银行学",
+      "topic": "存量房贷利率批量调整",
+      "stem_sha256": "877484cdf05a04b6d200809312bd1304fb9efee00837c2a132e89fa41ae19b51",
+      "video_id": "BV1S3411g7Gh",
+      "reason": "居民借款成本变化与消费需求的联系；不是房贷调整政策依据。",
+      "start_seconds": 665
+    },
+    {
+      "question_id": "Q045",
+      "subject": "货币银行学",
+      "topic": "China's foreign exchange reserves and FX market (November 2026)",
+      "stem_sha256": "f03a0a3fef8c037d81cd37f71bbf4a5eb8a4040e5d2fd32e762cabd0d9f5630c",
+      "video_id": "BV1iW42197dP",
+      "reason": "外汇市场基础与参与者，有助理解汇率变化；不作为2026年外汇储备数据。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q046",
+      "subject": "货币银行学",
+      "topic": "Gold price swings and central bank gold purchases",
+      "stem_sha256": "8c08e65611f308db47b92ed7e92b15f9b6b4f97e640bc3d932290455943c069c",
+      "video_id": "BV19r421u7af",
+      "reason": "黄金价格与供需、资产特征直接相关；不证明2026年价格及央行买入量。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q049",
+      "subject": "货币银行学",
+      "topic": "货币数量论与长期通货膨胀",
+      "stem_sha256": "ccf655888aa5d18a1aa899c432d6671942628124825b2856f13b3c5bd885be46",
+      "video_id": "BV1KP4y1678m",
+      "reason": "货币与通胀关系的概念科普；数量方程及其假设须按教材分析。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q050",
+      "subject": "货币银行学",
+      "topic": "汇率决定的资产市场模型",
+      "stem_sha256": "ed02b3accc50345aa5f9ccd2bc43c7eb92fcc967d4057434990c67ce7ec4c65c",
+      "video_id": "BV1ub421J7jv",
+      "reason": "视频主题是汇率决定因素，有助理解经济震荡和汇率价格；不证明资产市场模型。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q051",
+      "subject": "货币银行学",
+      "topic": "货币政策传导机制",
+      "stem_sha256": "4685d37db10df019caed941d1e845021b97b3774b37a453f72629ffd45a34a82",
+      "video_id": "BV1uC4y1q79G",
+      "reason": "央行货币政策运作和政策取舍，作为传导机制的历史背景。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q058",
+      "subject": "货币银行学",
+      "topic": "7天期逆回购利率与LPR的关系",
+      "stem_sha256": "2b97b538bdf951170e69198d7b300eb36da061f5f8da7947c94086ca476576db",
+      "video_id": "BV1S3411g7Gh",
+      "reason": "融资成本的经济含义；不证明题中LPR数据或传导幅度。",
+      "start_seconds": 665
+    },
+    {
+      "question_id": "Q059",
+      "subject": "公司金融",
+      "topic": "公司盈利能力、现金流与财务结构",
+      "stem_sha256": "ec0df709db854e72d66e15a8ecf56c16a0b59d7adacf7204953bd2ab59284949",
+      "video_id": "BV1zx4y1x7bG",
+      "reason": "另一家上市公司的财报解读案例，练习盈利与经营分析；不代入茅台数据。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q062",
+      "subject": "宏观经济学",
+      "topic": "China's balance of payments: current versus financial account",
+      "stem_sha256": "32b32e2a1e9ac8cbf08c6fa75e46a078fd9cdc0673d2d90d84510e5f06dfb8ec",
+      "video_id": "BV1Pho9YrEre",
+      "reason": "以贸易逆差案例理解经常交易与开放经济；中国国际收支账户口径须独立判断。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q069",
+      "subject": "微观经济学",
+      "topic": "服务档位与自选",
+      "stem_sha256": "e89e137f4318bbf2091be034b7aa3651615f4156781ad430457f432a3fc692d5",
+      "video_id": "BV1kT411k7uD",
+      "reason": "付费会员和服务方案案例，拓展消费者自选与收费菜单；不直接证明具体筛选条件。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q081",
+      "subject": "公司金融",
+      "topic": "A-share market value and Hong Kong IPOs",
+      "stem_sha256": "d31ae191110ddb2b33e770982f299df88fdcf01da62fd29146a5c13b68ad897c",
+      "video_id": "BV1dQ4y1e7Ki",
+      "reason": "企业上市融资与资本市场功能，直接对应IPO子问；不验证港股当期募资数据。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q083",
+      "subject": "公司金融",
+      "topic": "四家上市公司盈利与杠杆比较",
+      "stem_sha256": "44a8b158e15e09fa44ca575762b32c20b23c9225db3279a8f75d376fea6d5a2d",
+      "video_id": "BV1zx4y1x7bG",
+      "reason": "财报分析的企业案例，可联系盈利与财务结构；不用于比较题目中的四家公司数据。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q086",
+      "subject": "微观经济学",
+      "topic": "Cournot duopoly and reaction functions",
+      "stem_sha256": "120a2fac1f48858285e85b1e44f11ca3ec4964449fb632c81bc01c76ee4573c1",
+      "video_id": "BV1zC411a7xi",
+      "reason": "咖啡行业价格竞争案例对应题末Bertrand式比较；不把价格战当作Cournot数量均衡的证明。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q087",
+      "subject": "微观经济学",
+      "topic": "需求价格弹性与总收益",
+      "stem_sha256": "f61a7f2fdb46775535f3d65a74094e2c52f38568bc996e0388679a9f34f8ed90",
+      "video_id": "BV1PS9gBMEqh",
+      "reason": "不同客群价格敏感性可辅助理解需求弹性；不证明提价导致题给销量变化。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q088",
+      "subject": "微观经济学",
+      "topic": "价格战与“内卷式”竞争的博弈论解释",
+      "stem_sha256": "0f7aac4ebf5dbaf0421d61636c6a95de19878ceb1681cbedcba44d6dadb50249",
+      "video_id": "BV1zC411a7xi",
+      "reason": "同类品牌降价竞争的真实案例，辅助寡头价格战分析；不代替汽车行业原始材料。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q090",
+      "subject": "微观经济学",
+      "topic": "消费补贴、需求弹性与消费者剩余",
+      "stem_sha256": "8707439f8c235ee596dc25944947f8cd969ec68b57419c3232c836a1712a03e4",
+      "video_id": "BV1Qi1PBVEDp",
+      "reason": "商业补贴实例如同样的价格激励机制，可用于比较补贴设计；商业补贴不是财政政策，不能推断福利或净新增消费。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q106",
+      "subject": "宏观经济学",
+      "topic": "意外通胀与债权再分配",
+      "stem_sha256": "668496ceb188f7054def9cdb0a75c9234186dad3050650cf81afdf843bcabd33",
+      "video_id": "BV1KP4y1678m",
+      "reason": "通胀影响购买力的概念背景；固定名义借贷合同的再分配需依题分析。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q108",
+      "subject": "宏观经济学",
+      "topic": "名义贬值与实际汇率",
+      "stem_sha256": "d28dfe63d1f66fa7dda012364e097785ceee3bbb374371a1a904b4e97dd8041a",
+      "video_id": "BV1ub421J7jv",
+      "reason": "名义汇率变化及经济背景的案例，实际汇率公式和相对价格仍须计算。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q115",
+      "subject": "宏观经济学",
+      "topic": "资本自由流动下的政策三难",
+      "stem_sha256": "c6b5a9f5ee8d567c96e695909186df6d341fc7d3c02fe6742b2c09f45f621ad1",
+      "video_id": "BV1hN596zEas",
+      "reason": "国际资本流动与金融危机的真实历史案例，辅助讨论汇率政策约束；不证明三难模型。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q122",
+      "subject": "宏观经济学",
+      "topic": "债务率动态与基本盈余",
+      "stem_sha256": "10267a6c7aaedd64211f8ab99767ca185970f20e0eead288c5f1b81bcdbb65b4",
+      "video_id": "BV1LW4y1Q75v",
+      "reason": "国债与债务持续性议题明确关联；债务率动态以题设计算。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q123",
+      "subject": "宏观经济学",
+      "topic": "关税、实际汇率与贸易余额",
+      "stem_sha256": "21cf5510db9fc24fd31c65417c22d6fa95e14feab99c789a61f27615f00900d2",
+      "video_id": "BV1Pho9YrEre",
+      "reason": "贸易逆差成因的开放经济案例；不证明提高关税必然改变净出口。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q124",
+      "subject": "宏观经济学",
+      "topic": "预期通胀与持币机会成本",
+      "stem_sha256": "79452c72b87397afee93c74a555aecead6f24c22c01a07c10145668f8e5d4176",
+      "video_id": "BV1KP4y1678m",
+      "reason": "通胀经济成本的背景科普；预期通胀和持币机会成本需按题分析。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q139",
+      "subject": "微观经济学",
+      "topic": "借贷利差与跨期预算",
+      "stem_sha256": "699b54c63a8031eee1c562a2b0f01bc5df0639734c08db0f49f8a5ed02dfb756",
+      "video_id": "BV1S3411g7Gh",
+      "reason": "家庭借款成本与消费选择的联系；预算线斜率、截距和折点需计算。",
+      "start_seconds": 665
+    },
+    {
+      "question_id": "Q154",
+      "subject": "微观经济学",
+      "topic": "垄断定价与无谓损失",
+      "stem_sha256": "e8f9e1d5d6e5fd50ed6de1812a1c37651196b5c733ffe6e6087acb83fd4dcd3a",
+      "video_id": "BV1jy4y1375R",
+      "reason": "平台市场势力案例有助理解垄断相关问题；标题定性不是监管认定，也不能替代福利计算。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q155",
+      "subject": "微观经济学",
+      "topic": "两部收费与参与约束",
+      "stem_sha256": "4062cf812e407fbf7fc7e5f7e24c3c175e4162a4014b1c63b1f9bcf022438f24",
+      "video_id": "BV1kT411k7uD",
+      "reason": "付费会员商业案例直接对应固定会员费与使用费；参与约束需按模型计算。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q159",
+      "subject": "微观经济学",
+      "topic": "进入威胁与可信性",
+      "stem_sha256": "ab5a7596e6104bd40d8bdb8de41e97a4df646dfc383f3f8487b3d1a529471244",
+      "video_id": "BV1zC411a7xi",
+      "reason": "新品牌扩张与老品牌价格竞争个案；不证明博弈模型中的威胁是否可信。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q173",
+      "subject": "投资学",
+      "topic": "离散损失分布中的尾部风险",
+      "stem_sha256": "4e0c7e90d924ab739b4f3e220ff4f5ef56083a85eb45cbe56375b68f8b4351a5",
+      "video_id": "BV1gu4m1P7Ux",
+      "reason": "结构化金融产品极端损失案例，有助理解尾部风险；不代替VaR和ES计算。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q175",
+      "subject": "投资学",
+      "topic": "市场敞口与股指期货数量",
+      "stem_sha256": "d05edec932a79e96c09a69c2041a59ecaf95d9e38c6e1741fb4a95bfef87aeb6",
+      "video_id": "BV12YeczEE6x",
+      "reason": "期货作为金融衍生工具的案例科普；持仓数量与套保效果依题设计算。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q189",
+      "subject": "投资学",
+      "topic": "逐日盯市与现金缓冲",
+      "stem_sha256": "8be408c087a20c26fc4efce4f659629cf698c13028392903992743d1cdd2fd7b",
+      "video_id": "BV12YeczEE6x",
+      "reason": "期货市场大幅波动和风险案例，可理解途中资金压力；不代替逐日盯市结算。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q193",
+      "subject": "投资学",
+      "topic": "本币收益与汇率复合",
+      "stem_sha256": "133d01409617235e23a0d641ca3f7167037af9f936e1f7a3a3abd6570ac548f2",
+      "video_id": "BV1iW42197dP",
+      "reason": "外汇市场及汇率波动背景；外币计价收益复合关系按题计算。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q198",
+      "subject": "货币银行学",
+      "topic": "流动性不足与资不抵债",
+      "stem_sha256": "3a49b9ad09d89ad33742e51b7bf0ee04e3f7a372f43ef8265f1db241bfb5b325",
+      "video_id": "BV1Zs4y1H7rj",
+      "reason": "银行流动性压力与危机的直接历史案例；不要以案例代替题中偿付能力判断。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q226",
+      "subject": "公司金融",
+      "topic": "IPO underpricing versus cash fees",
+      "stem_sha256": "766c0cac241e64b57156d424aaf20fd3022f59de5bae6a34c5df157e99e4e15f",
+      "video_id": "BV1dQ4y1e7Ki",
+      "reason": "IPO与上市融资过程的背景知识；不代替承销费和抑价公式。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q237",
+      "subject": "公司金融",
+      "topic": "清算价值、持续经营价值与展期",
+      "stem_sha256": "e5372bfc0d88c4264f81c5d8f858342d6c9f6a8ddd778e5f361e1adeefae0930",
+      "video_id": "BV1Jz4y1G7Wt",
+      "reason": "企业债务困境这一真实历史背景，可以联想债务展期与重组议题；不替代题设价值比较。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q241",
+      "subject": "公司金融",
+      "topic": "会计盈亏平衡与现金盈亏平衡",
+      "stem_sha256": "5154d6dcb16d4732a30f0f327cb0a829dc1839096840a0d406690a4831e6585d",
+      "video_id": "BV1gM7yzqE2K",
+      "reason": "自助餐经营是否亏本的商业案例，可用于讨论经营收入与成本；不声称给出了会计/现金盈亏平衡公式。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q283",
+      "subject": "跨学科案例",
+      "topic": "平台补贴与双边参与",
+      "stem_sha256": "17e9bc7ace17535a144b23124c213517c11f93bf33a42947bb670dfe7d4ac7be",
+      "video_id": "BV1B2ugzPEv3",
+      "reason": "外卖平台补贴与双边市场竞争案例，帮助理解交易与补贴成本；不直接验证政策因果。",
+      "start_seconds": 0
+    },
+    {
+      "question_id": "Q287",
+      "subject": "跨学科案例",
+      "topic": "期限错配与挤兑风险",
+      "stem_sha256": "025740233fa3aa29b0ab30ca61114b879dd03c12f7eba4e2c4029fea15d71c6b",
+      "video_id": "BV1Zs4y1H7rj",
+      "reason": "银行期限错配和挤兑这一历史案例与题目直接相关；题中金额和偿付能力仍须计算。",
+      "start_seconds": 0
+    }
+  ]
+}
