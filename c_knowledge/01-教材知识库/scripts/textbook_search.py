@@ -447,7 +447,7 @@ def passage_context(connection, passage_id, migration=None):
 
 
 def search(connection, query, *, book=None, edition=None, pdf_page=None, book_page=None,
-           source_id=None, intent="concept", limit=5):
+           source_id=None, intent="concept", limit=5, chapter_number=None):
     query = query.strip()
     normalized_query = normalize(query)
     groups = [(aliases, related) for aliases, related in CONCEPTS
@@ -463,6 +463,9 @@ def search(connection, query, *, book=None, edition=None, pdf_page=None, book_pa
     if book:
         filters.append("(p.book_id = ? OR instr(p.book, ?) > 0 OR instr(p.author, ?) > 0)")
         values.extend((book, book, book))
+    if chapter_number is not None:
+        filters.append("p.chapter LIKE ?")
+        values.append(f"第{chapter_number}章%")
     for column, value in (("edition", edition), ("source_id", source_id),
                           ("pdf_start", pdf_page), ("book_start", book_page)):
         if value is not None:

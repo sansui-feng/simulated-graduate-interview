@@ -4,6 +4,7 @@ import argparse
 from contextlib import closing
 import csv
 from datetime import date
+from functools import lru_cache
 from importlib import import_module
 import json
 from pathlib import Path
@@ -141,26 +142,34 @@ def table_hits(dataset, query, period):
     return hits, f"本地{name}没有 {key} 的可引用记录或所请求字段。"
 
 
-def textbook_hits(query, book, limit, database):
+@lru_cache(maxsize=40)
+def _transcript_anchors(path, mtime_ns, size):
+    # C indexes combined Markdown by real document plus a page anchor, not a file literally named "book.md#pdf-0384".
+    return frozenset(re.findall(r"""\bid=["']((?:pdf|epub)-[0-9]{1,5})["']""", path.read_text(encoding="utf-8")))
+
+def textbook_hits(query, book, limit, database, chapter_number=None):
     search = import_module("c_knowledge.01-教材知识库.scripts.textbook_search")
     with closing(sqlite3.connect(f"{database.resolve().as_uri()}?mode=ro", uri=True)) as connection:
         connection.row_factory = sqlite3.Row
-        results = search.search(connection, query, book=book, limit=limit)["results"]
+        results = search.search(connection, query, book=book, limit=limit,chapter_number=chapter_number)["results"]
     hits = []
     for item in results:
         chapter = item["chapter"]
         section = item["section"]
         locator = " / ".join(filter(None, (chapter, section)))
-        path = (database.parent / item["locator"]).resolve()
+        rel, mark, anchor = item["locator"].partition("#")
+        path = (database.parent / rel).resolve()
         if not path.is_file() or not path.is_relative_to(TEXTBOOKS):
             raise ValueError("教材索引中的转录路径无效，请在当前项目重新建索引")
+        if mark and (not re.fullmatch(r"(?:pdf|epub)-[0-9]{1,5}",anchor) or anchor not in _transcript_anchors(path,path.stat().st_mtime_ns,path.stat().st_size)):
+            raise ValueError("转录页锚点无法核实")
         hits.append({
             "id": item["id"], "text": item["body"], "text_kind": "textbook_transcript",
             "supports": f"用于核对教材对「{section or chapter}」的表述。",
             "source": {
                 "type": "textbook", "title": item["book"], "author": item["author"], "edition": item["edition"],
                 "path": repo_path(path), "locator": locator, "urls": [],
-                "chapter": chapter, "section": section,
+                "chapter": chapter, "section": section, **({"fragment": anchor} if mark else {}),
                 "book_pages": [item["book_start"], item["book_end"]] if item["book_start"] is not None else None,
                 "pdf_pages": [item["pdf_start"], item["pdf_end"]] if item["pdf_start"] is not None else None,
                 "pdf_verified": item["pdf_verified"], "transcription": item["text_source"],
@@ -170,12 +179,13 @@ def textbook_hits(query, book, limit, database):
 
 
 def retrieve(query, *, source="auto", limit=3, period=None, book=None, textbook_db=DEFAULT_DB,
-             event=None, news_url=None):
+             event=None, news_url=None, chapter_number=None):
     """返回 JSON 可序列化的字典。资料缺口与运行错误使用不同状态。"""
     response = {"version": VERSION, "query": query.strip() if isinstance(query, str) else "",
                 "status": "error", "hits": [], "gap": None, "error": None}
     if (not response["query"] or source not in ("auto", "textbook", "announcement", "data", "news")
             or type(limit) is not int or not 1 <= limit <= 10
+            or (chapter_number is not None and (source!="textbook" or not book or type(chapter_number) is not int or not 1<=chapter_number<=200))
             or (period is not None and not isinstance(period, str))
             or (book is not None and not isinstance(book, str))
             or any(value is not None and (not isinstance(value, str) or not value.strip())
@@ -206,7 +216,7 @@ def retrieve(query, *, source="auto", limit=3, period=None, book=None, textbook_
                 if not db.is_file():
                     response["error"] = {"code": "index_missing", "message": "请先运行 build_textbook_index.py 生成教材索引。"}
                     return response
-                hits = textbook_hits(query, book, limit, db)
+                hits = textbook_hits(query, book, limit, db,chapter_number)
                 gap = "当前教材与筛选范围内没有足够相关的片段。"
         else:
             hits, gap = [], "当前结构化证据没有覆盖这个事件或指标。"

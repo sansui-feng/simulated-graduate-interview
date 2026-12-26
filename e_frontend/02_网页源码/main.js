@@ -13,6 +13,7 @@ import { groupReviewPage } from './00_页面/group-review-page.js';
 import { reviewPage } from './00_页面/review-page.js';
 import { growthPage } from './00_页面/growth-page.js';
 import { settingsPage } from './00_页面/settings-page.js';
+import { coachLabel } from './03_服务适配/coach-label.js';
 import { h, info, link, modes, title } from './00_页面/page-elements.js';
 import { bindCameraFlow } from './02_交互流程/camera-flow.js';
 import { bindSectionFlow } from './02_交互流程/section-flow.js';
@@ -64,7 +65,7 @@ function render({ focus } = {}) {
       `<a href="#/${key}" ${key === section ? 'aria-current="page"' : ''}>${name}</a>`).join('')}</nav></div></header>
     <aside class="shell practice-reminder" id="practice-reminder" aria-label="练习提醒" hidden></aside>
     <main id="main" class="shell main" tabindex="-1">${storageNotice ? info(h(storageNotice), 'error') : ''}${page}</main>
-    <footer class="shell footer"><span>经金面试陪练</span><span>${online ? '本机 HTTP 联调 · AI 反馈为演示' : '本地演示 · 同设备记录'}</span></footer>`;
+    <footer class="shell footer"><span>经金面试陪练</span><span>${online ? h('本机 HTTP · ' + coachLabel(service.coachProvider())) : '本地演示 · 同设备记录'}</span></footer>`;
   if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
   camera.attach();
   schedule.refresh();

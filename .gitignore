@@ -30,3 +30,8 @@ Thumbs.db
 
 # 本机单人联调数据（不得发布）
 .local-studio/
+
+# Local trial state and generated C index
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm

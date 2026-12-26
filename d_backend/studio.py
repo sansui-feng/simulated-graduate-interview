@@ -51,6 +51,7 @@ class Studio(PracticeService):
     def put_item(self,c,sid,pos,q):
         pid=new_id(); t=time.time()
         c.execute("INSERT INTO practice(id,question,stage,created_at,updated_at) VALUES (?,?,'awaiting_initial',?,?)",(pid,j(q),t,t))
+        c.execute("UPDATE practice SET creation_provider=? WHERE id=?",(j(self.coach_info),pid))
         c.execute("INSERT INTO de_item(pid,sid,pos) VALUES (?,?,?)",(pid,sid,pos))
         return pid
     def start_session(self,o):
@@ -127,8 +128,11 @@ class Studio(PracticeService):
         recs=[self.data(pid) for pid in ids]
         for s in sessions:
             s['size']=len(obj(s.pop('snapshots'))); s['options']=obj(s['options'])
+            done=[r for r in recs if r['session_id']==s['id'] and r['stage']=='complete']
+            if any((r["evidence"]["revision"] or {}).get("coach") for r in done):
+                from .coach_contract import summarize
+                s['summary']={**summarize(done),'session_id':s['id']}
             if not s['ended']:
-                done=[r for r in recs if r['session_id']==s['id'] and r['stage']=='complete']
                 if len(done)==s['size']: s['ended']=max(r['completed_at'] for r in done)
         return {'records':recs,'sessions':sessions}
     def submit(self,pid,stage,answer=None,retry=False):
@@ -174,7 +178,7 @@ class Studio(PracticeService):
         with self.connect(immediate=True) as c:
             r=c.execute("SELECT * FROM de_clip WHERE id=? AND status='queued'",(token,)).fetchone()
             if not r:return
-            m=self._meta(c,pid); cfg=obj(m['options']); lang=obj(self.read(c,pid)['question'])['language']
+            m=self._meta(c,pid); cfg=obj(m['options'])
             c.execute("UPDATE de_clip SET status='transcribing' WHERE id=?",(token,))
         code='asr_unavailable'; text=None; duration=None
         try:
@@ -191,7 +195,8 @@ class Studio(PracticeService):
                 if not .15<=duration<=limit+1: code='audio_duration'; raise ValueError
                 if not signal or math.sqrt(sum(v*v for v in signal)/len(signal))<25: code='no_speech'; raise ValueError
                 code='asr_failed'; out=str(Path(d)/'words')
-                subprocess.run(['whisper-cli','-m',str(self.asr_model),'-f',str(wav),'-l',lang,'-otxt','-of',out,'-nt','-ng','-t','4'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,timeout=360)
+                # Preserve the spoken answer, even when the prompt is in another language.
+                subprocess.run(['whisper-cli','-m',str(self.asr_model),'-f',str(wav),'-l','auto','-otxt','-of',out,'-nt','-ng','-t','4'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,timeout=360)
                 words=Path(out+'.txt').read_text().strip()
                 if not words or len(words)>8000 or words in ('[BLANK_AUDIO]','(silence)'): code='no_speech'; raise ValueError
                 text=words
