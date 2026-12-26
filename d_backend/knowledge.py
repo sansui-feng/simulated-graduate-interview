@@ -1,10 +1,22 @@
 """Opt-in local bridge between practice stages and the C retrieval contract."""
 import re
+import os
+from pathlib import Path
+
+def configure_c_root():
+    """Support legacy data-root variable without importing arbitrary external code."""
+    current=os.getenv("JINGWEI_KB_DIR") or os.getenv("JJ_V11_KB")
+    legacy=os.getenv("DE_C_KNOWLEDGE_ROOT")
+    if not current and legacy:
+        os.environ["JINGWEI_KB_DIR"]=str(Path(legacy).expanduser().resolve())
+    # Source import stays the repository c_knowledge package; data roots can be absent.
+    from c_knowledge.kb_paths import knowledge_root
+    return knowledge_root()
 
 from .service import DemoProvider
 
 # Do not accept file paths or raw HTTP parameters from students.
-PARAMETERS = {"query", "source", "period", "event", "news_url", "limit", "book"}
+PARAMETERS = {"query", "source", "period", "event", "news_url", "limit", "book", "chapter_number"}
 ERROR_MESSAGES = {
     "invalid_request": "检索条件无效。",
     "invalid_period": "检索日期无效。",
@@ -110,6 +122,18 @@ class KnowledgeDemoProvider(DemoProvider):
 
     def generate(self, context):
         result = super().generate(context)
+        if context.get("interview_track") in ("professional","academic"):
+            from .track_coach import make_track_coaching
+            q=context["question"];track=context["interview_track"]
+            b=make_track_coaching(q["question_id"],track,context.get("initial_answer") or "",context.get("revised_answer"),q)
+            stage=context["stage"];hits=context["retrieval"]["hits"]
+            if stage=="initial":
+                textbooks=[hit for hit in hits if hit["citation"].get("type")=="textbook"]
+                used=textbooks[:1] if q["question_id"] in ("Q098","Q001") else []
+                return {"followup":b["followup"],"citation_ids":[hit["id"] for hit in used]}
+            return {"feedback":b["feedback"],"gap":b["improvement_task"],
+                    "track_improvement_task":b["improvement_task"],
+                    "citation_ids":[h["id"] for h in hits[:3]]}
         if context["stage"] != "revision":
             return result
         evidence = context["retrieval"]

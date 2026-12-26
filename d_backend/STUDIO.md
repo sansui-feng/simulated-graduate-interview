@@ -30,7 +30,7 @@ python3 -B -m d_backend.studio_server --db .local-studio/practice.sqlite3 --port
 | 查询、续题、结束 | GET `/x/items/{id}`，POST `/x/sessions/{sid}/next` 或 `/end` | 原快照和真实阶段；查询不改变作答。 |
 | 初答/重答 | POST `/api/practice/{id}/initial` 或 `/revision`，例 `{"answer":"合成测试作答"}` | 正常 200，异步等待 202；按同一 id 查询。失败保留原答案，若 `retryable:true` 在原路径发 `{"retry":true}`。提前重答返回 409，不可改写已锁定作答。 |
 | 模拟语音 | POST `/x/items/{id}/{initial或revision}/answer` 开始计时，向同前缀的 `/recording` 上传音频，携带 `X-Recording-ID`（32 位小写十六进制）。 | 处理后通过该题 GET 查转写状态；服务端自动提交锁定转写。上传失败、识别失败与生成失败分别处理。 |
-| 筛选/出处 | GET `/x/catalog`、`/x/count`；筛选学校、年份尚无数据，不支持。 | 64 道 A 正式题。章节暂按 E 映射，待 A/C 签核。C 只显示可追溯的快照，不命中不编造。 |
+| 筛选/出处 | GET `/x/catalog`、`/x/count`；筛选学校、年份尚无数据，不支持。 | 300 道 A 正式题。章节暂按 E 映射，待 A/C 签核。C 只显示可追溯的快照，不命中不编造。 |
 
 **两种 mode 的含义不同**：`practice_mode=random/topic/mock` 是练习方式；`provider_mode=demo` 是追问和反馈的生成方式，不表示这次作答没有落库。模拟面试单题两阶段；随机和专题每场可选 1–5 题。原有 D 示例中，重答含 `DR007 2026-12-16` 可命中 C 数据 CSV 第 118 行；改为 `DR007 2001-01-01` 为未命中。已验证索引为 16 本、20,746 片段；不代表每一道题均配有足够证据。
 
@@ -44,3 +44,9 @@ python3 -B -m d_backend.candidate_check
 ```
 
 用一次性数据库启动，加 `--demo-delay .3 --wait-seconds .05 --demo-fail-once revision` 可复现 202 和可重试的重答生成失败。不要在个人使用库运行人工故障注入。以上测试只用合成输入，不代表真实学生使用或中文课堂噪声评测。E 提供的 12 道 AI 候选在 4 个章节，候选检查器只做组内只读核验；未进入学生题库，未经 A/B/C 审核不发布。也未实现跨设备同步、远程推送、多人身份隔离或 B 的正式生成与评分。
+
+## v13团队仓库整合
+- 正式源码启动：先 npm --prefix e_frontend ci、npm --prefix e_frontend run build，再 python -X utf8 -B start.py --port 8776；不需要 Key，启动后本机打开。
+- 已授权 C 库可用 --knowledge-root 参数指定；不传也可启动规则演示。测试选新临时 profile；不得迁移或读取用户自己的历史。
+- 新场次使用 interview_track；旧档无方向仍为空，新题可通过 questionId=Q300 指定。初答无参考；完成重答后仅发送此场方向的 track_review。取消/换向创独立新场次，刷新用同一 ID。
+- 健康接口 GET /x/v13-health 返回当前题数、实际C索引计数、生成模式；只允许本机。真实付费接口、Mac和真人试用仍需人工验收。
