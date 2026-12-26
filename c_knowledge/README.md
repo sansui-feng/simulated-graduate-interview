@@ -52,3 +52,7 @@ python -X utf8 -B -m unittest discover -s c_knowledge/tests -p test_track_retrie
 ```
 
 Q098 的两个方向均核对政策资格口径；专硕讨论增量现金流和净现值，学硕讨论资本边际收益与使用成本。两者不能把政策发文当成投资效果。只有本机存在与已核验段落指纹相符的资料才返回对应证据卡；如果文件缺失或内容改变，保留“来源缺口”。一般检索仍可能返回仅供回查的待复核结果，不等同于已核证明。17 条核验元数据只保存出处、短锚词、摘要与适用边界，不代发原文。
+
+## 原白名单财经视频精确题目绑定
+
+finance_case_video_catalog.json 记录45条已核公开作品元数据，finance_case_question_bindings.json 仅绑定明确相关的题号、科目、叶节点和题干指纹。finance_case_supplement.recommend_finance_case(question) 是本功能唯一候选入口；is_whitelisted_material 校验原白名单作者身份、来源ID、标题、原站URL和目录允许的定位。finance_case_catalog.md 是可审阅目录。无命中、错误或缺库返回空材料，不将视频作为证据或评分依据。

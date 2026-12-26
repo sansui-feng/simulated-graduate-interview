@@ -27,3 +27,9 @@
 - GET /x/v13-health 返回本机app、实际题数、知识索引数量、生成模式；无索引按实际0记录而非冒充完整版。
 - 仅本机同源 GET/POST /x/model-config，POST须匹配当前Origin和X-Config-Token；配置忙时409。默认规则免费，用户显式启用兼容API才可能发送题面、作答与必要证据给自己选择的供应商；Key只在服务内存，不回传、不保存历史或Git。
 - 公开题面 question.schema.json 不改；内部 track_guides_v13.json 与现有C检索协议分开。该扩展在本地整合分支运行，正式跨岗冻结仍要 A/B/C/D/E 共同确认。
+
+### 白名单财经视频（本地增量提案，待团队确认）
+
+- GET /x/items/{id}/supplement 独立只读请求，只根据场次持久化题面匹配，不接受任意新题号、不读取作答、不占主答题锁等待查询。
+- 返回 status recommended / no_match / search_incomplete，stage finance_whitelist。仅有明确本题匹配时返回 material，否则 null。kind=video、category=finance_case、verification=public_finance_metadata、match_level=topic，含作者身份、source_id、平台、标题、原站URL、locator、note（关联理由）、scope及可选playback。服务端再次核验账号和目录绑定。
+- 无命中、错误、离线或弱匹配时完全隐藏视频及对应导航，不回退到课程、文章或泛搜索。切题取消旧请求。用户点击才创建官方B站iframe，autoplay=0；视频与原C文字证据及参考答案分开，公共契约需各岗确认。
