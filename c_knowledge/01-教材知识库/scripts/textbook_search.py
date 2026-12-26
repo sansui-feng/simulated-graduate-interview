@@ -32,7 +32,12 @@ QUESTION_FILLER = re.compile(r"为什么|怎么理解|怎么解释|有什么区�
 EXERCISE_LABEL = re.compile(r"^(?:课后练习|练习题|习题|思考题|概念思考题|应用题|cfa\s*习题|网络练习)", re.I)
 EXERCISE_PROMPT = re.compile(r"解释你\s*的|请\s*(?:计算|描述|回答|说明|画出)|正确、错误|你的答案|\d+\s*\\?[.．、]\s*下列")
 NUMBERED_ITEM = re.compile(r"(?m)^\s*(?:\d{1,3}|[ivx]{1,4})\s*\\?[.．、)）](?!\d)", re.I)
+TRACK_TERMS = {
+    "professional": ("案例", "例如", "实例", "实务", "决策", "应用", "实践中", "举例"),
+    "academic": ("假设", "假定", "推导", "定理", "证明", "成立条件", "估计量", "因果关系"),
+}
 CONCEPTS = (
+    (("双重差分", "倍差估计量", "差分中的差分", "difference-in-differences"), ("自然实验", "处理组")),
     (("工具变量", "IV"), ("内生性", "排除限制")),
     (("两阶段最小二乘", "2SLS", "TSLS"), ("工具变量", "第一阶段")),
     (("普通最小二乘", "最小二乘法", "OLS"), ("多元回归",)),
@@ -447,8 +452,10 @@ def passage_context(connection, passage_id, migration=None):
 
 
 def search(connection, query, *, book=None, edition=None, pdf_page=None, book_page=None,
-           source_id=None, intent="concept", limit=5):
+           source_id=None, intent="concept", limit=5, chapter_number=None, interview_track=None):
     query = query.strip()
+    if query.casefold() == "did":
+        query = "倍差估计量"
     normalized_query = normalize(query)
     groups = [(aliases, related) for aliases, related in CONCEPTS
               if any(contains(normalized_query, alias) for alias in aliases)]
@@ -463,6 +470,9 @@ def search(connection, query, *, book=None, edition=None, pdf_page=None, book_pa
     if book:
         filters.append("(p.book_id = ? OR instr(p.book, ?) > 0 OR instr(p.author, ?) > 0)")
         values.extend((book, book, book))
+    if chapter_number is not None:
+        filters.append("p.chapter LIKE ?")
+        values.append(f"第{chapter_number}章%")
     for column, value in (("edition", edition), ("source_id", source_id),
                           ("pdf_start", pdf_page), ("book_start", book_page)):
         if value is not None:
@@ -471,6 +481,7 @@ def search(connection, query, *, book=None, edition=None, pdf_page=None, book_pa
     where = (" AND ".join(filters) or "1")
 
     hits = []
+    focus_terms = TRACK_TERMS.get(interview_track, ())
     if search_tokens:
         phrases = {" ".join(words) for words in concept_tokens if len(words) >= 2}
         expression = " OR ".join(f'"{term}"' for term in [*search_tokens, *sorted(phrases)])
@@ -508,6 +519,12 @@ def search(connection, query, *, book=None, edition=None, pdf_page=None, book_pa
                 score -= 6
             elif content == "table" or first_line.startswith("网络版教材附录"):
                 score -= 3
+            elif focus_terms:
+                # 只给相关正文小幅加分，方向词不参与全文召回。
+                if "学习目标" in body[:40] or "问题与应用" in body[:40]:
+                    score -= 3
+                else:
+                    score += 0.5 * min(2, sum(term in body for term in focus_terms))
             hits.append((score, -row["rank"], row))
         hits.sort(key=lambda hit: hit[:2], reverse=True)
     elif filters and not query:

@@ -37,3 +37,18 @@ python -X utf8 -B -m c_knowledge.retrieve "累计贴息上限" --source news --e
 题目显示后，将核心考点作为第一个 `--topic` 交给 [答疑推荐入口](04-答疑视频获取/finance-source-capture/references/recommendation.md)。事件题同时传 `--event`。每次返回至多一条材料，可在题目下展示标题、平台、作者、定位和链接。`no_match` 或 `search_incomplete` 时隐藏推荐卡，题目和作答仍可使用。
 
 独立工作台的页面、接口和测试接入见 [工作台补丁与应用说明](integrations/workbench/README.md)。
+
+## 专硕与学硕的题后证据
+
+服务端在启动时选择**只读数据根目录**，默认为当前仓库的 `c_knowledge/`。已有授权的桌面知识库可以复用：在当前 PowerShell 会话设置 `$env:JINGWEI_KB_DIR = 'D:\资料\c_knowledge'`，再启动程序。请替换为本机真实目录（内含“01-教材知识库”等数据子目录，而非 runtime 下的代码目录）。兼容旧变量 `JJ_V11_KB`。变更后重启。不要把本机专有资料、索引或绝对路径提交到 Git。
+
+在仓库根目录复跑：
+
+```powershell
+python -X utf8 -B -m d_backend.track_evidence Q098 professional
+python -X utf8 -B -m d_backend.track_evidence Q098 academic
+python -X utf8 -B -m c_knowledge.retrieve 中小微企业贷款贴息 --interview-track academic --limit 2
+python -X utf8 -B -m unittest discover -s c_knowledge/tests -p test_track_retrieval.py
+```
+
+Q098 的两个方向均核对政策资格口径；专硕讨论增量现金流和净现值，学硕讨论资本边际收益与使用成本。两者不能把政策发文当成投资效果。只有本机存在与已核验段落指纹相符的资料才返回对应证据卡；如果文件缺失或内容改变，保留“来源缺口”。一般检索仍可能返回仅供回查的待复核结果，不等同于已核证明。17 条核验元数据只保存出处、短锚词、摘要与适用边界，不代发原文。

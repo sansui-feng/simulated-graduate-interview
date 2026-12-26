@@ -4,24 +4,58 @@ import argparse
 from contextlib import closing
 import csv
 from datetime import date
+from functools import lru_cache
 from importlib import import_module
 import json
 from pathlib import Path
 import re
 import sqlite3
 import sys
+from typing import NamedTuple
 
 if __package__:
     from .news_retrieval import named_events, news_hits
+    from .kb_paths import knowledge_root
 else:
     from news_retrieval import named_events, news_hits
+    from kb_paths import knowledge_root
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = knowledge_root()
 TEXTBOOKS = ROOT / "01-教材知识库"
 DEFAULT_DB = TEXTBOOKS / ".textbook-index.sqlite3"
 HISTORY = ROOT / "02-指标与数据" / "历史数据"
 VERSION = "1.0"
+
+class Topic(NamedTuple):
+    news_terms: str
+    practice: tuple[str, int, str]
+    theory: tuple[str, int, str]
+
+
+# 两种教材线索均按书名、章号和关键词取回原文，不把政策事件当成因果证据。
+TRACK_TOPICS = {
+    "个人消费贷款贴息": Topic(
+        "累计贴息上限", ("宏观经济学", 16, "储蓄 消费"), ("宏观经济学", 16, "消费 收入效应 替代效应")),
+    "中小微企业贷款贴息": Topic(
+        "固定资产贷款", ("公司理财", 6, "投资项目 现金流量"), ("宏观经济学", 17, "资本的边际产量大于资本成本")),
+    "服务业经营主体贷款贴息": Topic(
+        "服务业经营主体 贷款规模", ("公司理财", 26, "短期融资"), ("宏观经济学", 17, "投资 资本成本")),
+    "居民购房贷款贴息政策": Topic(
+        "购房贷款 贴息标准", ("宏观经济学", 17, "抵押贷款"), ("宏观经济学", 17, "住房投资的决定因素")),
+    "超长期特别国债": Topic(
+        "发行", ("货币金融学", 9, "久期分析"), ("宏观经济学", 19, "政府债务")),
+    "地方政府隐性债务置换一揽子方案": Topic(
+        "置换", ("货币金融学", 4, "债券价格 利率"), ("宏观经济学", 19, "政府债务")),
+    "商业银行存款利率下调": Topic(
+        "存款利率", ("货币金融学", 9, "利率风险 久期"), ("宏观经济学", 16, "消费 收入效应 替代效应")),
+    "金价上涨": Topic(
+        "黄金", ("投资学精要", 6, "风险分散"), ("货币金融学", 5, "资产需求的决定因素")),
+    "GDP数据的初步核算与最终核实": Topic(
+        "最终核实", ("宏观经济学", 2, "实际GDP"), ("宏观经济学", 2, "国内生产总值")),
+    "设备更新和消费品以旧换新": Topic(
+        "补贴", ("微观经济学", 2, "补贴"), ("微观经济学", 15, "需求价格弹性")),
+}
 
 # 指标字段和单位沿用本地数据表。对公告只返回已归档的事实字段。
 TABLES = {
@@ -63,7 +97,7 @@ PERIOD = re.compile(r"(?<!\d)(20\d{2})[-年](\d{1,2})(?:[-月](\d{1,2}))?(?!\d)"
 
 
 def repo_path(path):
-    return path.resolve().relative_to(ROOT.parent).as_posix()
+    return "c_knowledge/" + path.resolve().relative_to(ROOT).as_posix()
 
 
 def select_dataset(query, source):
@@ -141,26 +175,42 @@ def table_hits(dataset, query, period):
     return hits, f"本地{name}没有 {key} 的可引用记录或所请求字段。"
 
 
-def textbook_hits(query, book, limit, database):
+@lru_cache(maxsize=40)
+def _transcript_anchors(path, mtime_ns, size):
+    text = path.read_text(encoding="utf-8")
+    anchors = set(re.findall(r"""\bid=["']((?:pdf|epub)-[0-9]{1,5})["']""", text))
+    # 个人教材使用建库脚本识别的 PDF 页注释，索引把页码写成 pdf-0001。
+    for page in re.findall(r"^<!-- PDF page ([0-9]{1,5}) -->[ \t]*$", text, re.M):
+        anchors.add(f"pdf-{int(page):04d}")
+    return frozenset(anchors)
+
+
+def textbook_hits(query, book, limit, database, chapter_number=None, interview_track=None):
     search = import_module("c_knowledge.01-教材知识库.scripts.textbook_search")
     with closing(sqlite3.connect(f"{database.resolve().as_uri()}?mode=ro", uri=True)) as connection:
         connection.row_factory = sqlite3.Row
-        results = search.search(connection, query, book=book, limit=limit)["results"]
+        results = search.search(
+            connection, query, book=book, limit=limit, chapter_number=chapter_number,
+            interview_track=interview_track,
+        )["results"]
     hits = []
     for item in results:
         chapter = item["chapter"]
         section = item["section"]
         locator = " / ".join(filter(None, (chapter, section)))
-        path = (database.parent / item["locator"]).resolve()
+        rel, mark, anchor = item["locator"].partition("#")
+        path = (database.parent / rel).resolve()
         if not path.is_file() or not path.is_relative_to(TEXTBOOKS):
             raise ValueError("教材索引中的转录路径无效，请在当前项目重新建索引")
+        if mark and (not re.fullmatch(r"(?:pdf|epub)-[0-9]{1,5}",anchor) or anchor not in _transcript_anchors(path,path.stat().st_mtime_ns,path.stat().st_size)):
+            raise ValueError("转录页锚点无法核实")
         hits.append({
             "id": item["id"], "text": item["body"], "text_kind": "textbook_transcript",
             "supports": f"用于核对教材对「{section or chapter}」的表述。",
             "source": {
                 "type": "textbook", "title": item["book"], "author": item["author"], "edition": item["edition"],
                 "path": repo_path(path), "locator": locator, "urls": [],
-                "chapter": chapter, "section": section,
+                "chapter": chapter, "section": section, **({"fragment": anchor} if mark else {}),
                 "book_pages": [item["book_start"], item["book_end"]] if item["book_start"] is not None else None,
                 "pdf_pages": [item["pdf_start"], item["pdf_end"]] if item["pdf_start"] is not None else None,
                 "pdf_verified": item["pdf_verified"], "transcription": item["text_source"],
@@ -169,13 +219,41 @@ def textbook_hits(query, book, limit, database):
     return hits
 
 
+def topic_evidence(event, track, limit, database):
+    """按面试方向选取教材，专硕同时查询对应事件。待核新闻仅作回查线索。"""
+    topic = TRACK_TOPICS[event]
+    book, chapter, terms = topic.practice if track == "professional" else topic.theory
+    result = retrieve(terms, source="textbook", book=book, chapter_number=chapter,
+                      limit=limit, textbook_db=database, interview_track=track)
+    result.update(query=event, search_query=terms)
+    if track == "academic":
+        return result
+
+    news = retrieve(topic.news_terms, source="news", event=event, limit=10)
+    verified = [hit for hit in news["hits"] if hit["source"]["review_status"] == "source_checked"]
+    result["news_query"] = topic.news_terms
+    result["evidence_gaps"] = news.get("evidence_gaps", [])
+    result["pending_review_count"] = len(news["hits"]) - len(verified)
+    if not verified:
+        result["news_gap"] = (news["error"] or {}).get("message") or news["gap"] or "命中新闻均待复核，教材仅供分析。"
+    else:
+        if result["error"] or result["gap"]:
+            result["textbook_gap"] = (result["error"] or {}).get("message") or result["gap"]
+        result.update(status="found", error=None, gap=None, hits=(verified[:max(1, limit-1)] + result["hits"])[:limit])
+    return result
+
+
 def retrieve(query, *, source="auto", limit=3, period=None, book=None, textbook_db=DEFAULT_DB,
-             event=None, news_url=None):
+             event=None, news_url=None, chapter_number=None, interview_track=None):
     """返回 JSON 可序列化的字典。资料缺口与运行错误使用不同状态。"""
     response = {"version": VERSION, "query": query.strip() if isinstance(query, str) else "",
                 "status": "error", "hits": [], "gap": None, "error": None}
+    if interview_track not in (None, "professional", "academic"):
+        response["error"] = {"code": "invalid_request", "message": "面试方向请用 professional（专硕）或 academic（学硕）。"}
+        return response
     if (not response["query"] or source not in ("auto", "textbook", "announcement", "data", "news")
             or type(limit) is not int or not 1 <= limit <= 10
+            or (chapter_number is not None and (source!="textbook" or not book or type(chapter_number) is not int or not 1<=chapter_number<=200))
             or (period is not None and not isinstance(period, str))
             or (book is not None and not isinstance(book, str))
             or any(value is not None and (not isinstance(value, str) or not value.strip())
@@ -184,6 +262,11 @@ def retrieve(query, *, source="auto", limit=3, period=None, book=None, textbook_
         response["error"] = {"code": "invalid_request", "message": "请提供非空问题、有效的来源范围及 1–10 的整数 limit。"}
         return response
     query = response["query"]
+    if interview_track:
+        response["interview_track"] = interview_track
+        if (source == "auto" and query in TRACK_TOPICS
+                and period is None and book is None and event is None and news_url is None):
+            return topic_evidence(query, interview_track, limit, textbook_db)
     dataset = None if source == "news" else select_dataset(query, source)
     try:
         if source == "news" or (source == "auto" and (event or news_url or (not dataset and named_events(query)))):
@@ -206,7 +289,7 @@ def retrieve(query, *, source="auto", limit=3, period=None, book=None, textbook_
                 if not db.is_file():
                     response["error"] = {"code": "index_missing", "message": "请先运行 build_textbook_index.py 生成教材索引。"}
                     return response
-                hits = textbook_hits(query, book, limit, db)
+                hits = textbook_hits(query, book, limit, db, chapter_number, interview_track)
                 gap = "当前教材与筛选范围内没有足够相关的片段。"
         else:
             hits, gap = [], "当前结构化证据没有覆盖这个事件或指标。"
@@ -220,6 +303,8 @@ def retrieve(query, *, source="auto", limit=3, period=None, book=None, textbook_
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("query")
+    parser.add_argument("--interview-track", choices=("professional", "academic"),
+                        help="professional 专硕，academic 学硕；省略使用通用检索")
     parser.add_argument("--source", choices=("auto", "textbook", "announcement", "data", "news"), default="auto")
     parser.add_argument("--limit", type=int, default=3)
     parser.add_argument("--period")
