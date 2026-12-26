@@ -184,6 +184,7 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
         case 'check-mic': void checkMic(); break;
         case 'input-text':
         case 'input-voice': {
+          if (action === 'input-voice' && online && !service.asrAvailable()) break;
           inputs.set(record.id + ':' + phaseOf(record), action.slice(6));
           render({ focus: `[data-action="${action}"]` });
           break;

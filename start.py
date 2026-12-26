@@ -2,7 +2,6 @@
 import argparse
 import getpass
 import os
-import shutil
 import sys
 import threading
 import warnings
@@ -115,10 +114,8 @@ def main():
     db.parent.mkdir(parents=True, exist_ok=True)
     m = args.asr_model or os.getenv("DE_ASR_MODEL", "")
     model = Path(m).expanduser().resolve() if m else None
-    asr = model if model and model.is_file() and all(shutil.which(x) for x in ("ffmpeg", "whisper-cli")) else None
-
     service = Studio(db, provider=provider, retrieve=CoachKnowledge(), timeout=args.wait_seconds,
-                     asr_model=asr)
+                     asr_model=model)
     stop = threading.Event()
     srv = None
     try:
@@ -137,8 +134,8 @@ def main():
             print(f"经纬·问鼎 v13 · {len(service.questions)}题 · {label} · {url}", flush=True)
             if not srv.kb_counts["passages"]:
                 print("C 教材索引未配置；题目陪练可用，引用不足时明确提示。", flush=True)
-            if model and not asr:
-                print("本机语音模型或工具不齐，请使用文字模式。", flush=True)
+            if model and not service.asr_available:
+                print(f"{service.asr_message} 请使用文字模式。", flush=True)
             if args.db:
                 print("使用指定数据库，网页模型切换已禁用；使用 --profile 可启用隔离切换。", flush=True)
             if not args.no_open:

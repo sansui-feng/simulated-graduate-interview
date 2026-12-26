@@ -1,6 +1,8 @@
 import tempfile,unittest,time,uuid
 from pathlib import Path
-from d_backend.studio import Studio
+from subprocess import CalledProcessError
+from unittest.mock import patch
+from d_backend.studio import Studio, check_asr_model
 from d_backend.service import Problem
 class TestStudio(unittest.TestCase):
     def setUp(self):
@@ -22,7 +24,31 @@ class TestStudio(unittest.TestCase):
         q=self.s.next_item(sid);self.assertNotEqual(q,p);self.assertEqual(q,self.s.next_item(sid));self.assertNotEqual(one['question']['question_id'],self.s.data(q)['question']['question_id'])
         self.s.close();self.s=Studio(self.db);self.assertEqual(self.s.next_item(sid),q);self.assertEqual(self.s.data(p)['revised_answer'],'b')
         self.s.finish_group(sid);self.assertTrue(self.s.data(q)['abandoned']);self.expect('abandoned',self.s.submit,q,'initial','x');self.assertEqual(self.s.data(p)['stage'],'complete')
-    def test_mock_no_model_preserves_audio_and_no_fake_text(self):
+    def test_missing_model_rejects_new_audio_without_storing_it(self):
+        _, pid = self.s.start_session({'practice_mode': 'random'})
+        self.assertFalse(self.s.asr_available)
+        self.expect('asr_unavailable', self.s.upload, pid, 'initial', uuid.uuid4().hex,
+                    'audio/wav', b'synthetic')
+        state = self.s.data(pid)
+        self.assertEqual(state['recordings'], {})
+        self.assertIsNone(state['initial_answer'])
+
+    def test_model_file_must_load_in_whisper(self):
+        model = self.db.with_name('invalid-model.bin')
+        model.write_bytes(b'invalid')
+        with (patch('d_backend.studio.shutil.which', side_effect=lambda tool: tool),
+              patch('d_backend.studio.subprocess.run',
+                    side_effect=[None, CalledProcessError(1, 'whisper-cli')]) as run):
+            self.assertEqual(check_asr_model(model), 'asr_model_unusable')
+            self.assertEqual(run.call_args.args[0][0], 'whisper-cli')
+            self.assertIn(str(model.resolve()), run.call_args.args[0])
+        self.assertEqual(check_asr_model(model.with_name('missing.bin')), 'asr_model_missing')
+
+    def test_mock_runtime_asr_loss_preserves_audio_and_no_fake_text(self):
+        # The engine was available at startup and failed after the entry check.
+        self.s.close()
+        with patch('d_backend.studio.check_asr_model', return_value=None):
+            self.s = Studio(self.db)
         _,p=self.s.start_session({'practice_mode':'mock','questionId':'Q018'});token=uuid.uuid4().hex
         self.expect('voice_required',self.s.submit,p,'initial','invented')
         self.expect('timer_not_started',self.s.upload,p,'initial',token,'audio/wav',b'synthetic')

@@ -14,7 +14,7 @@ async function request(path,body,headers={}) {
   return data;
 }
 export function httpService(){
-  let questions=[],subjects=[],records=new Map(),groups=new Map(),asr=false,coach={mode:"unknown"};
+  let questions=[],subjects=[],records=new Map(),groups=new Map(),asr=false,asrMessage='',coach={mode:"unknown"};
   const classes=new Map();
   const pref=()=>({...{target:'中山大学岭南学院',theme:'auto',weekly:3,rhythm:''},...local('settings',{})});
   function mapRecord(x){
@@ -41,9 +41,13 @@ export function httpService(){
     for(let i=0;i<520;i++){const r=await item(pid);if(!r.stage.endsWith('_running')){await refresh();return records.get(pid)}await sleep(500)}
     throw new Error('后端仍在处理；刷新后可按原练习编号继续。');
   };
+  function updateAsr(catalog) {
+    asr = catalog.asr_configured === true;
+    asrMessage = asr ? '' : catalog.asr_message || '本机尚未配置语音转写。';
+  }
   const api={
-    async refreshCoach(){const cat=await request('/x/catalog');coach=cat.coach??{mode:"unknown"};return coach},
-    async bootstrap(){const cat=await request('/x/catalog');subjects=cat.subjects;questions=cat.questions;asr=cat.asr_configured;coach=cat.coach??{mode:"unknown"};
+    async refreshCoach(){const cat=await request('/x/catalog');updateAsr(cat);coach=cat.coach??{mode:"unknown"};return coach},
+    async bootstrap(){const cat=await request('/x/catalog');subjects=cat.subjects;questions=cat.questions;updateAsr(cat);coach=cat.coach??{mode:"unknown"};
       for(const s of subjects)for(const c of s.chapters)for(const q of c.questionIds)classes.set(q,{s,c});await refresh()},
     get:id=>records.get(id),list:()=>[...records.values()].sort((a,b)=>b.createdAt-a.createdAt),getGroup:id=>group(groups.get(id)),listGroups:()=>[...groups.values()].map(group),
     getSettings:pref,saveSettings:x=>save('settings',{...pref(),...x}),getReview:()=>local('review',[]),toggleReview(q){let a=api.getReview();return save('review',a.includes(q)?a.filter(i=>i!==q):[...a,q])},
@@ -57,7 +61,7 @@ export function httpService(){
     draft(pid,p,text){const r=records.get(pid);r.drafts[p]=text;save('draft:'+pid,r.drafts);return r},
     async submit(pid,p,answer){await request('/api/practice/'+pid+'/'+p,{answer:answer.text});return settle(pid)},
     async retry(pid){const r=records.get(pid);if(!r.retryable)throw new Error('当前不可重试');await request('/api/practice/'+pid+'/'+phaseOf(r),{retry:true});return settle(pid)},
-    resume:settle,evidence:pid=>records.get(pid)?.evidence??[],scores:()=>[],asrAvailable:()=>asr,coachProvider:()=>coach,
+    resume:settle,evidence:pid=>records.get(pid)?.evidence??[],scores:()=>[],asrAvailable:()=>asr,asrMessage:()=>asrMessage,coachProvider:()=>coach,
     async startThinking(pid,p){await request('/x/items/'+pid+'/'+p+'/think',{});return item(pid)},
     async startAudio(pid,p){const x=await request('/x/items/'+pid+'/'+p+'/answer',{});await item(pid);return x.deadline},
     lock(){}, // Server locks the first successfully uploaded recording.
