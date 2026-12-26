@@ -36,7 +36,8 @@ function answerPanel(record, { mic, pending, inputs, message, interview, camera 
   const locked = Boolean(record.locked[phase] || (online && mode==='mock' && mic.clips.get(key)?.blob));
   const active = mic.active?.key === key;
   const working = pending.has(key);
-  const method = inputs.get(key) ?? 'text';
+  const voiceUnavailable = online && !service.asrAvailable();
+  const method = voiceUnavailable ? 'text' : inputs.get(key) ?? 'text';
   const text = record.drafts[phase] ?? '';
   const revision = phase === 'revision';
   const heading = revision ? '重答' : '初答';
@@ -47,6 +48,9 @@ function answerPanel(record, { mic, pending, inputs, message, interview, camera 
   } else if (stage.endsWith('_failed')) {
     body = info(h(record.failureMessage || '生成失败，已保存本阶段作答。可以在同一练习重试。'), 'error') +
       button('重试生成', 'retry', 'button primary', working || (online && !record.retryable) ? 'disabled' : '');
+  } else if (mode === 'mock' && voiceUnavailable && !active && !working) {
+    body = info(h(service.asrMessage()) + ' 请结束本轮后使用文字练习，或配置转写后重启服务。', 'error') +
+      button('结束本轮', 'abandon', 'button secondary');
   } else if (mode === 'mock' && record.interview && !locked && !active && !working) {
     body = online && record.interview.answerDeadline[phase] && record.interview.answerDeadline[phase] <= Date.now()
       ? info('录音未上传前关页，不会产生可恢复的音频。原时限已到，可结束本轮重开。','error')+button('结束本轮','abandon','button secondary')
@@ -63,8 +67,9 @@ function answerPanel(record, { mic, pending, inputs, message, interview, camera 
   } else {
     body = `<div class="input-switch" aria-label="作答方式">
       ${button('文字', 'input-text', 'switch', `aria-pressed="${method === 'text'}" ${active || working ? 'disabled' : ''}`)}
-      ${button('语音', 'input-voice', 'switch', `aria-pressed="${method === 'voice'}" ${active || working ? 'disabled' : ''}`)}
+      ${button('语音', 'input-voice', 'switch', `aria-pressed="${method === 'voice'}" ${active || working || voiceUnavailable ? 'disabled' : ''}`)}
       </div>
+      ${voiceUnavailable ? `<p class="small muted">${h(service.asrMessage())} 你可以继续用文字作答。</p>` : ''}
       ${method === 'voice' ? `<div class="voice-controls">
         ${active ? button('停止并转写', 'stop-recording', 'button secondary') + button('取消录音', 'cancel-recording', 'text-button') :
           working ? '<span>正在处理录音…</span>' : button('开始录音', 'record') +

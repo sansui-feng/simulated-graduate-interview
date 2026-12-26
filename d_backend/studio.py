@@ -16,6 +16,47 @@ def integer(o,k,default,lo,hi):
     if type(v) is not int or not lo<=v<=hi: bad("时限或题数超出范围："+k)
     return v
 FILTERS=("language","type","topic","subjectId","chapterId","questionId","excludeId")
+
+ASR_MESSAGES = {
+    "asr_not_configured": "本机尚未配置语音转写。",
+    "asr_model_missing": "找不到配置的本机语音模型文件。",
+    "asr_tools_missing": "本机缺少语音转写工具，或转码工具无法运行。",
+    "asr_model_unusable": "本机语音转写引擎无法加载配置的模型。",
+    "asr_probe_timeout": "本机语音转写模型的启动检查超时。",
+}
+
+
+def check_asr_model(model):
+    """Probe the local engine once per service with silence, never user audio."""
+    if model is None:
+        return "asr_not_configured"
+    if not model.is_file():
+        return "asr_model_missing"
+    ffmpeg, whisper = shutil.which("ffmpeg"), shutil.which("whisper-cli")
+    if not ffmpeg or not whisper:
+        return "asr_tools_missing"
+    try:
+        subprocess.run([ffmpeg, "-version"], stdout=subprocess.DEVNULL,
+                       stderr=subprocess.DEVNULL, check=True, timeout=5)
+    except (OSError, subprocess.SubprocessError):
+        return "asr_tools_missing"
+    try:
+        with tempfile.TemporaryDirectory(prefix="local-de-asr-check-") as directory:
+            sample = Path(directory) / "silence.wav"
+            with wave.open(str(sample), "wb") as audio:
+                audio.setparams((1, 2, 16000, 0, "NONE", "not compressed"))
+                audio.writeframes(bytes(32000))
+            subprocess.run([whisper, "-m", str(model.resolve()), "-f", str(sample),
+                            "-l", "auto", "-dl", "-ng", "-t", "4"],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                           check=True, timeout=30)
+    except subprocess.TimeoutExpired:
+        return "asr_probe_timeout"
+    except (OSError, subprocess.SubprocessError, wave.Error):
+        return "asr_model_unusable"
+    return None
+
+
 class Studio(PracticeService):
     def __init__(self,*a,asr_model=None,**kw):
         super().__init__(*a,**kw)
@@ -27,6 +68,7 @@ class Studio(PracticeService):
             raise
         self.by_id={q['question_id']:q for q in self.questions}
         self.asr_model=Path(asr_model) if asr_model else None
+        self.asr_error = check_asr_model(self.asr_model)
         self.executor=ThreadPoolExecutor(max_workers=1,thread_name_prefix="offline-asr")
         self.audio_lock=threading.RLock()
         with self.connect(immediate=True) as c:
@@ -38,6 +80,18 @@ class Studio(PracticeService):
     def close(self):
         self.executor.shutdown(wait=True)
         super().close()
+
+    @property
+    def asr_available(self):
+        return self.asr_error is None
+
+    @property
+    def asr_message(self):
+        return ASR_MESSAGES.get(self.asr_error)
+
+    def require_asr(self):
+        if not self.asr_available:
+            bad(self.asr_message, "asr_unavailable", 503)
     @staticmethod
     def purge(c):
         c.execute("UPDATE de_clip SET data=NULL,status='expired',error='recording_expired' WHERE data IS NOT NULL AND created < ? AND status NOT IN ('transcribing','queued')",(now()-3600000,))
@@ -171,6 +225,7 @@ class Studio(PracticeService):
             other=c.execute('SELECT pid,phase FROM de_clip WHERE id=?',(token,)).fetchone()
             if other and (other['pid']!=pid or other['phase']!=phase): bad("录音不属于该练习阶段","recording_owner",409)
             if old and old['status'] in ('queued','transcribing'): bad("已在转写","busy",409)
+            self.require_asr()
             active,total=c.execute("SELECT COUNT(*),COALESCE(SUM(length(data)),0) FROM de_clip WHERE data IS NOT NULL").fetchone()
             if active>=8 or total+len(data)>48*1024*1024: bad("本地录音队列已满","audio_quota",429)
             if old: c.execute('DELETE FROM de_clip WHERE pid=? AND phase=?',(pid,phase))
@@ -183,6 +238,7 @@ class Studio(PracticeService):
             r=c.execute("SELECT id,status,length(data) n FROM de_clip WHERE pid=? AND phase=?",(pid,phase)).fetchone()
             if not r: bad("没有该录音","missing_recording",404)
             if r['status']!='failed' or not r['n']: bad("当前录音不可重试","not_retryable",409)
+            self.require_asr()
             c.execute("UPDATE de_clip SET status='queued',error=NULL WHERE id=?",(r['id'],))
         self.executor.submit(self.recognize,pid,phase,r['id'])
     def recognize(self,pid,phase,token):

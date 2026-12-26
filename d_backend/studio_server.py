@@ -1,5 +1,4 @@
 """Isolated same-origin HTTP server for the experimental E interface."""
-import shutil
 import argparse, json, mimetypes, os, re, secrets, threading, time
 from pathlib import Path
 from urllib.parse import urlsplit, unquote, parse_qs
@@ -65,7 +64,7 @@ class StudioHandler(Handler):
             if not expected or not secrets.compare_digest(self.headers.get('X-Owner-Control',''),expected):bad('不允许此操作','forbidden',403)
             self.send_json(200,{'stopping':True});threading.Thread(target=self.server.shutdown,daemon=True).start();return
         if path=='/x/v13-health' and method=='GET':
-            return self.send_json(200,{'app':'jingwei-tracks-v13','knowledge':self.server.kb_counts, 'asr':bool(s.asr_model), 'provider':s.provider_mode,'questions':len(s.questions)})
+            return self.send_json(200,{'app':'jingwei-tracks-v13','knowledge':self.server.kb_counts, 'asr':s.asr_available, 'provider':s.provider_mode,'questions':len(s.questions)})
         if path=='/x/model-config':
             if not self.server.web_config:bad("此启动方式不支持网页设置","config_disabled",404)
             origin=self.headers.get('Origin')
@@ -79,7 +78,8 @@ class StudioHandler(Handler):
             if self.headers.get_content_type()!='application/json':bad("设置仅接受 JSON","invalid_content_type",415)
             return self.send_json(200,self.server.configure(self.body()))
         if method=='GET' and path=='/x/catalog':
-            return self.send_json(200,{**s.catalog,'questions':s.questions,'coach':s.coach_info,'asr_configured':bool(s.asr_model and s.asr_model.is_file() and all(shutil.which(x) for x in ('ffmpeg','whisper-cli')))})
+            return self.send_json(200,{**s.catalog,'questions':s.questions,'coach':s.coach_info,
+                                       'asr_configured':s.asr_available,'asr_message':s.asr_message})
         if method=='GET' and path=='/x/count':
             pairs=parse_qs(urlsplit(self.path).query)
             if set(pairs)-set(FILTERS): bad("筛选字段尚未支持","unsupported_filter")
@@ -100,6 +100,7 @@ class StudioHandler(Handler):
             if act in ('think','answer'): self.body(); return self.send_json(200,{'deadline':s.timer(pid,phase,act)})
             if act=='retry-asr':
                 self.body(); s.retry_clip(pid,phase); return self.send_json(202,{'status':'queued'})
+            s.require_asr()
             try:size=int(self.headers.get('Content-Length','0'))
             except ValueError:bad("无法读取长度")
             if not 0<size<=6*1024*1024:bad("录音为空或超过6 MiB","audio_size",413)

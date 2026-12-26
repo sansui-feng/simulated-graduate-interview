@@ -46,6 +46,23 @@ def run(output,knowledge_root=None):
                 ctx.route('**/*',route);page=ctx.new_page();page.set_default_timeout(40000)
                 page.on('pageerror',lambda err:errors.append(str(err)))
                 page.on('requestfailed',lambda req:aborts.append(req.url) if '/supplement' in req.url else None)
+                # Latest main PR17 campus/target preferences must coexist with the video card.
+                page.goto(base+'/#/settings')
+                page.fill('#school-target','复旦大学')
+                page.locator('#school-fudan').click()
+                page.select_option('#target-program','国际金融学院 EMF')
+                page.locator('[name=themeMode][value=auto]').check()
+                expect(page.locator('.theme-current')).to_have_attribute('data-campus-photo','09')
+                page.click('form[data-form=settings] button[type=submit]')
+                # Saving synchronously rerenders the form; verify persisted state instead of transient status text.
+                assert page.evaluate("""() => { const s=JSON.parse(localStorage.getItem('de-http-v1:settings')||'{}'); return s.target==='复旦大学' && s.targetProgram==='国际金融学院 EMF'; }"""), page.evaluate("""() => { const f=document.querySelector('form[data-form=settings]');return {status:document.querySelector('#settings-status').textContent,valid:f.checkValidity(),stored:JSON.parse(localStorage.getItem('de-http-v1:settings')||'{}').target}; }""")
+                page.reload()
+                expect(page.locator('#school-target')).to_have_value('复旦大学')
+                expect(page.locator('#target-program')).to_have_value('国际金融学院 EMF')
+                page.goto(base+'/#/')
+                expect(page.locator('.school-target-program')).to_contain_text('国际金融学院 EMF')
+                expect(page.locator('.hero')).to_have_attribute('data-campus-photo','09')
+                assert '09_' in (page.locator('.hero').get_attribute('style') or '')
                 def choose(q):
                     page.goto(base+'/#/choose/random');page.select_option('[name=demo_question]',q);page.click('#start-practice');expect(page.locator('.qid')).to_have_text(q)
                 card=page.locator('[data-learning-slot]');nav=page.locator('[data-section-jump="learning-extension"]')
@@ -109,7 +126,7 @@ def run(output,knowledge_root=None):
                 if output:card.screenshot(path=str(output/'02-复盘知识拓展.png'))
                 assert not errors,errors
                 b.close()
-            result={'status':'PASS','mode':'real local Edge/D/C; external media intercepted, not played','checks':['question rendered and draft editable while lookup held','switch aborts old request; real unmatched item and nav entirely hidden; no unverified search','error silently hides card; answer input usable','Q011/Q058 real catalog + time locator','iframe only on click, official BVID p/t/autoplay=0, close removes','review retains C text sources and optional separate video'],'catalog_calls':calls,'real_no_match':miss,'douyin_external_qid':dy,'aborted_old_request':True,'player_url':player_requests[0],'page_errors':errors}
+            result={'status':'PASS','mode':'real local Edge/D/C; external media intercepted, not played','checks':['PR17 campus school/program selection, reload persistence and actual background asset preserved','question rendered and draft editable while lookup held','switch aborts old request; real unmatched item and nav entirely hidden; no unverified search','error silently hides card; answer input usable','Q011/Q058 real catalog + time locator','iframe only on click, official BVID p/t/autoplay=0, close removes','review retains C text sources and optional separate video'],'catalog_calls':calls,'real_no_match':miss,'douyin_external_qid':dy,'aborted_old_request':True,'player_url':player_requests[0],'page_errors':errors}
             if output:(output/'运行结果.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf8')
             print(json.dumps(result,ensure_ascii=False,indent=2))
         finally:release.set();srv.shutdown();srv.server_close();srv.close_current();thread.join(3)
