@@ -12,10 +12,29 @@ ID=r'[0-9a-f]{32}'
 ROOT=(Path(__file__).resolve().parents[1]/'e_frontend/dist').resolve()
 class StudioHandler(Handler):
     def dispatch(self,method):
+        # The optional learning endpoint must not hold the practice lock during lookup.
+        path=urlsplit(self.path).path
+        m=re.fullmatch(r'/x/items/('+ID+r')/supplement',path)
+        if m:
+            return self.supplement(method,m[1])
         # Serialize the dependency swap with every request (including old /api endpoints).
         # Background model/audio workers remain concurrent; active jobs block swapping.
         with self.server.service_lock:
             return self._dispatch_locked(method)
+    def supplement(self,method,pid):
+        try:
+            self.reject_untrusted()
+            if method!='GET':bad("不支持的方法","method_not_allowed",405)
+            # Snapshot the persisted question while holding the lock. No user-supplied path/topic/answer.
+            with self.server.service_lock:
+                if self.server._closed:bad("本机服务已结束","closed",503)
+                q=dict(self.server.service.data(pid)["question"])
+            from .supplement import public_recommendation
+            self.send_json(200,public_recommendation(q))
+        except Problem as e:self.send_json(e.status,{'error':{'code':e.code,'message':e.message}})
+        except (BrokenPipeError,ConnectionResetError,ConnectionAbortedError):pass
+        except Exception:
+            self.send_json(200,{'status':'search_incomplete','stage':'finance_whitelist','material':None})
     def _dispatch_locked(self,method):
         if self.server._closed:return self.send_json(503,{'error':{'code':'closed','message':'本机服务已结束。'}})
         path=urlsplit(self.path).path
