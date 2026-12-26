@@ -30,3 +30,13 @@ Thumbs.db
 
 # 本机单人联调数据（不得发布）
 .local-studio/
+
+# v13 单机数据库、回归截图和分发包不入库
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+*.zip
+.pytest_cache/
+.browser-evidence/
+test-artifacts/

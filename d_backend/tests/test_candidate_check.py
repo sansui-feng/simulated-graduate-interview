@@ -4,7 +4,7 @@ class TestCandidates(unittest.TestCase):
     def setUp(self):
         self.md=next((ROOT/'e_frontend/01_D岗联调').glob('05_AI补题候选*')).read_text();self.bank=json.loads(BANK_PATH.read_text());self.cat=json.loads((ROOT/'d_backend/e_catalog.json').read_text())
     def test_read_only_pending_12(self):
-        rows=audit(self.md,self.bank,self.cat);self.assertEqual(len(self.bank),64);self.assertEqual(len(rows),12);self.assertEqual(len({r['chapter_id'] for r in rows}),4);self.assertEqual({r['status'] for r in rows},{'pending_abc'})
+        rows=audit(self.md,self.bank,self.cat);self.assertEqual(len(self.bank),300);self.assertEqual(len(rows),12);self.assertEqual(len({r['chapter_id'] for r in rows}),4);self.assertEqual({r['status'] for r in rows},{'pending_abc'})
     def test_duplicate_or_exposed_stem_detected(self):
         with self.assertRaises(ValueError):audit(self.md.replace('### AI-C02','### AI-C01'),self.bank,self.cat)
         import re

@@ -379,8 +379,8 @@ class ApiTests(unittest.TestCase):
     def test_process_restart_keeps_answers_and_retry(self):
         def run(extra):
             proc = subprocess.Popen(
-                [sys.executable, "-B", "-m", "d_backend.server", "--port", "0", "--db", str(self.db), *extra],
-                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True,
+                [sys.executable, "-B", "-X", "utf8", "-m", "d_backend.server", "--port", "0", "--db", str(self.db), *extra],
+                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding="utf8",
             )
             try:
                 first = proc.stdout.readline()

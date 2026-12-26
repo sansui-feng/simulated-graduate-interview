@@ -10,8 +10,8 @@ class TestStudio(unittest.TestCase):
         with self.assertRaises(Problem) as err:fn(*a)
         self.assertEqual(err.exception.code,code)
     def test_chapter_and_year(self):
-        self.assertEqual({q['question_id'] for q in self.s.match({'chapterId':'bodie-9-ch7','language':'en'})},{'Q018','Q052'})
-        self.expect('empty_or_short_pool',self.s.start_session,{'chapterId':'bodie-9-ch7','questionCount':3})
+        self.assertEqual({q['question_id'] for q in self.s.match({'chapterId':'bodie-9-ch7','language':'en'})},{'Q018','Q052','Q175','Q176'})
+        self.expect('empty_or_short_pool',self.s.start_session,{'chapterId':'bodie-9-ch7','questionCount':5})
         self.expect('unsupported_field',self.s.start_session,{'year':2025})
     def test_group_dedup_and_persistence(self):
         o=dict(client_request_id='trial-key-100',practice_mode='topic',chapterId='bodie-9-ch7',questionCount=2)
