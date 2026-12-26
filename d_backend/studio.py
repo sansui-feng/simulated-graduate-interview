@@ -19,7 +19,7 @@ FILTERS=("language","type","topic","subjectId","chapterId","questionId","exclude
 class Studio(PracticeService):
     def __init__(self,*a,asr_model=None,**kw):
         super().__init__(*a,**kw)
-        self.catalog=obj((P/'e_catalog.json').read_text())
+        self.catalog=obj((P/'e_catalog.json').read_text(encoding='utf-8'))
         try:
             self.index=checked_index(self.catalog,self.questions)
         except ValueError:
@@ -51,17 +51,25 @@ class Studio(PracticeService):
     def put_item(self,c,sid,pos,q):
         pid=new_id(); t=time.time()
         c.execute("INSERT INTO practice(id,question,stage,created_at,updated_at) VALUES (?,?,'awaiting_initial',?,?)",(pid,j(q),t,t))
-        c.execute("UPDATE practice SET creation_provider=? WHERE id=?",(j(self.coach_info),pid))
+        cfg=obj(c.execute("SELECT options FROM de_session WHERE id=?",(sid,)).fetchone()[0])
+        c.execute("UPDATE practice SET creation_provider=?,interview_track=? WHERE id=?",(j(self.coach_info),cfg.get('interview_track'),pid))
         c.execute("INSERT INTO de_item(pid,sid,pos) VALUES (?,?,?)",(pid,sid,pos))
         return pid
     def start_session(self,o):
-        allowed=set(FILTERS)|{'practice_mode','client_request_id','questionCount','initialThinking','revisionThinking','initialSeconds','revisionSeconds'}
+        o=dict(o)
+        if 'question_id' in o:
+            alias=o.pop('question_id')
+            if 'questionId' in o and o['questionId']!=alias: bad("题号不一致")
+            o['questionId']=alias
+        track=o.get('interview_track','professional')
+        if track not in ('professional','academic'): bad("面试方向只接受 professional 或 academic","invalid_interview_track")
+        allowed=set(FILTERS)|{'interview_track','practice_mode','client_request_id','questionCount','initialThinking','revisionThinking','initialSeconds','revisionSeconds'}
         if set(o)-allowed: bad("不支持的筛选或创建字段；没有院校、年份归属数据时不做推断。","unsupported_field")
         mode=o.get('practice_mode','random')
         if mode not in ('random','topic','mock'): bad("未知练习模式")
         count=integer(o,'questionCount',1,1,5)
         if mode=='mock' and count!=1: bad("模拟面试首版为单题")
-        opts={**{k:o[k] for k in FILTERS if o.get(k)},'practice_mode':mode,'questionCount':count}
+        opts={**{k:o[k] for k in FILTERS if o.get(k)},'practice_mode':mode,'questionCount':count,'interview_track':track}
         for phase,default in [('initial',90),('revision',60)]:
             opts[phase+'Seconds']=integer(o,phase+'Seconds',default,5,300)
             opts[phase+'Thinking']=integer(o,phase+'Thinking',30 if phase=='initial' else 15,0,90)
@@ -71,7 +79,10 @@ class Studio(PracticeService):
         with self.connect(immediate=True) as c:
             existing=c.execute("SELECT * FROM de_session WHERE token=?",(key,)).fetchone() if key else None
             if existing:
-                if obj(existing['options'])!=opts: bad("相同请求键不能更换配置","request_conflict",409)
+                saved=obj(existing['options'])
+                if 'interview_track' not in saved and 'interview_track' not in o:
+                    opts.pop('interview_track',None)
+                if saved!=opts: bad("相同请求键不能更换配置","request_conflict",409)
                 return 200,c.execute('SELECT pid FROM de_item WHERE sid=? AND pos=0',(existing['id'],)).fetchone()[0]
             if len(pool)<count: bad(f"符合条件 {len(pool)} 题，不足本场 {count} 题","empty_or_short_pool",422)
             qs=[{k:q[k] for k in PUBLIC_FIELDS} for q in random.sample(pool,count)]
@@ -127,7 +138,7 @@ class Studio(PracticeService):
             sessions=[dict(r) for r in c.execute('SELECT id,options,created,ended,snapshots FROM de_session ORDER BY created DESC')]
         recs=[self.data(pid) for pid in ids]
         for s in sessions:
-            s['size']=len(obj(s.pop('snapshots'))); s['options']=obj(s['options'])
+            s['size']=len(obj(s.pop('snapshots'))); s['options']=obj(s['options']); s['interview_track']=s['options'].get('interview_track')
             done=[r for r in recs if r['session_id']==s['id'] and r['stage']=='complete']
             if any((r["evidence"]["revision"] or {}).get("coach") for r in done):
                 from .coach_contract import summarize

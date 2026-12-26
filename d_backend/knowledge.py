@@ -1,27 +1,19 @@
 """Opt-in local bridge between practice stages and the C retrieval contract."""
 import re
 import os
-import sys
-import importlib
 from pathlib import Path
 
 def configure_c_root():
-    """Explicit opt-in to a local, authorized C checkout. Never send assets or paths externally."""
-    value=os.getenv("DE_C_KNOWLEDGE_ROOT","").strip()
-    if not value:return
-    root=Path(value).expanduser()
-    if not root.is_absolute() or not (root/"retrieve.py").is_file():
-        raise ValueError("DE_C_KNOWLEDGE_ROOT 须为已授权 C 岗 c_knowledge 的绝对目录，且包含 retrieve.py。")
-    root=root.resolve()
-    existing=sys.modules.get("c_knowledge.retrieve")
-    if existing is not None:
-        if Path(existing.__file__).resolve().parent!=root:
-            raise ValueError("知识库目录已在进程中加载；请重启服务后切换。")
-        return
-    # retrieve.py imports sibling resource scripts under C's existing package name.
-    package=importlib.import_module("c_knowledge")
-    package.__path__=[str(root)]
-    importlib.invalidate_caches()
+    """Support legacy data-root variable without importing arbitrary external code."""
+    current=os.getenv("JINGWEI_KB_DIR") or os.getenv("JJ_V11_KB")
+    legacy=os.getenv("DE_C_KNOWLEDGE_ROOT")
+    if not current and legacy:
+        root=Path(legacy).expanduser()
+        if not root.is_absolute():raise ValueError("DE_C_KNOWLEDGE_ROOT 须为已授权资料根的绝对目录。")
+        os.environ["JINGWEI_KB_DIR"]=str(root.resolve())
+    # Source import stays the repository c_knowledge package; data roots can be absent.
+    from c_knowledge.kb_paths import knowledge_root
+    return knowledge_root()
 
 from .service import DemoProvider
 
@@ -132,6 +124,18 @@ class KnowledgeDemoProvider(DemoProvider):
 
     def generate(self, context):
         result = super().generate(context)
+        if context.get("interview_track") in ("professional","academic"):
+            from .track_coach import make_track_coaching
+            q=context["question"];track=context["interview_track"]
+            b=make_track_coaching(q["question_id"],track,context.get("initial_answer") or "",context.get("revised_answer"),q)
+            stage=context["stage"];hits=context["retrieval"]["hits"]
+            if stage=="initial":
+                textbooks=[hit for hit in hits if hit["citation"].get("type")=="textbook"]
+                used=textbooks[:1] if q["question_id"] in ("Q098","Q001") else []
+                return {"followup":b["followup"],"citation_ids":[hit["id"] for hit in used]}
+            return {"feedback":b["feedback"],"gap":b["improvement_task"],
+                    "track_improvement_task":b["improvement_task"],
+                    "citation_ids":[h["id"] for h in hits[:3]]}
         if context["stage"] != "revision":
             return result
         evidence = context["retrieval"]

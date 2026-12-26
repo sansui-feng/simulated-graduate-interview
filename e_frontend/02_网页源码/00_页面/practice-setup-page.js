@@ -1,3 +1,4 @@
+import { setup } from './interview-track.js';
 import { coachLabel, activeCoachNotice } from '../03_服务适配/coach-label.js';
 import { practiceService as service, online } from '../03_服务适配/practice-service.js';
 import { maxQuestionsPerSession } from '../03_服务适配/study-schedule.js';
@@ -14,6 +15,7 @@ export function practiceSetupPage(mode, questionId, filters, mic, camera) {
   const thinkingOptions = [0, 15, 30, 45, 60, 90];
   return `${link('← 返回首页', '', 'back-link')}${title(name, description, '开始一轮练习')}
   <form class="panel form-panel ${mode === 'topic' ? 'topic-form' : ''}" data-form="choose" data-mode="${mode}">
+    ${setup(mode, service.listQuestions())}
     ${mode === 'topic' ? topicPanel(filters) : ''}
     ${mode === 'random' ? `<h2>从题库随机抽题</h2><p class="muted">${service.countQuestions()} 道题涵盖经典模型、概念辨析、财经材料和数据判断。</p>` : ''}
     ${mode === 'mock' ? `<h2>面试设置</h2><p class="muted">${online ? (service.asrAvailable()?'使用本机离线转写；停录并识别成功后自动提交。':'本机尚未配置语音转写。请选择随机或专题练习，用文字作答。'):'初答和重答均使用麦克风。停录后自动提交本段作答。'}</p>
@@ -29,6 +31,6 @@ export function practiceSetupPage(mode, questionId, filters, mic, camera) {
       ${availableSizes.map(size => option(String(size), size + ' 题', picked)).join('')}</select></label>` : ''}
     ${online ? '' : `<details class="demo-control"><summary>演示选项</summary><label class="check"><input type="checkbox" name="failOnce" ${filters.failOnce ? 'checked' : ''}> 首次生成复盘时模拟一次错误</label></details>`}
     <p class="small muted">${online ? h(coachLabel(service.coachProvider()) + "。"+activeCoachNotice(service.coachProvider())) : "仅规则演示，不调用真实模型。"}</p>
-    <div class="form-end"><button class="button primary" id="start-practice" ${mode === 'mock' && !mic.checked || mode === 'topic' && !count ? 'disabled' : ''}>开始练习 <span aria-hidden="true">→</span></button></div>
+    <div class="form-end"><button class="button primary" id="start-practice" ${mode === 'mock' && (!mic.checked || online && !service.asrAvailable()) || mode === 'topic' && !count ? 'disabled' : ''}>开始练习 <span aria-hidden="true">→</span></button></div>
   </form>`;
 }

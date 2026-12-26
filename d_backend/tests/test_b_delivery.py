@@ -9,6 +9,7 @@ from unittest.mock import Mock
 from d_backend.coach_api import CoachKnowledge, CompatibleCoach
 from d_backend.coach_contract import DIM, TAGS, instruction, summarize, excerpt, parse
 from d_backend.studio import Studio
+from c_knowledge.kb_paths import knowledge_root
 
 ROOT = Path(__file__).resolve().parents[2]
 B = json.loads((ROOT / "contracts/fixtures/B_演练稿_fixtures.json").read_text(encoding="utf8"))
@@ -77,8 +78,14 @@ class TestB(unittest.TestCase):
                         self.assertEqual(detail['weakness_tags'],known['weakness_tags'])
                         self.assertEqual(detail['improvement_task'],known['improvement_task'])
                         self.assertEqual({d['id'] for d in detail['assessment']['dimensions']},set(DIM))
-                        self.assertEqual([h['hit_id'] for h in detail['evidence']],
-                                         [h['hit_id'] for h in known['evidence']])
+                        has_index=(knowledge_root()/'01-教材知识库'/'.textbook-index.sqlite3').is_file()
+                        if has_index:
+                            self.assertEqual([h['hit_id'] for h in detail['evidence']],
+                                             [h['hit_id'] for h in known['evidence']])
+                        else:
+                            self.assertEqual(detail['evidence'],[])
+                            self.assertEqual(ev['sources'],[])
+                            self.assertTrue(ev['gap'])
                         for h in detail['evidence']:
                             self.assertIs(h['source']['pdf_verified'],False)
                         self.assertEqual(detail['answer_join'],item['answer_join'])

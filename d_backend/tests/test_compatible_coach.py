@@ -8,6 +8,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from d_backend.coach_api import CompatibleCoach, CoachKnowledge, load_rubrics, read_config
 from d_backend.service import DemoProvider
 from d_backend.studio import Studio
+from c_knowledge.kb_paths import knowledge_root
+
+def has_index():
+    return (knowledge_root()/"01-教材知识库"/".textbook-index.sqlite3").is_file()
 
 class Wire(BaseHTTPRequestHandler):
     def log_message(self,*args):pass
@@ -51,14 +55,18 @@ class Compatible(unittest.TestCase):
         self.assertEqual(read_config(Path(self.tmp.name)/"absent",{})["MODEL_MODE"],"demo")
         self.file.write_text("MODEL_MODE=compatible");self.assertRaises(ValueError,read_config,self.file,{})
     def test_configured_transport_and_persisted_evidence(self):
-        s=self.service();pid=self.start(s); self.assertEqual(len(s.index),100);self.assertEqual(len(load_rubrics()),100)
+        s=self.service();pid=self.start(s); self.assertEqual(len(s.index),300);self.assertEqual(len(load_rubrics()),300)
         ans="只知道投资变化方向。";_,x=s.submit(pid,"initial",ans)
         self.assertEqual(x["stage"],"awaiting_revision"); self.assertEqual(x["mode"],"compatible")
         path,auth,key,p=self.w.seen[0];self.assertEqual(path,"/v1/chat/completions");self.assertEqual(auth,"Bearer SYNTHETIC-TEST-ONLY");self.assertEqual(ans,p["first_answer"])
         self.assertEqual(p["retrieval_status"],"skipped");self.assertEqual(p["evidence_candidates"],[]);self.assertNotIn("reference_snippets",p);self.assertIn("交易性货币需求",p["internal_check"]);self.assertNotIn("internal_check",json.dumps(x,ensure_ascii=False))
         _,y=s.submit(pid,"revision","补充交易货币需求及利率环节。")
         self.assertEqual(y["stage"],"complete");self.assertEqual(y["provider_provenance"]["revision"]["model"],"fixture")
-        src=y["evidence"]["revision"]["sources"][0];self.assertIn(src["grounded_quote"],src["snippet"])
+        if has_index():
+            src=y["evidence"]["revision"]["sources"][0];self.assertIn(src["grounded_quote"],src["snippet"])
+        else:
+            self.assertEqual(y["evidence"]["revision"]["sources"],[])
+            self.assertTrue(y["evidence"]["revision"]["gap"])
         self.assertNotIn("SYNTHETIC-TEST-ONLY",json.dumps(y))
         self.assertEqual(self.w.seen[-1][-1]["asked"],x["followup"])
         with s.connect() as c:self.assertEqual([r[0] for r in c.execute("SELECT outcome FROM coach_attempt")],["success","success"])
@@ -70,20 +78,31 @@ class Compatible(unittest.TestCase):
         self.assertEqual(first["status"],"skipped")
         self.assertEqual(first["queries"],[])
         verify=k({**ctx,"initial_answer":"想核对教材原文出处。"}, {})
-        self.assertEqual(verify["status"],"found")
         self.assertTrue(verify["queries"])
         second=k({**ctx,"stage":"revision","revised_answer":"补充货币供给和利率。"}, {})
-        self.assertEqual(second["status"],"found")
         self.assertTrue(second["queries"])
         self.assertEqual(second["strategy"],"deterministic_topic_and_verification")
-        self.assertTrue(all(h["source"].get("pdf_verified") is False for h in second["hits"]))
+        if has_index():
+            self.assertEqual(verify["status"],"found")
+            self.assertEqual(second["status"],"found")
+            self.assertTrue(all(h["source"].get("pdf_verified") is False for h in second["hits"]))
+        else:
+            for response in (verify,second):
+                self.assertIn(response["status"],("error","not_found"))
+                self.assertTrue(response["gap"])
+                self.assertEqual(response["hits"],[])
 
     def test_anchored_source_resolves_real_file_and_requested_chapter(self):
         from c_knowledge.retrieve import retrieve, ROOT
         r=retrieve("久期",source="textbook",book="投资学精要",chapter_number=11,limit=2)
+        if not has_index():
+            self.assertEqual(r["status"],"error")
+            self.assertEqual(r["error"]["code"],"index_missing")
+            self.assertEqual(r["hits"],[])
+            return
         self.assertEqual(r["status"],"found")
         for h in r["hits"]:
-            src=h["source"]; doc=ROOT.parent/src["path"];self.assertTrue(doc.is_file())
+            src=h["source"]; doc=knowledge_root()/Path(src["path"]).relative_to("c_knowledge");self.assertTrue(doc.is_file())
             self.assertIn('id="'+src["fragment"]+'"',doc.read_text())
             self.assertTrue(src["chapter"].startswith("第11章"))
         self.assertEqual(retrieve("久期",source="textbook",chapter_number=-1)["status"],"error")

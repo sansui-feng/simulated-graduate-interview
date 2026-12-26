@@ -11,14 +11,15 @@ class TestCatalog(unittest.TestCase):
         self.assertEqual(self.cat,json.loads(freshly_generated))
     def test_new_and_relocated_questions(self):
         idx=checked_index(self.cat,self.q)
-        self.assertEqual(len(idx),100)
-        self.assertEqual(sorted(q for q,v in idx.items() if v[1]=='mankiw-9-ch7'),['Q022','Q065','Q066','Q067'])
-        self.assertEqual(sum(v[1]=='wooldridge-6-ch19' for v in idx.values()),3)
+        self.assertEqual(len(idx),300)
+        self.assertEqual(sorted(q for q,v in idx.items() if v[1]=='mankiw-9-ch7'),['Q022', 'Q065', 'Q066', 'Q067', 'Q125'])
+        self.assertEqual([q for q in ('Q022','Q065','Q066','Q067') if idx[q][1]=='mankiw-9-ch7'],['Q022','Q065','Q066','Q067'])
+        self.assertEqual(sum(v[1]=='wooldridge-6-ch19' for v in idx.values()),6)
         for q,ch in [('Q100','wooldridge-6-ch19'),('Q005','bodie-9-ch11'),('Q008','mishkin-11-ch8')]:
             self.assertEqual(idx[q][1],ch)
     def test_stale_missing_duplicate_misassigned(self):
         cat=copy.deepcopy(self.cat); chapter=next(c for s in cat['subjects'] for c in s['chapters'] if c['questionIds'])
-        with self.assertRaises(ValueError):checked_index(cat,self.q+[dict(self.q[0],question_id='Q101')])
+        with self.assertRaises(ValueError):checked_index(cat,self.q+[dict(self.q[0],question_id='Q301')])
         chapter['questionIds']+=chapter['questionIds'][:1]
         with self.assertRaises(ValueError):checked_index(cat,self.q)
         chapter['questionIds'].pop()

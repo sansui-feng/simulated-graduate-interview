@@ -1,3 +1,6 @@
+import { loadModelSettings } from './00_页面/model-settings.js';
+import './01_视觉样式/interview-track.css';
+import { afterSetupRender } from './00_页面/interview-track.js';
 import './01_视觉样式/theme.css';
 import './01_视觉样式/base.css';
 import './01_视觉样式/components.css';
@@ -60,12 +63,18 @@ function render({ focus } = {}) {
   else if (route === 'session' || route === 'review') page = title('找不到这轮练习', '它可能来自另一台设备，或已被结束。') + link('返回首页', '');
   else page = homePage(settings);
   const section = route === 'growth' || route === 'settings' ? route : '';
-  app.innerHTML = `<header class="site-header"><div class="shell topbar"><a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">经</span><span>经金面试陪练</span></a>
+  app.innerHTML = `<header class="site-header"><div class="shell topbar"><a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">经</span><span>经纬·问鼎</span></a>
     <nav aria-label="主导航">${Object.entries({ '': '练习', growth: '成长', settings: '设置' }).map(([key, name]) =>
       `<a href="#/${key}" ${key === section ? 'aria-current="page"' : ''}>${name}</a>`).join('')}</nav></div></header>
     <aside class="shell practice-reminder" id="practice-reminder" aria-label="练习提醒" hidden></aside>
     <main id="main" class="shell main" tabindex="-1">${storageNotice ? info(h(storageNotice), 'error') : ''}${page}</main>
-    <footer class="shell footer"><span>经金面试陪练</span><span>${online ? h('本机 HTTP · ' + coachLabel(service.coachProvider())) : '本地演示 · 同设备记录'}</span></footer>`;
+    <footer class="shell footer"><span>经纬·问鼎</span><span data-coach-status>${online ? h('本机 HTTP · ' + coachLabel(service.coachProvider())) : '本地演示 · 同设备记录'}</span></footer>`;
+  if (route === 'choose') afterSetupRender();
+  if (route === 'settings' && online) void loadModelSettings(app, async () => {
+    const footer = app.querySelector('[data-coach-status]');
+    try { const coach = await service.refreshCoach(); if (footer?.isConnected) footer.textContent = '本机 HTTP · ' + coachLabel(coach); }
+    catch { if (footer?.isConnected) footer.textContent = '设置已应用，请刷新核对当前生成服务'; }
+  });
   if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
   camera.attach();
   schedule.refresh();

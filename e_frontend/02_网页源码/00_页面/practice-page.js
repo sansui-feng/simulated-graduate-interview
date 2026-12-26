@@ -1,3 +1,4 @@
+import { badge } from './interview-track.js';
 import { coachLabel, recordCoach, activeCoachNotice } from '../03_服务适配/coach-label.js';
 import { questionSourceLabel } from '../03_服务适配/question-source.js';
 import { practiceService as service, online, phaseOf } from '../03_服务适配/practice-service.js';
@@ -85,6 +86,7 @@ export function practicePage(record, state) {
   const group = record.groupId && service.getGroup(record.groupId);
   const position = group ? group.records.findIndex(item => item.id === record.id) + 1 : 0;
   return `${link('← 练习首页', '', 'back-link')}${title(modes[record.mode][0], '', '专业面试 · 练习中')}
+  ${badge(record.interviewTrack)}
   ${group ? `<div class="section-line group-progress"><p>本场第 ${position} / ${group.size} 题</p>
     ${link('查看本场进度', 'group-review/' + group.id, 'quiet-link')}</div>` : ''}
   <ol class="steps" aria-label="练习进度"><li ${phaseOf(record) === 'initial' ? 'aria-current="step"' : ''}>初答</li><li ${phaseOf(record) === 'revision' ? 'aria-current="step"' : ''}>追问与重答</li><li>复盘</li></ol>

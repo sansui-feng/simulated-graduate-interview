@@ -6,7 +6,7 @@
 
 ## 本机联调
 
-服务启动时读取 [A 岗正式题库](../a_questions/题库_v1.0.json)，当前共 100 道，中英文各 50 道。随机抽取完整题面，追问与反馈仍为同语言的本地模拟文本。无需密钥或第三方依赖，不访问外部模型。演示结果不能用于打分。以下是当前实现的联调示例，公共契约待 D、E 对齐。
+服务启动时读取 [A 岗正式题库](../a_questions/题库_v1.0.json)，当前共 300 道，中英文各 150 道。随机抽取完整题面，追问与反馈仍为同语言的本地模拟文本。无需密钥或第三方依赖，不访问外部模型。演示结果不能用于打分。以下是当前实现的联调示例，公共契约待 D、E 对齐。
 
 在仓库根目录用 Python 3.10 或更高版本启动。
 
@@ -32,7 +32,7 @@ curl -fsS "$base/$id"
 
 默认按模块位置读取 JSON，无需复制题目。缺文件、空库、题号冲突、非法语言或题型、非公开字段都会使加载失败，不自动退回演示题。保留 `questions_demo.json` 仅作独立测试素材。A 更新题库后重启服务，新练习才使用更新后的内容。
 
-`question` 保存七个公开字段，含原始 `question_id`、`language`、整道 `stem`、`material` 和 `source`。不读取带有解题思路的 Markdown。已有记录及重复抽题请求沿用当时的题面快照，旧演示记录也可以继续回看。需要检查正式题库时，请使用新数据库或新的抽题请求键。
+`question` 保存七个公开字段，含原始 `question_id`、`language`、整道 `stem`、`material` 和 `source`。公开题面严格七字段；服务端可读组内双方向指南与 Markdown（仅供生成/重答后复盘），不在抽题阶段下发参考。已有记录及重复抽题请求沿用当时的题面快照，旧演示记录也可以继续回看。需要检查正式题库时，请使用新数据库或新的抽题请求键。
 
 ## 等待、失败与恢复
 
@@ -72,3 +72,9 @@ python3 -B -m d_backend.server --with-knowledge --db "$(mktemp -d)/practice.sqli
 - `python3 -B -m unittest discover -s d_backend/tests -v` 只用合成夹具。建好教材索引后，另运行 `python3 -B -m d_backend.tests.knowledge_smoke`，复核 C 的四条基准样例及七轮本机 HTTP。比对以当前资料版本为准，资料更新后应核实样例是否同步。
 
 E 网页、单机语音、场次与周计划联调，见 [D → E 本机联调说明](STUDIO.md)。原单题服务仍可独立运行。
+
+## v13整合入口
+- 在仓库根目录构建 E 后运行 python -X utf8 -B start.py；默认规则模式、同源 127.0.0.1:8776，可选其他端口与独立 profile。
+- C 数据根可通过 --knowledge-root（或 JINGWEI_KB_DIR）指定；只读外部被动数据，不 import 外部代码。无可用教材索引仍可练习，健康检查如实显示实际数目，来源缺失不猜补。
+- /x/sessions 接受 interview_track=professional/academic，方向和公开题面写入同一场次快照。复盘返回当前方向 reference_answer、scoring_criteria、共同基础、关键词线索及实际出处；关键词不是分数。
+- /x/model-config 同源网页设置仅本人主动切换时可启用兼容 API，可能收费。默认启动不读取旧 Key，缓存、密钥和个人记录不提交。
