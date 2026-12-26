@@ -898,5 +898,1805 @@
     "stem": "Read the materials and answer. (1) Distinguish facts from estimates and opinions. (2) Compare an interest subsidy on housing loans with a policy interest-rate cut: who bears the cost, how does it affect the effective interest rate for eligible households, and what is the time profile of the benefit? (3) Why does the policy restrict eligibility to first homes, floor area up to 120 square metres and total price up to RMB 1.5 million, and cap the subsidized loan at RMB 1 million per household? What are the redistribution and incentive effects? (4) Using economic reasoning, what effects might the policy have on housing demand and the property market, and how would you evaluate its causal effect with data?",
     "material": "Material 1 (Ministry of Finance, PBOC and financial regulator, 2026-09-29; translated): The notice on implementing a residential housing loan interest subsidy (Caijin [2026] No. 95) applies nationwide from 1 October 2026 for a provisional period of one year. Eligible loans are new commercial personal housing loans for a first home (not refinancing existing loans), where the purchased home has a floor area of 120 square metres or less and a price of RMB 1.5 million or less. The government subsidizes interest at 1 percentage point per year on loan principal for up to 5 years, with a maximum subsidized loan of RMB 1 million per household; central and local governments bear 90% and 10% respectively. The subsidy is automatically deducted from monthly interest payments ('no application required').\nMaterial 2 (Official Q&A, 2026-09-29; translated): This is the first time the central government has subsidized commercial personal housing loans for relatively lower-income groups. For affordable housing and housing provident fund loans, existing policies apply and this subsidy is not stacked. At current first-home commercial mortgage rates, the 1 percentage point subsidy is equivalent to about one-third of the interest rate, for up to five years. For a long-term RMB 1 million commercial housing loan with monthly repayments, taking into account the declining loan balance, the subsidy could reduce the borrower's cumulative interest payments by nearly RMB 50,000 at most. The policy starts on 1 October and is tentatively set for one year; there is no overall cap on total funds, and budgets have been arranged.",
     "source": "财政部、中国人民银行、金融监管总局《关于实施居民购房贷款贴息政策的通知》（财金〔2026〕95号，2026-09-29）快照段落1:3、1:6–1:10、1:16；三部门有关负责人答记者问（2026-09-29）快照段落2:4、2:6–2:9；c_knowledge/03-新闻知识库/原始新闻/居民购房贷款贴息政策/；英文材料为组内译写"
+  },
+  {
+    "question_id": "Q101",
+    "type": "数据判断",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第 9 版 > 第 2 章 · 宏观经济学数据 > 库存与最终销售",
+    "language": "en",
+    "stem": "This year a factory makes new furniture worth 1 million yuan at constant prices. It sells 800,000 yuan worth to domestic households and adds the remainder to inventory. Next year it sells the remainder at the original prices and produces nothing new. What is the furniture's contribution to real GDP in each year, and why is sales revenue alone an insufficient measure of production?",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q102",
+    "type": "数据判断",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第 9 版 > 第 2 章 · 宏观经济学数据 > 进口设备与GDP核算",
+    "language": "en",
+    "stem": "A domestic firm buys a newly built foreign machine for 90 and hires domestic installers for 10. What is the change in domestic GDP, and why?",
+    "material": "[Hypothetical practice case] Assume all values are in constant prices; installation is a new service capitalised in the machine's cost. No other transactions change.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q103",
+    "type": "概念辨析",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第 9 版 > 第 2 章 · 宏观经济学数据 > GDP平减指数与进口价格",
+    "language": "zh",
+    "stem": "某经济体进口的消费品突然涨价，国内生产的商品价格和数量都不变。固定篮子CPI与GDP平减指数一定同向变动吗？",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q104",
+    "type": "经典模型",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第 9 版 > 第 3 章 · 国民收入：源自何处？去向何方？ > 竞争性要素报酬与收入份额",
+    "language": "en",
+    "stem": "Assume Y=A·K^0.4·L^0.6, the product price is 1, and the firm employs factors in competitive markets at an interior optimum. If output is 500, what are total payments to capital and labour respectively? Explain how marginal products determine these payments.",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q105",
+    "type": "数据判断",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第 9 版 > 第 3 章 · 国民收入：源自何处？去向何方？ > 私人储蓄与公共储蓄",
+    "language": "en",
+    "stem": "In a closed economy with no international transactions, Y=1000, C=620, government purchases G=210, and net taxes T=180. Compute private, public and national saving as well as actual investment. Explain why national saving equals actual investment in this setting.",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q106",
+    "type": "财经材料",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第 9 版 > 第 5 章 · 通货膨胀：起因、影响和社会成本 > 意外通胀与债权再分配",
+    "language": "en",
+    "stem": "After a one-year loan with fixed nominal repayment terms has been signed, inflation turns out to exceed the expectation at signing. All payments are made as promised. Which party gains relative to expectations, and why?",
+    "material": "[Hypothetical practice case] A factory borrows a fixed nominal amount to buy equipment. The loan has no inflation indexation and the bank has no inflation hedge.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q107",
+    "type": "经典模型",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第 9 版 > 第 6 章 · 开放的经济 > 小型开放经济与世界利率",
+    "language": "en",
+    "stem": "A small open economy can borrow and lend freely at the world real interest rate. Full-employment output, fiscal policy and national saving remain unchanged as the world real interest rate rises. Domestic investment demand slopes down. How do net exports change, and through which mechanism?",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q108",
+    "type": "数据判断",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第 9 版 > 第 6 章 · 开放的经济 > 名义贬值与实际汇率",
+    "language": "en",
+    "stem": "Define q = eP*/P, where e is domestic currency per unit of foreign currency. By what percentage does q change if e rises 10%, P* is unchanged and P rises 5%? Explain what that implies for the relative price of foreign goods.",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q109",
+    "type": "经典模型",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第 9 版 > 第 8 章 · 经济增长Ⅰ：资本积累与人口增长 > 资本积累的黄金律",
+    "language": "en",
+    "stem": "There is no population growth or technological progress. Output per worker is f(k)=√k, and depreciation is 10%. Find the steady-state capital stock per worker that maximises consumption per worker and the saving rate required to sustain it. Explain the marginal condition.",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q110",
+    "type": "数据判断",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第 9 版 > 第 9 章 · 经济增长Ⅱ：技术、经验和政策 > 增长核算与全要素生产率",
+    "language": "en",
+    "stem": "Use continuous growth-rate approximations: annual output growth is 5%, capital input growth is 6%, and labour input growth is 2%. Capital's output elasticity is 0.4 and production has constant returns to scale. What is residual growth? Can you equate it directly with technological progress?",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q111",
+    "type": "概念辨析",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第 9 版 > 第 9 章 · 经济增长Ⅱ：技术、经验和政策 > 条件收敛与跨国比较",
+    "language": "en",
+    "stem": "Two countries start with different output per worker. Does the poorer one have to grow faster under the Solow model? State the relevant comparison.",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q112",
+    "type": "经典模型",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第 9 版 > 第 11 章 · 总需求Ⅰ：建立IS—LM模型 > 税收乘数与政府购买乘数",
+    "language": "en",
+    "stem": "A closed economy has a fixed price level and spare capacity. Investment is fixed, there is no trade, and C=C₀+0.75(Y−T), where T is lump-sum taxation. Government purchases and T both increase by 20. How much does equilibrium income change? Explain the distinct transmission channels of the two policies.",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q113",
+    "type": "经典模型",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第 9 版 > 第 11 章 · 总需求Ⅰ：建立IS—LM模型 > 流动性偏好与LM斜率",
+    "language": "zh",
+    "stem": "货币市场为M/P=0.4Y−20i，其中i以百分数数值计，M/P固定。Y上升50时，需要利率上升多少个百分点才能维持货币市场均衡？ 解释收入和利率分别通过什么途径影响货币需求。",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q114",
+    "type": "数据判断",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第 9 版 > 第 10 章 · 经济波动导论 > 负产出缺口与潜在产出重估",
+    "language": "zh",
+    "stem": "上年实际产出950、同期潜在产出1000；本年实际产出969、潜在产出1020。有人说“实际产出增长说明负产出缺口缩小了”。按潜在产出为分母判断。 说明为什么实际正增长与相对产出缺口是两件事。",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q115",
+    "type": "概念辨析",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第 9 版 > 第 13 章 · 重访开放经济：蒙代尔-弗莱明模型与汇率制度 > 资本自由流动下的政策三难",
+    "language": "zh",
+    "stem": "一个经济体维持可信的固定汇率并允许资本自由流动。若世界利率不变，它能否长期独立维持明显更低的本国利率？假定风险溢价为零。",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q116",
+    "type": "数据判断",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第 9 版 > 第 14 章 · 总供给与通货膨胀和失业之间的短期权衡 > 预期通胀与短期通胀下降",
+    "language": "en",
+    "stem": "The short-run Phillips curve is π=πᵉ−0.5(u−u*)+v, with all rates expressed in percentage points. Let u*=5, πᵉ=3 and v=0. What unemployment rate u delivers π=2? What if expected inflation first drops to 2? Explain why the answers differ.",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q117",
+    "type": "经典模型",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第 9 版 > 第 16 章 · 理解消费者行为 > 跨期预算与暂时性收入",
+    "language": "zh",
+    "stem": "消费者只活两期，可按零实质利率自由借贷，偏好使最优消费两期相等，无初始财富、无遗赠。两期收入原各100。若只有第一期额外收到40，第一期消费增加多少？",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q118",
+    "type": "财经材料",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第 9 版 > 第 16 章 · 理解消费者行为 > 生命周期与人口老龄化",
+    "language": "en",
+    "stem": "A region's retired share of population rises, and its aggregate saving rate rises at the same time. Does this necessarily contradict the life-cycle theory of consumption? Explain.",
+    "material": "[Hypothetical practice case] The survey reports the region's aggregate saving rate only. There is no income or asset information by age group.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q119",
+    "type": "经典模型",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第 9 版 > 第 17 章 · 投资理论 > 资本使用成本与购置决策",
+    "language": "zh",
+    "stem": "一台设备实质购价100，年实质利率4%，折旧6%，设备相对价格预期不变，忽略税收和调整成本。新增一台设备带来的年边际产值为9。企业应扩大设备存量吗？",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q120",
+    "type": "概念辨析",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第 9 版 > 第 17 章 · 投资理论 > Tobin's q and replacement cost",
+    "language": "en",
+    "stem": "The market values a firm's installed capital at 150 while replacement cost is 100. What does this suggest about investment, and what does it not establish?",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q121",
+    "type": "财经材料",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第 9 版 > 第 18 章 · 关于稳定化政策的不同观点 > 稳定化政策的内在与外在时滞",
+    "language": "zh",
+    "stem": "经济低谷时拟定的基建计划在经济已经回升后才集中开工。这个例子揭示了哪两个时滞？为什么可能放大波动？",
+    "material": "【虚构教学情境】从识别衰退到批准预算需六个月，批准后项目开工和就业拉动又需六个月。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q122",
+    "type": "数据判断",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第 9 版 > 第 19 章 · 政府债务和预算赤字 > 债务率动态与基本盈余",
+    "language": "zh",
+    "stem": "政府年初债务与上年GDP之比为60%。债务名义利率5%，本年名义GDP增长3%，本年基本预算刚好平衡；不考虑估值和其他调整。年末债务率是多少？",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q123",
+    "type": "财经材料",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第 9 版 > 第 6 章 · 开放的经济 > 关税、实际汇率与贸易余额",
+    "language": "zh",
+    "stem": "在充分就业的小型开放经济中，国民储蓄和投资均给定，实际汇率自由调整。若提高进口关税，教材基准模型能否推出长期净出口必然上升？",
+    "material": "【虚构教学情境】忽略报复、关税收入引起的储蓄变化及供给效应，只分析净出口需求曲线的移动。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q124",
+    "type": "概念辨析",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第 9 版 > 第 5 章 · 通货膨胀：起因、影响和社会成本 > 预期通胀与持币机会成本",
+    "language": "zh",
+    "stem": "某经济体所有人都能完全预见未来通胀，合同及税档可及时调整。有人据此说“通胀不再有任何成本”。即使不存在借贷再分配，这个结论一定成立吗？",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q125",
+    "type": "概念辨析",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第 9 版 > 第 7 章 · 失业 > 效率工资与非自愿失业",
+    "language": "zh",
+    "stem": "在效率工资模型中，一家企业有失业求职者愿意接受更低工资，却不主动降薪。这一定意味着管理者没有在最小化成本吗？",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q126",
+    "type": "数据判断",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第 9 版 > 第 17 章 · 投资理论 > 总投资与净投资",
+    "language": "zh",
+    "stem": "某经济年初生产性资本存量500，年折旧为年初存量的8%，当年新购置设备的实际总投资为35，没有报废之外的重估或灾损。资本存量扩大了吗？ 说明总投资与资本净增长的区别。",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q127",
+    "type": "概念辨析",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第 9 版 > 第 16 章 · 理解消费者行为 > 预期收入与消费意外",
+    "language": "en",
+    "stem": "A household learns today with certainty that its salary will rise next year. With forward-looking consumption, no borrowing limit and unchanged real interest rates, when should consumption respond: at the news, at the wage payment, or both?",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q128",
+    "type": "经典模型",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第 9 版 > 第 15 章 · 一个经济波动的动态模型 > 利率规则与实际利率反应",
+    "language": "zh",
+    "stem": "假定预期通胀与当期通胀同步上升，产出缺口暂时不变。通胀上升1个百分点时，规则甲把名义利率提高0.6个百分点，规则乙提高1.5个百分点。哪条规则在当下收紧了实质利率？ 解释为什么不能仅凭名义利率的方向判断紧缩。",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q129",
+    "type": "财经材料",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第 9 版 > 第 20 章 · 金融系统：机会与危险 > 抵押品价格与金融加速",
+    "language": "zh",
+    "stem": "一个行业经营现金流暂时不变，但作为贷款抵押品的土地价格大跌。为什么这些企业的投资可能比其他行业跌得更快？",
+    "material": "【虚构教学情境】假设银行设置以抵押品市值为基础的借款上限，部分企业的上限已经绑定。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q130",
+    "type": "数据判断",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 1 章 · 市场 > 短缺不等于成交",
+    "language": "en",
+    "stem": "At a monthly rent cap of 2,000 yuan, landlords offer 80 rooms and 120 students each want one room. What can you conclude about excess demand and actual occupancy? Does welfare necessarily rise?",
+    "material": "Hypothetical market; both quantities refer to the same price and month.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q131",
+    "type": "财经材料",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 2 章 · 预算约束 > 实物券与预算集",
+    "language": "zh",
+    "stem": "比较两种补助的可选消费组合。实物券什么时候和现金一样有用？",
+    "material": "模拟制度：家庭原有现金100元；食品、其他商品均每单位1元。方案甲给30元现金；方案乙给30元不可转售、仅可买食品的券，食品不限量。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q132",
+    "type": "概念辨析",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 3 章 · 偏好 > 混合消费与凸偏好",
+    "language": "en",
+    "stem": "A consumer is indifferent between two distinct baskets A and B. Goods are divisible and preferences are convex. Must a 50–50 mixture be strictly preferred to either endpoint? Explain.",
+    "material": "Hypothetical bundles.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q133",
+    "type": "概念辨析",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 4 章 · 效用 > Ordinal utility",
+    "language": "en",
+    "stem": "Two researchers describe the same consumer with u(x,y)=xy and v(x,y)=ln(xy), for x,y strictly positive. Do they predict the same choices and the same numerical marginal utilities? Explain.",
+    "material": "Hypothetical preference representations.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q134",
+    "type": "经典模型",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 5 章 · 选择 > 固定比例投入的最优消费",
+    "language": "zh",
+    "stem": "做一杯饮品恰需2单位原液和1单位辅料。消费者只在乎能配多少杯，两投入可分割；两种单价依次为3元和2元，预算80元。最优购买量是多少？为什么不直接令MRS等于价格比？",
+    "material": "模拟数据。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q135",
+    "type": "数据判断",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 6 章 · 需求 > 收入弹性与低档品",
+    "language": "en",
+    "stem": "Prices and preferences are unchanged. A household's monthly income rises from 4,000 to 5,000 yuan, while its demand for boxed meals falls from 80 to 72. Calculate midpoint income elasticity. Is this enough to call the meal a Giffen good?",
+    "material": "Hypothetical data for the same household; other conditions are fixed.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q136",
+    "type": "数据判断",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 7 章 · 显示偏好 > 两次选择的显示偏好检验",
+    "language": "zh",
+    "stem": "第一次价格为(2,1)，消费者在预算4下选A=(2,0)；第二次价格为(1,2)，同样预算4却选B=(0,2)。两次记录能否由同一套局部非饱和偏好下的最优选择解释？",
+    "material": "模拟记录；商品可分且无配给。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q137",
+    "type": "经典模型",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 8 章 · 斯勒茨基方程 > Hicks compensation",
+    "language": "en",
+    "stem": "A consumer has u(x,y)=xy. At prices (1,1) and income 100 she chooses (50,50). The price of x rises to 4. What is the least expenditure at the new prices needed to maintain the original utility? Is this the outlay needed to buy the original bundle?",
+    "material": "Hypothetical figures; goods are divisible.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q138",
+    "type": "经典模型",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 9 章 · 购买和销售 > 净买者和净卖者",
+    "language": "en",
+    "stem": "A household is endowed with six bags of grain and 60 yuan. Grain trades at p; other consumption is the numeraire. Write the budget constraint. If it initially consumes only four bags, can a small grain-price rise make it better off?",
+    "material": "Hypothetical endowment, identical buying and selling prices, no transaction costs, locally nonsatiated preferences.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q139",
+    "type": "财经材料",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 10 章 · 跨时期选择 > 借贷利差与跨期预算",
+    "language": "zh",
+    "stem": "家庭两期收入各100，不存不借时的消费点在哪里？若存款利率5%、借款利率20%，描绘预算边界两段斜率及截距。说明为什么禀赋点会形成折点。",
+    "material": "模拟利率；两期消费同一计价单位，第二期还清；存借规模仅受非负消费约束。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q140",
+    "type": "经典模型",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 11 章 · 资产市场 > 现值与一价定律",
+    "language": "en",
+    "stem": "Two risk-free claims each pay 105 in one year and nothing otherwise. One costs 100 today and the other 101. Describe a trade with no net cash investment and explain why it might be unavailable in practice.",
+    "material": "Hypothetical same-currency claims with identical credit and liquidity, costless short selling and zero transaction costs.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q141",
+    "type": "经典模型",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 12 章 · 不确定性 > 确定性等价与保险",
+    "language": "zh",
+    "stem": "一个风险厌恶者以相同概率拥有36或100元财富，效用为财富平方根。其期望财富、确定性等价和风险溢价各是多少？",
+    "material": "模拟两点分布。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q142",
+    "type": "数据判断",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 13 章 · 风险资产 > Covariance and diversification",
+    "language": "en",
+    "stem": "Two assets each have a return volatility of 20%. What is the volatility of an equally weighted portfolio if their return correlation is zero? What if it is +1? Do these numbers tell you the portfolio's expected return?",
+    "material": "Hypothetical one-period returns; portfolio weights are fixed at the start.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q143",
+    "type": "经典模型",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 14 章 · 消费者剩余 > 从逆需求到消费者剩余",
+    "language": "en",
+    "stem": "A user's inverse demand is p=20−q. The service charges 8 per unit. Find optimal usage and consumer surplus. What is the maximum fixed membership fee if members still pay 8 per unit?",
+    "material": "Hypothetical divisible service, quasilinear utility and a zero outside option.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q144",
+    "type": "数据判断",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 15 章 · 市场需求 > 个人需求水平加总",
+    "language": "en",
+    "stem": "There are only two potential buyers. Their individual demands are max(10−p,0) and max(6−p,0). Derive piecewise market demand and count the active buyers at prices 5 and 8. Explain why the slope changes at the cutoff.",
+    "material": "Hypothetical divisible private good; p is nonnegative.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q145",
+    "type": "经典模型",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 16 章 · 均衡 > 单位税与经济归宿",
+    "language": "zh",
+    "stem": "在竞争市场，需求Q=100−2p_b，供给Q=2p_s。政府按每件10元向卖方征税。求税前、税后价格和销量；买卖双方各承担多少？说明决定负担的是哪一边代缴，还是供求反应。",
+    "material": "模拟线性市场；p_b是买方支付价，p_s是卖方净得价。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q146",
+    "type": "财经材料",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 17 章 · 测度 > 相关性与反事实需求",
+    "language": "zh",
+    "stem": "一家门店炎热日卖出的冰饮既多、均价也高。经理据此判断“提高价格能刺激销量”。指出这句话的问题，并设计一个能识别需求反应的试验。",
+    "material": "模拟业务案例，不对应真实机构。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q147",
+    "type": "经典模型",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 18 章 · 拍卖 > 独立私人估值与第二价格拍卖",
+    "language": "en",
+    "stem": "Three bidders privately value one indivisible item at 90, 70 and 50. In a sealed-bid second-price auction without a reserve, what happens under truthful bidding? Why should the highest-value bidder not shade to 69?",
+    "material": "Hypothetical private values, risk neutrality, no collusion; payoff equals value less payment.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q148",
+    "type": "概念辨析",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 19 章 · 技术 > 规模报酬与边际产量",
+    "language": "zh",
+    "stem": "生产函数q=K^0.5 L^0.5。将全部要素加倍、或只将劳动加倍，各使产量变成原来的多少？固定资本时劳动边际产量递减，能否推出规模报酬递减？",
+    "material": "【教学模拟：非真实数据或事件】\n假定K、L严格为正。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q149",
+    "type": "经典模型",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 20 章 · 利润最大化 > 竞争企业的要素投入",
+    "language": "zh",
+    "stem": "一家作为价格接受者的厂商按每单位5元售货。短期产出q=10√L，劳动可连续调整，每单位工资5元。求使利润最大的L，并说明为什么只比较劳动边际产品与工资不对。",
+    "material": "模拟参数；L≥0，无其他可变成本。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q150",
+    "type": "数据判断",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 21 章 · 成本最小化 > 要素价格与最低成本",
+    "language": "en",
+    "stem": "A plant needs 12 units of output with q=√(KL). Capital costs 4 and labor costs 1 per unit. Find its least-cost input mix and cost. What changes if the wage rises to 4? Explain why the change in relative input prices alters the mix.",
+    "material": "Hypothetical divisible inputs, flexible choices and unchanged technology.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q151",
+    "type": "概念辨析",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 22 章 · 成本曲线 > Sunk and avoidable costs",
+    "language": "en",
+    "stem": "A firm has already paid a non-refundable setup fee of 120. Operating today requires another fixed fee of 40 plus variable costs of 100. It expects revenue of 150. Should it operate today? What if revenue is 130?",
+    "material": "Hypothetical amounts in the same currency; closure avoids the fee of 40 and all variable costs. No other use of the assets.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q152",
+    "type": "经典模型",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 23 章 · 厂商供给 > 短期停产门槛",
+    "language": "en",
+    "stem": "A price-taking firm's total cost when active is 36+4q+q²; shutting down still costs 36. What output should it choose at prices 10 and 3? Why might it produce despite a loss?",
+    "material": "Hypothetical cost function, continuous nonnegative output.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q153",
+    "type": "财经材料",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 24 章 · 行业供给 > 长期供给与进入成本",
+    "language": "zh",
+    "stem": "行业内各厂商技术相同，长期平均成本的最低值为30元。需求永久扩张后，行业价格一定会回到30元吗？说明推理需要的条件，并给一个反例。",
+    "material": "模拟市场；讨论长期竞争均衡，不预设要素市场条件。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q154",
+    "type": "经典模型",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 25 章 · 垄断 > 垄断定价与无谓损失",
+    "language": "zh",
+    "stem": "垄断者面对p=100−q，边际成本恒为20，无固定成本。求利润最大化价格和产量，并与有效产量比较。",
+    "material": "模拟参数；无外部性、单一定价。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q155",
+    "type": "数据判断",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 26 章 · 垄断行为 > 两部收费与参与约束",
+    "language": "en",
+    "stem": "Each identical member's demand is q=max(12−p,0) and marginal service cost is 4. If each use costs 4, what is the highest fixed membership fee compatible with joining? Why might a two-part tariff be harder to implement in practice than this model suggests?",
+    "material": "Hypothetical data, quasilinear preferences, zero outside option and no discrimination.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q156",
+    "type": "经典模型",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 27 章 · 要素市场 > 买方垄断与边际要素成本",
+    "language": "zh",
+    "stem": "单一雇主面对劳动供给w=10+L，须向所有雇员支付相同工资。每单位劳动带来的边际收益恒为30。求用工和工资，并与工资接受者构成的竞争市场比较。",
+    "material": "模拟劳动市场；无其他与用工相关的成本或扭曲。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q157",
+    "type": "经典模型",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 28 章 · 寡头垄断 > Quantity leadership",
+    "language": "en",
+    "stem": "Two firms sell a homogeneous good with inverse demand P=90−q1−q2 and zero marginal costs. Firm 1 commits to its quantity before firm 2 moves. Find the Stackelberg quantities and price. Why is choosing first not sufficient without commitment?",
+    "material": "Hypothetical data; quantities nonnegative, follower observes the leader's binding quantity.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q158",
+    "type": "经典模型",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 29 章 · 博弈论 > 混合策略与无差异条件",
+    "language": "zh",
+    "stem": "竞争者甲、乙同时选A或B。选项相同甲得2、乙得−2；不同则甲得−1、乙得1。找出混合策略均衡和甲的期望收益，解释为什么不能“让自己随机就行了”。",
+    "material": "模拟零和博弈；双方可独立随机化。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q159",
+    "type": "经典模型",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 30 章 · 博弈论的应用 > 进入威胁与可信性",
+    "language": "zh",
+    "stem": "先由潜在企业选进入或不进入。不进入双方收益为(0,5)；进入后，老企业可打价格战得到(−1,1)，或容纳得到(2,3)，括号先写新企业。用逆向归纳预测结果；“进入必打”可信吗？",
+    "material": "模拟完全信息、单次决策，无声誉或其他市场。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q160",
+    "type": "财经材料",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 31 章 · 行为经济学 > 默认选项与真实偏好",
+    "language": "zh",
+    "stem": "运营团队把可随时取消的续订从“主动勾选”改成“默认勾选”，续订率由40%升到70%。能据此断言新增用户都更满意吗？提出一种区分便利和惰性的办法。",
+    "material": "虚构的两期汇总观察，价格、用户构成和同期变更均未核实。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q161",
+    "type": "经典模型",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 32 章 · 交换 > 交换盒中的互利交易",
+    "language": "zh",
+    "stem": "两位消费者均拥有两种商品且两种都是好品。当前A愿为额外1个x牺牲3个y，B愿牺牲1个y。说明沿哪个方向的小额交易可使两人都改善；给出一个交换比例。",
+    "material": "模拟局部交换；MRS按MUx/MUy定义，偏好光滑，交易量可任意小且均在内点。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q162",
+    "type": "数据判断",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 33 章 · 生产 > 比较优势与机会成本",
+    "language": "en",
+    "stem": "With one unit of labor, region A can produce either four garments or two tools; region B can produce either three garments or three tools. Technologies are linear. Who has comparative advantage in tools? Can both gain at 1.5 garments per tool?",
+    "material": "Hypothetical data with labor reallocation and no trading costs initially.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q163",
+    "type": "概念辨析",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 34 章 · 福利 > 效率与分配可否分开",
+    "language": "zh",
+    "stem": "给定10单位同质资源，两人都只关心自己的消费且越多越好。分配(9,1)和(5,5)哪个帕累托有效？能否只凭有效性评价两者谁更好？",
+    "material": "模拟纯分配问题，没有资源浪费或生产。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q164",
+    "type": "数据判断",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 35 章 · 外部效应 > 边际损害与矫正税",
+    "language": "zh",
+    "stem": "每多生产一单位的社会边际收益为100−q，私人边际成本为20+q，每单位还造成10元恒定的外部损害。求无干预和有效产量，并设计单位税。为什么按边际损害定税能实现这一产量？",
+    "material": "模拟、完全竞争；不存在其他扭曲，税收征管和返还无成本。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q165",
+    "type": "财经材料",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 36 章 · 信息技术 > Network effects and switching costs",
+    "language": "en",
+    "stem": "Two otherwise identical payment apps cannot transfer money to each other. Users say they choose the app their friends already use, even though it is free to register for both. Is this evidence of a network effect, a switching cost, or both? What is not yet identified?",
+    "material": "Hypothetical interview evidence; usage frictions and user matching are unmeasured.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q166",
+    "type": "经典模型",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 37 章 · 公共物品 > 公共物品的垂直加总",
+    "language": "en",
+    "stem": "Two households share a flood barrier. Their marginal willingness to pay for quantity q is max(12−q,0) and max(8−q,0), respectively. Marginal cost is 10. What is the efficient provision level? Why must the two marginal valuations be combined at the same quantity?",
+    "material": "Hypothetical nonrival service; households consume the same divisible quantity.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q167",
+    "type": "概念辨析",
+    "topic": "微观经济学 > 范里安《微观经济学：现代观点》第 9 版 > 第 38 章 · 不对称信息 > 逆向选择与交易消失",
+    "language": "zh",
+    "stem": "二手车一半质量好、一半差；卖家的最低售价分别为8万和2万，买家对好车、差车分别估值10万和4万。买家看不出类型，风险中性。为什么不能把“平均值7万”直接当作两类车都成交的均衡价？",
+    "material": "模拟竞争市场；卖家知道本车质量，无质保或可信鉴别，货币单位为万元。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q168",
+    "type": "财经材料",
+    "topic": "投资学 > 博迪等《投资学精要》第 9 版 > 第 1 章 · 投资：背景和现状 > 资产证券化与分层受偿",
+    "language": "zh",
+    "stem": "若到期只能收回88元，各层拿回多少？分层是否让整个资产池更安全？",
+    "material": "模拟案例：某企业将100元应收款放入独立资产池，发行面值80元的优先级与20元的劣后级。忽略费用、利息，损失先由劣后承担。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q169",
+    "type": "数据判断",
+    "topic": "投资学 > 博迪等《投资学精要》第 9 版 > 第 2 章 · 资产的种类和金融工具 > 市值加权与等权指数",
+    "language": "en",
+    "stem": "Compute the free-float value-weighted return and the initially equal-weighted return. Why do the signs differ?",
+    "material": "Hypothetical case: Stocks A and B start the day with free-float market values of 80 and 20 million. Their returns are −5% and +10%. There are no dividends or constituent changes.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q170",
+    "type": "财经材料",
+    "topic": "投资学 > 博迪等《投资学精要》第 9 版 > 第 3 章 · 证券市场 > 限价单与深度成本",
+    "language": "en",
+    "stem": "Compare a market buy of 150 shares with a buy limit of 10.00 for 150 shares. State execution prices, quantities and the residual risk.",
+    "material": "Hypothetical case: The ask book lists 100 shares at 10.00 and 100 at 10.20. The best bid is 9.90. No other trades occur.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q171",
+    "type": "经典模型",
+    "topic": "投资学 > 博迪等《投资学精要》第 9 版 > 第 4 章 · 共同基金及其他投资公司 > ETF折价与实物赎回",
+    "language": "zh",
+    "stem": "若套利商能立即按净值卖出篮子，操作顺序和每份净收益是什么？散户也能同样操作吗？",
+    "material": "模拟案例：某ETF每份资产净值100元，成交价98元；有资格的大额交易商可按篮子赎回，每份交易和处置总成本1.2元，假定报价可执行。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q172",
+    "type": "数据判断",
+    "topic": "投资学 > 博迪等《投资学精要》第 9 版 > 第 5 章 · 风险与收益：历史与序言 > 申赎时点与时间加权收益",
+    "language": "en",
+    "stem": "Find terminal wealth and the annual time-weighted return. How can the investor lose money while the time-weighted return is positive?",
+    "material": "Hypothetical case: A fund starts with 1 million. After a 20% first-half gain an investor adds 1.2 million. The fund then loses 10% in the second half. There are no other flows.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q173",
+    "type": "数据判断",
+    "topic": "投资学 > 博迪等《投资学精要》第 9 版 > 第 5 章 · 风险与收益：历史与序言 > 离散损失分布中的尾部风险",
+    "language": "zh",
+    "stem": "分别求95% VaR和95% ES；两个数字为什么可以相差很大？",
+    "material": "模拟案例：某投资组合单日损失有三种状态：0元概率95%，10元概率4%，100元概率1%。把VaR定义为使累计概率达到95%的最小损失；ES取最坏5%日子的平均损失。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q174",
+    "type": "经典模型",
+    "topic": "投资学 > 博迪等《投资学精要》第 9 版 > 第 6 章 · 有效的多样化策略 > 相关性与最小方差权重",
+    "language": "zh",
+    "stem": "不用比较预期收益，求方差最小的A权重。这个权重是否等于按波动率倒数配置？",
+    "material": "模拟案例：资产A、B的波动率分别为10%、20%，相关系数为0；允许任意非负权重，且两者权重和为1。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q175",
+    "type": "数据判断",
+    "topic": "投资学 > 博迪等《投资学精要》第 9 版 > 第 7 章 · 资本资产定价模型与套利定价理论 > 市场敞口与股指期货数量",
+    "language": "en",
+    "stem": "How many contracts should the manager buy or sell? Does the hedge cap the maximum portfolio loss?",
+    "material": "Hypothetical case: A stock portfolio is worth 30 million and has estimated beta 1.2. Its target beta is 0.4. The matching index futures contract has notional value 0.3 million. Ignore basis and rounding differences.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q176",
+    "type": "经典模型",
+    "topic": "投资学 > 博迪等《投资学精要》第 9 版 > 第 7 章 · 资本资产定价模型与套利定价理论 > 双因子暴露匹配",
+    "language": "en",
+    "stem": "How would you strip out sector exposure while keeping the market loading and total net investment unchanged? Does the result have zero risk?",
+    "material": "Hypothetical case: A stock portfolio has market loading 1 and sector loading 0.6. Factor portfolios M and S have loadings (1,0) and (0,1). All weights are per dollar of the original portfolio; cash has zero loadings.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q177",
+    "type": "财经材料",
+    "topic": "投资学 > 博迪等《投资学精要》第 9 版 > 第 8 章 · 有效市场假说 > 异步交易与表观可预测性",
+    "language": "en",
+    "stem": "Does this refute semi-strong efficiency? Which timestamps have to be aligned before drawing that conclusion?",
+    "material": "Hypothetical case: An overseas exchange closes before a related domestic market. A researcher values an overseas fund with old closing prices and finds that domestic returns predict the fund's next reported NAV change.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q178",
+    "type": "概念辨析",
+    "topic": "投资学 > 博迪等《投资学精要》第 9 版 > 第 9 章 · 行为金融学和技术分析 > 处置效应的识别",
+    "language": "zh",
+    "stem": "仅凭卖出笔数能否判断有“卖赢留亏”的处置效应？请写出缺少的分母。",
+    "material": "模拟案例：同一账户同期卖出8只盈利持仓、2只亏损持仓。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q179",
+    "type": "经典模型",
+    "topic": "投资学 > 博迪等《投资学精要》第 9 版 > 第 10 章 · 债券价格与收益率 > 即期利率与隐含远期",
+    "language": "en",
+    "stem": "Derive the one-year forward rate for the second year. Is this necessarily an unbiased forecast of the future one-year spot rate?",
+    "material": "Hypothetical case: One- and two-year default-free zero-coupon spot yields are 2% and 3% per year, effective annual rates. Borrowing and lending at these rates are possible.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q180",
+    "type": "概念辨析",
+    "topic": "投资学 > 博迪等《投资学精要》第 9 版 > 第 10 章 · 债券价格与收益率 > 赎回权与债券价格上限倾向",
+    "language": "en",
+    "stem": "Who owns the option, and why can the callable bond lag the other in a sharp rate rally?",
+    "material": "Hypothetical case: Two otherwise identical fixed-rate bonds differ only in that the issuer may call one at par on specified dates.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q181",
+    "type": "经典模型",
+    "topic": "投资学 > 博迪等《投资学精要》第 9 版 > 第 11 章 · 债券投资组合的管理 > 久期匹配与免疫",
+    "language": "zh",
+    "stem": "若只希望在利率小幅平行变化下近似免疫，应如何分配两债的当前市值？为何不能只匹配久期？",
+    "material": "模拟案例：三年后须支付一笔负债，其现值100万元。可买两种无违约零息债，期限分别为1年和5年，当前曲线平坦。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q182",
+    "type": "数据判断",
+    "topic": "投资学 > 博迪等《投资学精要》第 9 版 > 第 11 章 · 债券投资组合的管理 > 关键利率久期与曲线扭动",
+    "language": "en",
+    "stem": "Estimate their returns if the 2-year rate rises 50 basis points and the 10-year rate falls 50 basis points. Why is total duration insufficient?",
+    "material": "Hypothetical case: At the 2- and 10-year nodes, portfolio A has key-rate durations (2,3) and B has (4,1). Their market values are the same. Ignore higher-order terms.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q183",
+    "type": "财经材料",
+    "topic": "投资学 > 博迪等《投资学精要》第 9 版 > 第 12 章 · 宏观经济分析和行业分析 > 经营杠杆与行业弹性",
+    "language": "zh",
+    "stem": "若销量减少10%，哪家营业利润下降比例更大？这能直接推断该股回报更低吗？",
+    "material": "模拟案例：两家公司各销售100万元。A的变动成本60、固定成本20；B的变动成本30、固定成本50。假设单价、单位变动成本和固定成本不变。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q184",
+    "type": "经典模型",
+    "topic": "投资学 > 博迪等《投资学精要》第 9 版 > 第 13 章 · 权益估值 > 剩余收益估值",
+    "language": "en",
+    "stem": "Value the stock with residual income. Why is the entire 6 not incremental value creation?",
+    "material": "Hypothetical case: Beginning book equity is 50 per share. Annual earnings of 6 are paid out entirely each year, leaving book value unchanged. The cost of equity is 10%; assume clean surplus and no growth.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q185",
+    "type": "数据判断",
+    "topic": "投资学 > 博迪等《投资学精要》第 9 版 > 第 14 章 · 财务报表分析 > 杜邦分解与权益乘数",
+    "language": "zh",
+    "stem": "计算两家ROE，指出哪一项解释差距。单凭结果能判断谁经营得更好吗？",
+    "material": "模拟案例：同一口径下，甲与乙净利率均5%，总资产周转率均1.5；平均总资产/平均权益分别为2和3。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q186",
+    "type": "数据判断",
+    "topic": "投资学 > 博迪等《投资学精要》第 9 版 > 第 14 章 · 财务报表分析 > 应计利润与现金转换",
+    "language": "en",
+    "stem": "Reconcile profit with operating cash flow. Is the entire gap evidence of inflated earnings?",
+    "material": "Hypothetical case: Profit was 30 and operating cash flow was 5. Receivables rose 20, inventory rose 10, and payables rose 5. Assume these working-capital changes are the only adjustments.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q187",
+    "type": "经典模型",
+    "topic": "投资学 > 博迪等《投资学精要》第 9 版 > 第 15 章 · 期权市场 > 领口策略的到期盈亏",
+    "language": "en",
+    "stem": "Find terminal profit or loss at share prices of 80, 105 and 125. Does zero net premium mean free protection in an economic sense?",
+    "material": "Hypothetical case: Buy one share at 100, buy a European put with strike 90 for 3 and sell a European call with strike 110 for 3. The options share an expiry. Ignore dividends, interest and fees.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q188",
+    "type": "概念辨析",
+    "topic": "投资学 > 博迪等《投资学精要》第 9 版 > 第 16 章 · 期权定价 > Delta中性与Gamma风险",
+    "language": "zh",
+    "stem": "一个期权组合按材料设定，标的价格上下各移动1元，二阶近似给出什么损益？为什么不能说Delta为0便永远无风险？",
+    "material": "模拟案例：一个期权组合当前Delta为0，Gamma为每元2。忽略时间流逝、波动率变化等因素，单位按整组合计。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q189",
+    "type": "数据判断",
+    "topic": "投资学 > 博迪等《投资学精要》第 9 版 > 第 17 章 · 期货市场与风险管理 > 逐日盯市与现金缓冲",
+    "language": "zh",
+    "stem": "计算两日逐日盯市损益和累计损益。为什么最后赚钱，中途仍可能被迫退出？",
+    "material": "模拟案例：多头持一张期货，每点100元；结算价依次为100、94、101，忽略费用和利息。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q190",
+    "type": "经典模型",
+    "topic": "投资学 > 博迪等《投资学精要》第 9 版 > 第 17 章 · 期货市场与风险管理 > 交叉套期保值比率",
+    "language": "en",
+    "stem": "Should it go long or short futures? What hedge ratio minimizes the variance of its unhedged unit exposure after the hedge?",
+    "material": "Hypothetical case: An airline must buy fuel later. Weekly spot-price changes have standard deviation 6, futures changes 8 and correlation 0.8, in consistent units. Ignore contract rounding.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q191",
+    "type": "数据判断",
+    "topic": "投资学 > 博迪等《投资学精要》第 9 版 > 第 18 章 · 投资组合业绩评价 > 主动收益与信息比率",
+    "language": "zh",
+    "stem": "算平均主动收益、跟踪误差和信息比率。为什么这不是“完全跟踪”？",
+    "material": "模拟案例：四个季度相对同一基准的主动收益率分别为+1、−1、+1、−1个百分点。按总体标准差概括这四个数，先不年化。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q192",
+    "type": "经典模型",
+    "topic": "投资学 > 博迪等《投资学精要》第 9 版 > 第 18 章 · 投资组合业绩评价 > 行业权重与选股归因",
+    "language": "zh",
+    "stem": "基金跑赢多少？这是行业配置还是行业内选股贡献？",
+    "material": "模拟案例：基准将资产各半投在甲乙行业，两行业收益10%、0%。基金权重为75%、25%，且在每个行业都完全复制该行业收益。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q193",
+    "type": "数据判断",
+    "topic": "投资学 > 博迪等《投资学精要》第 9 版 > 第 19 章 · 全球化与国际投资 > 本币收益与汇率复合",
+    "language": "en",
+    "stem": "What is the dollar return? Explain why subtracting eight percentage points is only an approximation.",
+    "material": "Hypothetical case: A euro asset returns +10% in euros. Over the same period the dollar price of one euro falls 8%. The investor measures wealth in dollars and is unhedged.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q194",
+    "type": "财经材料",
+    "topic": "投资学 > 博迪等《投资学精要》第 9 版 > 第 20 章 · 对冲基金 > 高水位与业绩提成",
+    "language": "en",
+    "stem": "Compute the second-year fee, post-fee NAV and new high-water mark. Explain why the rise from 80 back to 100 is treated differently from the final gain of 4.",
+    "material": "Hypothetical case: A fund's high-water mark is 100. Its NAV falls to 80 in year one. In year two its pre-fee NAV recovers to 104. Charge 20% only on gains above the previous post-fee high-water mark. No other fees or flows.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q195",
+    "type": "数据判断",
+    "topic": "投资学 > 博迪等《投资学精要》第 9 版 > 第 21 章 · 税收、通货膨胀与投资策略 > 税后实际回报",
+    "language": "zh",
+    "stem": "一元本金的税后名义回报和税后实际回报各多少？若只对“实际利息”征税，是否仍可用同一公式？",
+    "material": "模拟案例：一笔一年存款名义利率8%；假设只对名义利息按25%征税，本金不征税，同期物价升6%，无其他费用。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q196",
+    "type": "财经材料",
+    "topic": "投资学 > 博迪等《投资学精要》第 9 版 > 第 22 章 · 投资者和投资过程 > 现金需求与风险承受能力",
+    "language": "zh",
+    "stem": "怎样把长期目标和短期流动性要求同时写进投资政策？",
+    "material": "模拟案例：一家基金会总资产500万元，四个月后须支付不可延期的奖学金150万元，目前无其他可靠现金流。理事称“投资期无限长，所以可以把全部资金投股票”。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q197",
+    "type": "数据判断",
+    "topic": "货币银行学 > 米什金《货币金融学》第 11 版 > 第 9 章 · 银行业与金融机构的管理 > 利率敏感性缺口与利息收入",
+    "language": "en",
+    "stem": "At a bank, 8 billion yuan of interest-earning assets and 11 billion yuan of interest-bearing liabilities reprice immediately, while the rates on all other positions remain unchanged. Assume equal rate changes on both sides and that the new rates persist for the whole year. If market interest rates rise by one percentage point, by approximately how much does annual net interest income change? Explain the sign using the repricing gap.",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q198",
+    "type": "财经材料",
+    "topic": "货币银行学 > 米什金《货币金融学》第 11 版 > 第 9 章 · 银行业与金融机构的管理 > 流动性不足与资不抵债",
+    "language": "en",
+    "stem": "A bank's assets are worth 105 if held normally, while its deposits and other debts total 100. Only 8 of the assets can be converted into cash immediately. Depositors request withdrawals of 20 today. Is the bank already insolvent? Explain how solvency differs from liquidity.",
+    "material": "[Hypothetical practice case] All amounts are in the same units. Assume no credit losses and no emergency financing at this point.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q199",
+    "type": "概念辨析",
+    "topic": "货币银行学 > 米什金《货币金融学》第 11 版 > 第 8 章 · 金融结构的经济学分析 > 信贷配给与加息筛选",
+    "language": "zh",
+    "stem": "银行面对贷款超额需求，却宁愿拒绝一批申请，也不愿继续提高同一贷款合同的利率。什么条件下这种做法有经济理由？",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q200",
+    "type": "数据判断",
+    "topic": "货币银行学 > 米什金《货币金融学》第 11 版 > 第 4 章 · 理解利率 > 零息债券收益率与报价",
+    "language": "en",
+    "stem": "A one-year zero-coupon bond pays 100 at maturity and sells for 96. Assume no default or fees. What is the annual yield to maturity, and why is it not exactly 4%?",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q201",
+    "type": "数据判断",
+    "topic": "货币银行学 > 米什金《货币金融学》第 11 版 > 第 4 章 · 理解利率 > 持有期回报与票息",
+    "language": "zh",
+    "stem": "某面值100的债券年初买入价100，本年末收到票息3后立即按97卖出。忽略税费，这一年的持有期回报是多少？票息率还能作为收益率吗？",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q202",
+    "type": "财经材料",
+    "topic": "货币银行学 > 米什金《货币金融学》第 11 版 > 第 6 章 · 利率的风险结构与期限结构 > 信用利差与流动性折价",
+    "language": "zh",
+    "stem": "同期限公司债与国债的收益率之差扩大，但新看到的财务报表没有恶化。能否据此断定市场高估违约概率？",
+    "material": "【虚构教学情境】公司债成交笔数明显下降，做市商报出的买卖差价扩大；没有给出最终违约数据。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q203",
+    "type": "概念辨析",
+    "topic": "货币银行学 > 米什金《货币金融学》第 11 版 > 第 10 章 · 金融监管的经济学分析 > 存款保险与风险承担",
+    "language": "en",
+    "stem": "In a hypothetical deposit-insurance system, insured depositors receive swift, full repayment after a bank fails. Why might this protection reduce bank runs while also weakening market discipline?",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q204",
+    "type": "经典模型",
+    "topic": "货币银行学 > 米什金《货币金融学》第 11 版 > 第 9 章 · 银行业与金融机构的管理 > 银行杠杆与资产损失",
+    "language": "zh",
+    "stem": "某银行资产100、负债92，没有表外项目。若资产价值减少4且负债账面价值不变，资产和股东权益分别损失多少百分比？ 结合初始杠杆解释差异。",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q205",
+    "type": "数据判断",
+    "topic": "货币银行学 > 米什金《货币金融学》第 11 版 > 第 9 章 · 银行业与金融机构的管理 > 回购折扣与融资流动性",
+    "language": "en",
+    "stem": "A dealer finances a security worth 100 through a repo. The haircut increases from 5% to 12% with price and all other terms fixed. What funding gap arises if the original borrowing must be rolled over? Explain why this is a financing-liquidity shock even with the collateral price unchanged.",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q206",
+    "type": "经典模型",
+    "topic": "货币银行学 > 米什金《货币金融学》第 11 版 > 第 17 章 · 外汇市场 > 外汇干预与冲销",
+    "language": "zh",
+    "stem": "某央行向境内银行购买价值100单位本币的外汇，以新增准备金支付；随后向银行出售并交割100单位本币的央行持有债券。忽略其他变化，准备金最终增加了吗？ 请解释央行资产负债表上两步操作的抵消过程。",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q207",
+    "type": "财经材料",
+    "topic": "货币银行学 > 米什金《货币金融学》第 11 版 > 第 8 章 · 金融结构的经济学分析 > 契约条款与贷后监督",
+    "language": "zh",
+    "stem": "借款企业贷款到账后拟把资金从稳定订单转到高波动项目。即使贷款按时付息，银行为什么还会关心用途？",
+    "material": "【虚构教学情境】一份假想贷款合同约定到期固定偿付，并约定借款人须披露重大投资变更。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q208",
+    "type": "数据判断",
+    "topic": "货币银行学 > 米什金《货币金融学》第 11 版 > 第 19 章 · 货币数量论、通货膨胀与货币需求 > 货币流通速度与名义支出",
+    "language": "zh",
+    "stem": "某经济的货币存量一年增长10%，流通速度同期下降5%，两者口径一致。按数量方程，名义支出精确增长多少？单凭这些数据能算出通胀率吗？",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q209",
+    "type": "财经材料",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 1 章 · 公司理财导论 > 代理问题与投资权限",
+    "language": "en",
+    "stem": "A division manager wants to scale up a profitable operation. Can a venture generate positive annual cash flow but reduce the value of the firm? Apply the figures below.",
+    "material": "Simulated case, in millions: the equipment costs 10 now and yields after-tax cash flow of 0.7 each year forever, starting one year from now. The appropriate annual discount rate is 10%; assume no terminal proceeds.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q210",
+    "type": "数据判断",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 3 章 · 财务报表分析与财务模型 > 杜邦分解与回购比较",
+    "language": "zh",
+    "stem": "ROE提高就说明主营业务更有效率吗？请用表中数据分解。",
+    "material": "模拟企业：两年的净利率均为5%，总资产周转率均为2次；权益乘数由1.5升至2.0。比率均使用一致的平均余额。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q211",
+    "type": "经典模型",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 3 章 · 财务报表分析与财务模型 > 销售百分比法与外部融资需求",
+    "language": "en",
+    "stem": "If sales rise by 20%, how much external funding is needed? Would your estimate tend to be too high or too low if the firm were using only 60% of its plant capacity?",
+    "material": "Simulated figures, in thousands: current sales 1,000, sales-linked operating assets 600, and spontaneous operating liabilities 200. Forecast net margin is 5% and the dividend payout ratio is 40%. Initially assume full capacity, proportional scaling and no other changes.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q212",
+    "type": "数据判断",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 4 章 · 折现现金流量估价 > Timing of an annuity",
+    "language": "en",
+    "stem": "Two suppliers offer the same service. Which payment schedule is cheaper in present-value terms, and by how much?",
+    "material": "Simulated quotes, in thousands: A requires 110 today and 110 in one year; B requires 115 in one year and 115 in two years. Use 10% per year; no taxes or default risk.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q213",
+    "type": "经典模型",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 5 章 · 净现值和投资评价的其他方法 > 不同寿命设备的等额年成本",
+    "language": "zh",
+    "stem": "两台设备产出相同且可无限期按原条件更新。选哪台？为什么只比较一次采购价不合适？",
+    "material": "模拟数据，单位万元：A购置60、寿命2年；B购置80、寿命3年。均无维护费和残值，年折现率10%。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q214",
+    "type": "财经材料",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 6 章 · 投资决策 > 机会成本、沉没成本与蚕食",
+    "language": "zh",
+    "stem": "项目负责人称“厂房是自有的，而且已经付过调研费”，据此算出项目很赚钱。哪些项目应计入今年的增量现金流？",
+    "material": "模拟案例，忽略税费与折现：已付且不可收回的调研费12万元；若不投产厂房可净收租金30万元；新产品当年净贡献110万元，却挤走旧产品净贡献25万元。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q215",
+    "type": "数据判断",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 6 章 · 投资决策 > 项目终结时的营运资本收回",
+    "language": "en",
+    "stem": "List cash flows at dates 0, 1 and 2, and calculate NPV. Which cash flow changes if the final customer balance cannot be collected? Explain why a recovery shortfall is not a second capital expenditure.",
+    "material": "Simulated amounts in thousands: equipment costs 80 today and incremental net working capital requires 20 today. Year-end operating inflow is 55 in each of two years, before working-capital changes. At the end of year 2 equipment has no scrap value and the entire 20 of working capital is recovered. Ignore tax; discount at 10%.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q216",
+    "type": "经典模型",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 7 章 · 风险分析、实物期权和资本预算 > Abandonment as a real option",
+    "language": "en",
+    "stem": "At the review date, should a firm always keep a pilot plant open? Quantify the expected value of its flexibility at that date.",
+    "material": "Simulated case: continuation is worth 180 in a high-demand state and 60 in a low-demand state, each with probability one half. Either state allows a sale for net proceeds of 90. All figures are values at the review date; the state is observed before deciding.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q217",
+    "type": "概念辨析",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 8 章 · 利率和债券估值 > 可赎回债券与再投资风险",
+    "language": "en",
+    "stem": "Two otherwise identical bonds have the same credit risk, coupon and maturity. One lets the issuer call it at par after two years. How will a substantial fall in rates affect their relative prices?",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q218",
+    "type": "数据判断",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 9 章 · 股票估值 > Dividend growth versus reinvestment returns",
+    "language": "en",
+    "stem": "A board claims that retaining more earnings must raise its share price. Under the stated model, is that true?",
+    "material": "Simulated firm: next year's EPS is fixed at 5 under either policy. Perpetual constant retention b, marginal return on reinvestment 8%, and required equity return 10%; use g=b×8%. Compare b=0 and b=0.5.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q219",
+    "type": "经典模型",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 13 章 · 风险、资本成本和资本预算 > 可比公司的业务β与目标杠杆",
+    "language": "en",
+    "stem": "An expansion has different operating risk from the existing group. Use the comparator data to estimate the cost of equity at the expansion's target debt ratio. Why would group-wide equity beta be a questionable shortcut?",
+    "material": "Simulated parameters: listed peer equity beta 1.4 and debt/equity 0.8; target debt/equity 0.4. Both tax rates are 25%, and assume negligible debt beta and the usual tax-adjusted relevering approximation. Risk-free rate 3%, market risk premium 5%.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q220",
+    "type": "财经材料",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 15 章 · 长期融资：简介 > 债券契约、抵押与分红限制",
+    "language": "zh",
+    "stem": "一家发行人希望通过发行有担保债券，替代同额无担保债券；财务团队认为只要票息下降就一定对现有股东更好。你是否同意？",
+    "material": "模拟条款：新债抵押核心厂房，并限制未来分红和追加优先融资；两种债的到期日本金完全相同。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q221",
+    "type": "经典模型",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 17 章 · 资本结构：债务运用的制约因素 > 债务悬置与放弃正NPV项目",
+    "language": "en",
+    "stem": "Will the current shareholders finance the following positive-NPV project themselves? Identify the conflict between economic value and their incentive.",
+    "material": "Simulated, one period, certainty, zero interest and no bankruptcy costs. Existing senior debt promises 100. Existing assets are worth 70 at maturity without a new project. An equity injection of 20 today would increase terminal assets to 100.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q222",
+    "type": "数据判断",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 17 章 · 资本结构：债务运用的制约因素 > Risk shifting with old debt",
+    "language": "en",
+    "stem": "Given the payoffs below, which operating plan do shareholders prefer and which maximizes total firm value? Explain the conflict.",
+    "material": "Simulated one-period case: zero discounting and risk-neutral parties. Safe plan pays 110 for sure. Risky plan pays 190 or 20, equally likely. Outstanding debt promises 100; no new money and no bankruptcy costs.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q223",
+    "type": "经典模型",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 18 章 · 杠杆企业的估价与资本预算 > 调整现值法与发行成本",
+    "language": "en",
+    "stem": "Debt is set in advance and amortizes over time. Evaluate the project with the adjusted present value approach and explain why its components are separated.",
+    "material": "Simulated figures in thousands: unlevered project NPV −5, present value of realizable interest tax shields 12, and present value of issuance costs 4. No other financing effects.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q224",
+    "type": "概念辨析",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 19 章 · 股利政策和其他支付政策 > 股利承诺与临时现金流",
+    "language": "zh",
+    "stem": "公司收到一次性诉讼赔款且今年没有合适项目。提高每股常规股利与派发一次性特别股利，在金额相同时经济含义完全相同吗？",
+    "material": "模拟情境：不考虑税差；董事会无法保证未来每年都有类似现金流。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q225",
+    "type": "数据判断",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 20 章 · 公众股的发行 > 配股除权与股东财富",
+    "language": "zh",
+    "stem": "每4股旧股可认购1股新股。如果宣布配股后股价机械除权，原股东是否一定变穷？",
+    "material": "模拟数据：除权前每股20元，配股价12元。无税费、无信息效应，认购权可以自由交易，募集现金按面值计入公司价值。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q226",
+    "type": "财经材料",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 20 章 · 公众股的发行 > IPO underpricing versus cash fees",
+    "language": "en",
+    "stem": "How much cash does the firm receive, and how much money is conventionally described as left on the table? Are these the same kind of cost?",
+    "material": "Simulated offer: 2 million primary shares, offer price 10 each, underwriting fee 5% of gross proceeds, no other fees. The first trading close is 12.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q227",
+    "type": "数据判断",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 21 章 · 租赁 > 租赁与购置的现值边界",
+    "language": "en",
+    "stem": "For the same two years of machine service, what terminal resale price makes buying and leasing equivalent? Can you choose without a resale forecast?",
+    "material": "Simulated costs in thousands: lease payments of 54 at each year-end, or a purchase for 100 today with no further operating cost. Service is identical, no taxes; a certain sale amount would be received at the end of year 2. Discount at 10%.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q228",
+    "type": "经典模型",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 22 章 · 期权与公司理财 > 将股权视为公司资产的看涨期权",
+    "language": "zh",
+    "stem": "公司只有一笔面值80的到期债务。用三种资产价值说明，为什么债务和股权的到期收益图形不同？",
+    "material": "模拟单期模型：期末企业资产价值分别可能为50、80、140；无违约成本，债权优先，只能用公司资产偿付。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q229",
+    "type": "数据判断",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 24 章 · 认股权证和可转换债券 > 可转债的转股价值与纯债价值",
+    "language": "en",
+    "stem": "Can a convertible bond be priced exactly just by noting that the share price is below its contractual conversion price? Establish the bound supported by the figures.",
+    "material": "Simulated bond: immediate conversion into 20 shares is allowed, current stock price 42, and an otherwise identical straight bond with matched credit risk and promised coupons/principal is worth 780. No forced call, taxes or trading frictions.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q230",
+    "type": "财经材料",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 25 章 · 衍生品和套期保值风险 > 经营性自然对冲与净外汇敞口",
+    "language": "zh",
+    "stem": "出口企业预计收到美元，财务经理拟全额远期卖出美元。这个套保金额合理吗？",
+    "material": "模拟合同：同一天收到1000万美元货款，同时应付确定的800万美元进口料款；本币为人民币，忽略信用风险，两笔可净额管理，其他美元现金流为零。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q231",
+    "type": "数据判断",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 26 章 · 短期财务与计划 > 现金周转周期与供应商信用",
+    "language": "zh",
+    "stem": "“公司付货款更快，现金周转也一定更快。”请计算两种情形并评价这句话。",
+    "material": "模拟数据：原存货天数45、应收天数35、应付天数30；改进后分别为40、30、15天。用现金转换周期=存货天数+应收天数−应付天数。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q232",
+    "type": "财经材料",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 26 章 · 短期财务与计划 > Peak borrowing in a cash budget",
+    "language": "en",
+    "stem": "Can a firm with positive two-month net cash flow still need credit during the period? Calculate the minimum line under the stated timing.",
+    "material": "Simulated amounts: opening cash 20, minimum month-end cash 10. Month 1 receipts/payments: 30/55. Month 2: 60/30. Borrow or repay at month end; ignore interest and intramonth fluctuations.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q233",
+    "type": "经典模型",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 27 章 · 现金管理 > 鲍莫尔现金管理模型",
+    "language": "zh",
+    "stem": "企业在现金和有息资产之间定期转换。最优每次转换金额与平均现金余额分别是多少？ 为什么平均余额不是每次转换额？",
+    "material": "模拟模型：全年确定性均匀现金支出100万元，每次把证券换为现金的固定成本100元，年机会成本率2%。随用随减至零后补充；不设安全余额，单位统一为元。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q234",
+    "type": "经典模型",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 28 章 · 信用和库存管理 > 赊销的盈亏临界违约率",
+    "language": "zh",
+    "stem": "一个新客户只接受30天赊销，拒绝就没有这笔订单。哪种违约概率下接单有正的期望净现值？",
+    "material": "模拟单笔订单：今天支付不可收回的增量成本80元；履约时30天后收100元，违约则回收0。为单独考察信用风险，假定风险中性、期间无风险利率为0，无复购和追索成本。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q235",
+    "type": "数据判断",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 28 章 · 信用和库存管理 > 经济订货量与采购折扣",
+    "language": "zh",
+    "stem": "不含进货价时，计算经济订货量。若供应商随后要求达到最低订货量才有折扣，该如何重新比较？",
+    "material": "模拟库存：需求均匀，每年10000件，每次订货固定成本50元，每件每年持有成本4元，不缺货，无交付时滞。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q236",
+    "type": "财经材料",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 29 章 · 收购、兼并与剥离 > 现金并购的价值归属",
+    "language": "en",
+    "stem": "If target shareholders approve a cash offer, must it also benefit the acquirer's shareholders? Compute both gains in the example.",
+    "material": "Simulated values in millions: standalone equity values are 100 for the acquirer and 40 for the target. Net synergy PV is 12 after integration costs. The cash offer is 49. Ignore transaction taxes and changes in debt.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q237",
+    "type": "财经材料",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 30 章 · 财务困境 > 清算价值、持续经营价值与展期",
+    "language": "zh",
+    "stem": "债权人投票清算或重组。哪一种保全了更多资产价值？为什么不能只把未来回收额与今天的现金直接比？",
+    "material": "模拟：清算可立即净得72万元；重组若成功，两年后可回收100万元（概率80%），若失败，两年后回收20万元。为便于比较，概率是风险中性概率、年无风险利率10%，无额外费用。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q238",
+    "type": "财经材料",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 31 章 · 跨国公司财务 > Local project cash flow versus parent cash flow",
+    "language": "en",
+    "stem": "A subsidiary reports a positive local project NPV. Can the parent infer an immediate foreign-currency dividend of the same amount? Explain the valuation issue.",
+    "material": "Hypothetical host economy: dividends are capped during year 1, but part of the cash may be remitted later. The parent reports in a different currency. No policy is attributed to an actual country.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q239",
+    "type": "经典模型",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 29 章 · 收购、兼并与剥离 > 换股并购的盈亏平衡持股比例",
+    "language": "zh",
+    "stem": "不支付现金而向标的股东发行新股，收购方应让渡的最大合并后股权比例是多少？",
+    "material": "模拟：两家公司无债务，独立价值分别为120和60亿元；净协同现值20亿元，合并价值200亿元。原收购方股东不希望事后价值低于120。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q240",
+    "type": "经典模型",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 5 章 · 净现值和投资评价的其他方法 > 资本配给下的不可分项目",
+    "language": "zh",
+    "stem": "预算紧时，按获利指数从高到低逐个选项目，一定能得到最高总NPV吗？用材料说明。",
+    "material": "模拟：一次性投资预算10，项目不可分割、互不排斥、NPV可相加。A投资6、NPV4.2；B投资5、NPV3.2；C投资5、NPV3.2，无跨期预算。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q241",
+    "type": "数据判断",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 7 章 · 风险分析、实物期权和资本预算 > 会计盈亏平衡与现金盈亏平衡",
+    "language": "zh",
+    "stem": "同一家工厂为什么会有两个不同的盈亏平衡销量？请算出它们，并解释为什么即便达到会计盈亏平衡，也不一定创造价值。",
+    "material": "模拟单产品：售价100元，单位变动现金成本60元，年度固定现金成本12万元，年度折旧4万元；无税、无营运资本变化，忽略融资。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q242",
+    "type": "概念辨析",
+    "topic": "公司金融 > 罗斯等《公司理财》原书第 9 版 > 第 4 章 · 折现现金流量估价 > 名义与实际口径一致性",
+    "language": "zh",
+    "stem": "评审人把“以今天购买力表示”的现金流直接用含通胀的名义折现率贴现。误差会朝哪个方向？用这笔单年现金流说明。",
+    "material": "模拟：一年后的实际现金流为100万元（按今天购买力）；预期通胀5%，适当名义折现率10.25%。通胀确定，不改变现金流风险。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q243",
+    "type": "财经材料",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第 6 版 > 第 1 章 · 计量经济学的性质与经济数据 > 抽样框与外推",
+    "language": "zh",
+    "stem": "给研究主管写一句不会误导读者的结论。若要估计全市小商户的平均销售增长，还需要哪些数据？",
+    "material": "模拟材料：某支付平台只统计连续两年使用本平台且仍营业的店铺。它们年销售额平均增长8%；平台准备对外称“全市小店销售增长8%”。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q244",
+    "type": "数据判断",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第 6 版 > 第 2 章 · 简单回归模型 > OLS slope, intercept, and units",
+    "language": "en",
+    "stem": "Fit a simple OLS line and predict sales at an advertising expenditure of 40 thousand yuan. If expenditure is measured in yuan rather than thousands of yuan, how do the estimated slope and the prediction change?",
+    "material": "Teaching simulation: three stores have advertising expenditures x (thousand yuan) of 10, 20 and 30, respectively, and sales y (thousand yuan) of 13, 23 and 27 in the same period. Include an intercept.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q245",
+    "type": "经典模型",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第 6 版 > 第 3 章 · 多元回归分析：估计 > Residualizing a regressor",
+    "language": "en",
+    "stem": "A researcher wants the partial slope on floor area in a regression of rent on area and distance from the city center. Explain a residual-based way to reproduce it, and what happens if area is perfectly predicted by distance.",
+    "material": "Hypothetical cross-section; every regression has an intercept and uses the same apartments.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q246",
+    "type": "数据判断",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第 6 版 > 第 4 章 · 多元回归分析：推断 > Testing equality of two coefficients",
+    "language": "en",
+    "stem": "Can you reject equality of the advertising coefficients for channels A and B at the 5% two-sided level? Explain why testing each coefficient separately against zero does not answer this question.",
+    "material": "Simulated large-sample regression: the coefficients of channels A and B in the same model are 0.50 and 0.30; both standard errors are 0.10; the covariance between the two estimates is 0.006. Use the two-sided critical value of 1.96.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q247",
+    "type": "数据判断",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第 6 版 > 第 4 章 · 多元回归分析：推断 > Joint restrictions and an F test",
+    "language": "en",
+    "stem": "Do the three seasonal indicators add explanatory power after controlling for a trend? Calculate the test statistic and interpret the result.",
+    "material": "Simulated quarterly regression. Restricted residual sum of squares: 130. Unrestricted residual sum of squares: 100. Three restrictions, 50 unrestricted residual degrees of freedom. Under the classical homoskedastic, serially independent model, the 5% critical value is 2.79.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q248",
+    "type": "概念辨析",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第 6 版 > 第 5 章 · 多元回归分析：OLS的渐近性 > 大样本不能消除系统偏差",
+    "language": "zh",
+    "stem": "业务数据从一万条增到一百万条，系数估计和标准误都变得很稳定。能否仅据此认定估计量一致地估计了因果效应？请用一项具体的经济关系说明。",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q249",
+    "type": "经典模型",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第 6 版 > 第 6 章 · 多元回归分析：深入专题 > 二次项与支持域",
+    "language": "zh",
+    "stem": "拟合广告强度与订单的关系后，怎样计算第5和第20单位附近的边际订单？拟合线的最高点是否可以当作最优广告量？",
+    "material": "模拟拟合：订单数=30+8x−0.2x²，x为广告强度；样本x只在2至15之间。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q250",
+    "type": "概念辨析",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第 6 版 > 第 6 章 · 多元回归分析：深入专题 > Individual prediction versus a mean response",
+    "language": "en",
+    "stem": "At the same store size, why should a prediction interval for one new store's sales generally be wider than a confidence interval for mean sales? Name a condition under which a textbook interval may fail.",
+    "material": "Hypothetical linear model for a cross-section of stores; store size is the sole regressor.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q251",
+    "type": "经典模型",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第 6 版 > 第 7 章 · 含有定性信息的多元回归分析：二值（或虚拟）变量 > 分段线性与阈值",
+    "language": "zh",
+    "stem": "写出一个在额度100处连续、两侧斜率可不同的回归式。如何检验是否有斜率变化？它能自动识别额度提高造成的效果吗？",
+    "material": "模拟场景：观测额度x（万元）与用款额y。企业过100万元额度时可能改变用款节奏，但合同不要求用款额在阈值处跳变。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q252",
+    "type": "财经材料",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第 6 版 > 第 8 章 · 异方差性 > Weighting regressions on group means",
+    "language": "en",
+    "stem": "Three regions report their average loan repayment duration. To estimate a common linear conditional mean as a function of regional income, under what conditions would you assign greater weight to a region with more sampled loans? Derive the weights.",
+    "material": "Simulation: the three regions independently sample 100, 400 and 900 loans. Individual disturbances are independent within each region and have common conditional variance σ². The dependent variable is the regional sample mean.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q253",
+    "type": "数据判断",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第 6 版 > 第 9 章 · 模型设定和数据问题的深入探讨 > Measurement error in a regressor",
+    "language": "en",
+    "stem": "The actual energy intensity of a firm cannot be recorded accurately, so a simple regression uses a noisy measurement. What is the probability limit of the slope under the assumptions below? Will doubling the sample eliminate the bias? Explain.",
+    "material": "Simulation: the true model is y=2x+u and the measured regressor is w=x+v. The variables x, u and v are mutually independent, Var(x)=3, Var(v)=1, and all variables have finite second moments. Include an intercept.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q254",
+    "type": "财经材料",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第 6 版 > 第 17 章 · 限值因变量模型和样本选择纠正 > Censoring versus truncation",
+    "language": "en",
+    "stem": "A credit bureau reports all loan balances above 100 as exactly 100. A second file drops those loans entirely. What differs between the files, and why can an OLS regression on either mislead a pricing analyst?",
+    "material": "Hypothetical files; balances are in thousands, and predictors are available for all rows actually retained.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q255",
+    "type": "经典模型",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第 6 版 > 第 10 章 · 时间序列数据的基本回归分析 > 分布滞后与长期乘数",
+    "language": "zh",
+    "stem": "广告对销量的作用延续三个月。本月一次性增加1单位，与从本月起永久增加1单位，对各月销量的预测路径分别是什么？",
+    "material": "模拟模型：yₜ=10+0.8xₜ+0.4xₜ₋₁−0.1xₜ₋₂+uₜ；其他条件和误差不变，初始两条路径相同。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q256",
+    "type": "概念辨析",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第 6 版 > 第 11 章 · OLS用于时间序列数据的其他问题 > Persistence and a temporary shock",
+    "language": "en",
+    "stem": "In a centered AR(1) process yₜ=0.8yₜ₋₁+uₜ, a one-unit innovation arrives today. Describe its effect today and two periods later; distinguish persistence from a permanent change in the mean.",
+    "material": "Hypothetical process with zero-mean innovations that are unpredictable from past observations; compare paths with identical later shocks.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q257",
+    "type": "财经材料",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第 6 版 > 第 12 章 · 时间序列回归中序列相关和异方差性 > 连续月份误差与区间估计",
+    "language": "zh",
+    "stem": "某基金把一条月度收益回归的常规标准误替换为HAC标准误后，原本显著的系数不再显著。经理说“收益效应变小了”。如何纠正？",
+    "material": "模拟材料：同一样本、同一OLS模型，换协方差估计前后斜率均为0.12；标准误分别为0.04和0.09。大样本双侧5%临界值1.96。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q258",
+    "type": "数据判断",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第 6 版 > 第 13 章 · 跨时横截面的混合：简单面板数据方法 > 构成变化与重复横截面",
+    "language": "zh",
+    "stem": "两期平均工资由15变为17。能否据此说典型工人涨薪了2？用题中数字进行一次标准化比较。",
+    "material": "模拟地区调查，单位千元。两期内低、高技能组的平均工资分别始终是10和20；第一期两组各占50%，第二期低技能占30%、高技能占70%。两次均独立抽样，不追踪同一个人。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q259",
+    "type": "经典模型",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第 6 版 > 第 14 章 · 高级面板数据方法 > 组内变换与无组内变异",
+    "language": "zh",
+    "stem": "研究者用商户固定效应估计延长营业时长对销售的关系。写出组内变换并解释：从未改变营业时长的商户、商户所在地的时间不变虚拟变量，各能提供什么信息？",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q260",
+    "type": "概念辨析",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第 6 版 > 第 14 章 · 高级面板数据方法 > Feedback and strict exogeneity",
+    "language": "en",
+    "stem": "A factory hires extra maintenance staff next year after an unexpected breakdown this year. Explain why plant fixed effects alone do not justify a causal regression of output on maintenance employment.",
+    "material": "Hypothetical annual plant panel with a plant-specific, time-invariant productivity component.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q261",
+    "type": "数据判断",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第 6 版 > 第 15 章 · 工具变量估计与两阶段最小二乘法 > Random invitation, noncompliance and local effects",
+    "language": "en",
+    "stem": "Invitations to a training program are randomized, but not everyone participates as assigned. Calculate the intention-to-treat effect of an invitation on earnings, and the Wald ratio using invitation as an instrument for participation. For whom does the ratio identify the effect of training?",
+    "material": "Large-sample simulation: participation rates among invited and non-invited individuals are 70% and 30%; mean monthly earnings are RMB 5,600 and RMB 5,200, respectively. Assume random invitation, no spillovers, and that invitation affects earnings only through participation. No one who would participate without an invitation refuses to participate because they receive one.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q262",
+    "type": "经典模型",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第 6 版 > 第 16 章 · 联立方程模型 > 供给移动与需求识别",
+    "language": "zh",
+    "stem": "在港口鱼市只能看到每天出清的价格和销量。将销量直接对价格回归为何通常得不到需求曲线？若考虑以海上风浪为价格工具，需要补足什么经济论证？",
+    "material": "",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）"
+  },
+  {
+    "question_id": "Q263",
+    "type": "数据判断",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第 6 版 > 第 17 章 · 限值因变量模型和样本选择纠正 > Odds ratios and absolute risk",
+    "language": "en",
+    "stem": "A logit model reports an odds ratio of 2 for a binary indicator. For otherwise identical borrowers with baseline default probability 0.10, what probability does the model predict when the indicator changes from 0 to 1?",
+    "material": "Hypothetical fitted model with no interaction involving the indicator; the odds ratio compares otherwise identical predictors.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q264",
+    "type": "概念辨析",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第 6 版 > 第 17 章 · 限值因变量模型和样本选择纠正 > 批准样本中的违约标签",
+    "language": "zh",
+    "stem": "一家银行只知道获批申请人的还款结果，却用这些记录预测全部申请人的“如果获批会否违约”。随机把已获批者分训练/测试集，为什么不能验证对拒贷者的效果？",
+    "material": "模拟业务场景。所有申请人的申请信息均留存，但拒贷者没有本笔贷款的违约标签。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q265",
+    "type": "经典模型",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第 6 版 > 第 17 章 · 限值因变量模型和样本选择纠正 > 计数回归中的暴露量",
+    "language": "zh",
+    "stem": "两家网点报告年度投诉次数。如果一家服务笔数是另一家的十倍，直接把次数作比较有何问题？设投诉率服从对数线性均值，写出以交易笔数为暴露量的模型。",
+    "material": "模拟材料：A网点每10万笔交易有20件投诉，B网点每1万笔有4件。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q266",
+    "type": "数据判断",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第 6 版 > 第 18 章 · 时间序列高级专题 > Forecast loss and time-based validation",
+    "language": "en",
+    "stem": "Using the three out-of-sample forecast errors below, select a model under MAE and under RMSE. Why can the two measures give different choices?",
+    "material": "Simulated test-period errors (forecast minus realized value, in million yuan): model A has errors 0, 0, 6; model B has errors 3, 3, 1. Both models use the same forecast origins and horizon.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q267",
+    "type": "经典模型",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第 6 版 > 第 18 章 · 时间序列高级专题 > The sign of an error-correction term",
+    "language": "en",
+    "stem": "You estimate Δpₜ=−0.25(pₜ₋₁−2qₜ₋₁)+uₜ. If last period's deviation p−2q was +4 and today's shock is zero, what change in p does the model imply? What does the coefficient not say?",
+    "material": "Hypothetical cointegrated log-price indices expressed in the same units; hold q fixed to discuss adjustment of the deviation.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q268",
+    "type": "财经材料",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第 6 版 > 第 19 章 · 完成一个实证项目 > 阈值评估的局部解释",
+    "language": "zh",
+    "stem": "某市按事前评分达80分与否发放等额券，恰在80分上下比较后续营收。怎样把这种比较变成可信的评估？若发现临界分以上营收较高，能否直接外推到60分企业？",
+    "material": "虚构政策。设评分为连续变量，80分及以上获得券，以下不获；数据所含其他政策待核。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q269",
+    "type": "财经材料",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第 6 版 > 第 19 章 · 完成一个实证项目 > 机制变量与处理后控制",
+    "language": "zh",
+    "stem": "培训名额随机分配。分析师回归“期末工资=是否获配培训+培训后的技能测验分数+其他变量”，把培训系数叫作总效果。你同意吗？",
+    "material": "虚构培训项目；培训可能提高技能，技能又影响工资，且个人未记录的努力也可同时影响技能测验与工资。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q270",
+    "type": "数据判断",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第 6 版 > 第 19 章 · 完成一个实证项目 > Multiple testing in a pilot",
+    "language": "en",
+    "stem": "An analyst tests 20 unrelated versions of a feature and highlights the smallest p-value, 0.018. Under the global null with independent valid tests, how likely is at least one rejection if each uses 5%? Would this result pass a Bonferroni familywise 5% threshold?",
+    "material": "Hypothetical pilot. Assume continuous p-values uniformly distributed under the individual nulls.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q271",
+    "type": "概念辨析",
+    "topic": "计量经济学 > 伍德里奇《计量经济学导论：现代观点》第 6 版 > 第 14 章 · 高级面板数据方法 > 政策层级与聚类推断",
+    "language": "zh",
+    "stem": "补贴是否实施由城市决定；每城抽查500家企业，共12座城市。回归加入企业及年份固定效应后，研究者仍按企业聚类。面试时你会追问哪两件事？",
+    "material": "教学模拟：实施城市和年份有变化，同城企业可能共同受到地方需求冲击。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q272",
+    "type": "数据判断",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 错峰电价与总成本",
+    "language": "en",
+    "stem": "Find net daily savings. Why can the pilot change grid outcomes without reducing total kWh?",
+    "material": "Hypothetical case: A business park uses 60 kWh at the peak price of 1.5 per kWh and 40 kWh at the off-peak price of 0.5. It can shift 20 kWh a day without energy loss, at an extra scheduling cost of 8 per day.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q273",
+    "type": "数据判断",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 消费券的新增消费与替代",
+    "language": "en",
+    "stem": "Find fiscal outlay, covered transaction value and incremental sales value. Which one measures additional sales of this product?",
+    "material": "Hypothetical case: One hundred people each redeem a voucher worth 10 on a product priced at 40. A credible counterfactual suggests that 60 would have purchased it anyway and 40 would not. Ignore spillovers.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q274",
+    "type": "财经材料",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 供应链账期与缺口融资",
+    "language": "zh",
+    "stem": "估计新增占用资金及全年维持该资金缺口的利息。毛利率没变，现金压力来自哪里？",
+    "material": "模拟案例：制造商平均每天赊销2万元，收款期从30天延至45天；日销售稳定，其他条件不变，年化短贷利率6%。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q275",
+    "type": "经典模型",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 碳价与减排选择",
+    "language": "en",
+    "stem": "Compare no abatement, A alone and A plus B using annual compliance cost. Why is a carbon payment not automatically identical to environmental damage?",
+    "material": "Hypothetical case: A plant expects 100 tons of emissions. Measure A cuts 20 tons for 800 a year. After A it may add B, cutting another 10 tons for 600 more. The hypothetical carbon price is 50 per ton on actual emissions.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q276",
+    "type": "财经材料",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 保险免赔额与行为反应",
+    "language": "en",
+    "stem": "Calculate expected claim payment per policy. Why could simply extrapolating it after the deductible is removed understate the required premium?",
+    "material": "Hypothetical case: In a hypothetical pool, each claim causes a loss of 1,000. With a 200 deductible, the accident probability is initially 5%. Ignore administration and risk loading.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q277",
+    "type": "数据判断",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 绿色贷款与减排归因",
+    "language": "en",
+    "stem": "Compute a preliminary difference-in-differences estimate. Why not attribute the entire 20-ton fall to the loans?",
+    "material": "Hypothetical case: A green-loan pilot's participating firms cut average annual emissions from 100 to 80 tons. Comparable nonparticipants go from 90 to 78 tons.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q278",
+    "type": "数据判断",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 网约车动态定价与福利",
+    "language": "zh",
+    "stem": "实际成交从100到125是否说明每名乘客福利都提高？区分成交、消费者与总福利。",
+    "material": "模拟案例：虚构区域雨天出租车供给100单，愿按原价下单的乘客有160人。上调价格后供给增至125单，有效需求也为125单。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q279",
+    "type": "经典模型",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 研发试点与实物期权",
+    "language": "zh",
+    "stem": "先试验还是立即承诺？比较两方案的净现值，说明信息价值从哪里来。",
+    "material": "模拟案例：企业现在可花10万元做试验，一年后等概率得知高需求或低需求。随后可选择投入100万元；同一时点计的项目收益现值分别150万和70万。忽略跨期贴现。无试验则现在只能承诺总投入100万，收益分布相同。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q280",
+    "type": "财经材料",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 出口订单与自然对冲",
+    "language": "en",
+    "stem": "How much would it sell or buy forward to lock in its net contractual cash flow? What mistake could follow from looking at sales alone?",
+    "material": "Hypothetical case: An exporter will receive USD 1 million and pay USD 0.7 million for imported equipment on the same date in three months. Its reporting currency is the renminbi.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q281",
+    "type": "数据判断",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 财政担保的或有成本",
+    "language": "zh",
+    "stem": "在给定参数下估算财政预期赔付。为什么预算只预留该均值仍可能不足？",
+    "material": "模拟案例：担保计划覆盖贷款1000万元中的60%本金；假设一年违约概率4%，违约后本金回收率50%，担保人承担本金净损失的60%。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q282",
+    "type": "经典模型",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 拥堵收费的边际外部成本",
+    "language": "zh",
+    "stem": "求该点边际社会通行成本及对应的拥堵外部成本。为什么不能仅凭当前流量就宣称这一定是最优收费？",
+    "material": "模拟案例：某路段每小时流量为q，每辆车通行时间成本为c(q)=10+0.01q元；无其他成本。在当前流量q=100时，新增极小流量会略微拖慢原有车辆。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q283",
+    "type": "数据判断",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 平台补贴与双边参与",
+    "language": "en",
+    "stem": "Do those trades cover the subsidy? Why is a before-and-after rise in total transactions insufficient evidence that the subsidy paid for itself?",
+    "material": "Hypothetical case: A marketplace earns a fee of 3 and incurs variable processing costs of 1 per transaction. A seller-acquisition subsidy costs 600 in total. The pilot is forecast to bring 400 additional trades through participation on both sides.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q284",
+    "type": "财经材料",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 贷款评分阈值和误拒成本",
+    "language": "zh",
+    "stem": "在风险中性、忽略资本约束时，何时批准比拒绝更划算？准确率最高的模型是否必然实现最高利润？",
+    "material": "模拟案例：模拟审核器将违约概率超过阈值的申请拒绝。对一笔贷款，若批准且不违约净赚2千元，批准且违约净亏8千元；拒绝的增量收益为0。预测概率已校准。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q285",
+    "type": "数据判断",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 库存合并与需求相关性",
+    "language": "en",
+    "stem": "Compare total safety stock under separate buffers and under pooling. Is the saving still present under perfect positive correlation?",
+    "material": "Hypothetical case: Two stores face demand shocks with standard deviations 10 and 10 units per week. A warehouse can pool stock; initially assume correlation zero and equal service factors k.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q286",
+    "type": "数据判断",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 退货率与电商贡献毛利",
+    "language": "en",
+    "stem": "At a 20% return rate, compute expected contribution per order and the break-even return rate. Why does the value recovered on returned stock matter?",
+    "material": "Hypothetical case: An online item sells for 100 and costs 70 to acquire. Every order incurs 5 in delivery costs. On return, the customer gets a full refund, the item re-enters inventory at its full cost and the seller pays an extra 10 handling fee.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q287",
+    "type": "财经材料",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 期限错配与挤兑风险",
+    "language": "zh",
+    "stem": "至少出售多少面值债券付款？支付后按持有至到期价值衡量的净资产是多少？区分流动性与偿付能力。",
+    "material": "模拟案例：虚构机构有现金15万元，持有最终足额偿付的长期债券100万元，存款负债100万元，无其他项目。当天提款40万元，只能按面值八折卖债。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q288",
+    "type": "数据判断",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 成交结构与房价指数",
+    "language": "zh",
+    "stem": "计算两期每套均价和涨幅。能否据此推断同质住房升值？",
+    "material": "模拟案例：城内A类住房每套100万元，B类每套300万元。上月两类各售50套，本月各售20套和80套；两类内部价格均未变。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q289",
+    "type": "经典模型",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 培训名额抽签与实际参训效果",
+    "language": "en",
+    "stem": "Compute the effect of an offer on earnings and the corresponding Wald ratio. Do they describe the same population and intervention?",
+    "material": "Hypothetical case: Training offers are randomized. Sixty percent of those offered actually train, compared with 20% of controls who find training elsewhere. Average monthly earnings are 5,100 in the offer group and 4,900 for controls.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q290",
+    "type": "财经材料",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 港口停运与保险聚合风险",
+    "language": "zh",
+    "stem": "单港边际概率不变时，台风使两港停运高度相关，会不会改变组合期望赔付和尾部风险？用独立与完全同停两端说明。",
+    "material": "模拟案例：两座港口各有100万元单次停运损失，单港年度停运概率均10%。保险人按同一费率承保，假设不计免赔。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q291",
+    "type": "概念辨析",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 披露标签与信号可信度",
+    "language": "zh",
+    "stem": "为什么自愿的免费标签未必分离高低质量产品？写出使虚标不划算的简单条件。",
+    "material": "模拟案例：两个产品质量难以观察，商家可免费自填“绿色”，消费者购买前无法核实。监管试点增加随机第三方审查及虚标罚款。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q292",
+    "type": "数据判断",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 现收现付与赡养比",
+    "language": "zh",
+    "stem": "求当期收支平衡缴费率。如果退休人数增至25、工资与其余人数不变，计算新费率。 为什么制度内人口结构变化会提高平衡费率？",
+    "material": "模拟案例：某封闭养老计划有100名在职者，每人月工资8000元，20名退休者，每人月领2000元。计划无储备、无财政补贴，缴费是平均工资的固定比例。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q293",
+    "type": "数据判断",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 医疗筛查与阳性预测值",
+    "language": "en",
+    "stem": "What fraction of positive screens are true cases? Why does a highly sensitive test not settle the diagnosis?",
+    "material": "Hypothetical case: In a hypothetical population of 10,000, 1% have a condition. A screening test detects 90% of true cases; 5% of people without it also test positive. Use expected counts.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q294",
+    "type": "财经材料",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 公共采购与最低全寿命成本",
+    "language": "en",
+    "stem": "At a zero discount rate, compare the purchase-price ranking with the life-cycle-cost ranking. Which machine becomes relatively more attractive as the discount rate rises?",
+    "material": "Hypothetical case: Two machines provide identical service for three years and have no salvage value. A costs 90 now and requires 12 in maintenance at each year-end. B costs 100 now and requires 8 at each year-end. All amounts are in thousands.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q295",
+    "type": "经典模型",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 公共充电站与利用率阈值",
+    "language": "zh",
+    "stem": "求财务盈亏平衡售电量及利用率。若预计需求仅30万度，应直接否决公共建设吗？",
+    "material": "模拟案例：社区充电站每年固定成本18万元，每供一度电收费1.2元、购电及变动成本0.7元；每年最多可供电60万度，假定价格和成本不变。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q296",
+    "type": "概念辨析",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 票价上限与隐性配给",
+    "language": "zh",
+    "stem": "用抽签和排队两种配给机制比较该论断。票面价格是否等于所有人的实际取得成本？",
+    "material": "模拟案例：演出有100个固定座位，票面限价后有300人愿意购买。主办方称“低价使所有观众都得到了等额福利”。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q297",
+    "type": "财经材料",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 供应商集中与尾部停产成本",
+    "language": "en",
+    "stem": "Compare expected annual costs. Why might sharing a critical port overturn the calculation?",
+    "material": "Hypothetical case: A single supplier has a 10% annual disruption probability and a disruption costs 1 million. With two suppliers, production stops only if both fail. Each has a 10% probability, initially independent. Dual sourcing costs an extra 50,000 per year.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q298",
+    "type": "数据判断",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 匹配补贴与预算重复计算",
+    "language": "zh",
+    "stem": "报告应如何分别计算项目总支出、相对无政策的新增支出以及新增私人投入/财政资金？",
+    "material": "模拟案例：模拟项目收到政府配套补贴50万元，并吸引企业投入70万元，其中30万元原本计划投入同类项目。假设其余投入均因政策而来，无其他挤出。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q299",
+    "type": "财经材料",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 公共交通时间收益与重复计量",
+    "language": "en",
+    "stem": "Calculate the daily time benefit to existing riders. Can the full land-price increase simply be added to this benefit?",
+    "material": "Hypothetical case: A hypothetical express bus saves 10 minutes per trip for 600 existing riders per workday. Value time at 30 currency units per hour. Land near stops subsequently becomes more expensive.",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
+  },
+  {
+    "question_id": "Q300",
+    "type": "经典模型",
+    "topic": "跨学科案例 > 政策和数据材料 > 公共政策案例 > 风险分担契约与可比绩效",
+    "language": "zh",
+    "stem": "直接按园区入住率发奖金，和按相对邻区的改善发奖金，有何激励与风险分担差异？",
+    "material": "模拟案例：地方委托运营一家公共园区。运营方可通过招商努力增加入住率，但全市景气也影响入住率；可观察本园与一个企业结构相近的邻区指标。",
+    "source": "原创模拟面试题（非院校真题，未归属具体学校或年份；教学情境）；题内材料为教学模拟，不代表真实政策或市场结果"
   }
 ]
