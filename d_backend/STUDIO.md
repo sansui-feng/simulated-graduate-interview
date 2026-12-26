@@ -30,7 +30,7 @@ python3 -B -m d_backend.studio_server --db .local-studio/practice.sqlite3 --port
 | 查询、续题、结束 | GET `/x/items/{id}`，POST `/x/sessions/{sid}/next` 或 `/end` | 原快照和真实阶段；查询不改变作答。 |
 | 初答/重答 | POST `/api/practice/{id}/initial` 或 `/revision`，例 `{"answer":"合成测试作答"}` | 正常 200，异步等待 202；按同一 id 查询。失败保留原答案，若 `retryable:true` 在原路径发 `{"retry":true}`。提前重答返回 409，不可改写已锁定作答。 |
 | 模拟语音 | POST `/x/items/{id}/{initial或revision}/answer` 开始计时，向同前缀的 `/recording` 上传音频，携带 `X-Recording-ID`（32 位小写十六进制）。 | 处理后通过该题 GET 查转写状态；服务端自动提交锁定转写。上传失败、识别失败与生成失败分别处理。 |
-| 筛选/出处 | GET `/x/catalog`、`/x/count`；筛选学校、年份尚无数据，不支持。 | 64 道 A 正式题。章节暂按 E 映射，待 A/C 签核。C 只显示可追溯的快照，不命中不编造。 |
+| 筛选/出处 | GET `/x/catalog`、`/x/count`；筛选学校、年份尚无数据，不支持。 | 100 道 A 正式题，Q001–Q100；中英各 50 题。章节取 A 的层级主题与 E 的现有目录，资料出处需 C 复核。C 只显示可追溯的快照，不命中不编造。 |
 
 **两种 mode 的含义不同**：`practice_mode=random/topic/mock` 是练习方式；`provider_mode=demo` 是追问和反馈的生成方式，不表示这次作答没有落库。模拟面试单题两阶段；随机和专题每场可选 1–5 题。原有 D 示例中，重答含 `DR007 2026-12-16` 可命中 C 数据 CSV 第 118 行；改为 `DR007 2001-01-01` 为未命中。已验证索引为 16 本、20,746 片段；不代表每一道题均配有足够证据。
 
@@ -43,4 +43,18 @@ node --test e_frontend/tests/weekly-progress.test.mjs
 python3 -B -m d_backend.candidate_check
 ```
 
-用一次性数据库启动，加 `--demo-delay .3 --wait-seconds .05 --demo-fail-once revision` 可复现 202 和可重试的重答生成失败。不要在个人使用库运行人工故障注入。以上测试只用合成输入，不代表真实学生使用或中文课堂噪声评测。E 提供的 12 道 AI 候选在 4 个章节，候选检查器只做组内只读核验；未进入学生题库，未经 A/B/C 审核不发布。也未实现跨设备同步、远程推送、多人身份隔离或 B 的正式生成与评分。
+用一次性数据库启动，加 `--demo-delay .3 --wait-seconds .05 --demo-fail-once revision` 可复现 202 和可重试的重答生成失败。不要在个人使用库运行人工故障注入。以上测试只用合成输入，不代表真实学生使用或中文课堂噪声评测。E 原提议的 12 道 AI 模拟题已由 A 审核，作为 Q065–Q076 正式入库，保留题源标注；B/C 教学与资料复核不等于已完成。候选检查器只读核对历史提案、正式题号和章节，不生成或发布新题。也未实现跨设备同步、远程推送、多人身份隔离或 B 的正式生成与评分。
+
+## 题库更新时同步目录
+
+A 的七字段正式题库是题面来源，E 的章节规则是目录生成来源；D 不另维护题号对照。更换题库或 E 目录后，在根目录运行下列命令。正常使用已生成目录不需要 Node；生成、构建或运行前后端一致性测试时才需要 Node。
+
+```sh
+node 'e_frontend/01_D岗联调/生成专题目录.mjs' > d_backend/e_catalog.json.new &&
+  mv d_backend/e_catalog.json.new d_backend/e_catalog.json
+python3 -B -m unittest discover -s d_backend/tests -p test_catalog.py -v
+```
+
+重启 Studio。若题号缺失、串章或与 A 教材版次不符，启动直接报错，不能继续提供看似正常但不完整的题池。章节索引只用于新的练习；旧练习的题面、已交答案与反馈保留 SQLite 快照。不要替换数据库来更新题库。当前验收锚点：宏观第 7 章 4 题（Q022、Q065–067），计量第 19 章 3 题（含 Q100）；Q005 对齐博迪第 11 章，Q008 对齐米什金第 8 章。
+
+`topic` 可传完整层级或按完整层级段传前缀（如 `宏观经济学`）；不进行任意字串匹配，避免误选。网页用科目/章节 ID 和完整知识点筛选。此处题量只说明技术覆盖，不代表 100 题全部由 B/C 审核。
