@@ -33,10 +33,15 @@ def blend(ctx,fallback,rules):
         hits.append({"id":s.get("id") or f"track:{ctx['question']['question_id']}:{ctx['interview_track']}:{i+1}",
                      "text":excerpt,"source":source,"supports":s.get("claim") or s.get("supports"),"text_kind":"excerpt"})
     gaps=[str(g) for g in p.get("source_gaps",[]) if g]
+    out=None
+    if ctx["stage"]=="initial" or ctx["question"]["question_id"]=="Q001":
+        out=fallback(ctx,rules)
+        if out.get("status") in ("skipped","found"):
+            return out
     if hits:
         return {"status":"found","hits":hits,"gap":"；".join(gaps) or None,"evidence_gaps":gaps,
                 "queries":[ctx["question"]["question_id"],ctx["interview_track"]],"strategy":"curated_track_evidence"}
-    out=fallback(ctx,rules)
+    if out is None:out=fallback(ctx,rules)
     if gaps:
         out={**out,"evidence_gaps":gaps,"gap":"；".join(dict.fromkeys(([out["gap"]] if out.get("gap") else [])+gaps))}
     return out

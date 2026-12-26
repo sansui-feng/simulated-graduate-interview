@@ -62,6 +62,7 @@ class V13State(unittest.TestCase):
             try:
                 _,d=s.submit(pid,"initial",retry=True)
                 self.assertEqual(d["interview_track"],track);self.assertIsNone(d["track_review"])
+                self.assertNotIn("track_review",d["evidence"]["initial"])
                 _,d=s.submit(pid,"revision","须考虑需求。")
                 self.assertTrue(d["retryable"])
                 _,d=s.submit(pid,"revision",retry=True)

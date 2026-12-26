@@ -71,7 +71,7 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
     const values = Object.fromEntries(new FormData(form));
     try {
       const mode = form.dataset.mode;
-      if (mode === 'mock' && !mic.checked) return;
+      if (mode === 'mock' && (!mic.checked || online && !service.asrAvailable())) return;
       const options = mode === 'topic' ? { subjectId: filters.subjectId, chapterId: filters.chapterId, language: filters.language, type: filters.type, topic: filters.topic } :
         mode === 'mock' ? {
           initialSeconds: Number(values.initialSeconds), revisionSeconds: Number(values.revisionSeconds),

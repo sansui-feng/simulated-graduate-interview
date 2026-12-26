@@ -37,11 +37,12 @@ test('preferences do not attribute past sessions; unsafe source URL and private 
 test('HTTP creates the selected track and QID; restored drafts and completed review use record identity, not preferences',async()=>{
   store(); const calls=[]; const q=bank.find(q=>q.question_id==='Q098');
   const r={id:'one',session_id:'one',question:q,stage:'awaiting_initial',practice_mode:'random',interview_track:'professional',track_review:{reference_answer:['protected']}};
-  const old={...r,id:'legacy',interview_track:null,config:{}};
+  const old={...r,id:'legacy',interview_track:null,config:{interview_track:'academic'}};
+  let coach={mode:'demo'};
   const original=globalThis.fetch;
   globalThis.fetch=async(path,opts)=>{
     const body=opts.body&&JSON.parse(opts.body);calls.push([path,body]);
-    const obj=path==='/x/catalog'?{subjects:[],questions:bank}:path==='/x/state'?{records:[r,old],sessions:[]}:r;
+    const obj=path==='/x/catalog'?{subjects:[],questions:bank,coach}:path==='/x/state'?{records:[r,old],sessions:[]}:r;
     return {ok:true,json:async()=>obj};
   };
   try{
@@ -53,7 +54,19 @@ test('HTTP creates the selected track and QID; restored drafts and completed rev
     first.draft('one','initial','继续这道题'); remember('academic');
     const restored=httpService();await restored.bootstrap();
     assert.equal(restored.get('one').drafts.initial,'继续这道题');assert.equal(restored.get('one').interviewTrack,'professional');
-    r.stage='complete';const done=httpService();await done.bootstrap();
+    r.stage='complete';
+    r.provider_provenance={initial:{mode:'demo'},revision:{mode:'compatible',model:'synthetic-test-fixture'}};
+    r.evidence={initial:{sources:[{snippet:'追问资料',citation:{title:'前段'}}],coach:{diagnosis:{reason:'检查推理'}}},
+      revision:{sources:[{snippet:'反馈资料',grounded_quote:'原句',citation:{title:'后段'}}],coach:{improvement_task:{title:'下一题'}}}};
+    const done=httpService();await done.bootstrap();
+    coach={mode:'compatible',model:'changed-service'};
+    await done.refreshCoach();
+    assert.equal(done.coachProvider().model,'changed-service');
+    assert.equal(done.get('one').providerProvenance.initial.mode,'demo');
+    assert.equal(done.get('one').providerProvenance.revision.model,'synthetic-test-fixture');
+    assert.deepEqual(done.evidence('one').map(v=>v.phase),['initial','revision']);
+    assert.equal(done.evidence('one')[1].groundedQuote,'原句');
+    assert.equal(done.get('one').evidenceByPhase.revision.coach.improvement_task.title,'下一题');
     assert.deepEqual(done.get('one').trackReview.reference_answer,['protected']);
     assert.equal(done.get('legacy').interviewTrack,null);
   }finally{globalThis.fetch=original;}

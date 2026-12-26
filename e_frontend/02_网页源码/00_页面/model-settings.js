@@ -12,7 +12,7 @@ export function modelSettings(){
     +'<label>本次服务密钥<input name="api_key" type="password" autocomplete="new-password" spellcheck="false"></label></div>'
     +'<button class="button secondary" type="submit">应用当前设置</button></form></details></section>';
 }
-export async function loadModelSettings(host){
+export async function loadModelSettings(host, onApplied=()=>{}){
   const section=host.querySelector('#model-settings'); if(!section)return;
   const detail=section.querySelector('[data-config-detail]'),form=section.querySelector('form');
   const status=section.querySelector('[data-model-status]'),fields=form.elements,button=form.querySelector('button');
@@ -58,6 +58,7 @@ export async function loadModelSettings(host){
       const result=await resp.json();
       if(!resp.ok){status.textContent=resp.status===409?'当前有未结束的练习，未切换。':'设置未应用。请检查地址、模型与密钥，或重新打开设置。';return}
       show(result);detail.open=false;
+      await onApplied(result);
     }catch{status.textContent='本机服务暂未响应，无法确认是否应用。请重新打开设置查看。'}
     finally{delete payload.api_key;button.disabled=false;}
   });

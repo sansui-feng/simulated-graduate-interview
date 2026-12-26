@@ -177,9 +177,11 @@ def table_hits(dataset, query, period):
 
 @lru_cache(maxsize=40)
 def _transcript_anchors(path, mtime_ns, size):
+    # Combined Markdown is a real file plus a page anchor, not a path
+    # literally named "book.md#pdf-0384". Accept explicit PDF/EPUB anchor IDs.
     text = path.read_text(encoding="utf-8")
     anchors = set(re.findall(r"""\bid=["']((?:pdf|epub)-[0-9]{1,5})["']""", text))
-    # 个人教材使用建库脚本识别的 PDF 页注释，索引把页码写成 pdf-0001。
+    # Personal Markdown uses the existing indexer's PDF-page comment format.
     for page in re.findall(r"^<!-- PDF page ([0-9]{1,5}) -->[ \t]*$", text, re.M):
         anchors.add(f"pdf-{int(page):04d}")
     return frozenset(anchors)
@@ -190,8 +192,8 @@ def textbook_hits(query, book, limit, database, chapter_number=None, interview_t
     with closing(sqlite3.connect(f"{database.resolve().as_uri()}?mode=ro", uri=True)) as connection:
         connection.row_factory = sqlite3.Row
         results = search.search(
-            connection, query, book=book, limit=limit, chapter_number=chapter_number,
-            interview_track=interview_track,
+            connection, query, book=book, limit=limit,
+            chapter_number=chapter_number, interview_track=interview_track,
         )["results"]
     hits = []
     for item in results:
@@ -289,7 +291,10 @@ def retrieve(query, *, source="auto", limit=3, period=None, book=None, textbook_
                 if not db.is_file():
                     response["error"] = {"code": "index_missing", "message": "请先运行 build_textbook_index.py 生成教材索引。"}
                     return response
-                hits = textbook_hits(query, book, limit, db, chapter_number, interview_track)
+                hits = textbook_hits(
+                    query, book, limit, db, chapter_number=chapter_number,
+                    interview_track=interview_track,
+                )
                 gap = "当前教材与筛选范围内没有足够相关的片段。"
         else:
             hits, gap = [], "当前结构化证据没有覆盖这个事件或指标。"

@@ -8,7 +8,9 @@ def configure_c_root():
     current=os.getenv("JINGWEI_KB_DIR") or os.getenv("JJ_V11_KB")
     legacy=os.getenv("DE_C_KNOWLEDGE_ROOT")
     if not current and legacy:
-        os.environ["JINGWEI_KB_DIR"]=str(Path(legacy).expanduser().resolve())
+        root=Path(legacy).expanduser()
+        if not root.is_absolute():raise ValueError("DE_C_KNOWLEDGE_ROOT 须为已授权资料根的绝对目录。")
+        os.environ["JINGWEI_KB_DIR"]=str(root.resolve())
     # Source import stays the repository c_knowledge package; data roots can be absent.
     from c_knowledge.kb_paths import knowledge_root
     return knowledge_root()

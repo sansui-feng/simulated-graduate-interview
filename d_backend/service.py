@@ -256,7 +256,7 @@ class PracticeService:
     def _generate(self, ctx):
         track=ctx.get("interview_track")
         track_packet=None
-        if track in ("professional","academic"):
+        if track in ("professional","academic") and ctx["stage"]=="revision":
             from .track_bridge import packet, blend
             track_packet=packet(ctx)
             ctx={**ctx,"track_packet":track_packet}
@@ -317,7 +317,7 @@ class PracticeService:
                 source["grounded_quote"] = quotes[key]
             sources.append(source)
         result["evidence"] = {**evidence, "sources": sources}
-        if track_packet:
+        if track_packet and ctx["stage"]=="revision":
             summary={**track_packet}
             if not summary.get("sources") and ctx["stage"]=="revision":
                 cards=[]

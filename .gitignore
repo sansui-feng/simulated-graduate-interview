@@ -28,10 +28,8 @@ dist/
 .DS_Store
 Thumbs.db
 
-# 本机单人联调数据（不得发布）
+# 本机单人联调数据、生成索引与回归产物（不得发布）
 .local-studio/
-
-# v13 单机数据库、回归截图和分发包不入库
 *.sqlite3
 *.sqlite3-wal
 *.sqlite3-shm

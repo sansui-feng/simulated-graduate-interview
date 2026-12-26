@@ -1,4 +1,5 @@
 import { badge } from './interview-track.js';
+import { coachLabel, recordCoach, activeCoachNotice } from '../03_服务适配/coach-label.js';
 import { questionSourceLabel } from '../03_服务适配/question-source.js';
 import { practiceService as service, online, phaseOf } from '../03_服务适配/practice-service.js';
 import { cameraPanel } from './camera-panel.js';
@@ -39,10 +40,10 @@ function answerPanel(record, { mic, pending, inputs, message, interview, camera 
   const heading = revision ? '重答' : '初答';
   const timing = mode === 'mock' ? record[phase + 'Seconds'] : 0;
   let body;
-  if (stage.endsWith('_running')) {
-    body = info(`<span class="spinner" aria-hidden="true"></span>${revision ? '正在生成复盘反馈…' : '正在生成追问…'}`);
+  if (stage.endsWith('_running') || (online && working && method==='text' && mode!=='mock' && !stage.endsWith('_failed'))) {
+    body = info(`<span class="spinner" aria-hidden="true"></span>${revision ? '正在生成复盘反馈…' : '正在生成追问…'} ${service.coachProvider?.().mode==='compatible'?'模型响应可能需要 1–3 分钟，请保持服务开启，无需重复提交。':''}`);
   } else if (stage.endsWith('_failed')) {
-    body = info('生成失败，已保存本阶段作答。可以在同一练习重试。', 'error') +
+    body = info(h(record.failureMessage || '生成失败，已保存本阶段作答。可以在同一练习重试。'), 'error') +
       button('重试生成', 'retry', 'button primary', working || (online && !record.retryable) ? 'disabled' : '');
   } else if (mode === 'mock' && record.interview && !locked && !active && !working) {
     body = online && record.interview.answerDeadline[phase] && record.interview.answerDeadline[phase] <= Date.now()
@@ -74,7 +75,8 @@ function answerPanel(record, { mic, pending, inputs, message, interview, camera 
   }
   return `<section class="panel answer jump-target" id="answer" tabindex="-1" aria-labelledby="stage-title">
     <header class="reading-head"><p class="overline">${revision ? '第 2 段 · 追问与重答' : '第 1 段 · 独立初答'}</p><h2 id="stage-title" tabindex="-1">${heading}</h2></header>
-    ${revision ? `<aside class="followup"><h3>追问</h3><p>${h(record.followup)}</p></aside>` : ''}
+    ${revision ? `<aside class="followup"><h3>追问</h3><p class="small muted">${h(coachLabel(recordCoach(record, 'initial', online)))}</p><p>${h(record.followup)}</p></aside>` : ''}
+    ${online ? `<p class="small muted">${h(activeCoachNotice(service.coachProvider()))}</p>` : '<p class="small muted">仅规则演示，不调用真实模型。</p>'}
     ${body}${mode === 'mock' ? cameraPanel(camera) : ''}${message ? info(h(message), 'error') : ''}
     ${button('↑ 回到题目', 'to-question', 'text-button mobile-jump')}
   </section>`;

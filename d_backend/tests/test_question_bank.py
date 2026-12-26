@@ -24,6 +24,8 @@ class QuestionBankTests(unittest.TestCase):
         self.assertEqual(Counter((q["type"], q["language"]) for q in self.bank),
                          {("经典模型","zh"):48,("经典模型","en"):38,("财经材料","zh"):36,("财经材料","en"):33,
                           ("数据判断","zh"):35,("数据判断","en"):56,("概念辨析","zh"):31,("概念辨析","en"):23})
+        self.assertEqual(Counter(q["type"] for q in self.bank[:100]), {kind:25 for kind in TYPES})
+        self.assertEqual(Counter(q["language"] for q in self.bank[:100]), {"zh":50,"en":50})
         service = PracticeService(self.db)
         self.addCleanup(service.close)
         self.assertEqual(service.questions, self.bank)

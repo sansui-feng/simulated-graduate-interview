@@ -48,6 +48,7 @@ def run(dest, setup_only=False):
                 checked.append('设置页准确显示规则服务、可选 API 字段；未填 Key／未发起模型调用')
                 page.goto(origin+'/#/choose/random')
                 expect(page.locator('[name=interview_track]')).to_have_count(2)
+                expect(page.locator('form[data-form=choose]')).to_contain_text('规则演示')
                 expect(page.locator('[name=demo_question] option')).to_have_count(301)
                 for qid in ('Q001','Q098','Q300'):
                     page.fill('[name=question_search]',qid)
@@ -89,6 +90,9 @@ def run(dest, setup_only=False):
                             checked.append('模拟一次后端超时后，在原练习刷新并重试')
                         report=page.locator('#review-direction')
                         expect(report).to_be_visible(timeout=120000)
+                        expect(page.locator('#review-feedback')).to_contain_text('反馈与补差建议')
+                        expect(page.locator('#review-feedback .small').first).to_contain_text('规则演示')
+                        expect(page.locator('section.review-followup')).to_contain_text('规则演示')
                         expect(badge).to_have_text(cn)
                         page.reload()
                         expect(report).to_be_visible()
@@ -111,7 +115,8 @@ def run(dest, setup_only=False):
                 page.locator('[data-config-detail] > summary').click()
                 page.click('[data-model-form] button[type=submit]')
                 expect(page.locator('[data-config-detail]')).not_to_have_attribute('open','')
-                checked.append('所有练习结束后，同源设置可显式应用规则模式')
+                expect(page.locator('[data-coach-status]')).to_contain_text('规则演示')
+                checked.append('所有练习结束后，同源设置可显式应用规则模式，当前标签同步更新')
                 assert not issues,issues
                 browser.close()
         finally:

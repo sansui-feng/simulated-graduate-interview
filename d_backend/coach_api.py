@@ -116,6 +116,11 @@ class CoachKnowledge(KnowledgeAdapter):
     def __init__(self):
         configure_c_root()
         super().__init__(plan=live_plan)
+        snapshot=Path(__file__).with_name("topic_excerpts.json")
+        try:
+            self.snapshot=json.loads(snapshot.read_text(encoding="utf8")) if snapshot.is_file() else {}
+            if not isinstance(self.snapshot,dict):self.snapshot={}
+        except (OSError,ValueError,TypeError):self.snapshot={}
     def __call__(self,ctx,rules):
         base=live_plan(ctx,rules)
         queries=[]
@@ -128,6 +133,23 @@ class CoachKnowledge(KnowledgeAdapter):
             return {**out,"queries":list(dict.fromkeys(queries)),
                     "strategy":"deterministic_topic_and_verification" if queries else "not_needed"}
         out=lookup(base)
+        if (base and ctx["stage"]=="revision" and base.get("source")=="textbook"
+                and out.get("status")=="error" and out.get("error",{}).get("code")=="index_missing"
+                and not any(os.getenv(k) for k in ("JINGWEI_KB_DIR","JJ_V11_KB","DE_C_KNOWLEDGE_ROOT"))):
+            rows=self.snapshot.get(ctx["question"]["question_id"],[])
+            expected=str(base.get("chapter_number") or "")
+            hits=[]
+            for h in rows if isinstance(rows,list) else []:
+                if not isinstance(h,dict) or not isinstance(h.get("source"),dict):continue
+                src=h["source"]
+                chapter=re.search(r"第\s*([0-9]+)\s*章",src.get("chapter") or "")
+                if (src.get("type")=="textbook" and chapter and chapter[1]==expected
+                    and all(isinstance(x,str) and x.strip() for x in (h.get("id"),h.get("text"),src.get("title"),src.get("locator")))):
+                    hits.append(h)
+            if hits:
+                return {"status":"found","hits":hits,
+                        "gap":"完整C索引未附；本轮候选来自12/26组内已提取的短节选，未实时全文检索。",
+                        "queries":queries,"strategy":"portable_c_snapshot"}
         if base is None or out.get("status")=="error":return report(out)
         # Topic labels often join two concepts; C requires real individual concepts to match.
         # Do not fall back to a generic chapter heading: a book/section alone is not supporting evidence.
@@ -190,7 +212,7 @@ class CompatibleCoach:
     def __init__(self,cfg,timeout=95):
         self.model=cfg["MODEL_NAME"];self.wire=cfg.get("MODEL_WIRE_API") or "chat"
         self.url=cfg["MODEL_BASE_URL"].rstrip("/") + ("/responses" if self.wire=="responses" else "/chat/completions")
-        self.effort=cfg.get("MODEL_REASONING_EFFORT","") or "fast";self.verbosity=cfg.get("MODEL_VERBOSITY","") or ("low" if self.wire=="responses" else "");self.json_mode=cfg.get("MODEL_JSON_MODE") or "format"
+        self.effort=cfg.get("MODEL_REASONING_EFFORT","");self.verbosity=cfg.get("MODEL_VERBOSITY","") or ("low" if self.wire=="responses" and self.effort=="fast" else "");self.json_mode=cfg.get("MODEL_JSON_MODE") or "format"
         self.key=cfg.get("MODEL_API_KEY","");self.timeout=int(cfg.get("MODEL_TIMEOUT_SECONDS") or (180 if self.wire=="responses" else timeout))
         self.rubrics=load_rubrics()
         self.client=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect())
@@ -202,7 +224,7 @@ class CompatibleCoach:
         for h in ctx["retrieval"]["hits"]:
             snippet=h["snippet"]
             pos=next((snippet.index(term) for term in ("更高的货币需求","部分抵消了政府购买") if term in snippet),0) if q["question_id"]=="Q001" else 0
-            start=max(0,pos-270); refs[h["id"]]=snippet[start:start+480]
+            start=max(0,pos-270); refs[h["id"]]=snippet[start:start+(480 if self.effort=="fast" else 700)]
         task="followup" if initial else "review"
         system=instruction(task)
         if ctx.get("interview_track") in ("professional","academic"):
