@@ -1,10 +1,32 @@
 """Opt-in local bridge between practice stages and the C retrieval contract."""
 import re
+import os
+import sys
+import importlib
+from pathlib import Path
+
+def configure_c_root():
+    """Explicit opt-in to a local, authorized C checkout. Never send assets or paths externally."""
+    value=os.getenv("DE_C_KNOWLEDGE_ROOT","").strip()
+    if not value:return
+    root=Path(value).expanduser()
+    if not root.is_absolute() or not (root/"retrieve.py").is_file():
+        raise ValueError("DE_C_KNOWLEDGE_ROOT 须为已授权 C 岗 c_knowledge 的绝对目录，且包含 retrieve.py。")
+    root=root.resolve()
+    existing=sys.modules.get("c_knowledge.retrieve")
+    if existing is not None:
+        if Path(existing.__file__).resolve().parent!=root:
+            raise ValueError("知识库目录已在进程中加载；请重启服务后切换。")
+        return
+    # retrieve.py imports sibling resource scripts under C's existing package name.
+    package=importlib.import_module("c_knowledge")
+    package.__path__=[str(root)]
+    importlib.invalidate_caches()
 
 from .service import DemoProvider
 
 # Do not accept file paths or raw HTTP parameters from students.
-PARAMETERS = {"query", "source", "period", "event", "news_url", "limit", "book"}
+PARAMETERS = {"query", "source", "period", "event", "news_url", "limit", "book", "chapter_number"}
 ERROR_MESSAGES = {
     "invalid_request": "检索条件无效。",
     "invalid_period": "检索日期无效。",

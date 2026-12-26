@@ -3,6 +3,7 @@ import wave
 import json, os, random, re, sqlite3, tempfile, subprocess, shutil, time, uuid, threading
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
+from .catalog import checked_index, topic_matches
 from .service import PracticeService, Problem, PUBLIC_FIELDS
 P=Path(__file__).resolve().parent
 def bad(msg,code="invalid_request",status=400): raise Problem(status,code,msg)
@@ -19,7 +20,11 @@ class Studio(PracticeService):
     def __init__(self,*a,asr_model=None,**kw):
         super().__init__(*a,**kw)
         self.catalog=obj((P/'e_catalog.json').read_text())
-        self.index={qid:(s['id'],c['id']) for s in self.catalog['subjects'] for c in s['chapters'] for qid in c['questionIds']}
+        try:
+            self.index=checked_index(self.catalog,self.questions)
+        except ValueError:
+            super().close()
+            raise
         self.by_id={q['question_id']:q for q in self.questions}
         self.asr_model=Path(asr_model) if asr_model else None
         self.executor=ThreadPoolExecutor(max_workers=1,thread_name_prefix="offline-asr")
@@ -38,13 +43,15 @@ class Studio(PracticeService):
         c.execute("UPDATE de_clip SET data=NULL,status='expired',error='recording_expired' WHERE data IS NOT NULL AND created < ? AND status NOT IN ('transcribing','queued')",(now()-3600000,))
     def match(self,o):
         if any(not isinstance(o.get(k,''),str) for k in FILTERS): bad("筛选值须为文本")
-        return [q for q in self.questions if all(not o.get(k) or q.get(k)==o[k] for k in ('language','topic','type')) and
+        return [q for q in self.questions if all(not o.get(k) or q.get(k)==o[k] for k in ('language','type')) and
+                (not o.get('topic') or topic_matches(q['topic'],o['topic'])) and
                 (not o.get('subjectId') or self.index.get(q['question_id'],(None,None))[0]==o['subjectId']) and
                 (not o.get('chapterId') or self.index.get(q['question_id'],(None,None))[1]==o['chapterId']) and
                 (not o.get('questionId') or q['question_id']==o['questionId']) and q['question_id']!=o.get('excludeId')]
     def put_item(self,c,sid,pos,q):
         pid=new_id(); t=time.time()
         c.execute("INSERT INTO practice(id,question,stage,created_at,updated_at) VALUES (?,?,'awaiting_initial',?,?)",(pid,j(q),t,t))
+        c.execute("UPDATE practice SET creation_provider=? WHERE id=?",(j(self.coach_info),pid))
         c.execute("INSERT INTO de_item(pid,sid,pos) VALUES (?,?,?)",(pid,sid,pos))
         return pid
     def start_session(self,o):
@@ -121,8 +128,11 @@ class Studio(PracticeService):
         recs=[self.data(pid) for pid in ids]
         for s in sessions:
             s['size']=len(obj(s.pop('snapshots'))); s['options']=obj(s['options'])
+            done=[r for r in recs if r['session_id']==s['id'] and r['stage']=='complete']
+            if any((r["evidence"]["revision"] or {}).get("coach") for r in done):
+                from .coach_contract import summarize
+                s['summary']={**summarize(done),'session_id':s['id']}
             if not s['ended']:
-                done=[r for r in recs if r['session_id']==s['id'] and r['stage']=='complete']
                 if len(done)==s['size']: s['ended']=max(r['completed_at'] for r in done)
         return {'records':recs,'sessions':sessions}
     def submit(self,pid,stage,answer=None,retry=False):
@@ -168,7 +178,7 @@ class Studio(PracticeService):
         with self.connect(immediate=True) as c:
             r=c.execute("SELECT * FROM de_clip WHERE id=? AND status='queued'",(token,)).fetchone()
             if not r:return
-            m=self._meta(c,pid); cfg=obj(m['options']); lang=obj(self.read(c,pid)['question'])['language']
+            m=self._meta(c,pid); cfg=obj(m['options'])
             c.execute("UPDATE de_clip SET status='transcribing' WHERE id=?",(token,))
         code='asr_unavailable'; text=None; duration=None
         try:
@@ -185,7 +195,8 @@ class Studio(PracticeService):
                 if not .15<=duration<=limit+1: code='audio_duration'; raise ValueError
                 if not signal or math.sqrt(sum(v*v for v in signal)/len(signal))<25: code='no_speech'; raise ValueError
                 code='asr_failed'; out=str(Path(d)/'words')
-                subprocess.run(['whisper-cli','-m',str(self.asr_model),'-f',str(wav),'-l',lang,'-otxt','-of',out,'-nt','-ng','-t','4'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,timeout=360)
+                # Preserve the spoken answer, even when the prompt is in another language.
+                subprocess.run(['whisper-cli','-m',str(self.asr_model),'-f',str(wav),'-l','auto','-otxt','-of',out,'-nt','-ng','-t','4'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,timeout=360)
                 words=Path(out+'.txt').read_text().strip()
                 if not words or len(words)>8000 or words in ('[BLANK_AUDIO]','(silence)'): code='no_speech'; raise ValueError
                 text=words

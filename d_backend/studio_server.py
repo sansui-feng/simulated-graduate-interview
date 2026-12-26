@@ -7,6 +7,7 @@ from .server import ApiServer,Handler
 from .service import Problem
 from .studio import Studio,bad,FILTERS
 from .knowledge import KnowledgeAdapter,KnowledgeDemoProvider
+from .coach_api import CompatibleCoach, CoachKnowledge, read_config
 ID=r'[0-9a-f]{32}'
 ROOT=(Path(__file__).resolve().parents[1]/'e_frontend/dist').resolve()
 class StudioHandler(Handler):
@@ -31,7 +32,7 @@ class StudioHandler(Handler):
     def extra(self,method,path):
         s=self.server.service
         if method=='GET' and path=='/x/catalog':
-            return self.send_json(200,{**s.catalog,'questions':s.questions,'asr_configured':bool(s.asr_model and s.asr_model.is_file() and all(shutil.which(x) for x in ('ffmpeg','whisper-cli')))})
+            return self.send_json(200,{**s.catalog,'questions':s.questions,'coach':s.coach_info,'asr_configured':bool(s.asr_model and s.asr_model.is_file() and all(shutil.which(x) for x in ('ffmpeg','whisper-cli')))})
         if method=='GET' and path=='/x/count':
             pairs=parse_qs(urlsplit(self.path).query)
             if set(pairs)-set(FILTERS): bad("筛选字段尚未支持","unsupported_filter")
@@ -75,7 +76,14 @@ def main():
         def generate(self,ctx):
             if args.demo_delay:time.sleep(min(15,max(0,args.demo_delay)))
             return super().generate(ctx)
-    s=Studio(args.db,provider=Provider(args.demo_fail_once),retrieve=KnowledgeAdapter(),timeout=args.wait_seconds,asr_model=args.asr_model)
+    try:
+        config=read_config()
+        if config["MODEL_MODE"]=="compatible":
+            if args.demo_fail_once or args.demo_delay:p.error("真实模型模式不接受演示故障参数")
+            provider=CompatibleCoach(config); retrieval=CoachKnowledge()
+        else: provider=Provider(args.demo_fail_once); retrieval=KnowledgeAdapter()
+    except ValueError as exc:p.error(str(exc))
+    s=Studio(args.db,provider=provider,retrieve=retrieval,timeout=args.wait_seconds,asr_model=args.asr_model)
     stop=threading.Event()
     def cleanup():
         while not stop.wait(60):
@@ -83,7 +91,7 @@ def main():
     threading.Thread(target=cleanup,daemon=True).start()
     try:
         with StudioServer(args.port,s) as srv:
-            print(f'本机 E/D 实验 http://127.0.0.1:{srv.server_port} · B/生成反馈仍为演示',flush=True);srv.serve_forever()
+            print(f'本机 E/D 实验 http://127.0.0.1:{srv.server_port} · 教练生成模式：{s.provider_mode}',flush=True);srv.serve_forever()
     except KeyboardInterrupt:pass
     finally:stop.set();s.close()
 if __name__=='__main__':main()
