@@ -1,3 +1,4 @@
+import { drawPool, localMastery } from './question-progress.js';
 import { migrateTarget } from './target-programs.js';
 import { preferred } from '../00_页面/interview-track.js';
 import questionBank from '../../../a_questions/题库_v1.0.json';
@@ -39,6 +40,7 @@ function load() {
 }
 
 export function createLocalService(bank = questionBank, { delay = 550, questionChapterIds = {} } = {}) {
+  const mastery = localMastery(() => 'offline');
   const questions = bank.filter(isPublishedQuestion);
   const chaptersById = new Map(topicCatalog.flatMap(subject =>
     subject.chapters.map(chapter => [chapter.id, { subject, chapter }])
@@ -82,9 +84,8 @@ export function createLocalService(bank = questionBank, { delay = 550, questionC
   }
 
   function candidateQuestions({ questionId, excludeId, ...filters }) {
-    const pool = questionId ? questions.filter(q => q.question_id === questionId) : matchingQuestions(filters);
-    const fresh = pool.filter(q => q.question_id !== excludeId);
-    return [...(fresh.length ? fresh : pool)];
+    return questionId ? questions.filter(q => q.question_id === questionId) :
+      drawPool(matchingQuestions(filters), mastery.getMastered(), excludeId);
   }
 
   function addRecord(state, question, options, groupId = null) {
@@ -296,6 +297,9 @@ export function createLocalService(bank = questionBank, { delay = 550, questionC
     },
     nextInGroup,
     endGroup,
+    ...mastery,
+    questionsFor: matchingQuestions,
+    drawCount: (filters = {}) => candidateQuestions(filters).length,
     countQuestions: (filters = {}) => matchingQuestions(filters).length,
     getQuestion: id => questionById.get(id),
     listQuestions: () => questions.slice(),

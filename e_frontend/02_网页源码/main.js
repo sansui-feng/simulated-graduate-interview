@@ -16,6 +16,8 @@ import { homePage } from './00_页面/home-page.js';
 import { practiceSetupPage } from './00_页面/practice-setup-page.js';
 import { practicePage } from './00_页面/practice-page.js';
 import { groupReviewPage } from './00_页面/group-review-page.js';
+import { reviewCenter } from './00_页面/review-center.js';
+import './01_视觉样式/review-center.css';
 import { reviewPage } from './00_页面/review-page.js';
 import { growthPage } from './00_页面/growth-page.js';
 import { settingsPage } from './00_页面/settings-page.js';
@@ -53,7 +55,9 @@ function render({ focus } = {}) {
   let page;
   if (route === 'choose') {
     page = practiceSetupPage(modes[argument] ? argument : 'random', questionId, practice.filters, recording.state, camera.state);
-  } else if (route === 'growth') page = growthPage(settings, argument);
+  } else if (route === 'review' && (!argument || argument === 'history')) page = reviewCenter(settings, argument === 'history');
+  else if (route === 'growth' && argument === 'saved') { navigate('review'); return; }
+  else if (route === 'growth') page = growthPage(settings, argument, practice.bankFilters);
   else if (route === 'settings') page = settingsPage(settings);
   else if (route === 'group-review') page = groupReviewPage(service.getGroup(argument));
   else if (route === 'session' && record?.stage === 'complete') {
@@ -66,9 +70,9 @@ function render({ focus } = {}) {
   } else if (route === 'review' && record?.stage === 'complete') page = reviewPage(record);
   else if (route === 'session' || route === 'review') page = title('找不到这轮练习', '它可能来自另一台设备，或已被结束。') + link('返回首页', '');
   else page = homePage(settings);
-  const section = route === 'growth' || route === 'settings' ? route : '';
+  const section = route === 'group-review' ? 'review' : ['growth', 'settings', 'review'].includes(route) ? route : '';
   app.innerHTML = `<header class="site-header"><div class="shell topbar"><a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">经</span><span>经纬·问鼎</span></a>
-    <nav aria-label="主导航">${Object.entries({ '': '练习', growth: '成长', settings: '设置' }).map(([key, name]) =>
+    <nav aria-label="主导航">${Object.entries({ '': '练习', review: '复盘', growth: '成长', settings: '设置' }).map(([key, name]) =>
       `<a href="#/${key}" ${key === section ? 'aria-current="page"' : ''}>${name}</a>`).join('')}</nav></div></header>
     <aside class="shell practice-reminder" id="practice-reminder" aria-label="练习提醒" hidden></aside>
     <main id="main" class="shell main" tabindex="-1">${storageNotice ? info(h(storageNotice), 'error') : ''}${page}</main>
