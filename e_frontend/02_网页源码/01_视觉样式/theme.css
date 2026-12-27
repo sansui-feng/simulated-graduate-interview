@@ -1,19 +1,25 @@
 :root {
   color-scheme: light;
   --navy: #10192d;
-  --bg: #f8f6f0;
+  --bg: #f8f8f5;
   --paper: #fff;
-  --ink: #24221e;
-  --muted: #655e54;
-  --line: #dcd5c8;
-  --strong-line: #a79f92;
+  --ink: #242823;
+  --muted: #59605c;
+  --line: #dfe3dd;
+  --strong-line: #87928a;
   --error: #991d28;
   --accent: #a5181e;
   --accent-deep: #731317;
   --accent-detail: #a5181e;
   --tint: #faeeeb;
   --focus: #254fab;
-  --radius: 2px;
+  /* 层次由留白、表面和文字而不是粗色线建立。院校原色由主题模块提供。 */
+  --radius: 9px;
+  --card-radius: 14px;
+  --surface-subtle: color-mix(in srgb, var(--tint) 55%, var(--paper));
+  --selected-border: color-mix(in srgb, var(--accent) 36%, var(--line));
+  --card-shadow: 0 2px 8px rgb(23 39 30 / 4%), 0 1px 2px rgb(23 39 30 / 2%);
+  --control-shadow: 0 1px 2px rgb(23 39 30 / 6%);
   --mono-font: ui-monospace, "Cascadia Mono", Consolas, monospace;
   font: 16px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
   --heading-font: "Songti SC", "STSongti-SC", "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", SimSun, serif;

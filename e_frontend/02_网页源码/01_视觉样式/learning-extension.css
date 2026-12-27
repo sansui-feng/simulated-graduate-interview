@@ -70,7 +70,7 @@
   display: grid;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: .9rem;
+  border-radius: var(--card-radius, .9rem);
   background: var(--tint);
   background: linear-gradient(150deg, var(--paper), var(--tint));
 }
@@ -114,7 +114,8 @@
 
 .learning-information {
   padding: clamp(.95rem, 2.25vw, 1.45rem);
-  border-radius: .9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius, .9rem);
   background: var(--paper);
   overflow-wrap: anywhere;
 }
@@ -134,7 +135,7 @@
 .learning-information .learning-topic {
   display: inline-block;
   padding: .24rem .5rem;
-  border-radius: .4rem;
+  border-radius: 999px;
   background: var(--tint);
   color: var(--accent-deep);
 }
