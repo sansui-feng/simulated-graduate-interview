@@ -15,6 +15,22 @@ class TestStudio(unittest.TestCase):
         self.assertEqual({q['question_id'] for q in self.s.match({'chapterId':'bodie-9-ch7','language':'en'})},{'Q018','Q052','Q175','Q176'})
         self.expect('empty_or_short_pool',self.s.start_session,{'chapterId':'bodie-9-ch7','questionCount':5})
         self.expect('unsupported_field',self.s.start_session,{'year':2025})
+    def test_exclude_ids_skips_mastered_questions(self):
+        base={'chapterId':'bodie-9-ch7','language':'en'}
+        ids=[q['question_id'] for q in self.s.match(base)]
+        self.assertEqual(len(ids),4)
+        self.assertEqual({q['question_id'] for q in self.s.match({**base,'excludeIds':ids[:3]})},set(ids[3:]))
+        self.expect('empty_or_short_pool',self.s.start_session,{**base,'excludeIds':ids})
+        self.expect('invalid_exclude_ids',self.s.match,{'excludeIds':'Q018'})
+        self.expect('invalid_exclude_ids',self.s.start_session,{'excludeIds':['Q018',3]})
+        code,p=self.s.start_session({**base,'excludeIds':ids[:3],'client_request_id':'exclude-key-01'})
+        self.assertEqual(code,201)
+        self.assertNotIn(self.s.data(p)['question']['question_id'],ids[:3])
+        code2,p2=self.s.start_session({**base,'excludeIds':ids[:3],'client_request_id':'exclude-key-01'})
+        self.assertEqual((code2,p2),(200,p))
+        self.expect('request_conflict',self.s.start_session,{**base,'excludeIds':ids[1:],'client_request_id':'exclude-key-01'})
+        explicit=self.s.start_session({'questionId':ids[0]})[1]
+        self.assertEqual(self.s.data(explicit)['question']['question_id'],ids[0])
     def test_group_dedup_and_persistence(self):
         o=dict(client_request_id='trial-key-100',practice_mode='topic',chapterId='bodie-9-ch7',questionCount=2)
         code,p=self.s.start_session(o);self.assertEqual(code,201);self.assertEqual(self.s.start_session(o),(200,p))

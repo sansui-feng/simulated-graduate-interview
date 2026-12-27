@@ -106,6 +106,12 @@ progress::-moz-progress-bar { background: var(--accent); }
 .growth-grid { grid-template-columns: minmax(280px, 1fr) minmax(0, 1.9fr); align-items: start; }
 .growth-detail { padding: 20px; }
 .coverage { margin-block: 8px; }
+.bank-filters { margin: 10px 0 4px; }
+.bank-list .bank-item { align-items: flex-start; flex-wrap: wrap; }
+.bank-item > div:first-child { flex: 1 1 220px; min-width: 0; }
+.bank-item strong { display: block; font-size: .92rem; }
+.bank-item .actions { flex-shrink: 0; gap: 6px; }
+.bank-item .button { min-height: 38px; padding: 6px 10px; }
 
 @media (max-width: 959px) {
   .practice-grid { grid-template-columns: minmax(0, 1fr); gap: 13px; }

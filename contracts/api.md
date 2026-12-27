@@ -22,6 +22,7 @@
 
 - GET /x/catalog：300道公开七字段题面及按学科/教材/章的映射；不下发组内参考、评分标准和完整资料。
 - POST /x/sessions：支持现有 practice_mode、questionCount、questionId、subjectId、chapterId、language、type、topic、client_request_id 等；新增 interview_track，枚举 professional（专硕）、academic（学硕）。同一请求键不能改方向。创建后方向固定；换向重练新建场次。兼容无该字段旧客户端默认专硕；已有旧记录没有方向时保持 null，不倒填。
+- POST /x/sessions 可选 excludeIds（题目编号文本列表，最多 1000 个）：抽题时跳过这些题号，供用户手动把题标为「掌握」后不再被随机/专题抽到；不影响用户显式指定 questionId 的重练请求。不传时行为与旧版一致；剩余题量不足时仍返回 422 empty_or_short_pool。
 - GET /x/items/{id}、/x/state：同一 ID 恢复原练习，包含 interview_track；等待/失败保留已提交答案，重试只允许同一阶段。POST /api/practice/{id}/initial 或 /revision 与现有旧协议兼容。
 - 初答与等待重答阶段，track_review 为 null，不泄露参考。完成重答后 track_review 包含 interview_track、reference_answer（字符串列表）、shared_reference、scoring_criteria、common_errors、criterion_signals（terms 字符串列表、mentioned布尔值；不是分数）、improvement_task、sources、source_gaps。来源字段仅实际命中，未匹配或缺授权本地文件说明证据缺口；不从题内模拟推断真实结果。
 - GET /x/v13-health 返回本机app、实际题数、知识索引数量、生成模式；无索引按实际0记录而非冒充完整版。

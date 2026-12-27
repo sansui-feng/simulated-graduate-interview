@@ -170,6 +170,18 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
           if (current()[0] === 'group-review') render({ focus: 'h1' });
           else navigate('group-review/' + id);
           break; }
+        case 'mastered-toggle': {
+          const qid = id ?? record?.question?.question_id;
+          if (!qid) break;
+          const list = service.toggleMastered(qid);
+          const active = list.includes(qid);
+          if (id) render({ focus: `[data-action="mastered-toggle"][data-id="${qid}"]` });
+          else {
+            control.setAttribute('aria-pressed', active);
+            control.textContent = active ? '已掌握' : '标为掌握';
+          }
+          break;
+        }
         case 'saved-remove':
         case 'save-review': {
           const saved = service.toggleReview(id ?? record.question.question_id);
