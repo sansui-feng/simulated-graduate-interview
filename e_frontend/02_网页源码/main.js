@@ -73,7 +73,7 @@ function render({ focus } = {}) {
     <aside class="shell practice-reminder" id="practice-reminder" aria-label="练习提醒" hidden></aside>
     <main id="main" class="shell main" tabindex="-1">${storageNotice ? info(h(storageNotice), 'error') : ''}${page}</main>
     <footer class="shell footer"><span>经纬·问鼎</span><span data-coach-status>${online ? h('本机 HTTP · ' + coachLabel(service.coachProvider())) : '本地演示 · 同设备记录'}</span></footer>`;
-  learning.mount(record);
+  learning.mount(record, route);
   if (route === 'choose') afterSetupRender();
   if (route === 'settings' && online) void loadModelSettings(app, async () => {
     const footer = app.querySelector('[data-coach-status]');

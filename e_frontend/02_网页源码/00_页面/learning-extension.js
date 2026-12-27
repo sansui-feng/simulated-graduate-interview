@@ -1,5 +1,6 @@
-/* Strict whitelist finance-video card. Catalog metadata only; video loads on explicit click. */
+/* Strict whitelist finance-video tab. Video loads on explicit click. */
 import { h } from './page-elements.js';
+import { topicName } from '../03_服务适配/topic-catalog.js';
 
 const formats=Object.freeze({
   bilibili:{label:'哔哩哔哩',hosts:['www.bilibili.com','bilibili.com'],kind:'video'},
@@ -33,30 +34,52 @@ export function playerURL(item){
   u.searchParams.set('danmaku','0');
   return u.href;
 }
-export function learningPlaceholder(){
-  return '<aside class="learning-card jump-target" id="learning-extension" tabindex="-1" data-learning-slot hidden aria-label="白名单财经视频拓展"></aside>';
+export function learningLayout(label, body){
+  return `<div class="learning-tabs" role="tablist" aria-label="本题视图" data-learning-tabs hidden>
+    <button type="button" id="learning-original-tab" role="tab" aria-controls="learning-original" aria-selected="true" data-learning-tab="original">${h(label)}</button>
+    <button type="button" id="learning-video-tab" role="tab" aria-controls="learning-video" aria-selected="false" tabindex="-1" data-learning-tab="video">财经视频</button>
+  </div>
+  <div id="learning-original" data-learning-original>${body}</div>
+  <section id="learning-video" class="learning-view" role="tabpanel" aria-labelledby="learning-video-tab" tabindex="0" data-learning-slot hidden></section>`;
 }
-export function learningMarkup(question,result){
-  const status=result?.status||'loading';
-  const item=status==='recommended'?result.material:null;
-  const link=item&&officialURL(item),embed=link&&playerURL(item);
+
+export function learningMarkup(question,result,returnLabel='返回答题'){
+  const item=result?.status==='recommended'?result.material:null;
+  const link=officialURL(item),embed=link&&playerURL(item);
   if(!link)return '';
-  let body='';
-  {
-    const type='本题相关财经视频';
-    const author=typeof item.author==='string'&&item.author.trim()? ' · '+h(item.author):'';
-    body='<div class="learning-item"><p class="learning-label"><span>'+h(type)+'</span> '+h(formats[item.platform].label)+author+'</p>'+
-      '<h4>'+h(item.title)+'</h4><p class="small muted">'+'视频位置：'+h(item.locator)+'</p>'+
-      (item.note?'<p class="learning-scope"><strong>与本题的关联：</strong>'+h(item.note)+'</p>':'')+
-      (item.scope?'<p class="small muted">'+h(item.scope)+'</p>':'')+
-      '<div class="learning-actions">'+(embed?'<button type="button" class="button secondary" data-learning-action="play">页内观看</button>':'')+
-      '<a class="quiet-link" href="'+h(link)+'" target="_blank" rel="noopener noreferrer">'+'在原站观看 ↗'+'</a></div>'+
-      '<div data-learning-player hidden></div>'+
-      (embed?'<p class="small muted">由哔哩哔哩官方播放器提供；若被限制或无法播放，请在原站观看。</p>':'')+
-      '</div>';
-  }
-  return '<div class="learning-head"><div><p class="overline">知识拓展 · 财经白名单</p><h3>财经视频拓展</h3></div><span class="learning-caption">非标准答案</span></div>'+
-    '<p class="small muted">仅推荐 C 岗已确认的白名单账号视频。建议先独立作答；案例与观点不等于标准答案、实时政策或实证依据。</p>'+body;
+  const platform=formats[item.platform].label;
+  const sourceLink=`<a class="quiet-link" href="${h(link)}" target="_blank" rel="noopener noreferrer">在原站观看 ↗</a>`;
+  const topic=question?.topic?topicName(question.topic):'';
+  return `<header class="learning-title">
+    <h2>财经视频拓展</h2>
+    <button type="button" class="quiet-link" data-learning-action="return">← ${h(returnLabel)}</button>
+  </header>
+  <div class="learning-grid">
+    <div class="learning-playback">
+      <div class="learning-screen">
+        <div class="learning-poster" data-learning-poster>
+          ${embed?'<button type="button" class="button secondary" data-learning-action="play">加载播放器</button>':sourceLink}
+          <p>${embed?'点击后加载哔哩哔哩官方播放器。':'该视频在'+h(platform)+'原站观看。'}</p>
+        </div>
+        <div data-learning-player hidden></div>
+      </div>
+      <div class="learning-player-actions">
+        ${embed?sourceLink:''}
+        <button type="button" class="text-button" data-learning-action="close" hidden>关闭播放器</button>
+      </div>
+    </div>
+    <aside class="learning-information" aria-label="视频信息">
+      <p class="small learning-source">${h(platform)}${item.author?' · '+h(item.author):''}</p>
+      <h3>${h(item.title)}</h3>
+      ${item.locator?`<p class="small muted">视频位置 · ${h(item.locator)}</p>`:''}
+      ${item.note?`<section><h4>与本题的关联</h4><p>${h(item.note)}</p></section>`:''}
+      ${topic?`<section><h4>拓展知识点</h4><p class="learning-topic">${h(topic)}</p></section>`:''}
+      <section class="learning-provenance"><h4>来源说明</h4>
+        <p>财经白名单 · ${h(platform)}原发作品${item.metadata_checked_on?' · 元数据核对于 '+h(item.metadata_checked_on):''}</p>
+        ${item.scope?`<p>${h(item.scope)}</p>`:''}
+      </section>
+    </aside>
+  </div>`;
 }
 export function createLearningController(root,{online=false,isVisible=()=>true,fetcher=globalThis.fetch,timeoutMs=6000,onVisibilityChange=()=>{}}={}){
   let active=null;
@@ -68,14 +91,34 @@ export function createLearningController(root,{online=false,isVisible=()=>true,f
   }
   function paint(state){
     if(active!==state || !isVisible(state.id))return;
-    const el=root.querySelector('[data-learning-slot]');
-    if(!el)return;
-    const markup=learningMarkup(state.question,state.result);
-    const changed=el.hidden!==!markup;
-    el.hidden=!markup;
-    el.innerHTML=markup;
-    const nav=root.querySelector('[data-section-jump="learning-extension"]');
-    if(nav)nav.hidden=!markup;
+    const pane=root.querySelector('[data-learning-slot]');
+    const tabs=root.querySelector('[data-learning-tabs]');
+    const original=root.querySelector('[data-learning-original]');
+    if(!pane||!tabs||!original)return;
+    const label=tabs.querySelector('[data-learning-tab="original"]').textContent.trim();
+    const markup=learningMarkup(state.question,state.result,'返回'+label);
+    const hasVideo=Boolean(markup);
+    const video=hasVideo&&state.tab==='video';
+    const changed=pane.hidden!==!video||tabs.hidden!==!hasVideo;
+    tabs.hidden=!hasVideo;
+    tabs.toggleAttribute('data-video-active',video);
+    pane.hidden=!video;
+    original.hidden=video;
+    if(hasVideo){
+      original.setAttribute('role','tabpanel');
+      original.setAttribute('aria-labelledby','learning-original-tab');
+    }
+    if(!video)clearPlayer(pane);
+    if(state.pane!==pane||state.markup!==markup){
+      pane.innerHTML=markup;
+      state.pane=pane;
+      state.markup=markup;
+    }
+    for(const tab of tabs.querySelectorAll('[data-learning-tab]')){
+      const selected=(tab.dataset.learningTab==='video')===video;
+      tab.setAttribute('aria-selected',String(selected));
+      tab.tabIndex=selected?0:-1;
+    }
     if(changed)onVisibilityChange();
   }
   async function load(state){
@@ -91,25 +134,51 @@ export function createLearningController(root,{online=false,isVisible=()=>true,f
       if(active===state && isVisible(state.id)){state.result={status:'search_incomplete',material:null};paint(state)}
     }finally{clearTimeout(state.timeout)}
   }
-  function mount(record){
+  function mount(record,view){
     const slot=root.querySelector('[data-learning-slot]');
     if(!record||!slot||!record.id){abort();return}
     const key=record.id+':'+record.question.question_id;
-    if(active?.key===key){paint(active);return}
+    if(active?.key===key){
+      if(active.view!==view){active.view=view;active.tab='original'}
+      paint(active);
+      return;
+    }
     abort();
-    const state={key,id:record.id,question:record.question,result:{status:online?'loading':'offline',material:null}};
+    const state={key,view,id:record.id,question:record.question,tab:'original',
+      result:{status:online?'loading':'offline',material:null}};
     active=state;paint(state);
     // Let the question, controls and draft render first. Independent request never gates answering.
     if(online)state.defer=setTimeout(()=>void load(state),0);
   }
+  function selectTab(tab){
+    if(!active||!isVisible(active.id)||root.querySelector('[data-learning-tabs]')?.hidden!==false)return;
+    if(active.tab===tab)return;
+    const viewport=root.ownerDocument.defaultView;
+    if(tab==='video')active.originalScroll=viewport.scrollY;
+    active.tab=tab;
+    paint(active);
+    root.querySelector('[data-learning-tab][aria-selected="true"]')?.focus({preventScroll:true});
+    if(tab==='original')viewport.scrollTo({top:active.originalScroll??0,behavior:'instant'});
+  }
+  function clearPlayer(pane){
+    const host=pane.querySelector('[data-learning-player]');
+    if(!host||host.hidden)return;
+    host.replaceChildren();
+    host.hidden=true;
+    pane.querySelector('[data-learning-poster]').hidden=false;
+    pane.querySelector('[data-learning-action="close"]').hidden=true;
+  }
   function click(event){
+    const tab=event.target.closest?.('[data-learning-tab]');
+    if(tab){selectTab(tab.dataset.learningTab);return}
     const b=event.target.closest?.('[data-learning-action]');
     if(!b||!active||!isVisible(active.id))return;
+    if(b.dataset.learningAction==='return'){selectTab('original');return}
     const slot=root.querySelector('[data-learning-slot]'),host=slot?.querySelector('[data-learning-player]');
-    if(!host)return;
+    if(!host||slot.hidden)return;
     if(b.dataset.learningAction==='close'){
-      host.replaceChildren();host.hidden=true;
-      const play=slot.querySelector('[data-learning-action="play"]');if(play)play.hidden=false;
+      clearPlayer(slot);
+      slot.querySelector('[data-learning-action="play"]')?.focus({preventScroll:true});
       return;
     }
     if(b.dataset.learningAction!=='play')return;
@@ -119,10 +188,20 @@ export function createLearningController(root,{online=false,isVisible=()=>true,f
     frame.src=url;frame.title='哔哩哔哩官方播放器 · '+String(active.result.material.title||'相关视频');
     frame.loading='lazy';frame.referrerPolicy='no-referrer';frame.allowFullscreen=true;
     frame.setAttribute('allow','fullscreen; autoplay \'none\'');
-    const close=doc.createElement('button');close.type='button';close.className='text-button';
-    close.dataset.learningAction='close';close.textContent='关闭播放器';
-    host.replaceChildren(frame,close);host.hidden=false;b.hidden=true;
+    host.replaceChildren(frame);
+    host.hidden=false;
+    slot.querySelector('[data-learning-poster]').hidden=true;
+    const close=slot.querySelector('[data-learning-action="close"]');
+    close.hidden=false;
+    close.focus({preventScroll:true});
   }
   root.addEventListener('click',click);
+  root.addEventListener('keydown',event=>{
+    const tab=event.target.closest?.('[data-learning-tab]');
+    if(!tab||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+    event.preventDefault();
+    selectTab(event.key==='Home'?'original':event.key==='End'?'video':
+      tab.dataset.learningTab==='original'?'video':'original');
+  });
   return {mount,dispose:abort};
 }
