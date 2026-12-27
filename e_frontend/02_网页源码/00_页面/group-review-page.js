@@ -1,3 +1,4 @@
+import { reviewKey, reviewQueue } from '../03_服务适配/review-routine.js';
 import { practiceService as service } from '../03_服务适配/practice-service.js';
 import { button, h, link, modes, sectionNav, title } from './page-elements.js';
 import { recordList } from './progress-panel.js';
@@ -8,8 +9,8 @@ export function groupReviewPage(group) {
   const complete = completed.length === size;
   const chapters = [...new Set(completed.map(record => service.getChapter(record.question.question_id)?.title).filter(Boolean))];
   const suggestions = [...new Set(completed.map(record => record.gap).filter(Boolean))];
-  const saved = service.getReview();
-  const toReview = completed.filter(record => saved.includes(record.question.question_id));
+  const saved = new Set(reviewQueue().map(entry => reviewKey(entry.questionId, entry.track)));
+  const toReview = completed.filter(record => saved.has(reviewKey(record.question.question_id, record.interviewTrack)));
   const active = records.at(-1);
   const attrs = `data-id="${h(id)}"`;
   return `${link('← 练习首页', '', 'back-link')}
@@ -25,7 +26,7 @@ export function groupReviewPage(group) {
     </div>
     ${group.summary ? `<section id="weakness-summary" class="panel response"><h2>本场薄弱点</h2><p>${h(group.summary.summary_text)}</p></section>` : ''}
     <section class="panel response jump-target" id="group-answers" tabindex="-1"><h2>逐题复盘</h2>${recordList(completed, '本场暂无已完成题目。')}</section>
-    <section class="panel response jump-target" id="group-retry" tabindex="-1"><h2>本场待重练 · ${toReview.length} 题</h2>${recordList(toReview, '可以在单题复盘中加入待重练。')}</section>
+    <section class="panel response jump-target" id="group-retry" tabindex="-1"><h2>本场待重练 · ${toReview.length} 题</h2>${recordList(toReview, '可以在单题复盘中安排重练日期。')}</section>
     <div class="actions">
       ${!endedAt && !complete ? `${active.stage === 'complete' ? button('继续本场', 'next-in-group', 'button primary', attrs) :
         link('继续第 ' + records.length + ' 题', 'session/' + active.id, 'button primary')}

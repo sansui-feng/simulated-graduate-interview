@@ -1,6 +1,6 @@
 import { preferred } from '../00_页面/interview-track.js';
 import {offsetWeek,scheduleWeek,slotOccurrence,validateSchedule} from './study-schedule.js';
-export function bindHttpPlanner({api,local,save,request,refresh}) {
+export function bindHttpPlanner({api,local,save,refresh}) {
   function run(key){
     const pid=local('slot:'+key,null),r=pid&&api.get(pid);if(!r)return null;
     const g=r.groupId&&api.getGroup(r.groupId);
@@ -39,7 +39,7 @@ export function bindHttpPlanner({api,local,save,request,refresh}) {
       const schedule=api.getSettings().schedule,slot=schedule?.slots.find(s=>s.id===id);if(!slot)throw Error('这个时段已调整。');
       const cur=scheduleWeek(now,schedule.zone).week;if(![cur,offsetWeek(cur,1)].includes(week))throw Error('这个时段已过期。');
       // Stable key survives double-tap / a lost creation response and parallel tabs.
-      const x=await request('/x/sessions',{client_request_id:'plan-'+id+'-'+week,practice_mode:'random',interview_track:preferred(),questionCount:slot.questionCount});
+      const x=await api.create({mode:'random',interview_track:preferred(),questionCount:slot.questionCount}, 'plan-'+id+'-'+week);
       save('slot:'+key,x.id);await refresh();return run(key).route;
     }
   };

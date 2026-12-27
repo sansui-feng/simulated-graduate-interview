@@ -2,6 +2,8 @@ import { getTheme, targetSchool, themeFor } from '../01_视觉样式/school-them
 import { practiceService as service } from '../03_服务适配/practice-service.js';
 import { button, h, link, modes } from './page-elements.js';
 import { schoolCrest } from './school-identity.js';
+import { routineCard } from './review-center.js';
+import { bankProgressCard } from './question-bank-progress.js';
 import { planCard } from './schedule-panel.js';
 import { progress, progressCard, recordList } from './progress-panel.js';
 
@@ -15,10 +17,8 @@ export function homePage(settings) {
     .map(group => group.records.at(-1)?.id));
   const unfinished = data.records.find(record => !['complete', 'abandoned'].includes(record.stage) ||
     (record.stage === 'complete' && betweenQuestions.has(record.id)));
-  const saved = service.getReview().length;
   const resumeRoute = unfinished ? (unfinished.stage === 'complete' ? 'review/' : 'session/') + unfinished.id : '';
   const primary = unfinished ? link('继续练习 <span aria-hidden="true">→</span>', resumeRoute, 'button primary') :
-    saved ? link('进入待重练 <span aria-hidden="true">→</span>', 'growth/saved', 'button primary') :
     button('开始练习 <span aria-hidden="true">→</span>', 'choose-mode', 'button primary', 'aria-haspopup="dialog"');
   const choices = Object.entries(modes).map(([key, [name, icon, description]]) => `
     <a class="panel mode-card" href="#/choose/${key}"><span class="mode-icon" aria-hidden="true">${icon}</span>
@@ -37,6 +37,8 @@ export function homePage(settings) {
       ${identity.motto ? `<p class="school-motto">${h(identity.mottoLabel ? identity.mottoLabel + ' · ' : '')}${h(identity.motto)}</p>` : ''}</div>
     </div>
   </section>
+  ${bankProgressCard(data.records)}
+  ${routineCard(data, settings, groups)}
   <div class="home-overview">${progressCard(data, settings)}${planCard(service.getScheduleOverview(), settings.schedule)}</div>
   <section class="home-modes"><div class="section-line"><div><h2>选择练习方式</h2><p class="muted">同一轮练习包含初答、追问和重答。</p></div><span class="bank-count">${service.countQuestions()} 道中英文题目</span></div>
     <div class="mode-grid">${choices}</div>
@@ -47,6 +49,6 @@ export function homePage(settings) {
     </div>
     <div class="mode-grid">${choices}</div>
   </dialog>
-  <section class="panel recent"><div class="section-line"><h2>最近练习</h2>${link('全部记录 →', 'growth', 'quiet-link')}</div>
+  <section class="panel recent"><div class="section-line"><h2>最近练习</h2>${link('全部记录 →', 'review/history', 'quiet-link')}</div>
     ${recordList(data.records.filter(r => r.stage !== 'abandoned').slice(0, 4), '完成第一轮后，可以在这里回看。', data.zone)}</section>`;
 }
