@@ -95,22 +95,13 @@ class Studio(PracticeService):
     @staticmethod
     def purge(c):
         c.execute("UPDATE de_clip SET data=NULL,status='expired',error='recording_expired' WHERE data IS NOT NULL AND created < ? AND status NOT IN ('transcribing','queued')",(now()-3600000,))
-    @staticmethod
-    def excluded_ids(o):
-        value=o.get('excludeIds')
-        if value is None: return set()
-        if not isinstance(value,list) or len(value)>1000 or any(not isinstance(x,str) for x in value):
-            bad("excludeIds 须为题目编号文本列表","invalid_exclude_ids")
-        return set(value)
     def match(self,o):
         if any(not isinstance(o.get(k,''),str) for k in FILTERS): bad("筛选值须为文本")
-        excluded=self.excluded_ids(o)
         return [q for q in self.questions if all(not o.get(k) or q.get(k)==o[k] for k in ('language','type')) and
                 (not o.get('topic') or topic_matches(q['topic'],o['topic'])) and
                 (not o.get('subjectId') or self.index.get(q['question_id'],(None,None))[0]==o['subjectId']) and
                 (not o.get('chapterId') or self.index.get(q['question_id'],(None,None))[1]==o['chapterId']) and
-                (not o.get('questionId') or q['question_id']==o['questionId']) and q['question_id']!=o.get('excludeId')
-                and q['question_id'] not in excluded]
+                (not o.get('questionId') or q['question_id']==o['questionId']) and q['question_id']!=o.get('excludeId')]
     def put_item(self,c,sid,pos,q):
         pid=new_id(); t=time.time()
         c.execute("INSERT INTO practice(id,question,stage,created_at,updated_at) VALUES (?,?,'awaiting_initial',?,?)",(pid,j(q),t,t))
@@ -126,15 +117,13 @@ class Studio(PracticeService):
             o['questionId']=alias
         track=o.get('interview_track','professional')
         if track not in ('professional','academic'): bad("面试方向只接受 professional 或 academic","invalid_interview_track")
-        allowed=set(FILTERS)|{'excludeIds','interview_track','practice_mode','client_request_id','questionCount','initialThinking','revisionThinking','initialSeconds','revisionSeconds'}
+        allowed=set(FILTERS)|{'interview_track','practice_mode','client_request_id','questionCount','initialThinking','revisionThinking','initialSeconds','revisionSeconds'}
         if set(o)-allowed: bad("不支持的筛选或创建字段；没有院校、年份归属数据时不做推断。","unsupported_field")
-        excluded=self.excluded_ids(o)
         mode=o.get('practice_mode','random')
         if mode not in ('random','topic','mock'): bad("未知练习模式")
         count=integer(o,'questionCount',1,1,5)
         if mode=='mock' and count!=1: bad("模拟面试首版为单题")
         opts={**{k:o[k] for k in FILTERS if o.get(k)},'practice_mode':mode,'questionCount':count,'interview_track':track}
-        if excluded: opts['excludeIds']=sorted(excluded)
         for phase,default in [('initial',90),('revision',60)]:
             opts[phase+'Seconds']=integer(o,phase+'Seconds',default,5,300)
             opts[phase+'Thinking']=integer(o,phase+'Thinking',30 if phase=='initial' else 15,0,90)
