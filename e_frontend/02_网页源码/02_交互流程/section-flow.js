@@ -12,7 +12,8 @@ export function bindSectionFlow(app) {
   function sync() {
     const nav = app.querySelector('.section-nav');
     if (!nav) return;
-    const buttons = [...nav.querySelectorAll('[data-section-jump]')];
+    const buttons = [...nav.querySelectorAll('[data-section-jump]')].filter(button => !button.hidden && !sectionFor(button)?.hidden);
+    if (!buttons.length) return;
     const line = Math.min(innerHeight - 1, Math.max(90, nav.getBoundingClientRect().bottom + 28));
     let current = buttons[0];
     let top = -Infinity;
@@ -35,9 +36,9 @@ export function bindSectionFlow(app) {
 
   app.addEventListener('click', event => {
     const jump = event.target.closest('[data-section-jump]');
-    if (!jump) return;
+    if (!jump || jump.hidden) return;
     const section = sectionFor(jump);
-    if (!section) return;
+    if (!section || section.hidden) return;
     if (section instanceof HTMLDetailsElement) section.open = true;
     select(jump);
     section.focus({ preventScroll: true });

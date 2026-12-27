@@ -23,6 +23,7 @@ export function groupReviewPage(group) {
         ${suggestions.length ? `<ul class="review-points">${suggestions.map(item => `<li>${h(item)}</li>`).join('')}</ul>` : '<p class="muted">完成一题后显示改进建议。</p>'}
       </section>
     </div>
+    ${group.summary ? `<section id="weakness-summary" class="panel response"><h2>本场薄弱点</h2><p>${h(group.summary.summary_text)}</p></section>` : ''}
     <section class="panel response jump-target" id="group-answers" tabindex="-1"><h2>逐题复盘</h2>${recordList(completed, '本场暂无已完成题目。')}</section>
     <section class="panel response jump-target" id="group-retry" tabindex="-1"><h2>本场待重练 · ${toReview.length} 题</h2>${recordList(toReview, '可以在单题复盘中加入待重练。')}</section>
     <div class="actions">

@@ -3,6 +3,7 @@ import wave
 import json, os, random, re, sqlite3, tempfile, subprocess, shutil, time, uuid, threading
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
+from .catalog import checked_index, topic_matches
 from .service import PracticeService, Problem, PUBLIC_FIELDS
 P=Path(__file__).resolve().parent
 def bad(msg,code="invalid_request",status=400): raise Problem(status,code,msg)
@@ -15,13 +16,59 @@ def integer(o,k,default,lo,hi):
     if type(v) is not int or not lo<=v<=hi: bad("时限或题数超出范围："+k)
     return v
 FILTERS=("language","type","topic","subjectId","chapterId","questionId","excludeId")
+
+ASR_MESSAGES = {
+    "asr_not_configured": "本机尚未配置语音转写。",
+    "asr_model_missing": "找不到配置的本机语音模型文件。",
+    "asr_tools_missing": "本机缺少语音转写工具，或转码工具无法运行。",
+    "asr_model_unusable": "本机语音转写引擎无法加载配置的模型。",
+    "asr_probe_timeout": "本机语音转写模型的启动检查超时。",
+}
+
+
+def check_asr_model(model):
+    """Probe the local engine once per service with silence, never user audio."""
+    if model is None:
+        return "asr_not_configured"
+    if not model.is_file():
+        return "asr_model_missing"
+    ffmpeg, whisper = shutil.which("ffmpeg"), shutil.which("whisper-cli")
+    if not ffmpeg or not whisper:
+        return "asr_tools_missing"
+    try:
+        subprocess.run([ffmpeg, "-version"], stdout=subprocess.DEVNULL,
+                       stderr=subprocess.DEVNULL, check=True, timeout=5)
+    except (OSError, subprocess.SubprocessError):
+        return "asr_tools_missing"
+    try:
+        with tempfile.TemporaryDirectory(prefix="local-de-asr-check-") as directory:
+            sample = Path(directory) / "silence.wav"
+            with wave.open(str(sample), "wb") as audio:
+                audio.setparams((1, 2, 16000, 0, "NONE", "not compressed"))
+                audio.writeframes(bytes(32000))
+            subprocess.run([whisper, "-m", str(model.resolve()), "-f", str(sample),
+                            "-l", "auto", "-dl", "-ng", "-t", "4"],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                           check=True, timeout=30)
+    except subprocess.TimeoutExpired:
+        return "asr_probe_timeout"
+    except (OSError, subprocess.SubprocessError, wave.Error):
+        return "asr_model_unusable"
+    return None
+
+
 class Studio(PracticeService):
     def __init__(self,*a,asr_model=None,**kw):
         super().__init__(*a,**kw)
-        self.catalog=obj((P/'e_catalog.json').read_text())
-        self.index={qid:(s['id'],c['id']) for s in self.catalog['subjects'] for c in s['chapters'] for qid in c['questionIds']}
+        self.catalog=obj((P/'e_catalog.json').read_text(encoding='utf-8'))
+        try:
+            self.index=checked_index(self.catalog,self.questions)
+        except ValueError:
+            super().close()
+            raise
         self.by_id={q['question_id']:q for q in self.questions}
         self.asr_model=Path(asr_model) if asr_model else None
+        self.asr_error = check_asr_model(self.asr_model)
         self.executor=ThreadPoolExecutor(max_workers=1,thread_name_prefix="offline-asr")
         self.audio_lock=threading.RLock()
         with self.connect(immediate=True) as c:
@@ -33,28 +80,50 @@ class Studio(PracticeService):
     def close(self):
         self.executor.shutdown(wait=True)
         super().close()
+
+    @property
+    def asr_available(self):
+        return self.asr_error is None
+
+    @property
+    def asr_message(self):
+        return ASR_MESSAGES.get(self.asr_error)
+
+    def require_asr(self):
+        if not self.asr_available:
+            bad(self.asr_message, "asr_unavailable", 503)
     @staticmethod
     def purge(c):
         c.execute("UPDATE de_clip SET data=NULL,status='expired',error='recording_expired' WHERE data IS NOT NULL AND created < ? AND status NOT IN ('transcribing','queued')",(now()-3600000,))
     def match(self,o):
         if any(not isinstance(o.get(k,''),str) for k in FILTERS): bad("筛选值须为文本")
-        return [q for q in self.questions if all(not o.get(k) or q.get(k)==o[k] for k in ('language','topic','type')) and
+        return [q for q in self.questions if all(not o.get(k) or q.get(k)==o[k] for k in ('language','type')) and
+                (not o.get('topic') or topic_matches(q['topic'],o['topic'])) and
                 (not o.get('subjectId') or self.index.get(q['question_id'],(None,None))[0]==o['subjectId']) and
                 (not o.get('chapterId') or self.index.get(q['question_id'],(None,None))[1]==o['chapterId']) and
                 (not o.get('questionId') or q['question_id']==o['questionId']) and q['question_id']!=o.get('excludeId')]
     def put_item(self,c,sid,pos,q):
         pid=new_id(); t=time.time()
         c.execute("INSERT INTO practice(id,question,stage,created_at,updated_at) VALUES (?,?,'awaiting_initial',?,?)",(pid,j(q),t,t))
+        cfg=obj(c.execute("SELECT options FROM de_session WHERE id=?",(sid,)).fetchone()[0])
+        c.execute("UPDATE practice SET creation_provider=?,interview_track=? WHERE id=?",(j(self.coach_info),cfg.get('interview_track'),pid))
         c.execute("INSERT INTO de_item(pid,sid,pos) VALUES (?,?,?)",(pid,sid,pos))
         return pid
     def start_session(self,o):
-        allowed=set(FILTERS)|{'practice_mode','client_request_id','questionCount','initialThinking','revisionThinking','initialSeconds','revisionSeconds'}
+        o=dict(o)
+        if 'question_id' in o:
+            alias=o.pop('question_id')
+            if 'questionId' in o and o['questionId']!=alias: bad("题号不一致")
+            o['questionId']=alias
+        track=o.get('interview_track','professional')
+        if track not in ('professional','academic'): bad("面试方向只接受 professional 或 academic","invalid_interview_track")
+        allowed=set(FILTERS)|{'interview_track','practice_mode','client_request_id','questionCount','initialThinking','revisionThinking','initialSeconds','revisionSeconds'}
         if set(o)-allowed: bad("不支持的筛选或创建字段；没有院校、年份归属数据时不做推断。","unsupported_field")
         mode=o.get('practice_mode','random')
         if mode not in ('random','topic','mock'): bad("未知练习模式")
         count=integer(o,'questionCount',1,1,5)
         if mode=='mock' and count!=1: bad("模拟面试首版为单题")
-        opts={**{k:o[k] for k in FILTERS if o.get(k)},'practice_mode':mode,'questionCount':count}
+        opts={**{k:o[k] for k in FILTERS if o.get(k)},'practice_mode':mode,'questionCount':count,'interview_track':track}
         for phase,default in [('initial',90),('revision',60)]:
             opts[phase+'Seconds']=integer(o,phase+'Seconds',default,5,300)
             opts[phase+'Thinking']=integer(o,phase+'Thinking',30 if phase=='initial' else 15,0,90)
@@ -64,7 +133,10 @@ class Studio(PracticeService):
         with self.connect(immediate=True) as c:
             existing=c.execute("SELECT * FROM de_session WHERE token=?",(key,)).fetchone() if key else None
             if existing:
-                if obj(existing['options'])!=opts: bad("相同请求键不能更换配置","request_conflict",409)
+                saved=obj(existing['options'])
+                if 'interview_track' not in saved and 'interview_track' not in o:
+                    opts.pop('interview_track',None)
+                if saved!=opts: bad("相同请求键不能更换配置","request_conflict",409)
                 return 200,c.execute('SELECT pid FROM de_item WHERE sid=? AND pos=0',(existing['id'],)).fetchone()[0]
             if len(pool)<count: bad(f"符合条件 {len(pool)} 题，不足本场 {count} 题","empty_or_short_pool",422)
             qs=[{k:q[k] for k in PUBLIC_FIELDS} for q in random.sample(pool,count)]
@@ -120,9 +192,12 @@ class Studio(PracticeService):
             sessions=[dict(r) for r in c.execute('SELECT id,options,created,ended,snapshots FROM de_session ORDER BY created DESC')]
         recs=[self.data(pid) for pid in ids]
         for s in sessions:
-            s['size']=len(obj(s.pop('snapshots'))); s['options']=obj(s['options'])
+            s['size']=len(obj(s.pop('snapshots'))); s['options']=obj(s['options']); s['interview_track']=s['options'].get('interview_track')
+            done=[r for r in recs if r['session_id']==s['id'] and r['stage']=='complete']
+            if any((r["evidence"]["revision"] or {}).get("coach") for r in done):
+                from .coach_contract import summarize
+                s['summary']={**summarize(done),'session_id':s['id']}
             if not s['ended']:
-                done=[r for r in recs if r['session_id']==s['id'] and r['stage']=='complete']
                 if len(done)==s['size']: s['ended']=max(r['completed_at'] for r in done)
         return {'records':recs,'sessions':sessions}
     def submit(self,pid,stage,answer=None,retry=False):
@@ -150,6 +225,7 @@ class Studio(PracticeService):
             other=c.execute('SELECT pid,phase FROM de_clip WHERE id=?',(token,)).fetchone()
             if other and (other['pid']!=pid or other['phase']!=phase): bad("录音不属于该练习阶段","recording_owner",409)
             if old and old['status'] in ('queued','transcribing'): bad("已在转写","busy",409)
+            self.require_asr()
             active,total=c.execute("SELECT COUNT(*),COALESCE(SUM(length(data)),0) FROM de_clip WHERE data IS NOT NULL").fetchone()
             if active>=8 or total+len(data)>48*1024*1024: bad("本地录音队列已满","audio_quota",429)
             if old: c.execute('DELETE FROM de_clip WHERE pid=? AND phase=?',(pid,phase))
@@ -162,13 +238,14 @@ class Studio(PracticeService):
             r=c.execute("SELECT id,status,length(data) n FROM de_clip WHERE pid=? AND phase=?",(pid,phase)).fetchone()
             if not r: bad("没有该录音","missing_recording",404)
             if r['status']!='failed' or not r['n']: bad("当前录音不可重试","not_retryable",409)
+            self.require_asr()
             c.execute("UPDATE de_clip SET status='queued',error=NULL WHERE id=?",(r['id'],))
         self.executor.submit(self.recognize,pid,phase,r['id'])
     def recognize(self,pid,phase,token):
         with self.connect(immediate=True) as c:
             r=c.execute("SELECT * FROM de_clip WHERE id=? AND status='queued'",(token,)).fetchone()
             if not r:return
-            m=self._meta(c,pid); cfg=obj(m['options']); lang=obj(self.read(c,pid)['question'])['language']
+            m=self._meta(c,pid); cfg=obj(m['options'])
             c.execute("UPDATE de_clip SET status='transcribing' WHERE id=?",(token,))
         code='asr_unavailable'; text=None; duration=None
         try:
@@ -185,7 +262,8 @@ class Studio(PracticeService):
                 if not .15<=duration<=limit+1: code='audio_duration'; raise ValueError
                 if not signal or math.sqrt(sum(v*v for v in signal)/len(signal))<25: code='no_speech'; raise ValueError
                 code='asr_failed'; out=str(Path(d)/'words')
-                subprocess.run(['whisper-cli','-m',str(self.asr_model),'-f',str(wav),'-l',lang,'-otxt','-of',out,'-nt','-ng','-t','4'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,timeout=360)
+                # Preserve the spoken answer, even when the prompt is in another language.
+                subprocess.run(['whisper-cli','-m',str(self.asr_model),'-f',str(wav),'-l','auto','-otxt','-of',out,'-nt','-ng','-t','4'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,check=True,timeout=360)
                 words=Path(out+'.txt').read_text().strip()
                 if not words or len(words)>8000 or words in ('[BLANK_AUDIO]','(silence)'): code='no_speech'; raise ValueError
                 text=words

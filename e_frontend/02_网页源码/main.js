@@ -1,3 +1,9 @@
+import { setCampusBackground } from './01_视觉样式/campus-backgrounds.js';
+import { loadModelSettings } from './00_页面/model-settings.js';
+import './01_视觉样式/interview-track.css';
+import { afterSetupRender } from './00_页面/interview-track.js';
+import { createLearningController } from './00_页面/learning-extension.js';
+import './01_视觉样式/learning-extension.css';
 import './01_视觉样式/theme.css';
 import './01_视觉样式/base.css';
 import './01_视觉样式/components.css';
@@ -13,6 +19,7 @@ import { groupReviewPage } from './00_页面/group-review-page.js';
 import { reviewPage } from './00_页面/review-page.js';
 import { growthPage } from './00_页面/growth-page.js';
 import { settingsPage } from './00_页面/settings-page.js';
+import { coachLabel } from './03_服务适配/coach-label.js';
 import { h, info, link, modes, title } from './00_页面/page-elements.js';
 import { bindCameraFlow } from './02_交互流程/camera-flow.js';
 import { bindSectionFlow } from './02_交互流程/section-flow.js';
@@ -30,6 +37,7 @@ let message = '';
 const current = () => location.hash.slice(2).split('/');
 const isCurrent = id => current()[0] === 'session' && current()[1] === id;
 const navigate = route => { location.hash = '#/' + route; };
+const learning = createLearningController(app,{online,isVisible:id=>{const [route,argument]=current();return ['session','review'].includes(route)&&argument===id},onVisibilityChange:()=>sections.refresh()});
 
 function clearError() {
   message = '';
@@ -59,12 +67,20 @@ function render({ focus } = {}) {
   else if (route === 'session' || route === 'review') page = title('找不到这轮练习', '它可能来自另一台设备，或已被结束。') + link('返回首页', '');
   else page = homePage(settings);
   const section = route === 'growth' || route === 'settings' ? route : '';
-  app.innerHTML = `<header class="site-header"><div class="shell topbar"><a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">经</span><span>经金面试陪练</span></a>
+  app.innerHTML = `<header class="site-header"><div class="shell topbar"><a class="brand" href="#/"><span class="brand-mark" aria-hidden="true">经</span><span>经纬·问鼎</span></a>
     <nav aria-label="主导航">${Object.entries({ '': '练习', growth: '成长', settings: '设置' }).map(([key, name]) =>
       `<a href="#/${key}" ${key === section ? 'aria-current="page"' : ''}>${name}</a>`).join('')}</nav></div></header>
     <aside class="shell practice-reminder" id="practice-reminder" aria-label="练习提醒" hidden></aside>
     <main id="main" class="shell main" tabindex="-1">${storageNotice ? info(h(storageNotice), 'error') : ''}${page}</main>
-    <footer class="shell footer"><span>经金面试陪练</span><span>${online ? '本机 HTTP 联调 · AI 反馈为演示' : '本地演示 · 同设备记录'}</span></footer>`;
+    <footer class="shell footer"><span>经纬·问鼎</span><span data-coach-status>${online ? h('本机 HTTP · ' + coachLabel(service.coachProvider())) : '本地演示 · 同设备记录'}</span></footer>`;
+  learning.mount(record, route);
+  if (route === 'choose') afterSetupRender();
+  if (route === 'settings' && online) void loadModelSettings(app, async () => {
+    const footer = app.querySelector('[data-coach-status]');
+    try { const coach = await service.refreshCoach(); if (footer?.isConnected) footer.textContent = '本机 HTTP · ' + coachLabel(coach); }
+    catch { if (footer?.isConnected) footer.textContent = '设置已应用，请刷新核对当前生成服务'; }
+  });
+  app.querySelectorAll('[data-campus-background]').forEach(element => setCampusBackground(element, settings));
   if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
   camera.attach();
   schedule.refresh();
@@ -132,6 +148,7 @@ window.addEventListener('hashchange', enter);
 window.addEventListener('pageshow', event => { if (event.persisted) enter(); });
 window.addEventListener('pagehide', interview.dispose);
 window.addEventListener('pagehide', recording.dispose);
+window.addEventListener('pagehide', learning.dispose);
 document.querySelector('.skip').addEventListener('click', event => {
   event.preventDefault();
   document.querySelector('#main')?.focus();

@@ -1,6 +1,7 @@
 """Search numbered paragraphs in the checked-in news snapshots."""
 
 from datetime import date
+import hashlib
 from functools import lru_cache
 from pathlib import Path
 import re
@@ -8,24 +9,40 @@ import unicodedata
 from urllib.parse import urlsplit
 
 
-ROOT = Path(__file__).resolve().parent
+if __package__:
+    from .kb_paths import knowledge_root, REVIEW_MANIFEST
+else:
+    from kb_paths import knowledge_root, REVIEW_MANIFEST
+
+ROOT = knowledge_root()
 ARCHIVE = ROOT / "03-新闻知识库" / "原始新闻"
 PARAGRAPH = re.compile(r"^###\s+(\d+:\d+)\s*$", re.M)
 DATE = re.compile(r"(20\d{2})[-年](\d{1,2})(?:[-月](\d{1,2}))?")
 REVIEWED = {
     "https://m.bjnews.com.cn/detail/1787302916129877.html": {
-        "paragraphs": {"6:8", "6:12"},
+        "paragraphs": {"6:12": "80605342113439a4ef6a27585cc5f01cc015cc28459346156a097916c2997ddf", "6:8": "16a370c4738e4eb64cde5f8072f53efc46585266750c58b81ea28679c41b3008"},
         "publisher": "新京报贝壳财经",
         "date": "2026-08-21",
     }
 }
 
 
+@lru_cache(maxsize=1)
+def _verified_paragraphs():
+    import json
+    try:
+        rows = json.loads(REVIEW_MANIFEST.read_text("utf-8"))
+        return {(r["event"], r["archive_url"], r["locator"]): r for r in rows}
+    except (OSError, ValueError, TypeError, KeyError):
+        return {}
+
 def normalize(text):
     return re.sub(r"[^\w]+|_", "", unicodedata.normalize("NFKC", text).casefold())
 
 
 def event_dirs():
+    if not ARCHIVE.is_dir():
+        return []
     return sorted(path for path in ARCHIVE.iterdir() if path.is_dir() and (path / "00-材料清单.md").is_file())
 
 
@@ -112,8 +129,10 @@ def news_hits(query, *, event=None, period=None, news_url=None, limit=3):
                 direct = sum(key in body for key in keywords)
                 if any(key not in body and key not in heading for key in keywords) or (keywords and not direct):
                     continue
-                confirmed = locator in verified.get("paragraphs", ())
-                rank = (direct, confirmed, "官方原文" in classification,
+                review = _verified_paragraphs().get((folder.name, url, locator), {})
+                digest = hashlib.sha256(text.encode("utf-8")).hexdigest()
+                confirmed = review.get("sha256") == digest or verified.get("paragraphs", {}).get(locator) == digest
+                rank = (confirmed, direct, "官方原文" in classification,
                         sum(key in heading for key in keywords), published or "", min(len(body), 140))
                 candidates.append((rank, folder, path, locator, text, title, fields, url, published, confirmed))
 
@@ -134,7 +153,7 @@ def news_hits(query, *, event=None, period=None, news_url=None, limit=3):
             "text_kind": "news_snapshot",
             "supports": "用于核对刊载原文中的表述。未复核段落需回查原页。",
             "source": {
-                "type": "news", "title": title, "path": path.relative_to(ROOT.parent).as_posix(),
+                "type": "news", "title": title, "path": "c_knowledge/" + path.relative_to(ROOT).as_posix(),
                 "locator": locator, "urls": [url], "published_date": published,
                 "publisher": REVIEWED.get(url, {}).get("publisher", fields.get("刊载平台")),
                 "event": folder.name, "classification": classification,

@@ -1,3 +1,4 @@
+import { coachLabel, recordCoach } from '../03_服务适配/coach-label.js';
 import { topicName } from '../03_服务适配/topic-catalog.js';
 import { h, link, modes } from './page-elements.js';
 import { offsetWeek, scheduleWeek } from '../03_服务适配/study-schedule.js';
@@ -67,6 +68,11 @@ export function recordList(records, empty, zone = ZONE) {
     const complete = record.stage === 'complete';
     const date = formatDate(complete ? record.completedAt : record.createdAt);
     const route = (complete ? 'review/' : 'session/') + record.id;
-    return `<li><a href="#/${route}"><div><strong>${h(topicName(record.question.topic))}</strong><span>${modes[record.mode][0]} · ${date}</span></div><b>${complete ? '查看复盘' : '继续练习'} <span aria-hidden="true">→</span></b></a></li>`;
+    const provider = record.providerMode == null ? '规则演示' :
+      complete ? coachLabel(recordCoach(record, 'revision', true)) : record.followup ? coachLabel(recordCoach(record, 'initial', true)) : '';
+    const originInitial = complete && record.providerMode != null
+      ? coachLabel(recordCoach(record, 'initial', true)) : provider;
+    const provenance = complete && originInitial !== provider ? '追问：' + originInitial + '；反馈：' + provider : provider;
+    return `<li><a href="#/${route}"><div><strong>${h(topicName(record.question.topic))}</strong><span>${modes[record.mode][0]} · ${date}${provenance ? ' · ' + h(provenance) : ''}</span></div><b>${complete ? '查看复盘' : '继续练习'} <span aria-hidden="true">→</span></b></a></li>`;
   }).join('')}</ul>`;
 }

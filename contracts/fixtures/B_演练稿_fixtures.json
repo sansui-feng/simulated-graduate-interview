@@ -1,0 +1,898 @@
+{
+  "version": "1.0",
+  "date": "2026-12-25",
+  "owner": "B",
+  "source_package": "b_coach/B_02_AI追问与补差_交付包.md v2.1",
+  "contracts": {
+    "followup_schema": "coach.followup.v1",
+    "feedback_schema": "coach.feedback.v1",
+    "session_summary_schema": "session.summary.v1",
+    "question_schema": "contracts/question.schema.json",
+    "retrieval_protocol": "contracts/retrieval-return.md"
+  },
+  "question": {
+    "question_id": "Q001",
+    "type": "经典模型",
+    "topic": "宏观经济学 > 曼昆《宏观经济学》第9版 > 第12章 总需求Ⅱ：应用IS—LM模型 > IS–LM 财政政策与挤出效应",
+    "language": "zh",
+    "stem": "假定一个封闭经济处于短期、价格水平不变，初始处于 IS–LM 均衡。现在政府增加购买支出，央行不改变货币供给规则。请回答：（1）产出、利率和私人投资会怎样变化？请讲清每一步的传导机制；（2）这一结论需要哪些前提？在什么情况下私人投资可能不会被挤出，或者挤出程度更小？",
+    "material": "",
+    "source": "原创（团队补编，用于 B 岗演练与 D/E 联调）"
+  },
+  "retrieval_samples": [
+    {
+      "query": "IS-LM 财政扩张",
+      "request": {
+        "source": "textbook",
+        "limit": 2
+      },
+      "response_status": "found",
+      "hit": {
+        "hit_id": "31a9d1836d36834f04b596a7cb6fc50c5e886e10dff856e87aaab7d53f15d242",
+        "snippet": "投资的这种减少部分抵消了政府购买增加的扩张效应。……两者之间的差别由更高的利率挤出的投资来解释。",
+        "source": {
+          "kind": "textbook",
+          "book": "曼昆《宏观经济学》第9版",
+          "chapter": "第12章 总需求Ⅱ：应用IS—LM模型",
+          "page": 260,
+          "locator": "第12章 总需求Ⅱ：应用IS—LM模型（书页 260；PDF 页 280）",
+          "path": "c_knowledge/01-教材知识库/教材转录/原有三本教材/宏观经济学_曼昆/第12章_总需求Ⅱ：应用IS—LM模型.md",
+          "pdf_verified": false,
+          "transcription": "扫描版 OCR（Windows 内置中文 OCR，150 dpi）"
+        },
+        "supports": "教材原文说明财政扩张的产出增幅小于凯恩斯交叉（简单乘数）结果，差别由更高利率挤出的投资解释；可用于核对 r↑→I↓ 这一段。该片段为扫描版 OCR 转录（pdf_verified=false），关键公式与数字需回查原页。"
+      }
+    },
+    {
+      "query": "IS-LM 财政扩张",
+      "request": {
+        "source": "textbook",
+        "limit": 2
+      },
+      "response_status": "found",
+      "hit": {
+        "hit_id": "46c190db3a339679536a3f7f0e237a688cbf05133c955fb4e3db3d346d13ecb5",
+        "snippet": "货币供给的增加使LM曲线向下移动。均衡从A点移动到B点。收人从YI增加到Y2，利率从0下降到0．",
+        "source": {
+          "kind": "textbook",
+          "book": "曼昆《宏观经济学》第9版",
+          "chapter": "第12章 总需求Ⅱ：应用IS—LM模型",
+          "page": 261,
+          "locator": "第12章 总需求Ⅱ：应用IS—LM模型（书页 261；PDF 页 281）",
+          "path": "c_knowledge/01-教材知识库/教材转录/原有三本教材/宏观经济学_曼昆/第12章_总需求Ⅱ：应用IS—LM模型.md",
+          "pdf_verified": false,
+          "transcription": "扫描版 OCR（Windows 内置中文 OCR，150 dpi）"
+        },
+        "supports": "教材原文说明货币供给增加时 LM 下移、利率下降、收入上升，可支持「增加货币供给会压低利率」这一半；不能直接支持「LM 水平化 / 货币适应」的术语表述。OCR 原文把 r1/r2、Y1/Y2 识别成数字 0 与 YI，引用时以原页为准（pdf_verified=false）。"
+      }
+    },
+    {
+      "query": "货币适应 央行盯住利率",
+      "request": {
+        "source": "textbook",
+        "limit": 2
+      },
+      "response_status": "not_found",
+      "gap": "当前教材与筛选范围内没有足够相关的片段。"
+    }
+  ],
+  "drills": [
+    {
+      "drill_id": "D1-reasoning-gap",
+      "label": "推理跳步型（reasoning_gap）",
+      "initial_answer": "政府增加支出，IS 曲线右移，产出增加。但是因为存在挤出效应，最后产出增加得没那么多，所以财政政策效果有限。",
+      "diagnosis": {
+        "already_clear": [
+          "IS 曲线右移、产出增加的方向判断正确",
+          "指出挤出效应使产出增幅变小，是温和表述而非绝对判断"
+        ],
+        "issue_type": "reasoning_gap",
+        "issue_quote": "因为存在挤出效应",
+        "reason": "把结论当作原因，跳过收入上升→交易性货币需求上升→利率上升的中间环节"
+      },
+      "followup": {
+        "stage": "followup",
+        "practice_id": "P-20261225-001",
+        "question_id": "Q001",
+        "diagnosis": {
+          "already_clear": [
+            "IS 曲线右移、产出增加的方向判断正确",
+            "指出挤出效应使产出增幅变小，是温和表述而非绝对判断"
+          ],
+          "issue_type": "reasoning_gap",
+          "issue_quote": "因为存在挤出效应",
+          "reason": "把结论当作原因，跳过收入上升到利率上升的中间环节"
+        },
+        "focus": "收入上升后利率为什么会变",
+        "followup": "你说'因为存在挤出效应'。请先只解释中间这一步：IS 右移、收入上升之后，为什么利率会上升？",
+        "retrieval": {
+          "used": false,
+          "queries": [],
+          "hit_ids": []
+        },
+        "rules_hit": [
+          "R1.1-P2",
+          "R1.2",
+          "R2.1",
+          "R2.3"
+        ],
+        "status": "ok",
+        "degrade_note": ""
+      },
+      "reanswer": "收入上升以后，交易性货币需求 L1 = kY 会增加。央行把 M 固定在原来水平、P 短期不变，所以实际货币供给 M/P 不变，货币市场出现超额需求；大家卖出债券换现金，债券价格下降、利率 r 上升，投机性货币需求 L2(r) 下降，直到货币市场重新均衡。所以 r 上升是收入上升和货币供给固定共同作用的结果。",
+      "answer_join": "followup_only",
+      "feedback": {
+        "stage": "feedback",
+        "practice_id": "P-20261225-001",
+        "question_id": "Q001",
+        "answer_join": "followup_only",
+        "correct_parts": [
+          "初答就判断 IS 右移、产出增加，并指出产出增幅小于简单乘数",
+          "这次把'因为存在挤出效应'换成了能一步步推的中间环节"
+        ],
+        "newly_added": [
+          "收入↑→交易性货币需求↑→固定货币供给下超额需求→利率↑（含投机性需求调整恢复均衡），并点明 M 固定、P 短期不变"
+        ],
+        "still_missing": [
+          {
+            "type": "reasoning",
+            "point": "还没把利率上升接到私人投资下降、再接回产出，这是挤出效应的完整闭环（r↑→I(r)↓→乘数反馈使 Y 增幅小于简单乘数）",
+            "quote": "所以 r 上升是收入上升和货币供给固定共同作用的结果"
+          }
+        ],
+        "explanation": "挤出效应的完整闭环需要货币市场与投资两步；本轮只补了第一步。",
+        "evidence": [
+          {
+            "hit_id": "31a9d1836d36834f04b596a7cb6fc50c5e886e10dff856e87aaab7d53f15d242",
+            "snippet": "投资的这种减少部分抵消了政府购买增加的扩张效应。……两者之间的差别由更高的利率挤出的投资来解释。",
+            "source": {
+              "kind": "textbook",
+              "book": "曼昆《宏观经济学》第9版",
+              "chapter": "第12章 总需求Ⅱ：应用IS—LM模型",
+              "page": 260,
+              "locator": "第12章 总需求Ⅱ：应用IS—LM模型（书页 260；PDF 页 280）",
+              "path": "c_knowledge/01-教材知识库/教材转录/原有三本教材/宏观经济学_曼昆/第12章_总需求Ⅱ：应用IS—LM模型.md",
+              "pdf_verified": false,
+              "transcription": "扫描版 OCR（Windows 内置中文 OCR，150 dpi）"
+            },
+            "supports": "教材原文说明财政扩张的产出增幅小于凯恩斯交叉（简单乘数）结果，差别由更高利率挤出的投资解释；可用于核对 r↑→I↓ 这一段。该片段为扫描版 OCR 转录（pdf_verified=false），关键公式与数字需回查原页。"
+          }
+        ],
+        "retrieval_gap": "",
+        "rules_hit": [
+          "R3.1",
+          "R3.2",
+          "R3.3"
+        ],
+        "status": "ok",
+        "degrade_note": "",
+        "assessment": {
+          "dimensions": [
+            {
+              "id": "direction",
+              "label": "方向与结论",
+              "level": "solid",
+              "quote": "IS 曲线右移，产出增加",
+              "comment": "方向和挤出方向都判断对了。"
+            },
+            {
+              "id": "mechanism",
+              "label": "机制与推理",
+              "level": "partial",
+              "quote": "因为存在挤出效应",
+              "comment": "重答补上货币市场一环，还没接到私人投资和产出。"
+            },
+            {
+              "id": "conditions",
+              "label": "条件与边界",
+              "level": "partial",
+              "quote": "央行把 M 固定在原来水平、P 短期不变",
+              "comment": "点到了两个前提，还没说 LM 非水平、投资对利率有反应等边界。"
+            },
+            {
+              "id": "evidence",
+              "label": "证据与口径",
+              "level": "not_applicable",
+              "quote": "",
+              "comment": "纯模型内题，不涉及外部证据。"
+            },
+            {
+              "id": "expression",
+              "label": "表达与结构",
+              "level": "solid",
+              "quote": "所以 r 上升是收入上升和货币供给固定共同作用的结果",
+              "comment": "重答按因果顺序讲清了这一步。"
+            }
+          ]
+        },
+        "improvement_task": {
+          "title": "补上挤出效应的后半段链条",
+          "task": "用三句话把「利率上升 → 私人投资下降 → 产出增幅小于简单乘数」接起来，并点明这一步依赖哪个前提。",
+          "done_when": "三句话齐全，且提到「投资对利率有反应」这一前提。",
+          "linked_tag": "mechanism_gap"
+        },
+        "weakness_tags": [
+          "mechanism_gap"
+        ]
+      },
+      "checkpoint": "学生是否补上货币需求、利率与私人投资之间的联系；追问是否只问一个问题、有没有把答案直接讲出来；反馈是否引用学生原话；依据卡能否打开到 C 的实际命中。"
+    },
+    {
+      "drill_id": "D2-overreach",
+      "label": "结论过度型（overreach）",
+      "initial_answer": "财政扩张使 IS 右移，收入和交易性货币需求上升，在货币供给不变时利率上升，利率上升压低私人投资，这就是挤出效应。所以财政扩张一定会挤出私人投资，财政政策基本没用。",
+      "diagnosis": {
+        "already_clear": [
+          "机制链完整：IS 右移→收入与交易性货币需求上升→利率上升→压低私人投资",
+          "方向、传导与乘数反馈都对"
+        ],
+        "issue_type": "overreach",
+        "issue_quote": "一定会挤出私人投资，财政政策基本没用",
+        "reason": "结论没带成立条件，把 M 固定、LM 非水平下的部分挤出外推成普遍结论"
+      },
+      "followup": {
+        "stage": "followup",
+        "practice_id": "P-20261225-002",
+        "question_id": "Q001",
+        "diagnosis": {
+          "already_clear": [
+            "机制链完整：IS 右移→收入与交易性货币需求上升→利率上升→压低私人投资"
+          ],
+          "issue_type": "overreach",
+          "issue_quote": "一定会挤出私人投资，财政政策基本没用",
+          "reason": "结论没带成立条件，把部分挤出说成必然结论"
+        },
+        "focus": "央行维持利率不变时，结论是否仍成立",
+        "followup": "机制你说清楚了。现在只改一个条件：如果央行明确承诺维持政策利率不变、随财政扩张增加货币供给来配合，'财政扩张一定挤出私人投资'这个结论还成立吗？为什么？",
+        "retrieval": {
+          "used": false,
+          "queries": [],
+          "hit_ids": []
+        },
+        "rules_hit": [
+          "R1.1-P3",
+          "R1.5-P3",
+          "R2.1",
+          "R2.5"
+        ],
+        "status": "ok",
+        "degrade_note": ""
+      },
+      "reanswer": "在原来 M 固定、LM 向上倾斜的设定下，Y↑ 才会推高 r。如果央行把利率盯住、被动增加货币供给，LM 在目标利率处相当于平的，利率不上升，私人投资就不会被压低，挤出效应基本消失，产出增加接近乘数结果。所以'一定挤出'是错的，它成立的条件是货币供给不随利率调整、LM 非水平、投资对利率有反应；前面说'财政政策基本没用'我也收回。",
+      "answer_join": "full_reanswer",
+      "feedback": {
+        "stage": "feedback",
+        "practice_id": "P-20261225-002",
+        "question_id": "Q001",
+        "answer_join": "full_reanswer",
+        "correct_parts": [
+          "初答里'收入和交易性货币需求上升 → 利率上升 → 压低私人投资'这条链是完整的",
+          "重答没有为了配合新条件把它推翻"
+        ],
+        "newly_added": [
+          "把绝对判断改回条件判断，明确'一定挤出'成立需要 M 固定、LM 非水平、投资对利率敏感",
+          "给出央行盯住利率时 LM 水平化、无挤出的反例，并主动收回'基本没用'"
+        ],
+        "still_missing": [
+          {
+            "type": "knowledge",
+            "point": "'央行盯住利率'属于货币适应，可补一句边界：在短期价格不变设定下可行，若接近充分就业或存在通胀预期，结论会变化；点到为止",
+            "quote": "如果央行把利率盯住、被动增加货币供给，LM 在目标利率处相当于平的"
+          }
+        ],
+        "explanation": "原结论成立需要 M 固定、LM 非水平、投资对利率有反应；央行增加货币供给来配合时，挤出会缩小或消失。",
+        "evidence": [
+          {
+            "hit_id": "46c190db3a339679536a3f7f0e237a688cbf05133c955fb4e3db3d346d13ecb5",
+            "snippet": "货币供给的增加使LM曲线向下移动。均衡从A点移动到B点。收人从YI增加到Y2，利率从0下降到0．",
+            "source": {
+              "kind": "textbook",
+              "book": "曼昆《宏观经济学》第9版",
+              "chapter": "第12章 总需求Ⅱ：应用IS—LM模型",
+              "page": 261,
+              "locator": "第12章 总需求Ⅱ：应用IS—LM模型（书页 261；PDF 页 281）",
+              "path": "c_knowledge/01-教材知识库/教材转录/原有三本教材/宏观经济学_曼昆/第12章_总需求Ⅱ：应用IS—LM模型.md",
+              "pdf_verified": false,
+              "transcription": "扫描版 OCR（Windows 内置中文 OCR，150 dpi）"
+            },
+            "supports": "教材原文说明货币供给增加时 LM 下移、利率下降、收入上升，可支持「增加货币供给会压低利率」这一半；不能直接支持「LM 水平化 / 货币适应」的术语表述。OCR 原文把 r1/r2、Y1/Y2 识别成数字 0 与 YI，引用时以原页为准（pdf_verified=false）。"
+          }
+        ],
+        "retrieval_gap": "C 教材索引未检索到「货币适应 / 央行盯住利率 / LM 水平化」的直接表述（实测查询返回 not_found：当前教材与筛选范围内没有足够相关的片段）；「央行盯住利率属于货币适应」这一术语判断待 C 核对。",
+        "rules_hit": [
+          "R3.1",
+          "R3.2",
+          "R3.3"
+        ],
+        "status": "ok",
+        "degrade_note": "",
+        "assessment": {
+          "dimensions": [
+            {
+              "id": "direction",
+              "label": "方向与结论",
+              "level": "solid",
+              "quote": "财政扩张一定会挤出私人投资",
+              "comment": "初答与重答都先给出了判断，重答把绝对判断改回条件判断。"
+            },
+            {
+              "id": "mechanism",
+              "label": "机制与推理",
+              "level": "solid",
+              "quote": "收入和交易性货币需求上升，在货币供给不变时利率上升，利率上升压低私人投资",
+              "comment": "机制链完整，重答在新条件下也讲清了央行配合时的传导。"
+            },
+            {
+              "id": "conditions",
+              "label": "条件与边界",
+              "level": "partial",
+              "quote": "它成立的条件是货币供给不随利率调整、LM 非水平、投资对利率有反应",
+              "comment": "条件说出来了，但「货币适应」的边界还没点到。"
+            },
+            {
+              "id": "evidence",
+              "label": "证据与口径",
+              "level": "not_applicable",
+              "quote": "",
+              "comment": "纯模型内题，不涉及外部证据。"
+            },
+            {
+              "id": "expression",
+              "label": "表达与结构",
+              "level": "solid",
+              "quote": "所以'一定挤出'是错的……前面说'财政政策基本没用'我也收回",
+              "comment": "先判断后理由，交代了改变条件后的结论。"
+            }
+          ]
+        },
+        "improvement_task": {
+          "title": "补一句「货币适应」的边界",
+          "task": "用一句话说明：央行盯住利率、配合增加货币供给在什么条件下可行，什么情况下结论会变。",
+          "done_when": "提到短期价格不变，或提到接近充分就业 / 存在通胀预期之一。",
+          "linked_tag": "knowledge_gap"
+        },
+        "weakness_tags": [
+          "knowledge_gap"
+        ]
+      },
+      "checkpoint": "学生是否收回绝对判断，并说清原结论的条件；AI 是否没有重复追问已讲清的机制；条件变式是否只改了一个条件。"
+    },
+    {
+      "drill_id": "D3-complete",
+      "label": "回答完整型（complete，条件变式检验迁移）",
+      "initial_answer": "在 M 固定、价格短期不变、LM 向上倾斜的设定下，G↑ 使 IS 右移，Y↑ 使交易性货币需求上升，货币市场出现超额需求，r↑，投机性需求下降恢复均衡；r↑ 压低 I(r)，通过乘数部分抵消最初的扩张，所以是'部分挤出'而不是完全挤出，产出增幅小于简单乘数。这个结论要 LM 非水平、投资对利率有反应；如果央行维持利率不变或处于流动性陷阱，r 不动，就没有挤出；投资对利率越不敏感，挤出越小。",
+      "diagnosis": {
+        "already_clear": [
+          "方向、完整机制、成立条件、反例、参数敏感性五类都覆盖",
+          "没有概念错误、跳步或绝对化结论"
+        ],
+        "issue_type": "complete",
+        "issue_quote": "投资对利率越不敏感，挤出越小",
+        "reason": "回答完整，按 P4 改一个参数检验推理能否迁移，不做补充讲解、不夸奖"
+      },
+      "followup": {
+        "stage": "followup",
+        "practice_id": "P-20261225-003",
+        "question_id": "Q001",
+        "diagnosis": {
+          "already_clear": [
+            "方向、完整机制、成立条件、反例、参数敏感性五类都覆盖"
+          ],
+          "issue_type": "complete",
+          "issue_quote": "投资对利率越不敏感，挤出越小",
+          "reason": "回答完整，用条件变式检验迁移"
+        },
+        "focus": "投资对利率几乎不敏感时，利率与挤出会怎么变",
+        "followup": "机制、条件和反例都讲全了。现在只改一个参数：假设投资对利率几乎完全不敏感（dI/dr ≈ 0），其他设定都不变。请判断：财政扩张后利率还会不会上升？挤出效应和产出效果会怎么变？说明你用的是上面哪一步推理。",
+        "retrieval": {
+          "used": false,
+          "queries": [],
+          "hit_ids": []
+        },
+        "rules_hit": [
+          "R1.1-P4",
+          "R1.5-P4",
+          "R2.3",
+          "R2.5"
+        ],
+        "status": "ok",
+        "degrade_note": ""
+      },
+      "reanswer": "利率还是会上升：收入上升推高交易性货币需求这一步只跟 Y 和货币需求函数有关，跟投资对利率敏不敏感无关，所以 r↑ 仍然发生，升多少由 LM 决定。但 r↑ 之后 I 几乎不动，挤出几乎消失，Y 的增幅更接近政府支出乘数的结果。换句话说，'Y↑ → r↑ → I↓'这条链断的是第二段，不是第一段。IS 曲线会更陡，同样右移带来的产出变化更大。用掉的仍是货币市场均衡那一步推理，只是换了参数。",
+      "answer_join": "followup_only",
+      "feedback": {
+        "stage": "feedback",
+        "practice_id": "P-20261225-003",
+        "question_id": "Q001",
+        "answer_join": "followup_only",
+        "correct_parts": [
+          "初答的整条机制、条件与反例都站得住",
+          "这次没有为了配合新条件去推翻前面的推理"
+        ],
+        "newly_added": [
+          "把原有推理迁移到新参数：区分'利率上升'（仍成立）与'投资下降'（不再成立），指出断点在链条第二段，并用 IS 斜率与乘数解释产出效果变化"
+        ],
+        "still_missing": [
+          {
+            "type": "evidence",
+            "point": "若要落到现实判断，需说明用什么数据或估计支持「投资对利率不敏感」这个参数；本题是模型内变式，不必给数据，提示一句即可",
+            "quote": "假设投资对利率几乎完全不敏感（dI/dr ≈ 0）"
+          }
+        ],
+        "explanation": "本题为模型内条件变式，未引用外部资料。",
+        "evidence": [],
+        "retrieval_gap": "",
+        "rules_hit": [
+          "R3.1",
+          "R3.2",
+          "R3.3"
+        ],
+        "status": "ok",
+        "degrade_note": "",
+        "assessment": {
+          "dimensions": [
+            {
+              "id": "direction",
+              "label": "方向与结论",
+              "level": "solid",
+              "quote": "所以是'部分挤出'而不是完全挤出，产出增幅小于简单乘数",
+              "comment": "初答与重答的方向与结论都准确。"
+            },
+            {
+              "id": "mechanism",
+              "label": "机制与推理",
+              "level": "solid",
+              "quote": "'Y↑ → r↑ → I↓'这条链断的是第二段，不是第一段",
+              "comment": "能区分两段机制并把原推理迁移到新参数。"
+            },
+            {
+              "id": "conditions",
+              "label": "条件与边界",
+              "level": "solid",
+              "quote": "如果央行维持利率不变或处于流动性陷阱，r 不动，就没有挤出",
+              "comment": "把前提、反例和参数敏感性都讲清了。"
+            },
+            {
+              "id": "evidence",
+              "label": "证据与口径",
+              "level": "not_applicable",
+              "quote": "",
+              "comment": "纯模型内题，不涉及外部证据。"
+            },
+            {
+              "id": "expression",
+              "label": "表达与结构",
+              "level": "solid",
+              "quote": "用掉的仍是货币市场均衡那一步推理，只是换了参数",
+              "comment": "先判断后理由，讲清了用的是哪一步推理。"
+            }
+          ]
+        },
+        "improvement_task": {
+          "title": "给参数找一个现实依据",
+          "task": "选一个你会用到的参数（投资对利率的敏感程度），说出可以用哪类数据或估计来判断，不必给具体数值。",
+          "done_when": "说出一个数据来源或估计思路，并说明它为什么相关。",
+          "linked_tag": "evidence_gap"
+        },
+        "weakness_tags": [
+          "evidence_gap"
+        ]
+      },
+      "checkpoint": "学生是否能把原有推理用到新条件下；AI 是否没有把'回答完整'变成第二第三问；反馈页在无依据时是否有正常空状态。"
+    }
+  ],
+  "examples": {
+    "well_answered": {
+      "id": "ex_good",
+      "label": "表现好（complete）",
+      "question_id": "Q001",
+      "initial_answer": "在 M 固定、价格短期不变、LM 向上倾斜的设定下，G↑ 使 IS 右移，Y↑ 使交易性货币需求上升，货币市场出现超额需求，r↑，投机性需求下降恢复均衡；r↑ 压低 I(r)，通过乘数部分抵消最初的扩张，所以是'部分挤出'而不是完全挤出，产出增幅小于简单乘数。这个结论要 LM 非水平、投资对利率有反应；如果央行维持利率不变或处于流动性陷阱，r 不动，就没有挤出；投资对利率越不敏感，挤出越小。",
+      "diagnosis": {
+        "already_clear": [
+          "方向、完整机制、成立条件、反例、参数敏感性五类都覆盖",
+          "没有概念错误、跳步或绝对化结论"
+        ],
+        "issue_type": "complete",
+        "issue_quote": "投资对利率越不敏感，挤出越小",
+        "reason": "回答完整，按 P4 改一个参数检验推理能否迁移，不做补充讲解、不夸奖"
+      },
+      "followup_text": "机制、条件和反例都讲全了。现在只改一个参数：假设投资对利率几乎完全不敏感（dI/dr ≈ 0），其他设定都不变。请判断：财政扩张后利率还会不会上升？挤出效应和产出效果会怎么变？说明你用的是上面哪一步推理。",
+      "reanswer": "利率还是会上升：收入上升推高交易性货币需求这一步只跟 Y 和货币需求函数有关，跟投资对利率敏不敏感无关，所以 r↑ 仍然发生，升多少由 LM 决定。但 r↑ 之后 I 几乎不动，挤出几乎消失，Y 的增幅更接近政府支出乘数的结果。换句话说，'Y↑ → r↑ → I↓'这条链断的是第二段，不是第一段。IS 曲线会更陡，同样右移带来的产出变化更大。用掉的仍是货币市场均衡那一步推理，只是换了参数。",
+      "answer_join": "followup_only",
+      "feedback": {
+        "stage": "feedback",
+        "practice_id": "P-20261225-003",
+        "question_id": "Q001",
+        "answer_join": "followup_only",
+        "correct_parts": [
+          "初答的整条机制、条件与反例都站得住",
+          "这次没有为了配合新条件去推翻前面的推理"
+        ],
+        "newly_added": [
+          "把原有推理迁移到新参数：区分'利率上升'（仍成立）与'投资下降'（不再成立），指出断点在链条第二段，并用 IS 斜率与乘数解释产出效果变化"
+        ],
+        "still_missing": [
+          {
+            "type": "evidence",
+            "point": "若要落到现实判断，需说明用什么数据或估计支持「投资对利率不敏感」这个参数；本题是模型内变式，不必给数据，提示一句即可",
+            "quote": "假设投资对利率几乎完全不敏感（dI/dr ≈ 0）"
+          }
+        ],
+        "explanation": "本题为模型内条件变式，未引用外部资料。",
+        "evidence": [],
+        "retrieval_gap": "",
+        "rules_hit": [
+          "R3.1",
+          "R3.2",
+          "R3.3"
+        ],
+        "status": "ok",
+        "degrade_note": "",
+        "assessment": {
+          "dimensions": [
+            {
+              "id": "direction",
+              "label": "方向与结论",
+              "level": "solid",
+              "quote": "所以是'部分挤出'而不是完全挤出，产出增幅小于简单乘数",
+              "comment": "初答与重答的方向与结论都准确。"
+            },
+            {
+              "id": "mechanism",
+              "label": "机制与推理",
+              "level": "solid",
+              "quote": "'Y↑ → r↑ → I↓'这条链断的是第二段，不是第一段",
+              "comment": "能区分两段机制并把原推理迁移到新参数。"
+            },
+            {
+              "id": "conditions",
+              "label": "条件与边界",
+              "level": "solid",
+              "quote": "如果央行维持利率不变或处于流动性陷阱，r 不动，就没有挤出",
+              "comment": "把前提、反例和参数敏感性都讲清了。"
+            },
+            {
+              "id": "evidence",
+              "label": "证据与口径",
+              "level": "not_applicable",
+              "quote": "",
+              "comment": "纯模型内题，不涉及外部证据。"
+            },
+            {
+              "id": "expression",
+              "label": "表达与结构",
+              "level": "solid",
+              "quote": "用掉的仍是货币市场均衡那一步推理，只是换了参数",
+              "comment": "先判断后理由，讲清了用的是哪一步推理。"
+            }
+          ]
+        },
+        "improvement_task": {
+          "title": "给参数找一个现实依据",
+          "task": "选一个你会用到的参数（投资对利率的敏感程度），说出可以用哪类数据或估计来判断，不必给具体数值。",
+          "done_when": "说出一个数据来源或估计思路，并说明它为什么相关。",
+          "linked_tag": "evidence_gap"
+        },
+        "weakness_tags": [
+          "evidence_gap"
+        ]
+      },
+      "assessment": {
+        "dimensions": [
+          {
+            "id": "direction",
+            "label": "方向与结论",
+            "level": "solid",
+            "quote": "所以是'部分挤出'而不是完全挤出，产出增幅小于简单乘数",
+            "comment": "初答与重答的方向与结论都准确。"
+          },
+          {
+            "id": "mechanism",
+            "label": "机制与推理",
+            "level": "solid",
+            "quote": "'Y↑ → r↑ → I↓'这条链断的是第二段，不是第一段",
+            "comment": "能区分两段机制并把原推理迁移到新参数。"
+          },
+          {
+            "id": "conditions",
+            "label": "条件与边界",
+            "level": "solid",
+            "quote": "如果央行维持利率不变或处于流动性陷阱，r 不动，就没有挤出",
+            "comment": "把前提、反例和参数敏感性都讲清了。"
+          },
+          {
+            "id": "evidence",
+            "label": "证据与口径",
+            "level": "not_applicable",
+            "quote": "",
+            "comment": "纯模型内题，不涉及外部证据。"
+          },
+          {
+            "id": "expression",
+            "label": "表达与结构",
+            "level": "solid",
+            "quote": "用掉的仍是货币市场均衡那一步推理，只是换了参数",
+            "comment": "先判断后理由，讲清了用的是哪一步推理。"
+          }
+        ]
+      },
+      "improvement_task": {
+        "title": "给参数找一个现实依据",
+        "task": "选一个你会用到的参数（投资对利率的敏感程度），说出可以用哪类数据或估计来判断，不必给具体数值。",
+        "done_when": "说出一个数据来源或估计思路，并说明它为什么相关。",
+        "linked_tag": "evidence_gap"
+      },
+      "weakness_tags": [
+        "evidence_gap"
+      ]
+    },
+    "insufficient": {
+      "id": "ex_insufficient",
+      "label": "信息不足（漏掉货币供给假设与中间环节）",
+      "question_id": "Q001",
+      "initial_answer": "财政扩张会增加总需求，政府购买有乘数效应，所以产出会增加。利率可能上升，然后会挤出私人投资吧。",
+      "diagnosis": {
+        "already_clear": [
+          "财政扩张会增加总需求",
+          "产出会增加"
+        ],
+        "issue_type": "reasoning_gap",
+        "issue_quote": "然后会挤出私人投资吧",
+        "reason": "跳过收入→交易性货币需求→利率这一中间环节，也没用到「央行不改变货币供给规则」这一前提"
+      },
+      "focus": "货币供给不变时，收入上升为什么推高利率",
+      "followup_text": "你说财政扩张会让产出增加、还会挤出私人投资。题目设定央行不改变货币供给规则。请只解释这一点：在货币供给不变的情况下，收入上升之后，为什么利率会上升？",
+      "reanswer": "收入上升以后，大家交易要多拿现金，交易性货币需求上升；但是央行不增加货币供给，货币市场钱不够，大家卖债券，债券价格下跌利率上升。利率上升以后，投资成本变高，企业投资减少，就挤出私人投资了。",
+      "answer_join": "followup_only",
+      "feedback": {
+        "stage": "feedback",
+        "practice_id": "P-20261225-004",
+        "question_id": "Q001",
+        "answer_join": "followup_only",
+        "correct_parts": [
+          "初答判断财政扩张增加总需求、产出增加，挤出方向正确",
+          "重答把中间环节补出来了"
+        ],
+        "newly_added": [
+          "收入↑→交易性货币需求↑→（M 不变下）利率↑→投资↓"
+        ],
+        "still_missing": [
+          {
+            "type": "knowledge",
+            "point": "还没点明这个结论成立的前提：价格短期不变、货币供给不随利率调整（LM 非水平）、投资对利率有反应",
+            "quote": "但是央行不增加货币供给"
+          }
+        ],
+        "explanation": "方向与机制补上后，剩下要补的是结论成立的前提：这些前提不成立时结论会变。",
+        "evidence": [
+          {
+            "hit_id": "31a9d1836d36834f04b596a7cb6fc50c5e886e10dff856e87aaab7d53f15d242",
+            "snippet": "投资的这种减少部分抵消了政府购买增加的扩张效应。……两者之间的差别由更高的利率挤出的投资来解释。",
+            "source": {
+              "kind": "textbook",
+              "book": "曼昆《宏观经济学》第9版",
+              "chapter": "第12章 总需求Ⅱ：应用IS—LM模型",
+              "page": 260,
+              "locator": "第12章 总需求Ⅱ：应用IS—LM模型（书页 260；PDF 页 280）",
+              "path": "c_knowledge/01-教材知识库/教材转录/原有三本教材/宏观经济学_曼昆/第12章_总需求Ⅱ：应用IS—LM模型.md",
+              "pdf_verified": false,
+              "transcription": "扫描版 OCR（Windows 内置中文 OCR，150 dpi）"
+            },
+            "supports": "教材原文说明财政扩张的产出增幅小于凯恩斯交叉（简单乘数）结果，差别由更高利率挤出的投资解释；可用于核对 r↑→I↓ 这一段。该片段为扫描版 OCR 转录（pdf_verified=false），关键公式与数字需回查原页。"
+          }
+        ],
+        "retrieval_gap": "",
+        "rules_hit": [
+          "R3.1",
+          "R3.2",
+          "R3.3"
+        ],
+        "status": "ok",
+        "degrade_note": "",
+        "assessment": {
+          "dimensions": [
+            {
+              "id": "direction",
+              "label": "方向与结论",
+              "level": "partial",
+              "quote": "所以产出会增加。利率可能上升",
+              "comment": "产出方向对，但初答对利率和投资只说“可能/吧”，重答才明确。"
+            },
+            {
+              "id": "mechanism",
+              "label": "机制与推理",
+              "level": "partial",
+              "quote": "交易性货币需求上升；但是央行不增加货币供给……利率上升……投资减少",
+              "comment": "重答补出了货币市场一环和投资端，但没提乘数反馈和产出增幅变小。"
+            },
+            {
+              "id": "conditions",
+              "label": "条件与边界",
+              "level": "missing",
+              "quote": "",
+              "comment": "没有提价格短期不变、LM 非水平、投资对利率有反应等前提。"
+            },
+            {
+              "id": "evidence",
+              "label": "证据与口径",
+              "level": "not_applicable",
+              "quote": "",
+              "comment": "纯模型内题，不涉及外部证据。"
+            },
+            {
+              "id": "expression",
+              "label": "表达与结构",
+              "level": "partial",
+              "quote": "",
+              "comment": "初答没有先给完整判断，各小问没有分开答。"
+            }
+          ]
+        },
+        "improvement_task": {
+          "title": "补上三个成立前提",
+          "task": "用一句话写出这个结论成立的前提：价格短期不变、货币供给不随利率调整（LM 非水平）、投资对利率有反应。",
+          "done_when": "三个前提至少写出两个，并说明缺了会怎样。",
+          "linked_tag": "knowledge_gap"
+        },
+        "weakness_tags": [
+          "condition_missing",
+          "knowledge_gap"
+        ]
+      },
+      "checkpoint": "追问是否聚焦「央行不改变货币供给规则」这一假设；反馈是否点出仍缺成立前提；分项评价是否反映信息不足。",
+      "weakness_tags": [
+        "condition_missing",
+        "knowledge_gap"
+      ]
+    }
+  },
+  "weakness_tags_taxonomy": [
+    {
+      "id": "concept_error",
+      "label": "概念或方向混淆",
+      "trigger": "diagnosis.issue_type = concept_error"
+    },
+    {
+      "id": "mechanism_gap",
+      "label": "机制链断点",
+      "trigger": "issue_type = reasoning_gap 或 still_missing[].type = reasoning"
+    },
+    {
+      "id": "condition_missing",
+      "label": "缺成立条件 / 结论绝对化",
+      "trigger": "issue_type = overreach 或回答漏掉题目关键前提"
+    },
+    {
+      "id": "knowledge_gap",
+      "label": "知识点缺口",
+      "trigger": "still_missing[].type = knowledge"
+    },
+    {
+      "id": "evidence_gap",
+      "label": "证据缺口",
+      "trigger": "still_missing[].type = evidence"
+    },
+    {
+      "id": "caliber_missing",
+      "label": "口径 / 时间 / 单位缺失",
+      "trigger": "数据判断、财经材料中未交代指标口径、统计期或单位"
+    },
+    {
+      "id": "evidence_overreach",
+      "label": "结论超出证据",
+      "trigger": "把相关当因果、把投放量当效果、把政策说了什么写成效果如何"
+    },
+    {
+      "id": "fact_inference_confusion",
+      "label": "事实与推断混同",
+      "trigger": "财经材料中把观点、预测当事实或把事实当观点"
+    },
+    {
+      "id": "structure_unclear",
+      "label": "表达缺结构",
+      "trigger": "assessment.expression.level 为 partial 或 missing"
+    }
+  ],
+  "session_summary_example": {
+    "stage": "session_summary",
+    "session_id": "S-20261225-001",
+    "rounds": 3,
+    "by_tag": {
+      "mechanism_gap": 2,
+      "condition_missing": 1
+    },
+    "top_tags": [
+      "mechanism_gap"
+    ],
+    "summary_text": "本场 3 轮里有 2 轮出现「机制链断点」，可回看 Q001 的追问与反馈。",
+    "rounds_without_tags": 1
+  },
+  "speech_examples": [
+    {
+      "id": "speech_q001",
+      "question_id": "Q001",
+      "initial_transcript": "呃就是政府花钱嘛，IS 往右移，然后收入就上去了，嗯……然后好像利率也会上，反正最后会挤出一点投资吧。",
+      "diagnosis": {
+        "already_clear": [
+          "IS 右移、收入上升",
+          "利率上升、挤出投资的方向"
+        ],
+        "issue_type": "reasoning_gap",
+        "issue_quote": "然后好像利率也会上",
+        "reason": "利率上升的理由（货币需求）被跳过；口头语、重复不判概念错误"
+      },
+      "followup": "你提到收入上升后利率也会上升。请只补中间这一步：央行不改变货币供给规则，收入上升之后，为什么利率会上升？",
+      "reanswer_transcript": "收入上去以后大家要多拿现金做交易，但央行给的货币总量没变，钱不够，利率就得往上走，投资就少了。",
+      "answer_join": "followup_only",
+      "feedback": {
+        "correct_parts": [
+          "方向与结论对：财政扩张使收入上升、利率上升、挤出投资"
+        ],
+        "newly_added": [
+          "收入↑→交易性货币需求↑→货币供给不变下利率↑→投资↓"
+        ],
+        "still_missing": [
+          {
+            "type": "knowledge",
+            "point": "没有点明成立条件：价格短期不变、LM 非水平、投资对利率有反应",
+            "quote": "央行给的货币总量没变"
+          }
+        ],
+        "explanation": "语音回答补上了货币市场这一步；剩下要补的是结论成立的前提。",
+        "evidence": [],
+        "retrieval_gap": "",
+        "status": "ok",
+        "degrade_note": "",
+        "assessment": {
+          "dimensions": [
+            {
+              "id": "direction",
+              "label": "方向与结论",
+              "level": "solid",
+              "quote": "IS 往右移，然后收入就上去了",
+              "comment": "方向和利率、投资的变化都提到了。"
+            },
+            {
+              "id": "mechanism",
+              "label": "机制与推理",
+              "level": "partial",
+              "quote": "然后好像利率也会上",
+              "comment": "重答补出货币需求到利率的一步，投资端只用一句话带过。"
+            },
+            {
+              "id": "conditions",
+              "label": "条件与边界",
+              "level": "missing",
+              "quote": "",
+              "comment": "没有提成立条件。"
+            },
+            {
+              "id": "evidence",
+              "label": "证据与口径",
+              "level": "not_applicable",
+              "quote": "",
+              "comment": "纯模型内题，不涉及外部证据。"
+            },
+            {
+              "id": "expression",
+              "label": "表达与结构",
+              "level": "partial",
+              "quote": "反正最后会挤出一点投资吧",
+              "comment": "口语转写句子较碎，意思能听懂但没有先给完整判断。"
+            }
+          ]
+        },
+        "improvement_task": {
+          "title": "把成立条件补成一句话",
+          "task": "用一句话说出这个结论成立的前提：价格短期不变、货币供给不随利率调整、投资对利率有反应。",
+          "done_when": "至少说出其中两个前提。",
+          "linked_tag": "condition_missing"
+        },
+        "weakness_tags": [
+          "mechanism_gap",
+          "condition_missing"
+        ]
+      }
+    }
+  ]
+}

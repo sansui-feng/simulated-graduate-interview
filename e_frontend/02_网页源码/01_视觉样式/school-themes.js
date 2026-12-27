@@ -1,10 +1,6 @@
 const neutral = { name: '通用', accent: '#244577', deep: '#172f52', tint: '#edf1f9' };
 
 export const schoolThemes = {
-  sysu: {
-    name: '中山大学', short: '中大', accent: '#006a4c', deep: '#034332', tint: '#e9f5ee',
-    motto: '博学、审问、慎思、明辨、笃行', reference: 'https://www.sysu.edu.cn/xxg/zdjj1.htm'
-  },
   tsinghua: {
     name: '清华大学', short: '清华', accent: '#6b238e', deep: '#491966', tint: '#f5edf9',
     motto: '自强不息，厚德载物', reference: 'https://vi.tsinghua.edu.cn/gk/xxbz/scgf/bzs.htm'
@@ -28,72 +24,15 @@ export const schoolThemes = {
     motto: '实事求是', reference: 'https://news.ruc.edu.cn/1999038066728345602.html',
     mottoSource: 'https://xsg.ruc.edu.cn/xsgc/rdgs/18b50fde6f1b4195be77aac67945e04b.htm'
   },
-  zju: {
-    name: '浙江大学', short: '浙大', accent: '#154b91', deep: '#143567', tint: '#edf3fb',
-    motto: '求是创新', reference: 'https://www.zju.edu.cn/xxbs/list.htm'
+  sysu: {
+    name: '中山大学', short: '中大', accent: '#006a4c', deep: '#034332', tint: '#e9f5ee',
+    motto: '博学、审问、慎思、明辨、笃行', reference: 'https://www.sysu.edu.cn/xxg/zdjj1.htm'
   },
-  nju: {
-    name: '南京大学', short: '南大', accent: '#5a277b', deep: '#3c1955', tint: '#f3edf8',
-    motto: '诚朴雄伟，励学敦行', reference: 'https://xiaobao.nju.edu.cn/d8/01/c18185a317441/page.htm'
-  },
-  ustc: {
-    name: '中国科学技术大学', short: '中科大', accent: '#174c88', deep: '#11335b', tint: '#edf3fa',
-    motto: '红专并进，理实交融', reference: 'https://pe.cas.cn/zcgz22/gdjy/yxgzc/202309/t20230926_4972425.html'
-  },
-  whu: {
-    name: '武汉大学', short: '武大', accent: '#002554', deep: '#102038', tint: '#ecf3f1', detail: '#115740',
-    motto: '自强、弘毅、求是、拓新', reference: 'https://www.whu.edu.cn/xxgk/wdbs.htm'
-  },
-  hust: {
-    name: '华中科技大学', short: '华科', accent: '#004b84', deep: '#11355b', tint: '#edf4fb', detail: '#d20b17',
-    motto: '明德、厚学、求是、创新', reference: 'https://www.hust.edu.cn/xxgk/xxzc.htm'
-  },
-  xjtu: {
-    name: '西安交通大学', short: '西交', accent: '#a4232b', deep: '#6e1d28', tint: '#faefee', detail: '#284f82',
-    motto: '精勤求学、敦笃励志、果毅力行、忠恕任事', reference: 'https://www.xjtu.edu.cn/jdgk/xxbs.htm',
-    mottoSource: 'https://www.xjtu.edu.cn/info/1024/1007.htm'
-  },
-  buaa: {
-    name: '北京航空航天大学', short: '北航', accent: '#164b8b', deep: '#133562', tint: '#edf3fb',
-    motto: '德才兼备，知行合一', reference: 'https://www.buaa.edu.cn/xygk/jrbh0116old/bhxh.htm',
-    mottoSource: 'https://www.buaa.edu.cn/info/1005/1003.htm'
-  },
-  hit: {
-    name: '哈尔滨工业大学', short: '哈工大', accent: '#005375', deep: '#103b52', tint: '#eaf4f6',
-    motto: '规格严格，功夫到家', reference: 'https://www.hit.edu.cn/2015/0415/c11544a220066/page.htm'
-  },
-  nankai: {
-    name: '南开大学', short: '南开', accent: '#633c70', deep: '#46254f', tint: '#f6eef6',
-    motto: '允公允能，日新月异', reference: 'https://sie.nankai.edu.cn/info/1013/1053.htm'
-  },
-  xmu: {
-    name: '厦门大学', short: '厦大', accent: '#15477e', deep: '#15335b', tint: '#edf3fa',
-    motto: '自强不息，止于至善', reference: 'https://www.xmu.edu.cn/sdgl/xxbs.htm'
-  },
-  sufe: {
-    name: '上海财经大学', short: '上财', accent: '#8b2335', deep: '#5e1727', tint: '#f8edef',
-    motto: '厚德博学，经济匡时', reference: 'https://www.sufe.edu.cn/xxzc/list.htm'
-  },
-  cufe: {
-    name: '中央财经大学', short: '央财', accent: '#254b78', deep: '#193553', tint: '#edf2f7',
-    motto: '忠诚、团结、求实、创新', reference: 'https://www.cufe.edu.cn/xxgk/xxbs.htm'
-  },
-  uibe: {
-    name: '对外经济贸易大学', short: '外经贸', accent: '#14558a', deep: '#163a5d', tint: '#edf5fa',
-    motto: '博学、诚信、求索、笃行', reference: 'https://uibe.edu.cn/xywh/index.htm',
-    mottoSource: 'https://uibe.edu.cn/xywh/xxxg/index.htm'
-  }
 };
 
-const lingnan = {
-  ...schoolThemes.sysu, name: '中山大学岭南学院', short: '岭南', accent: '#a5181e',
-  deep: '#731317', tint: '#faeeeb', mottoLabel: '中山大学校训'
-};
-
-const themes = { neutral, lingnan, ...schoolThemes };
+const themes = { neutral, ...schoolThemes };
 const aliases = {
-  中大岭南: 'lingnan', 上海交大: 'sjtu', 西安交大: 'xjtu', 南大: 'nju',
-  中国科大: 'ustc', 华科大: 'hust', 中财: 'cufe', 贸大: 'uibe'
+  中大岭南: 'sysu', 中山大学岭南学院: 'sysu', 岭南学院: 'sysu', 上海交大: 'sjtu', 交大: 'sjtu'
 };
 
 export function schoolSearchText(id) {
@@ -103,8 +42,7 @@ export function schoolSearchText(id) {
 
 export function targetSchool(target) {
   const school = (target ?? '').trim();
-  if (school.includes('岭南学院')) return 'lingnan';
-  return Object.entries(schoolThemes).find(([, item]) => school.includes(item.name) || school === item.short)?.[0]
+  return Object.entries(schoolThemes).find(([, item]) => school === item.name || school === item.short)?.[0]
     ?? (Object.hasOwn(aliases, school) ? aliases[school] : 'neutral');
 }
 
