@@ -107,6 +107,10 @@ progress::-moz-progress-bar { background: var(--accent); }
 .growth-detail { padding: 20px; }
 .coverage { margin-block: 8px; }
 
+/* On two-column practice views, the question and answer already share a row. */
+@media (min-width: 960px) {
+  .section-nav:has(+ .practice-grid) { display: none; }
+}
 @media (max-width: 959px) {
   .practice-grid { grid-template-columns: minmax(0, 1fr); gap: 13px; }
   .mobile-jump { display: inline-block; }
