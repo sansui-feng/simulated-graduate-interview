@@ -1,3 +1,4 @@
+import { drawPool, localMastery } from './question-progress.js';
 import { migrateTarget } from './target-programs.js';
 import { preferred } from '../00_页面/interview-track.js';
 import questionBank from '../../../a_questions/题库_v1.0.json';
@@ -39,6 +40,7 @@ function load() {
 }
 
 export function createLocalService(bank = questionBank, { delay = 550, questionChapterIds = {} } = {}) {
+  const mastery = localMastery(() => 'offline');
   const questions = bank.filter(isPublishedQuestion);
   const chaptersById = new Map(topicCatalog.flatMap(subject =>
     subject.chapters.map(chapter => [chapter.id, { subject, chapter }])
@@ -48,7 +50,7 @@ export function createLocalService(bank = questionBank, { delay = 550, questionC
   const types = [...new Set(questions.map(question => question.type))];
   const topics = [...new Set(questions.map(question => question.topic))].sort((a, b) => a.localeCompare(b, 'zh'));
   function read(forUpdate = false) {
-    const empty = { settings: defaults, records: {}, groups: {}, plannedRuns: {}, review: [], mastered: [] };
+    const empty = { settings: defaults, records: {}, groups: {}, plannedRuns: {}, review: [] };
     try {
       return { ...empty, ...load() };
     } catch (error) {
@@ -82,11 +84,8 @@ export function createLocalService(bank = questionBank, { delay = 550, questionC
   }
 
   function candidateQuestions({ questionId, excludeId, ...filters }) {
-    if (questionId) return questions.filter(q => q.question_id === questionId);
-    const mastered = new Set(read().mastered ?? []);
-    const pool = matchingQuestions(filters).filter(q => !mastered.has(q.question_id));
-    const fresh = pool.filter(q => q.question_id !== excludeId);
-    return [...(fresh.length ? fresh : pool)];
+    return questionId ? questions.filter(q => q.question_id === questionId) :
+      drawPool(matchingQuestions(filters), mastery.getMastered(), excludeId);
   }
 
   function addRecord(state, question, options, groupId = null) {
@@ -113,16 +112,10 @@ export function createLocalService(bank = questionBank, { delay = 550, questionC
   function createInState(state, options) {
     options = {...options, interview_track: options.interview_track || preferred()};
     const pool = candidateQuestions(options);
-    if (!pool.length) {
-      const mastered = new Set(state.mastered ?? []);
-      const blocked = !options.questionId && matchingQuestions(options).some(q => mastered.has(q.question_id));
-      throw new Error(blocked ? '符合条件的题都标记为已掌握，可在成长页「题库进度」取消掌握。' : '当前条件下没有题目，请修改筛选。');
-    }
+    if (!pool.length) throw new Error('当前条件下没有题目，请修改筛选。');
     const size = options.mode === 'mock' || options.questionId ? 1 : options.questionCount ?? 1;
     if (!validQuestionCount(size) || pool.length < size) {
-      const mastered = new Set(state.mastered ?? []);
-      const blocked = !options.questionId && matchingQuestions(options).some(q => mastered.has(q.question_id));
-      throw new Error(blocked ? '可用题目不足：已掌握的题不会被抽到，可降低题数、放宽筛选或在成长页「题库进度」取消掌握。' : '当前题量不足，请降低本场题数或放宽筛选。');
+      throw new Error('当前题量不足，请降低本场题数或放宽筛选。');
     }
     const selected = [];
     for (let index = 0; index < size; index++) {
@@ -304,6 +297,9 @@ export function createLocalService(bank = questionBank, { delay = 550, questionC
     },
     nextInGroup,
     endGroup,
+    ...mastery,
+    questionsFor: matchingQuestions,
+    drawCount: (filters = {}) => candidateQuestions(filters).length,
     countQuestions: (filters = {}) => matchingQuestions(filters).length,
     getQuestion: id => questionById.get(id),
     listQuestions: () => questions.slice(),
@@ -336,12 +332,6 @@ export function createLocalService(bank = questionBank, { delay = 550, questionC
       state.review = state.review.includes(id) ? state.review.filter(item => item !== id) : [...state.review, id];
       return state.review;
     }),
-    getMastered: () => read().mastered ?? [],
-    toggleMastered: id => update(state => {
-      state.mastered = (state.mastered ?? []).includes(id) ? state.mastered.filter(item => item !== id) : [...(state.mastered ?? []), id];
-      return state.mastered;
-    }),
-    classify: id => { const item = classificationFor(id); return item ? { subjectId: item.subject.id, chapterId: item.chapter.id } : null; },
     draft(id, phase, text) {
       return update(state => {
         const record = state.records[id];

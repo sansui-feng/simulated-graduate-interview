@@ -1,3 +1,6 @@
+import { masteryButton } from './question-bank-progress.js';
+import { previousReview, reviewSchedule } from './review-center.js';
+import { improvementFor } from '../03_服务适配/review-routine.js';
 import { badge, swapButton, review } from './interview-track.js';
 import { learningLayout } from './learning-extension.js';
 import { coachLabel, recordCoach } from '../03_服务适配/coach-label.js';
@@ -24,8 +27,6 @@ function replayLinks(record) {
 }
 
 export function reviewPage(record) {
-  const saved = service.getReview().includes(record.question.question_id);
-  const mastered = service.getMastered().includes(record.question.question_id);
   const evidence = service.evidence(record.id);
   const group = record.groupId && service.getGroup(record.groupId);
   const groupAttrs = group ? `data-id="${h(group.id)}"` : '';
@@ -35,8 +36,11 @@ export function reviewPage(record) {
   ${learningLayout('复盘', `${badge(record.interviewTrack)}
   ${sectionNav([['review-answers', '作答回看'], ['review-feedback', '反馈'], ...(directionReview ? [['review-direction', '方向参考']] : []), ['review-material', '相关资料']])}
   ${replayLinks(record)}
-  <section class="review-lead panel"><div><p class="overline">下次练习重点</p><h2>${h(record.evidenceByPhase?.revision?.coach?.improvement_task?.title || record.gap)}</h2></div>
-    <div class="actions">${button('同题重练', 'repeat', 'button primary')}${swapButton(record.interviewTrack)}${button(mastered ? '已掌握' : '标为掌握', 'mastered-toggle', 'button secondary', `aria-pressed="${mastered}"`)}${button(saved ? '已加入待重练' : '加入待重练', 'save-review', 'button secondary', `aria-pressed="${saved}"`)}</div></section>
+  <section class="review-lead panel"><div><p class="overline">下次练习重点</p><h2>${h(improvementFor(record) || '回看这一题的作答和反馈')}</h2></div>
+    <div class="actions">${button('同题重练', 'repeat', 'button primary')}${swapButton(record.interviewTrack)}</div>
+    <div class="review-mark-actions"><div>${masteryButton(record.question.question_id, service.getMastered().has(record.question.question_id))}</div>${reviewSchedule(record)}</div>
+  </section>
+  ${previousReview(record)}
   <div class="compare jump-target" id="review-answers" tabindex="-1">
     ${answerCard('初答', record.answers.initial)}
     <section class="panel response review-followup"><h2>追问</h2><p class="small muted">${h(coachLabel(recordCoach(record, 'initial', online)))}</p><p class="answer-copy">${h(record.followup)}</p>${renderDiagnosis(record.evidenceByPhase?.initial?.coach?.diagnosis)}</section>

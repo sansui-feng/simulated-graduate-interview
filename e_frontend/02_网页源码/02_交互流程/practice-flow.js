@@ -1,3 +1,5 @@
+import { completedQuestionIds } from '../03_服务适配/question-progress.js';
+import { attachReviewAttempt, removeQuestionReviews, removeReview, reviewDate, reviewKey, reviewQueue, reviewToday, reviewTrack, scheduleReview } from '../03_服务适配/review-routine.js';
 import { alternate, preferred, remember, onSetupInput, onSetupChange } from '../00_页面/interview-track.js';
 import { practiceService as service, online, phaseOf } from '../03_服务适配/practice-service.js';
 
@@ -6,6 +8,7 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
   const { state: mic, checkMic, beginRecording, stopRecording, retryAudio } = recording;
   const filters = { subjectId: '', chapterId: '', language: '', type: '', topic: '', detailsOpen: false, failOnce: false, questionCount: 1, initialThinking: 30, revisionThinking: 15, initialSeconds: 90, revisionSeconds: 60 };
   const inputs = new Map();
+  const bankFilters = { subjectId: '', type: '' };
 
   function currentRecord() {
     return service.get(current()[1]);
@@ -65,6 +68,28 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
 
   app.addEventListener('submit', async event => {
     const form = event.target;
+    if (form.dataset.form === 'review-schedule') {
+      event.preventDefault();
+      const status = form.parentElement.querySelector('[data-schedule-status]');
+      try {
+        const { question, track, source } = form.dataset;
+        scheduleReview(question, track, source, form.elements.due.value);
+        if (service.getMastered().has(question)) service.setMastered(question, false);
+        if (current()[0] === 'review' && !current()[1]) render({ focus: 'h1' });
+        else {
+          const mastery = app.querySelector('[data-action="toggle-mastery"]');
+          if (mastery) {
+            mastery.textContent = '掌握';
+            mastery.setAttribute('aria-pressed', 'false');
+          }
+          form.parentElement.querySelector('summary').textContent = '调整重练日期 · ' + form.elements.due.value;
+          status.textContent = '已保存重练安排。';
+        }
+      } catch (error) {
+        status.textContent = error.message;
+      }
+      return;
+    }
     if (!['answer', 'choose'].includes(form.dataset.form)) return;
     event.preventDefault();
     if (form.dataset.form === 'answer') { void submitAnswer(currentRecord(), form); return; }
@@ -113,6 +138,11 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
 
   app.addEventListener('change', event => {
     const field = event.target;
+    if (field.hasAttribute('data-bank-filter')) {
+      bankFilters[field.name] = field.value;
+      render({ focus: `[data-bank-filter][name="${field.name}"]` });
+      return;
+    }
     onSetupChange(field);
     if (field.form?.dataset.form !== 'choose' || !(field.name in filters)) return;
     filters[field.name] = field.type === 'checkbox' ? field.checked : field.value;
@@ -157,7 +187,61 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
             await start({ mode: record.mode, interview_track: record.interviewTrack || preferred(), questionId: record.question.question_id });
           }
           break;
-        case 'saved-repeat': control.disabled = true; await start({ mode: 'topic', questionId: id }); break;
+        case 'toggle-mastery': {
+          const mastered = !service.getMastered().has(id);
+          if (mastered) removeQuestionReviews(id);
+          service.setMastered(id, mastered);
+          render({ focus: `[data-action="toggle-mastery"][data-id="${CSS.escape(id)}"]` });
+          break;
+        }
+        case 'toggle-bank-review': {
+          if (reviewQueue().some(entry => entry.questionId === id)) removeQuestionReviews(id);
+          else {
+            const source = service.list().find(item => item.stage === 'complete' && item.question.question_id === id);
+            const today = reviewToday(service.getSettings().schedule?.zone);
+            scheduleReview(id, source?.interviewTrack, source?.id, reviewDate(today, 1));
+            if (service.getMastered().has(id)) service.setMastered(id, false);
+          }
+          render({ focus: `[data-action="toggle-bank-review"][data-id="${CSS.escape(id)}"]` });
+          break;
+        }
+        case 'review-date': {
+          control.form.elements.due.value = control.dataset.date;
+          break;
+        }
+        case 'queue-remove':
+          removeReview(id);
+          render({ focus: 'h1' });
+          break;
+        case 'queued-repeat': {
+          const entry = reviewQueue().find(item => reviewKey(item.questionId, item.track) === id);
+          if (!entry) break;
+          const existing = entry.attemptId && service.get(entry.attemptId);
+          if (existing && existing.stage !== 'abandoned') {
+            navigate('session/' + existing.id);
+            break;
+          }
+          const track = entry.track ?? reviewTrack(control.closest('.review-queue-card')?.querySelector('[data-legacy-track]')?.value);
+          if (!track) {
+            control.closest('.review-queue-card')?.querySelector('[data-legacy-track]')?.focus();
+            throw new Error('这条旧记录没有面试方向，请先选择本次重练的方向。');
+          }
+          control.disabled = true;
+          const attempt = await service.create({ mode: 'topic', questionId: entry.questionId, interview_track: track, questionCount: 1 });
+          attachReviewAttempt(entry, attempt);
+          navigate('session/' + attempt.id);
+          break;
+        }
+        case 'task-new': {
+          const seen = completedQuestionIds(service.list());
+          const mastered = service.getMastered();
+          const candidates = service.listQuestions().filter(question => !seen.has(question.question_id) && !mastered.has(question.question_id));
+          if (!candidates.length) break;
+          control.disabled = true;
+          await start({ mode: 'random', questionId: candidates[Math.floor(Math.random() * candidates.length)].question_id,
+            interview_track: preferred(), questionCount: 1 });
+          break;
+        }
         case 'next-in-group': {
           control.disabled = true;
           const next = await service.nextInGroup(id);
@@ -170,29 +254,6 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
           if (current()[0] === 'group-review') render({ focus: 'h1' });
           else navigate('group-review/' + id);
           break; }
-        case 'mastered-toggle': {
-          const qid = id ?? record?.question?.question_id;
-          if (!qid) break;
-          const list = service.toggleMastered(qid);
-          const active = list.includes(qid);
-          if (id) render({ focus: `[data-action="mastered-toggle"][data-id="${qid}"]` });
-          else {
-            control.setAttribute('aria-pressed', active);
-            control.textContent = active ? '已掌握' : '标为掌握';
-          }
-          break;
-        }
-        case 'saved-remove':
-        case 'save-review': {
-          const saved = service.toggleReview(id ?? record.question.question_id);
-          if (id) render({ focus: '.tabs [aria-current]' });
-          else {
-            const selected = saved.includes(record.question.question_id);
-            control.setAttribute('aria-pressed', selected);
-            control.textContent = selected ? '已加入待重练' : '加入待重练';
-          }
-          break;
-        }
         case 'check-mic': void checkMic(); break;
         case 'input-text':
         case 'input-voice': {
@@ -228,5 +289,5 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
     }
   });
 
-  return { filters, inputs, currentRecord, runGeneration };
+  return { filters, bankFilters, inputs, currentRecord, runGeneration };
 }

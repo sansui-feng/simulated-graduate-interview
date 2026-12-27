@@ -1,3 +1,5 @@
+import { drawPool, drawQuestions, localMastery } from './question-progress.js';
+import { filteredGroups } from './http-filtered-groups.js';
 import { migrateTarget } from './target-programs.js';
 import { preferred } from '../00_页面/interview-track.js';
 /* Single-device experimental adapter. Only unsent drafts/preferences stay in this browser. */
@@ -46,20 +48,88 @@ export function httpService(){
     asr = catalog.asr_configured === true;
     asrMessage = asr ? '' : catalog.asr_message || '本机尚未配置语音转写。';
   }
+  const scope = () => 'studio:' + coach.mode;
+  const mastery = localMastery(scope);
+  const questionsFor = (filters = {}) => questions.filter(question => matches(question, filters));
+  const candidates = (filters = {}) => drawPool(questionsFor(filters), mastery.getMastered(), filters.excludeId);
+  async function createItem(options, questionId, key) {
+    const { mode, failOnce, questionCount, ...filters } = options;
+    const body = { ...filters, practice_mode: mode ?? 'random', questionCount: questionId ? 1 : questionCount ?? 1,
+      interview_track: filters.interview_track ?? preferred(), client_request_id: key };
+    if (questionId) {
+      body.questionId = questionId;
+      delete body.excludeId;
+    }
+    const item = await request('/x/sessions', body);
+    await refresh();
+    return records.get(item.id);
+  }
+  const endSession = async sid => {
+    await request('/x/sessions/' + sid + '/end', {});
+    await refresh();
+  };
+  const browserGroups = filteredGroups({ local, save, scope, record: pid => records.get(pid), open: createItem, end: endSession });
+
+  async function create(options = {}, fixedKey) {
+    options = { ...options, interview_track: options.interview_track ?? preferred() };
+    const sig = JSON.stringify(options);
+    const pendingKey = 'pendingCreate:' + scope();
+    const pending = local(pendingKey, {});
+    const key = fixedKey ?? (pending.sig === sig ? pending.key : id());
+    if (!fixedKey) save(pendingKey, { sig, key });
+    try {
+      let result;
+      const count = options.questionCount ?? 1;
+      const groupId = 'filtered-' + key;
+      const selectionKey = 'filtered-single:' + scope() + ':' + key;
+      const selected = local(selectionKey, null);
+      if (browserGroups.has(groupId)) {
+        result = await browserGroups.create(groupId, options);
+      } else if (selected) {
+        result = await createItem(options, selected, key);
+      } else if (!options.questionId && mastery.getMastered().size) {
+        const ids = drawQuestions(candidates(options), count);
+        if (count > 1) result = await browserGroups.create(groupId, options, ids);
+        else {
+          save(selectionKey, ids[0]);
+          result = await createItem(options, ids[0], key);
+        }
+      } else {
+        result = await createItem(options, options.questionId, key);
+      }
+      if (!fixedKey) {
+        save(pendingKey, {});
+        if (local(selectionKey, null)) localStorage.removeItem('de-http-v1:' + selectionKey);
+      }
+      return result;
+    } catch (error) {
+      // An ambiguous response keeps the same request ID and local selection for retry.
+      if (!fixedKey && error.status && error.status < 500) {
+        save(pendingKey, {});
+        if (local(selectionKey, null)) localStorage.removeItem('de-http-v1:' + selectionKey);
+      }
+      throw error;
+    }
+  }
   const api={
     async refreshCoach(){const cat=await request('/x/catalog');updateAsr(cat);coach=cat.coach??{mode:"unknown"};return coach},
     async bootstrap(){const cat=await request('/x/catalog');subjects=cat.subjects;questions=cat.questions;updateAsr(cat);coach=cat.coach??{mode:"unknown"};
       for(const s of subjects)for(const c of s.chapters)for(const q of c.questionIds)classes.set(q,{s,c});await refresh()},
-    get:id=>records.get(id),list:()=>[...records.values()].sort((a,b)=>b.createdAt-a.createdAt),getGroup:id=>group(groups.get(id)),listGroups:()=>[...groups.values()].map(group),
+    get: id => records.has(id) ? browserGroups.decorate([records.get(id)])[0] : undefined,
+    list: () => browserGroups.decorate([...records.values()]).sort((a,b)=>b.createdAt-a.createdAt),
+    getGroup: id => browserGroups.has(id) ? browserGroups.listGroups().find(item => item.id === id) : group(groups.get(id)),
+    listGroups: () => [...[...groups.values()].map(group), ...browserGroups.listGroups()].sort((a, b) => b.createdAt - a.createdAt),
     getSettings:pref,saveSettings:x=>save('settings',{...pref(),...x}),getReview:()=>local('review',[]),toggleReview(q){let a=api.getReview();return save('review',a.includes(q)?a.filter(i=>i!==q):[...a,q])},
-    getMastered:()=>local('mastered',[]),toggleMastered(q){let a=api.getMastered();return save('mastered',a.includes(q)?a.filter(i=>i!==q):[...a,q])},
-    classify:id=>{const c=classes.get(id);return c?{subjectId:c.s.id,chapterId:c.c.id}:null},
     getCatalog:()=>subjects,getChapter:id=>classes.get(id)?.c,getQuestion:id=>questions.find(q=>q.question_id===id),listQuestions:()=>questions.slice(),
+    ...mastery, questionsFor, drawCount: filters => candidates(filters).length,
     countQuestions:(f={})=>questions.filter(q=>matches(q,f)).length,
     getQuestionFilters:(f={})=>({types:[...new Set(questions.map(q=>q.type))],topics:[...new Set(questions.filter(q=>!f.chapterId||classes.get(q.question_id)?.c.id===f.chapterId).map(q=>q.topic))]}),
-    async create({mode,failOnce,...options}={}){const req={...options,interview_track:options.interview_track??preferred(),practice_mode:mode??'random'};const mastered=api.getMastered();if(mastered.length&&!req.questionId&&!req.excludeIds)req.excludeIds=mastered;const sig=JSON.stringify(req);const saved=local('pendingCreate',{});const key=saved.sig===sig?saved.key:id();save('pendingCreate',{sig,key});try{const x=await request('/x/sessions',{...req,client_request_id:key});await refresh();save('pendingCreate',{});return records.get(x.id)}catch(e){if(e.status&&e.status<500)save('pendingCreate',{});if(e.code==='empty_or_short_pool'&&mastered.length&&!req.questionId)e.message+=' 已标记为“掌握”的题不会被抽到，可在“成长 → 题库进度”里取消掌握。';throw e}},
-    async nextInGroup(sid){const x=await request('/x/sessions/'+sid+'/next',{});await refresh();return records.get(x.id)},
-    async endGroup(sid){await request('/x/sessions/'+sid+'/end',{});await refresh()},
+    create,
+    async nextInGroup(sid){
+      if (browserGroups.has(sid)) return browserGroups.next(sid);
+      const x=await request('/x/sessions/'+sid+'/next',{});await refresh();return records.get(x.id);
+    },
+    endGroup: sid => browserGroups.has(sid) ? browserGroups.end(sid) : endSession(sid),
     async abandon(pid){return api.endGroup(records.get(pid).sessionId)},
     draft(pid,p,text){const r=records.get(pid);r.drafts[p]=text;save('draft:'+pid,r.drafts);return r},
     async submit(pid,p,answer){await request('/api/practice/'+pid+'/'+p,{answer:answer.text});return settle(pid)},
@@ -84,5 +154,5 @@ export function httpService(){
       }
       throw new Error('转写仍在执行，请稍后从同一练习恢复。');
     }
-  };Object.assign(api,bindHttpPlanner({api,local,save,request,refresh}));return api;
+  };Object.assign(api,bindHttpPlanner({api,local,save,refresh}));return api;
 }
