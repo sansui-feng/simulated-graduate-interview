@@ -1,3 +1,5 @@
+import { animateIntro, dismissIntro, introPage, showFirstVisit } from './00_页面/intro-page.js';
+import './01_视觉样式/intro.css';
 import { setCampusBackground } from './01_视觉样式/campus-backgrounds.js';
 import { loadModelSettings } from './00_页面/model-settings.js';
 import './01_视觉样式/interview-track.css';
@@ -35,6 +37,8 @@ import { practiceService as service, online } from './03_服务适配/practice-s
 const app = document.querySelector('#app');
 const pending = new Set();
 let message = '';
+let introActive = false;
+let stopIntro;
 
 const current = () => location.hash.slice(2).split('/');
 const isCurrent = id => current()[0] === 'session' && current()[1] === id;
@@ -48,6 +52,15 @@ function clearError() {
 function render({ focus } = {}) {
   const [route, argument, questionId] = current();
   const settings = service.getSettings();
+  stopIntro?.();
+  stopIntro = undefined;
+  if (route === 'intro' && introActive) {
+    app.innerHTML = introPage();
+    setCampusBackground(app.querySelector('.intro-campus'), settings);
+    stopIntro = animateIntro(app);
+    if (focus) app.querySelector(focus)?.focus({ preventScroll: true });
+    return;
+  }
   const storageNotice = service.getStorageNotice?.();
   const record = ['session', 'review'].includes(route) ? service.get(argument) : null;
   camera.stopIfLeaving();
@@ -148,6 +161,18 @@ function enter() {
   else recover(record);
 }
 bindSettingsFlow(app);
+app.addEventListener('click', event => {
+  const exit = event.target.closest('[data-intro-exit]');
+  if (exit) {
+    introActive = false;
+    history.replaceState(null, '', exit.dataset.introExit === 'practice' ? '#/choose/random' : '#/');
+    enter();
+  } else if (event.target.closest('[data-intro-scroll]')) {
+    const section = app.querySelector('#intro-schools');
+    section.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    section.querySelector('h2').focus({ preventScroll: true });
+  }
+});
 window.addEventListener('hashchange', enter);
 window.addEventListener('pageshow', event => { if (event.persisted) enter(); });
 window.addEventListener('pagehide', interview.dispose);
@@ -164,6 +189,15 @@ function recover(record){
 }
 async function boot(){
   if(online)try{await service.bootstrap()}catch{app.textContent='本机后端未连接，请从双击启动器打开，或加 ?demo 查看纯前端演示。';return}
+  if (!current()[0] && showFirstVisit()) {
+    dismissIntro();
+    if (!service.list().length) {
+      introActive = true;
+      history.replaceState(null, '', '#/intro');
+    }
+  } else if (current()[0] === 'intro') {
+    history.replaceState(null, '', '#/');
+  }
   render();revealSchedule();
   const existing=current()[0]==='session'?practice.currentRecord():null;
   if(existing?.stage.endsWith('_running'))void practice.runGeneration(existing);else recover(existing);
