@@ -56,7 +56,6 @@ function render({ focus } = {}) {
   stopIntro = undefined;
   if (route === 'intro' && introActive) {
     app.innerHTML = introPage();
-    setCampusBackground(app.querySelector('.intro-campus'), settings);
     stopIntro = animateIntro(app);
     if (focus) app.querySelector(focus)?.focus({ preventScroll: true });
     return;
