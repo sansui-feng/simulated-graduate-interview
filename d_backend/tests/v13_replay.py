@@ -6,6 +6,8 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("--knowledge-root",type=Path)
     p.add_argument("--require-sources",action="store_true",help="require actual hits for the seven new benchmark questions; use only with complete authorized corpus")
+    p.add_argument("--review-retrieval", action="store_true",
+                   help="replay the 91 repaired questions with confirmed sources in both directions")
     args=p.parse_args()
     if not (ROOT/"e_frontend/dist/index.html").is_file():p.error("请先 npm --prefix e_frontend run build")
     opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
@@ -34,7 +36,12 @@ def main():
             assert all(set(q)==expected for q in cat["questions"])
             assert "data-de-studio" in req("/")
             rows=[]
-            for qid in ("Q101","Q130","Q168","Q197","Q209","Q243","Q300","Q001","Q098"):
+            qids = ("Q101","Q130","Q168","Q197","Q209","Q243","Q300","Q001","Q098")
+            if args.review_retrieval:
+                from c_knowledge.review_textbooks import review_catalog
+                assert len(review_catalog()) == 90
+                qids = sorted([*review_catalog(), "Q041"])
+            for qid in qids:
                 asks=[]
                 for track in ("professional","academic"):
                     r=req("/x/sessions",{"questionId":qid,"interview_track":track,"client_request_id":"replay-"+uuid.uuid4().hex})
@@ -45,11 +52,23 @@ def main():
                     r=wait(pid,"complete");review=r["track_review"]
                     assert review["interview_track"]==track and review["reference_answer"] and review["scoring_criteria"]
                     assert req("/x/items/"+pid)["track_review"]==review
-                    if args.require_sources:assert review["sources"],(qid,track,review["source_gaps"])
+                    if args.require_sources or args.review_retrieval:
+                        assert review["sources"], (qid, track, review["source_gaps"])
+                    if args.review_retrieval:
+                        if qid == "Q041":
+                            assert {s["locator"] for s in review["sources"]} == {"1:10", "1:11", "1:19"}
+                            assert all(s["kind"] == "policy" and s["verification"] == "source_checked"
+                                       and s["url"].startswith("https://") for s in review["sources"])
+                            assert any("对照" in gap for gap in review["source_gaps"])
+                        else:
+                            assert [s["id"] for s in review["sources"]] == review_catalog()[qid]["passages"]
+                            assert all(s["kind"] == "textbook" and s["verification"] == "local_transcript_checked"
+                                       and "PDF 第" in s["locator"] for s in review["sources"])
+                        assert r["evidence"]["revision"]["status"] == "found", (qid, track)
                     asks.append(r["followup"]);rows.append({"qid":qid,"track":track,"actual_sources":len(review["sources"])})
                 assert asks[0]!=asks[1],qid
             # Print aggregate only; never write student answer text or raw retrieved passages into Git.
-            print(json.dumps({"status":"PASS","health":health,"complete_sessions":len(rows),"sessions_with_sources":sum(v["actual_sources"]>0 for v in rows),"rows":rows},ensure_ascii=False,indent=2))
+            print(json.dumps({"status":"PASS","health":health,"complete_sessions":len(rows),"sessions_with_sources":sum(v["actual_sources"]>0 for v in rows),**({} if args.review_retrieval else {"rows":rows})},ensure_ascii=False,indent=2))
         finally:
             proc.terminate();proc.wait(timeout=20);proc.stdout.close()
 if __name__=="__main__":main()

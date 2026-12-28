@@ -1,4 +1,5 @@
 """Join C's auditable track evidence and the existing B contract. No network access."""
+from c_knowledge.review_textbooks import review_catalog
 from .track_evidence import get_track_evidence
 
 def packet(ctx):
@@ -41,6 +42,10 @@ def blend(ctx,fallback,rules):
     if hits:
         return {"status":"found","hits":hits,"gap":"；".join(gaps) or None,"evidence_gaps":gaps,
                 "queries":[ctx["question"]["question_id"],ctx["interview_track"]],"strategy":"curated_track_evidence"}
+    if ctx["stage"] == "revision" and ctx["question"]["question_id"] in review_catalog():
+        return {"status": "not_found", "hits": [], "gap": "；".join(gaps),
+                "evidence_gaps": gaps, "queries": [ctx["question"]["question_id"]],
+                "strategy": "curated_track_evidence"}
     if out is None:out=fallback(ctx,rules)
     if gaps:
         out={**out,"evidence_gaps":gaps,"gap":"；".join(dict.fromkeys(([out["gap"]] if out.get("gap") else [])+gaps))}
