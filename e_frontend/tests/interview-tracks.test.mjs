@@ -74,3 +74,23 @@ test('HTTP creates the selected track and QID; restored drafts and completed rev
     assert.equal(done.get('legacy').interviewTrack,null);
   }finally{globalThis.fetch=original;}
 });
+
+test('an older mock recording cannot auto-submit after a model revision change',async()=>{
+  store();let rev='A';let posts=0;
+  const r={id:'one',session_id:'s',stage:'awaiting_initial',question:bank[0],practice_mode:'mock'};
+  const original=globalThis.fetch;
+  globalThis.fetch=async(path,options)=>{
+    if(path.startsWith('/api/practice/'))posts++;
+    return {ok:true,json:async()=>path==='/x/catalog'?{model_revision:rev,subjects:[],questions:bank,coach:{mode:'compatible'}}:
+      path==='/x/state'?{records:[r],sessions:[]}:path.endsWith('/answer')?{deadline:Date.now()+5000}:r};
+  };
+  try{
+    const a=httpService();await a.bootstrap();await a.startAudio('one','initial');
+    assert.equal(a.audioMayResume('one','initial'),true);
+    rev='B';const reopened=httpService();await reopened.bootstrap();
+    assert.equal(reopened.audioMayResume('one','initial'),false);
+    await assert.rejects(reopened.submit('one','initial',{input:'voice',text:'示例转写'}),/手动确认/);
+    assert.equal(posts,0);reopened.approveAudio('one','initial');
+    await reopened.submit('one','initial',{input:'voice',text:'示例转写'});assert.equal(posts,1);
+  }finally{globalThis.fetch=original;}
+});

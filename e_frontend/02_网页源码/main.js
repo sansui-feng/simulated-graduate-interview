@@ -186,7 +186,7 @@ document.querySelector('.skip').addEventListener('click', event => {
 function recover(record){
   const phase=record?.stage==='awaiting_initial'?'initial':record?.stage==='awaiting_revision'?'revision':null;
   const clip=phase&&record?.clips?.[phase];
-  if(online && record?.mode==='mock' && clip && !['failed','expired'].includes(clip.status))void recording.retryAudio(record);else interview.sync(record);
+  if(online && record?.mode==='mock' && clip && service.audioMayResume(record.id,phase) && !['failed','expired'].includes(clip.status))void recording.retryAudio(record);else interview.sync(record);
 }
 async function boot(){
   if(online)try{await service.bootstrap()}catch(error){if(error.code==='model_config_changed'){modelGate.changed();return;}app.textContent='本机后端未连接，请从双击启动器打开，或加 ?demo 查看纯前端演示。';return}

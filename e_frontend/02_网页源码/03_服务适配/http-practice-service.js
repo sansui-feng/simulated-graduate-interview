@@ -155,6 +155,14 @@ export function httpService(){
       throw error;
     }
   }
+  // Pin automatic mock submission to the service the student saw when recording.
+  // A reopened tab / restarted launcher must not adopt fresh consent for an older clip.
+  const audioKey=(pid,phase)=>'recorded-model:'+pid+':'+phase;
+  const audioMayResume=(pid,phase)=>!loading && Boolean(revision) && local(audioKey(pid,phase),null)===revision;
+  function approveAudio(pid,phase) {
+    if(loading || !revision)throw changed();
+    save(audioKey(pid,phase),revision);
+  }
   const api={
     refreshCoach:loadProfile, bootstrap:loadProfile, modelRevision:()=>revision,
     pauseForConfig(){++epoch;loading=true;},
@@ -175,18 +183,24 @@ export function httpService(){
     endGroup: sid => browserGroups.has(sid) ? browserGroups.end(sid) : endSession(sid),
     async abandon(pid){return api.endGroup(records.get(pid).sessionId)},
     draft(pid,p,text){const r=records.get(pid);r.drafts[p]=text;save('draft:'+pid,r.drafts);return r},
-    async submit(pid,p,answer){await request('/api/practice/'+pid+'/'+p,{answer:answer.text});return settle(pid)},
+    audioMayResume,approveAudio,
+    async submit(pid,p,answer){
+      if(records.get(pid)?.mode==='mock' && answer.input==='voice' && !audioMayResume(pid,p))
+        throw new Error('录音对应的模型设置已变更。请核对当前服务，手动确认后再提交。');
+      await request('/api/practice/'+pid+'/'+p,{answer:answer.text});return settle(pid)},
     async retry(pid){const r=records.get(pid);if(!r.retryable)throw new Error('当前不可重试');await request('/api/practice/'+pid+'/'+phaseOf(r),{retry:true});return settle(pid)},
     resume:settle,evidence:pid=>records.get(pid)?.evidence??[],scores:()=>[],asrAvailable:()=>asr,asrMessage:()=>asrMessage,coachProvider:()=>coach,
     async startThinking(pid,p){await request('/x/items/'+pid+'/'+p+'/think',{});return item(pid)},
-    async startAudio(pid,p){const x=await request('/x/items/'+pid+'/'+p+'/answer',{});await item(pid);return x.deadline},
+    async startAudio(pid,p){const x=await request('/x/items/'+pid+'/'+p+'/answer',{});await item(pid);approveAudio(pid,p);return x.deadline},
     lock(){}, // Server locks the first successfully uploaded recording.
     async transcribe({blob,pid,phase,token,retry=false}){
+      const start=epoch;
       const path='/x/items/'+pid+'/'+phase;
       if(blob){await request(path+'/recording',blob,{'Content-Type':blob.type||'audio/webm','X-Recording-ID':token})}
       let r=await item(pid);
       if(retry&&r.clips[phase]?.status==='failed')await request(path+'/retry-asr',{});
       for(let i=0;i<800;i++){
+        if(start!==epoch)throw changed();
         r=await item(pid);const clip=r.clips[phase];
         if(clip?.status==='ready')return {text:clip.transcript,demo:false,duration:clip.duration};
         if(['failed','expired'].includes(clip?.status)){
