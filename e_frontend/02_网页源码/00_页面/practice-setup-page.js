@@ -12,7 +12,15 @@ export function practiceSetupPage(mode, questionId, filters, mic, camera) {
   const count = service.drawCount(mode === 'topic' ? filters : {});
   const availableSizes = Array.from({ length: Math.min(maxQuestionsPerSession, count) }, (_, index) => index + 1);
   const picked = String(Math.min(filters.questionCount, availableSizes.at(-1) ?? 1));
-  const voiceUnavailable = online && !service.asrAvailable();
+  const voiceUnavailable = !service.asrAvailable();
+  if (mode === 'mock' && voiceUnavailable) {
+    return `${link('← 返回首页', '', 'back-link')}${title(name, '', '开始一轮练习')}
+      <section class="panel form-panel" aria-labelledby="voice-unavailable">
+        <h2 id="voice-unavailable">模拟口答暂不可用</h2><p>${h(service.asrMessage())}</p>
+        <p class="muted">不会开启麦克风或代填答案。你仍可用文字完成初答、追问和重答。</p>
+        <div class="actions">${link('开始随机文字练习', 'choose/random', 'button primary')}${link('选择专题练习', 'choose/topic')}</div>
+      </section>`;
+  }
   const thinkingOptions = [0, 15, 30, 45, 60, 90];
   return `${link('← 返回首页', '', 'back-link')}${title(name, description, '开始一轮练习')}
   <form class="panel form-panel ${mode === 'topic' ? 'topic-form' : ''}" data-form="choose" data-mode="${mode}">
@@ -20,7 +28,7 @@ export function practiceSetupPage(mode, questionId, filters, mic, camera) {
     ${mode === 'topic' ? topicPanel(filters) : ''}
     ${mode === 'random' ? `<h2>从题库随机抽题</h2><p class="muted">${service.countQuestions()} 道题涵盖经典模型、概念辨析、财经材料和数据判断，当前可随机抽取 ${count} 题。</p>` : ''}
     ${mode !== 'mock' && voiceUnavailable ? `<p class="small muted">${h(service.asrMessage())} 本场可用文字作答。</p>` : ''}
-    ${mode === 'mock' ? `<h2>面试设置</h2><p class="muted">${voiceUnavailable ? h(service.asrMessage()) + ' 请选择随机或专题练习，用文字作答。' : online ? '使用本机离线转写；停录并识别成功后自动提交。' : '初答和重答均使用麦克风。停录后自动提交本段作答。'}</p>
+    ${mode === 'mock' ? `<h2>面试设置</h2><p class="muted">使用本机离线转写；停录并识别成功后自动提交。</p>
     ${replay ? `<p>同题重练 · ${h(replay.topic)}</p>` : ''}
     <div class="filters time-fields">
       <label>初答思考时间 <select name="initialThinking">${thinkingOptions.map(seconds => option(String(seconds), seconds + ' 秒', String(filters.initialThinking))).join('')}</select></label>

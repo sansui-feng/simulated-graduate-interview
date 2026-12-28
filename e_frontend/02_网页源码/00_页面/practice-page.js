@@ -35,14 +35,18 @@ function answerPanel(record, { mic, pending, inputs, message, interview, camera 
   const locked = Boolean(record.locked[phase] || (online && mode==='mock' && mic.clips.get(key)?.blob));
   const active = mic.active?.key === key;
   const working = pending.has(key);
-  const voiceUnavailable = online && !service.asrAvailable();
+  const voiceUnavailable = !service.asrAvailable();
   const method = voiceUnavailable ? 'text' : inputs.get(key) ?? 'text';
   const text = record.drafts[phase] ?? '';
   const revision = phase === 'revision';
   const heading = revision ? '重答' : '初答';
   const timing = mode === 'mock' ? record[phase + 'Seconds'] : 0;
   let body;
-  if (stage.endsWith('_running') || (online && working && method==='text' && mode!=='mock' && !stage.endsWith('_failed'))) {
+  if (!online && mode === 'mock') {
+    // A legacy unfinished demo may be restored after upgrading. Never advance it.
+    body = info(h(service.asrMessage()) + ' 旧版模拟口答不能继续录音或生成反馈。') +
+      button('结束本轮', 'abandon', 'button secondary');
+  } else if (stage.endsWith('_running') || (online && working && method==='text' && mode!=='mock' && !stage.endsWith('_failed'))) {
     body = info(`<span class="spinner" aria-hidden="true"></span>${revision ? '正在生成复盘反馈…' : '正在生成追问…'} ${service.coachProvider?.().mode==='compatible'?'模型响应可能需要 1–3 分钟，请保持服务开启，无需重复提交。':''}`);
   } else if (stage.endsWith('_failed')) {
     body = info(h(record.failureMessage || '生成失败，已保存本阶段作答。可以在同一练习重试。'), 'error') +
@@ -73,7 +77,7 @@ function answerPanel(record, { mic, pending, inputs, message, interview, camera 
         ${active ? button('停止并转写', 'stop-recording', 'button secondary') + button('取消录音', 'cancel-recording', 'text-button') :
           working ? '<span>正在处理录音…</span>' : button('开始录音', 'record') +
           ((mic.clips.has(key) && !mic.clips.get(key).transcribed || online && record.clips?.[phase]?.status==='failed') ? button('重试转写', 'retry-audio', 'text-button') : '')}
-        <p class="small muted">${online?'使用本机离线转写；录音仅在本机处理，成功后移除原音，失败暂存最多约一小时（服务运行时清理），文本可编辑。':'当前使用预置转写，提交前可以编辑。'}</p></div>` : ''}
+        <p class="small muted">使用本机离线转写；录音仅在本机处理，成功后移除原音，失败暂存最多约一小时（服务运行时清理），文本可编辑。</p></div>` : ''}
       <form data-form="answer"><label class="answer-label" for="answer-text">${method === 'voice' ? '转写与编辑' : '你的回答'}</label>
       <textarea id="answer-text" name="answer" rows="7" maxlength="8000" required placeholder="先讲结论，再解释理由和适用条件。" ${active || working ? 'disabled' : ''}>${h(text)}</textarea>
       <div class="form-end"><span class="small muted" id="draft-status" role="status">${text ? '草稿已保存在本浏览器' : '输入后自动保存草稿'}</span>
@@ -83,7 +87,7 @@ function answerPanel(record, { mic, pending, inputs, message, interview, camera 
     <header class="reading-head"><p class="overline">${revision ? '第 2 段 · 追问与重答' : '第 1 段 · 独立初答'}</p><h2 id="stage-title" tabindex="-1">${heading}</h2></header>
     ${revision ? `<aside class="followup"><h3>追问</h3><p class="small muted">${h(coachLabel(recordCoach(record, 'initial', online)))}</p><p>${h(record.followup)}</p></aside>` : ''}
     ${online ? `<p class="small muted">${h(activeCoachNotice(service.coachProvider()))}</p>` : '<p class="small muted">仅规则演示，不调用真实模型。</p>'}
-    ${body}${mode === 'mock' ? cameraPanel(camera) : ''}${message ? info(h(message), 'error') : ''}
+    ${body}${mode === 'mock' && !voiceUnavailable ? cameraPanel(camera) : ''}${message ? info(h(message), 'error') : ''}
     ${button('↑ 回到题目', 'to-question', 'text-button mobile-jump')}
   </section>`;
 }

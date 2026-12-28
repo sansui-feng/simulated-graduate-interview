@@ -50,6 +50,7 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
   }
 
   async function runGeneration(record, retry = false) {
+    if (!online && record.mode === 'mock') return;
     const key = record.id + ':' + phaseOf(record);
     if (pending.has(key)) return;
     pending.add(key);
@@ -96,7 +97,7 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
     const values = Object.fromEntries(new FormData(form));
     try {
       const mode = form.dataset.mode;
-      if (mode === 'mock' && (!mic.checked || online && !service.asrAvailable())) return;
+      if (mode === 'mock' && (!mic.checked || !service.asrAvailable())) return;
       const options = mode === 'topic' ? { subjectId: filters.subjectId, chapterId: filters.chapterId, language: filters.language, type: filters.type, topic: filters.topic } :
         mode === 'mock' ? {
           initialSeconds: Number(values.initialSeconds), revisionSeconds: Number(values.revisionSeconds),
@@ -257,7 +258,7 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
         case 'check-mic': void checkMic(); break;
         case 'input-text':
         case 'input-voice': {
-          if (action === 'input-voice' && online && !service.asrAvailable()) break;
+          if (action === 'input-voice' && !service.asrAvailable()) break;
           inputs.set(record.id + ':' + phaseOf(record), action.slice(6));
           render({ focus: `[data-action="${action}"]` });
           break;

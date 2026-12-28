@@ -9,7 +9,7 @@ export function createInterviewFlow(view, recording) {
   let countdownKey;
 
   function canPrepare(record) {
-    if (!record?.interview || !isCurrent(record.id)) return false;
+    if (!record?.interview || !service.asrAvailable() || !isCurrent(record.id)) return false;
     const phase = phaseOf(record);
     return record.stage === 'awaiting_' + phase && !record.locked[phase] &&
       recording.state.active?.record.id !== record.id;

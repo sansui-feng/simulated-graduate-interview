@@ -22,7 +22,7 @@ export function homePage(settings) {
     button('开始练习 <span aria-hidden="true">→</span>', 'choose-mode', 'button primary', 'aria-haspopup="dialog"');
   const choices = Object.entries(modes).map(([key, [name, icon, description]]) => `
     <a class="panel mode-card" href="#/choose/${key}"><span class="mode-icon" aria-hidden="true">${icon}</span>
-    <h3>${name}</h3><p>${description}</p><span class="mode-arrow" aria-hidden="true">→</span></a>`).join('');
+    <h3>${name}</h3><p>${key === 'mock' && !service.asrAvailable() ? '口答暂不可用：需启用本机语音转写。' : description}</p><span class="mode-arrow" aria-hidden="true">→</span></a>`).join('');
   return `<section class="hero" data-campus-background>
     <div class="hero-body">
       <p class="overline">经管保研 · 专业面试</p>

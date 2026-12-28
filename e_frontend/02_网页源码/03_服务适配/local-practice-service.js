@@ -8,6 +8,7 @@ import { chapterForQuestion, topicCatalog, topicName } from './topic-catalog.js'
 import { offsetWeek, scheduleWeek, slotOccurrence, validQuestionCount, validateSchedule } from './study-schedule.js';
 
 const KEY = 'lingnan-interview-v1';
+const noAsr = '纯网页演示没有语音识别服务。如需口答，请用本机启动器配置并启用语音转写。';
 const defaults = { target: '中山大学', theme: 'auto', weekly: 3, rhythm: '' };
 
 // These three examples match topic coverage in C's retrieval-smoke fixture.
@@ -110,6 +111,7 @@ export function createLocalService(bank = questionBank, { delay = 550, questionC
   }
 
   function createInState(state, options) {
+    if (options.mode === 'mock') throw new Error(noAsr);
     options = {...options, interview_track: options.interview_track || preferred()};
     const pool = candidateQuestions(options);
     if (!pool.length) throw new Error('当前条件下没有题目，请修改筛选。');
@@ -245,6 +247,7 @@ export function createLocalService(bank = questionBank, { delay = 550, questionC
     await pause();
     return update(state => {
       const record = state.records[id];
+      if (record.mode === 'mock') throw new Error(noAsr);
       if (record.stage !== phase + '_running') return record;
       if (record.failOnce && phase === 'revision') {
         record.failOnce = false;
@@ -324,7 +327,7 @@ export function createLocalService(bank = questionBank, { delay = 550, questionC
     abandon(id) {
       return update(state => {
         const record = state.records[id];
-        if (record.stage !== 'complete' && !record.stage.endsWith('_running')) record.stage = 'abandoned';
+        if (record.stage !== 'complete' && (record.mode === 'mock' || !record.stage.endsWith('_running'))) record.stage = 'abandoned';
         return record;
       });
     },
@@ -355,24 +358,15 @@ export function createLocalService(bank = questionBank, { delay = 550, questionC
         return record;
       });
     },
-    async transcribe({ blob, language }) {
-      if (!blob?.size) throw new Error('这段录音没有可用内容。');
-      await pause();
-      return {
-        text: language === 'en'
-          ? 'I would state the conclusion first, then explain the mechanism and its assumptions.'
-          : '我会先说明结论，再解释传导机制和成立条件。',
-        demo: true
-      };
-    },
+    asrAvailable: () => false,
+    asrMessage: () => noAsr,
+    async transcribe() { throw new Error(noAsr); },
     async submit(id, phase, answer) {
       if (!answer.text.trim() || answer.text.length > 8000) throw new Error('请输入 1–8000 字的回答。');
       const record = update(state => {
         const item = state.records[id];
         if (item.stage !== 'awaiting_' + phase) return item;
-        if (item.mode === 'mock' && (answer.input !== 'voice' || !item.locked[phase])) {
-          throw new Error('模拟面试需要提交本段已锁定的录音。');
-        }
+        if (item.mode === 'mock' || answer.input === 'voice' || answer.demo) throw new Error(noAsr);
         item.answers[phase] = answer;
         item.stage = phase + '_running';
         return item;
@@ -383,6 +377,7 @@ export function createLocalService(bank = questionBank, { delay = 550, questionC
       const phase = phaseOf(get(id));
       const record = update(state => {
         const item = state.records[id];
+        if (item.mode === 'mock') throw new Error(noAsr);
         if (item.stage === phase + '_failed') item.stage = phase + '_running';
         return item;
       });
