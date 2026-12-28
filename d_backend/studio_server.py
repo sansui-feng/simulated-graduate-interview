@@ -182,7 +182,7 @@ class StudioServer(ApiServer):
                 env={'MODEL_MODE':'compatible','MODEL_BASE_URL':value.get('base_url',''),
                      'MODEL_WIRE_API':value.get('wire',''), 'MODEL_NAME':value.get('model',''),
                      'MODEL_API_KEY':value.get('api_key',''),
-                     'MODEL_REASONING_EFFORT':value.get('reasoning_effort','') or 'fast',
+                     'MODEL_REASONING_EFFORT':value.get('reasoning_effort',''),
                      'MODEL_JSON_MODE':'prompt'}
                 cfg=read_config(self.data_dir,env)
                 if not value.get('wire') in ('chat','responses'):bad("请选择接口类型","invalid_config")
