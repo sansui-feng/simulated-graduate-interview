@@ -42,6 +42,7 @@ test('HTTP creates the selected track and QID; restored drafts and completed rev
   const original=globalThis.fetch;
   globalThis.fetch=async(path,opts)=>{
     const body=opts.body&&JSON.parse(opts.body);calls.push([path,body]);
+    if(path==='/x/sessions/one/state') return {ok:true,json:async()=>({records:[r],sessions:[]})};
     const obj=path==='/x/catalog'?{subjects:[],questions:bank,coach}:path==='/x/state'?{records:[r,old],sessions:[]}:r;
     return {ok:true,json:async()=>obj};
   };
@@ -50,6 +51,8 @@ test('HTTP creates the selected track and QID; restored drafts and completed rev
     const a=await first.create({mode:'random',questionId:'Q098',interview_track:'professional'});
     const payload=calls.find(([path])=>path==='/x/sessions')[1];
     assert.equal(payload.interview_track,'professional');assert.equal(payload.questionId,'Q098');
+    assert.equal(calls.filter(([path])=>path==='/x/state').length,1);
+    assert.ok(calls.some(([path])=>path==='/x/sessions/one/state'));
     assert.equal(a.trackReview,null);assert.equal(first.get('legacy').interviewTrack,null);
     first.draft('one','initial','继续这道题'); remember('academic');
     const restored=httpService();await restored.bootstrap();

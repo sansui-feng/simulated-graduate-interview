@@ -67,7 +67,7 @@ function render({ focus } = {}) {
   let page;
   if (route === 'choose') {
     page = practiceSetupPage(modes[argument] ? argument : 'random', questionId, practice.filters, recording.state, camera.state);
-  } else if (route === 'review' && (!argument || argument === 'history')) page = reviewCenter(settings, argument === 'history');
+  } else if (route === 'review' && (!argument || argument === 'history')) page = reviewCenter(settings, argument === 'history', questionId);
   else if (route === 'growth' && argument === 'saved') { navigate('review'); return; }
   else if (route === 'growth') page = growthPage(settings, argument, practice.bankFilters);
   else if (route === 'settings') page = settingsPage(settings);

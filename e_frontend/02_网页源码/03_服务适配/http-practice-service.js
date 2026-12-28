@@ -39,9 +39,16 @@ export function httpService(){
   async function refresh(){const snapshot=await request('/x/state');records=new Map();snapshot.records.forEach(mapRecord);groups=new Map(snapshot.sessions.filter(g=>g.size>1).map(g=>[g.id,g]));}
   const group=g=>{if(!g)return null;const rs=[...records.values()].filter(r=>r.groupId===g.id).sort((a,b)=>a.position-b.position);return {id:g.id,summary:g.summary,size:g.size,mode:g.options.practice_mode,createdAt:g.created,endedAt:g.ended,records:rs,completed:rs.filter(r=>r.stage==='complete')}};
   const matches=(q,f)=>['type','topic','language'].every(k=>!f[k]||q[k]===f[k])&&(!f.chapterId||classes.get(q.question_id)?.c.id===f.chapterId)&&(!f.subjectId||classes.get(q.question_id)?.s.id===f.subjectId);
+  // Home/growth keep the complete snapshot, but a mutation touches only one session (at most five items).
+  async function refreshSession(sid){
+    if(!sid){await refresh();return}  // An older standalone record has no Studio session.
+    const snapshot=await request('/x/sessions/'+sid+'/state');
+    snapshot.records.forEach(mapRecord);
+    for(const g of snapshot.sessions) if(g.size>1)groups.set(g.id,g);
+  }
   const item=async pid=>mapRecord(await request('/x/items/'+pid));
   const settle=async pid=>{
-    for(let i=0;i<520;i++){const r=await item(pid);if(!r.stage.endsWith('_running')){await refresh();return records.get(pid)}await sleep(500)}
+    for(let i=0;i<520;i++){const r=await item(pid);if(!r.stage.endsWith('_running')){await refreshSession(r.sessionId);return records.get(pid)}await sleep(500)}
     throw new Error('后端仍在处理；刷新后可按原练习编号继续。');
   };
   function updateAsr(catalog) {
@@ -61,12 +68,12 @@ export function httpService(){
       delete body.excludeId;
     }
     const item = await request('/x/sessions', body);
-    await refresh();
+    await refreshSession(item.session_id);
     return records.get(item.id);
   }
   const endSession = async sid => {
     await request('/x/sessions/' + sid + '/end', {});
-    await refresh();
+    await refreshSession(sid);
   };
   const browserGroups = filteredGroups({ local, save, scope, record: pid => records.get(pid), open: createItem, end: endSession });
 
@@ -127,7 +134,7 @@ export function httpService(){
     create,
     async nextInGroup(sid){
       if (browserGroups.has(sid)) return browserGroups.next(sid);
-      const x=await request('/x/sessions/'+sid+'/next',{});await refresh();return records.get(x.id);
+      const x=await request('/x/sessions/'+sid+'/next',{});await refreshSession(sid);return records.get(x.id);
     },
     endGroup: sid => browserGroups.has(sid) ? browserGroups.end(sid) : endSession(sid),
     async abandon(pid){return api.endGroup(records.get(pid).sessionId)},

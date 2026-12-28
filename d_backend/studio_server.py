@@ -90,6 +90,8 @@ class StudioHandler(Handler):
             if set(pairs)-set(FILTERS): bad("筛选字段尚未支持","unsupported_filter")
             return self.send_json(200,{'count':len(s.match({k:v[0] for k,v in pairs.items()})),'mapping_status':s.catalog['status']})
         if method=='GET' and path=='/x/state': return self.send_json(200,s.overview())
+        m=re.fullmatch(r'/x/sessions/('+ID+')/state',path)
+        if method=='GET' and m: return self.send_json(200,s.overview(m[1]))
         if method=='POST' and path=='/x/sessions':
             code,pid=s.start_session(self.body()); return self.send_json(code,s.data(pid))
         m=re.fullmatch(r'/x/sessions/('+ID+')/(next|end)',path)
@@ -156,11 +158,11 @@ class StudioServer(ApiServer):
         with s.active_lock:
             if s.active:return True
         # Include ASR jobs and persisted standalone legacy attempts. For Studio
-        # groups overview computes completion even when ended was not persisted.
+        # groups check effective completion even when ended was not persisted.
         with s.connect() as c:
             if c.execute("SELECT 1 FROM de_clip WHERE status IN ('queued','transcribing') LIMIT 1").fetchone():return True
             if c.execute("SELECT 1 FROM practice p LEFT JOIN de_item i ON i.pid=p.id WHERE i.pid IS NULL AND p.stage!='complete' LIMIT 1").fetchone():return True
-        return any(not g['ended'] for g in s.overview()['sessions'])
+        return s.has_open_sessions()
 
     def model_state(self):
         return {'enabled':bool(self.web_config),'mode':self.service.provider_mode,

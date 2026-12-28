@@ -175,31 +175,76 @@ class Studio(PracticeService):
                 times[key]=now()+1000*cfg[phase+('Thinking' if kind=='think' else 'Seconds')]
                 c.execute('UPDATE de_item SET timers=? WHERE pid=?',(j(times),pid))
             return times[key]
+    def _item_view(self,row,meta,cfg,clips):
+        base=self.view(row)
+        return {**base,'practice_mode':cfg['practice_mode'],'provider_mode':base['mode'],'config':cfg,
+                'session_id':meta['sid'],'position':meta['pos']+1,'abandoned':bool(meta['abandoned']),
+                'created_at':round(row['created_at']*1000),
+                'completed_at':round(row['updated_at']*1000) if row['stage']=='complete' else None,
+                'deadlines':obj(meta['timers']),'recordings':clips}
+
     def data(self,pid):
-        base=self.get(pid)
+        with self.connect(immediate=True) as c:
+            row=self.expire(c,self.read(c,pid))
+            self.purge(c)
+            meta=self._meta(c,pid)
+            if not meta: return self.view(row)
+            clips={r['phase']:dict(r) for r in c.execute(
+                'SELECT phase,id,status,transcript,error,duration FROM de_clip WHERE pid=?',(pid,))}
+        return self._item_view(row,meta,obj(meta['options']),clips)
+
+    def has_open_sessions(self):
+        # Configuration checks do not need answers, evidence, audio or decoded record views.
+        # A group may be complete even though its implicit end was never written to SQLite.
         with self.connect() as c:
-            self.purge(c); m=self._meta(c,pid)
-            if not m: return base
-            cfg=obj(m['options']); row=self.read(c,pid)
-            clips={v['phase']:dict(v) for v in c.execute('SELECT phase,id,status,transcript,error,duration FROM de_clip WHERE pid=?',(pid,))}
-            return {**base,'practice_mode':cfg['practice_mode'],'provider_mode':base['mode'],'config':cfg,'session_id':m['sid'],
-                    'position':m['pos']+1,'abandoned':bool(m['abandoned']),'created_at':round(row['created_at']*1000),
-                    'completed_at': round(row['updated_at']*1000) if row['stage']=='complete' else None,
-                    'deadlines':obj(m['timers']),'recordings':clips}
-    def overview(self):
-        with self.connect() as c:
-            ids=[r[0] for r in c.execute('SELECT pid FROM de_item ORDER BY rowid DESC')]
-            sessions=[dict(r) for r in c.execute('SELECT id,options,created,ended,snapshots FROM de_session ORDER BY created DESC')]
-        recs=[self.data(pid) for pid in ids]
+            rows=c.execute("""SELECT s.snapshots, (SELECT count(*) FROM de_item i
+                                                      JOIN practice p ON p.id=i.pid
+                                                      WHERE i.sid=s.id AND p.stage='complete') AS done
+                              FROM de_session s WHERE s.ended IS NULL""")
+            return any(r['done']!=len(obj(r['snapshots'])) for r in rows)
+
+    def overview(self,sid=None):
+        # One snapshot across records, groups and clips. Only genuinely expired generation
+        # leases trigger individual repairs; do not load the recording BLOBs to list history.
+        with self.connect(immediate=True) as c:
+            self.purge(c)
+            args=() if sid is None else (sid,)
+            group_filter='' if sid is None else ' WHERE id=?'
+            item_filter='' if sid is None else ' WHERE i.sid=?'
+            clip_filter='' if sid is None else ' WHERE pid IN (SELECT pid FROM de_item WHERE sid=?)'
+            sessions=[dict(r) for r in c.execute(
+                'SELECT id,options,created,ended,snapshots FROM de_session'+group_filter+' ORDER BY created DESC',args)]
+            if sid is not None and not sessions: bad('没有该场次','not_found',404)
+            items=c.execute("""SELECT p.*,i.sid,i.pos,i.timers,i.abandoned
+                               FROM de_item i JOIN practice p ON p.id=i.pid"""+item_filter+' ORDER BY i.rowid DESC',args).fetchall()
+            rows=[(self.expire(c,item),item) for item in items]
+            clip_rows=c.execute('SELECT pid,phase,id,status,transcript,error,duration FROM de_clip'+clip_filter,args).fetchall()
+
+        from collections import defaultdict
+        from .coach_contract import summarize
+        configs={}
         for s in sessions:
-            s['size']=len(obj(s.pop('snapshots'))); s['options']=obj(s['options']); s['interview_track']=s['options'].get('interview_track')
-            done=[r for r in recs if r['session_id']==s['id'] and r['stage']=='complete']
-            if any((r["evidence"]["revision"] or {}).get("coach") for r in done):
-                from .coach_contract import summarize
+            s['size']=len(obj(s.pop('snapshots')))
+            configs[s['id']]=s['options']=obj(s['options'])
+            s['interview_track']=s['options'].get('interview_track')
+        clips=defaultdict(dict)
+        for row in clip_rows:
+            clip=dict(row)
+            clips[clip.pop('pid')][clip['phase']]=clip
+        records=[]
+        done_by_session=defaultdict(list)
+        for row,meta in rows:
+            record=self._item_view(row,meta,dict(configs[meta['sid']]),clips.get(row['id'],{}))
+            records.append(record)
+            if record['stage']=='complete':
+                done_by_session[meta['sid']].append(record)
+        for s in sessions:
+            done=done_by_session.get(s['id'],[])
+            if any((r['evidence']['revision'] or {}).get('coach') for r in done):
                 s['summary']={**summarize(done),'session_id':s['id']}
-            if not s['ended']:
-                if len(done)==s['size']: s['ended']=max(r['completed_at'] for r in done)
-        return {'records':recs,'sessions':sessions}
+            if not s['ended'] and done and len(done)==s['size']:
+                s['ended']=max(r['completed_at'] for r in done)
+        return {'records':records,'sessions':sessions}
     def submit(self,pid,stage,answer=None,retry=False):
         with self.connect() as c:
             m=self._meta(c,pid)

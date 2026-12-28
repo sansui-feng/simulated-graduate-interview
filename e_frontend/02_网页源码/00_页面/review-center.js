@@ -4,6 +4,7 @@ import { topicName } from '../03_服务适配/topic-catalog.js';
 import { label } from './interview-track.js';
 import { button, h, link, modes, title } from './page-elements.js';
 import { recordList } from './progress-panel.js';
+import { historyWindows } from './review-history-window.js';
 
 const attr = (name, value) => 'data-' + name + '="' + h(value ?? '') + '"';
 
@@ -69,14 +70,15 @@ function reviewCard(entry, today) {
   </li>`;
 }
 
-export function reviewCenter(settings, history) {
+export function reviewCenter(settings, history, pages) {
   const zone = settings.schedule?.zone ?? 'Asia/Shanghai';
   const today = reviewToday(zone);
   const queue = reviewQueue();
   const due = queue.filter(entry => entry.due <= today);
   const later = queue.filter(entry => entry.due > today);
-  const groups = service.listGroups().filter(group => group.endedAt || group.completed.length === group.size);
-  const records = service.list().filter(record => record.stage === 'complete');
+  const listing = history && historyWindows(
+    service.list().filter(record => record.stage === 'complete'),
+    service.listGroups().filter(group => group.endedAt || group.completed.length === group.size), pages);
   return `${title('复盘', history ? '回看单题和整场练习。' : `今天可重练 ${due.length} 题`)}
     <nav class="tabs review-tabs" aria-label="复盘导航">
       <a href="#/review" ${history ? '' : 'aria-current="page"'}>待重练</a>
@@ -84,10 +86,11 @@ export function reviewCenter(settings, history) {
     </nav>
     ${history ? `<div class="review-history">
       <section class="panel response"><h2>整场复盘</h2>
-        ${groups.length ? `<ul class="record-list">${groups.map(group =>
+        ${listing.groups.length ? `<ul class="record-list">${listing.groups.map(group =>
           `<li><a href="#/group-review/${h(group.id)}"><div><strong>${h(modes[group.mode]?.[0] ?? '练习')} · ${group.completed.length}/${group.size} 题</strong><span>${h(new Intl.DateTimeFormat('zh-CN', { timeZone: zone, dateStyle: 'medium' }).format(group.endedAt ?? group.createdAt))}</span></div><b>查看整场复盘 →</b></a></li>`).join('')}</ul>` : '<p class="empty">完成多题场次后可在这里回看。</p>'}
+        ${listing.groupNav}
       </section>
-      <section class="panel response"><h2>逐题复盘</h2>${recordList(records, '完成一道题后可在这里回看。', zone)}</section>
+      <section class="panel response"><h2>逐题复盘</h2>${recordList(listing.records, '完成一道题后可在这里回看。', zone)}${listing.recordNav}</section>
     </div>` : `<section><h2>今天可重练</h2>
       ${due.length ? `<ul class="review-queue">${due.map(entry => reviewCard(entry, today)).join('')}</ul>` : '<p class="empty">今天没有到期题。可以从练习复盘安排下一次重练。</p>'}
     </section>
