@@ -51,6 +51,11 @@ class StudioHandler(Handler):
                 # A small visible status line; the E app, its routes and layout remain unchanged.
                 meta=self.server.kb_counts
                 line='<div style="text-align:center;background:#eef5f0;color:#284c39;font:12px/1.7 system-ui" role="status">经纬·问鼎 v13 · 本机服务已连接 · C 教材 {} 本 / {:,} 个可检索片段</div>'.format(meta['books'],meta['passages'])
+                if not meta['passages']:
+                    from c_knowledge.index_setup import missing_index_hint
+                    from c_knowledge.kb_paths import knowledge_root
+                    from html import escape
+                    line += '<p style="text-align:center;margin:.4em" role="note">' + escape(missing_index_hint(knowledge_root())) + '</p>'
                 data=data.replace(b'<body>',('<body>'+line).encode(),1)
             self.send_response(200); self.send_header('Content-Type',mimetypes.guess_type(f.name)[0] or 'application/octet-stream'); self.send_header('Content-Length',str(len(data))); self.send_header('Cache-Control','no-store'); self.send_header('X-Content-Type-Options','nosniff'); self.end_headers()
             if method=='GET':self.wfile.write(data)

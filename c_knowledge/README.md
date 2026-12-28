@@ -17,7 +17,7 @@
 python -X utf8 -B -m c_knowledge.retrieve "全日 DR007" --source data --period 2026-12-16 --limit 1
 ```
 
-也可直接导入 `from c_knowledge.retrieve import retrieve`。首次使用教材检索时，先运行 `python -X utf8 -B c_knowledge/01-教材知识库/scripts/build_textbook_index.py`。公告和数据查询直接读随项目交付的 CSV。
+也可直接导入 `from c_knowledge.retrieve import retrieve`。首次使用随仓教材检索时，双击启动器后可选择「现在在本机建索引」，或在仓库根目录运行 `python -X utf8 -B start.py --build-index`（无需 Node.js、API Key 或网络）；完成后再打开陪练，已打开的服务需重启。索引仅供本机使用，不提交 Git。配置外部知识库时，启动器只读取已建好的索引，不在该目录执行脚本或写文件。公告和数据查询直接读随项目交付的 CSV。
 
 - [返回协议 v1.0](../contracts/retrieval-return.md)
 - [三条命中与一条未命中的真实响应](examples/retrieval-smoke.json)

@@ -50,6 +50,7 @@ def interactive_config(read_config):
 def main():
     if sys.version_info[:2] < (3, 10):
         raise SystemExit("请安装 Python 3.10 或以上。")
+    from c_knowledge.index_setup import build_bundled_index, missing_index_hint, offer_first_run
     from d_backend.coach_api import CompatibleCoach, CoachKnowledge, read_config
     from d_backend.knowledge import KnowledgeDemoProvider, configure_c_root
     from d_backend.studio import Studio
@@ -60,6 +61,7 @@ def main():
     modes.add_argument("--demo", action="store_true", help="默认免费规则模式，不读取 API 配置")
     modes.add_argument("--interactive", action="store_true", help="终端选择规则演示或自有 API")
     modes.add_argument("--configured", action="store_true", help="明确启用本人环境变量或 .env 配置")
+    modes.add_argument("--build-index", action="store_true", help="从随仓教材转录建立本机索引后退出；不启动网页或调用 API")
     p.add_argument("--port", type=int, default=8776)
     p.add_argument("--profile", type=Path,
                    default=Path(__file__).resolve().parent / ".local-studio/v13")
@@ -73,8 +75,6 @@ def main():
     args = p.parse_args()
 
     os.umask(0o077)
-    if not (ROOT / "index.html").is_file():
-        p.error("请先运行 npm --prefix e_frontend ci 和 npm --prefix e_frontend run build。")
     if not 0 <= args.port <= 65535:
         p.error("端口需要在 0–65535 之间。")
     if args.wait_seconds <= 0:
@@ -85,7 +85,11 @@ def main():
             p.error("授权知识库目录不存在；不配置外部资料也可进入规则演示。")
         os.environ["JINGWEI_KB_DIR"] = str(root)
         os.environ["DE_C_KNOWLEDGE_ROOT"] = str(root)
-    configure_c_root()
+    knowledge_root = configure_c_root()
+    if args.build_index:
+        raise SystemExit(build_bundled_index(knowledge_root))
+    if not (ROOT / "index.html").is_file():
+        p.error("请先运行 npm --prefix e_frontend ci 和 npm --prefix e_frontend run build。")
 
     home = args.profile.expanduser().resolve()
     home.mkdir(parents=True, exist_ok=True)
@@ -96,6 +100,7 @@ def main():
             p.error("未配置真实模型，请填写自己的 .env 或使用 --demo。")
     elif args.interactive:
         cfg = interactive_config(read_config)
+        offer_first_run(knowledge_root, ask)
     # With neither explicit option, never read environment API credentials.
     if cfg:
         if args.demo_fail_once:
@@ -133,7 +138,7 @@ def main():
             label = "免费规则模式" if mode == "demo" else "自有 API 在线模式"
             print(f"经纬·问鼎 v13 · {len(service.questions)}题 · {label} · {url}", flush=True)
             if not srv.kb_counts["passages"]:
-                print("C 教材索引未配置；题目陪练可用，引用不足时明确提示。", flush=True)
+                print(missing_index_hint(knowledge_root), flush=True)
             if model and not service.asr_available:
                 print(f"{service.asr_message} 请使用文字模式。", flush=True)
             if args.db:
