@@ -3,9 +3,11 @@ from pathlib import Path
 from functools import lru_cache
 import hashlib, json, re, csv
 from c_knowledge.kb_paths import REVIEW_MANIFEST, knowledge_root
+from c_knowledge.review_textbooks import review_catalog, review_textbook_cards
 
 EVENTS={'Q011':'个人消费贷款贴息','Q012':'超长期特别国债','Q021':'GDP数据的初步核算与最终核实','Q027':'商业银行存款利率下调','Q028':'地方政府隐性债务置换一揽子方案','Q046':'金价上涨','Q090':'设备更新和消费品以旧换新','Q098':'中小微企业贷款贴息','Q099':'服务业经营主体贷款贴息','Q100':'居民购房贷款贴息政策'}
 CHECKED=REVIEW_MANIFEST
+EVENTS["Q041"] = "国家育儿补贴制度"
 GEN={'professional':'说明你会依据哪些可核查的数据做决定，并写明一个足以改变结论的现实约束。','academic':'明确机制、必要假设和可证伪的预测，解释何时不能得到同一结论。'}
 def _root():
     return knowledge_root()
@@ -62,7 +64,12 @@ def get_track_evidence(question_id,interview_track):
         except (OSError,KeyError,ValueError,TypeError):
             gaps.append('已核资料目录不可读，本次不引用新闻。')
         if not news:gaps.append('当前没有可回查的已核新闻段落；不要把待核新闻当成事实。')
-    if q=='Q098':
+    if q in review_catalog():
+        books, missing = review_textbook_cards(k, q)
+        gaps.extend(missing)
+    elif q=='Q041':
+        gaps.append('实施方案可核对资格、发放和财政分担。判断生育、消费和财政净影响需要后续数据及可信对照。')
+    elif q=='Q098':
         if track=='professional':
             b=_book(k,'五本金融核心教材','公司理财.md','罗斯等《公司理财》第9版，第6章§6.1，书页111／PDF第124页，转录锚点pdf-0124',('4724c0dd87a2e4cc73a5918282936ac3757be64dad139681e4b7832e165a96b9', 33, 17),'比较扩产与不扩产的增量现金流，纳入初始投入、需求和资金约束，按适当贴现率评价净现值。','这说明如何决策，不证明企业已实际扩产，也不能用贷款利率直接替代全项目贴现率。','Q098:ross9:pdf-0124','original_pdf_checked')
             result['improvement_task']='列出扩产与不扩产的增量现金流，分别在销量低于预期和贴息到期时重算NPV；说明哪一项会改变决定。'

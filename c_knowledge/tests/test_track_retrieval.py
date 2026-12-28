@@ -1,10 +1,13 @@
 
+import sqlite3
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from c_knowledge import kb_paths, news_retrieval
 from c_knowledge import retrieve as retrieval
+from c_knowledge.review_textbooks import review_catalog, review_textbook_cards
 from d_backend import track_evidence as evidence
 
 
@@ -21,13 +24,42 @@ class TrackRetrievalContract(unittest.TestCase):
     def test_no_archive_no_verified_cards(self):
         missing = (Path(__file__) / "absent").resolve()
         with patch.object(evidence, "_root", return_value=missing):
-            for q in ("Q001", "Q084", "Q098"):
+            for q in ("Q001", "Q004", "Q041", "Q084", "Q098"):
                 for direction in ("professional", "academic"):
                     with self.subTest(q=q, direction=direction):
                         info = evidence.get_track_evidence(q, direction)
                         self.assertEqual(info["sources"], [])
                         self.assertTrue(info["source_gaps"])
                         self.assertTrue(info["improvement_task"])
+
+    def test_review_reference_requires_matching_text_on_the_indexed_page(self):
+        passage_id = review_catalog()["Q004"]["passages"][0]
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            books = root / "01-教材知识库"
+            transcript = books / "教材转录" / "test.md"
+            transcript.parent.mkdir(parents=True)
+            text = "一级价格歧视按不同单位分别定价。"
+            transcript.write_text("<!-- PDF页 2 | 书页 1 -->\n" + text, encoding="utf-8")
+            database = sqlite3.connect(books / ".textbook-index.sqlite3")
+            try:
+                database.execute("""CREATE TABLE passages (
+                    id, locator, book, edition, chapter, section, body, pdf_start, book_start)""")
+                database.execute("INSERT INTO passages VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", (
+                    passage_id, "教材转录/test.md", "测试教材", "第1版", "第1章", "", text, 2, 1,
+                ))
+                database.commit()
+                cards, gaps = review_textbook_cards(root, "Q004")
+                self.assertFalse(gaps)
+                self.assertEqual(cards[0]["excerpt"], text)
+                self.assertIn("PDF 第 2 页", cards[0]["locator"])
+
+                transcript.write_text("<!-- PDF页 2 -->\n改版\n<!-- PDF页 3 -->\n" + text, encoding="utf-8")
+                cards, gaps = review_textbook_cards(root, "Q004")
+                self.assertFalse(cards)
+                self.assertTrue(gaps)
+            finally:
+                database.close()
 
     def test_policy_hash_mismatch_not_reported_as_checked(self):
         row = {"event":"test", "path":"c_knowledge/demo.md", "title":"示例通知",

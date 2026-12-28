@@ -62,7 +62,9 @@ class Compatible(unittest.TestCase):
         self.assertEqual(p["retrieval_status"],"skipped");self.assertEqual(p["evidence_candidates"],[]);self.assertNotIn("reference_snippets",p);self.assertIn("交易性货币需求",p["internal_check"]);self.assertNotIn("internal_check",json.dumps(x,ensure_ascii=False))
         _,y=s.submit(pid,"revision","补充交易货币需求及利率环节。")
         self.assertEqual(y["stage"],"complete");self.assertEqual(y["provider_provenance"]["revision"]["model"],"fixture")
-        if has_index():
+        from d_backend.track_evidence import get_track_evidence
+        # Q001 can cite its separately checked local transcript even without a search index.
+        if has_index() or get_track_evidence("Q001", "professional")["sources"]:
             src=y["evidence"]["revision"]["sources"][0];self.assertIn(src["grounded_quote"],src["snippet"])
         else:
             self.assertEqual(y["evidence"]["revision"]["sources"],[])
