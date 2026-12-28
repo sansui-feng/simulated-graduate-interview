@@ -76,13 +76,14 @@ export function reviewCenter(settings, history, pages) {
   const queue = reviewQueue();
   const due = queue.filter(entry => entry.due <= today);
   const later = queue.filter(entry => entry.due > today);
+  const all = history ? service.list() : [];
+  const stopped=all.filter(r=>r.stage==='abandoned' && (r.answers?.initial?.text||r.answers?.revision?.text));
   const listing = history && historyWindows(
-    service.list().filter(record => record.stage === 'complete'),
-    service.listGroups().filter(group => group.endedAt || group.completed.length === group.size), pages);
-  const stopped=history?service.list().filter(r=>r.stage==='abandoned' && (r.answers?.initial?.text||r.answers?.revision?.text)):[];
-  const stoppedHTML=stopped.length?'<section class="panel response" data-stopped-answers><h2>已结束的未完成练习</h2><p>仅保存作答，不计入完成进度。</p>'+stopped.map(r=>
+    all.filter(record => record.stage === 'complete'),
+    service.listGroups().filter(group => group.endedAt || group.completed.length === group.size), pages, stopped);
+  const stoppedHTML=stopped.length?'<section class="panel response" data-stopped-answers><h2>已结束的未完成练习</h2><p>仅保存作答，不计入完成进度。</p>'+listing.stopped.map(r=>
     '<details><summary>'+h(r.question.question_id)+' · '+h(topicName(r.question.topic))+'</summary>'+
-    ['initial','revision'].filter(k=>r.answers[k]?.text).map(k=>'<p><strong>'+(k==='initial'?'初答：':'重答：')+'</strong>'+h(r.answers[k].text)+'</p>').join('')+'</details>').join('')+'</section>':'';
+    ['initial','revision'].filter(k=>r.answers[k]?.text).map(k=>'<p><strong>'+(k==='initial'?'初答：':'重答：')+'</strong>'+h(r.answers[k].text)+'</p>').join('')+'</details>').join('')+listing.stoppedNav+'</section>':'';
   return `${title('复盘', history ? '回看单题和整场练习。' : `今天可重练 ${due.length} 题`)}
     <nav class="tabs review-tabs" aria-label="复盘导航">
       <a href="#/review" ${history ? '' : 'aria-current="page"'}>待重练</a>

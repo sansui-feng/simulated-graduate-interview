@@ -82,7 +82,7 @@ test('an older mock recording cannot auto-submit after a model revision change',
   globalThis.fetch=async(path,options)=>{
     if(path.startsWith('/api/practice/'))posts++;
     return {ok:true,json:async()=>path==='/x/catalog'?{model_revision:rev,subjects:[],questions:bank,coach:{mode:'compatible'}}:
-      path==='/x/state'?{records:[r],sessions:[]}:path.endsWith('/answer')?{deadline:Date.now()+5000}:r};
+      (path==='/x/state'||path==='/x/sessions/s/state')?{records:[r],sessions:[]}:path.endsWith('/answer')?{deadline:Date.now()+5000}:r};
   };
   try{
     const a=httpService();await a.bootstrap();await a.startAudio('one','initial');

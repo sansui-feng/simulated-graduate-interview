@@ -21,3 +21,11 @@ test('history preserves ordering and names both page dimensions in back/next lin
   assert.deepEqual(historyWindows(records,groups,'nonsense').groups,first.groups);
   assert.deepEqual(historyWindows(records,groups,'0-0').records,first.records);
 });
+
+test('ended-but-unfinished drafts are bounded independently of completed history', () => {
+  const all=items(51), listing=historyWindows(all,all,'2-2-2',all);
+  assert.deepEqual(listing.stopped,all.slice(20,40));
+  assert.match(listing.stoppedNav,/2-2-3/);
+  assert.match(listing.recordNav,/3-2-2/);
+  assert.match(listing.groupNav,/2-3-2/);
+});
