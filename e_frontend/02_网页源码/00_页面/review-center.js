@@ -79,6 +79,10 @@ export function reviewCenter(settings, history, pages) {
   const listing = history && historyWindows(
     service.list().filter(record => record.stage === 'complete'),
     service.listGroups().filter(group => group.endedAt || group.completed.length === group.size), pages);
+  const stopped=history?service.list().filter(r=>r.stage==='abandoned' && (r.answers?.initial?.text||r.answers?.revision?.text)):[];
+  const stoppedHTML=stopped.length?'<section class="panel response" data-stopped-answers><h2>已结束的未完成练习</h2><p>仅保存作答，不计入完成进度。</p>'+stopped.map(r=>
+    '<details><summary>'+h(r.question.question_id)+' · '+h(topicName(r.question.topic))+'</summary>'+
+    ['initial','revision'].filter(k=>r.answers[k]?.text).map(k=>'<p><strong>'+(k==='initial'?'初答：':'重答：')+'</strong>'+h(r.answers[k].text)+'</p>').join('')+'</details>').join('')+'</section>':'';
   return `${title('复盘', history ? '回看单题和整场练习。' : `今天可重练 ${due.length} 题`)}
     <nav class="tabs review-tabs" aria-label="复盘导航">
       <a href="#/review" ${history ? '' : 'aria-current="page"'}>待重练</a>
@@ -91,6 +95,7 @@ export function reviewCenter(settings, history, pages) {
         ${listing.groupNav}
       </section>
       <section class="panel response"><h2>逐题复盘</h2>${recordList(listing.records, '完成一道题后可在这里回看。', zone)}${listing.recordNav}</section>
+      ${stoppedHTML}
     </div>` : `<section><h2>今天可重练</h2>
       ${due.length ? `<ul class="review-queue">${due.map(entry => reviewCard(entry, today)).join('')}</ul>` : '<p class="empty">今天没有到期题。可以从练习复盘安排下一次重练。</p>'}
     </section>

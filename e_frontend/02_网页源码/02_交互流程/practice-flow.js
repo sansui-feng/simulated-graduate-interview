@@ -270,7 +270,14 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
         case 'stop-recording': void stopRecording(); break;
         case 'cancel-recording': void stopRecording(true); break;
         case 'retry-audio': void retryAudio(record); break;
-        case 'retry': void runGeneration(record, true); break;
+        case 'retry':
+          if(online && record.failureCode==='provider_auth' && !window.confirm('将已保存的本段作答再次发送到当前显示的模型服务，可能产生费用。确认重发？'))break;
+          void runGeneration(record,true);break;
+        case 'end-practice':
+          if(!window.confirm('结束本次练习？已提交的作答记录将保留，不会重新发送。'))break;
+          control.disabled=true;
+          if(record.groupId)await service.endGroup(record.groupId);else await service.abandon(record.id);
+          navigate('settings');break;
         case 'abandon':
           await service.abandon(record.id);
           navigate('choose/mock/' + record.question.question_id);

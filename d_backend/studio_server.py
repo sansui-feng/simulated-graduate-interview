@@ -37,9 +37,17 @@ class StudioHandler(Handler):
     def _dispatch_locked(self,method):
         if self.server._closed:return self.send_json(503,{'error':{'code':'closed','message':'本机服务已结束。'}})
         path=urlsplit(self.path).path
-        if path.startswith('/api/practice'): return super().dispatch(method)
         try:
             self.reject_untrusted()
+            # Compare the browser's displayed generation, and enqueue the operation,
+            # while holding the SAME lock as configure(). No old/new-provider race.
+            revision=self.headers.get('X-Model-Revision')
+            guarded=path.startswith(('/api/practice','/x/sessions','/x/items','/x/state'))
+            if guarded and (method=='POST' or revision is not None):
+                if revision != self.server.model_revision:
+                    bad("模型配置已更改。操作已停止，草稿仍保存在本机；请核对当前配置后再操作。",
+                        "model_config_changed",409)
+            if path.startswith('/api/practice'): return super().dispatch(method)
             if path.startswith('/x/'): return self.extra(method,path)
             if method not in ('GET','HEAD'): bad("不支持的方法","method_not_allowed",405)
             rel=unquote(path).lstrip('/') or 'index.html'; f=(ROOT/rel).resolve()
@@ -81,9 +89,13 @@ class StudioHandler(Handler):
             if origin!=same_origin or not secrets.compare_digest(self.headers.get('X-Config-Token',''),self.server.config_token):
                 bad("设置授权已失效，请从本机页面刷新","config_origin",403)
             if self.headers.get_content_type()!='application/json':bad("设置仅接受 JSON","invalid_content_type",415)
-            return self.send_json(200,self.server.configure(self.body()))
+            value=self.body()
+            if value.get('action')=='reauthenticate':
+                return self.send_json(200,self.server.reauthenticate(value))
+            return self.send_json(200,self.server.configure(value))
         if method=='GET' and path=='/x/catalog':
             return self.send_json(200,{**s.catalog,'questions':s.questions,'coach':s.coach_info,
+                                       'model_revision':self.server.model_revision, 'model_destination':self.server.destination(),
                                        'asr_configured':s.asr_available,'asr_message':s.asr_message})
         if method=='GET' and path=='/x/count':
             pairs=parse_qs(urlsplit(self.path).query)
@@ -137,6 +149,7 @@ class StudioServer(ApiServer):
         self.data_dir=Path(data_dir) if data_dir is not None else None
         if web_config and self.data_dir is None:raise ValueError("网页配置需要数据目录")
         self.config_token=secrets.token_urlsafe(32)
+        self.model_revision=secrets.token_hex(16)  # public opaque generation, never the credential/config token
         self.public_config={}
         ThreadingHTTPServer.__init__(self,('127.0.0.1',port),StudioHandler)
 
@@ -164,6 +177,36 @@ class StudioServer(ApiServer):
             if c.execute("SELECT 1 FROM practice p LEFT JOIN de_item i ON i.pid=p.id WHERE i.pid IS NULL AND p.stage!='complete' LIMIT 1").fetchone():return True
         return s.has_open_sessions()
 
+    def destination(self):
+        # Show the destination origin, never credentials, query strings or a possibly private path.
+        u=urlsplit(getattr(self.service.provider,'url',''))
+        return (u.scheme+'://'+u.netloc) if u.hostname else ''
+
+    def recoverable_auth(self):
+        if not isinstance(self.service.provider,CompatibleCoach):return False
+        with self.service.connect() as c:
+            return c.execute("""SELECT 1 FROM practice p JOIN de_item i ON i.pid=p.id
+                WHERE p.stage IN ('initial_failed','revision_failed') AND p.error='provider_auth'
+                AND i.abandoned=0 LIMIT 1""").fetchone() is not None
+
+    def rotate_config(self):
+        self.config_token=secrets.token_urlsafe(32)
+        self.model_revision=secrets.token_hex(16)
+
+    def reauthenticate(self,value):
+        # Credential-only change for a saved 401/403. No job queued, no DB switch,
+        # no endpoint change and no replay until the user explicitly requests it.
+        if set(value)!={'action','api_key'}:bad('仅可更新本服务的密钥','invalid_config')
+        key=value['api_key']
+        if not isinstance(key,str) or not 1<=len(key)<=4096 or any(not 33<=ord(c)<=126 for c in key):
+            bad('请检查新密钥的格式','invalid_config')
+        if not self.recoverable_auth():bad('当前没有可重新认证的作答','config_busy',409)
+        with self.service.active_lock:
+            if self.service.active:bad('请等待当前生成结束','config_busy',409)
+            self.service.provider.key=key
+        self.rotate_config()
+        return self.model_state()
+
     def model_state(self):
         return {'enabled':bool(self.web_config),'mode':self.service.provider_mode,
                 'model':self.service.coach_info.get('model') or '',
@@ -171,7 +214,8 @@ class StudioServer(ApiServer):
                 'reasoning_effort':self.service.coach_info.get('reasoning_effort') or '',
                 'configured':self.service.provider_mode=='compatible',
                 'base_url':self.public_config.get('base_url',''),
-                'token':self.config_token,'blocked':self.blocked()}
+                'model_revision':self.model_revision,'destination':self.destination(),
+                'can_reauthenticate':self.recoverable_auth(),'token':self.config_token,'blocked':self.blocked()}
 
     def configure(self,value):
         if self.blocked():bad("请完成或结束当前练习后再切换模型","config_busy",409)
@@ -208,7 +252,7 @@ class StudioServer(ApiServer):
         self.service=replacement;self.public_config=public
         old.close()
         if hasattr(old.provider, "key"):old.provider.key=""
-        self.config_token=secrets.token_urlsafe(32)
+        self.rotate_config()
         return self.model_state()
 def main():
     p=argparse.ArgumentParser();p.add_argument('--port',type=int,default=8775);p.add_argument('--db',required=True)

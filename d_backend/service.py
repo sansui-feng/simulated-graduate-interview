@@ -388,7 +388,7 @@ class PracticeService:
                 "revision": json.loads(row["revision_evidence"]) if row["revision_evidence"] else None,
             },
             "generation_error": ({"code": row["error"], "message": {
-                "provider_auth":"模型服务拒绝认证。请在终端重新启动并核对自己的 Key，作答已保存。",
+                "provider_auth":"模型服务拒绝认证。作答已保存，请核对密钥后再重试。",
                 "provider_limit":"模型额度不足或请求过于频繁。请检查额度后再重试，作答已保存。",
                 "provider_timeout":"模型服务响应超时，作答已保存。请确认服务状态后再重试。",
                 "provider_format":"模型返回的内容不符合陪练格式，已保存作答，可重试。",

@@ -19,8 +19,9 @@ def main():
             line=proc.stdout.readline();url=re.search(r"http://127\.0\.0\.1:\d+",line)
             if not url:raise RuntimeError("入口启动失败："+line.strip())
             base=url[0]
+            revision=None
             def req(path,body=None):
-                r=urllib.request.Request(base+path,data=json.dumps(body,ensure_ascii=False).encode() if body is not None else None,headers={"Content-Type":"application/json"})
+                r=urllib.request.Request(base+path,data=json.dumps(body,ensure_ascii=False).encode() if body is not None else None,headers={"Content-Type":"application/json",**({"X-Model-Revision":revision} if revision else {})})
                 with opener.open(r,timeout=35) as f:return json.loads(f.read()) if f.headers.get_content_type()=="application/json" else f.read().decode("utf8")
             def wait(pid,stage):
                 for _ in range(180):
@@ -32,6 +33,7 @@ def main():
             health=req("/x/v13-health")
             assert health["questions"]==300 and health["provider"]=="demo"
             cat=req("/x/catalog");assert len(cat["questions"])==300
+            revision=cat["model_revision"]
             expected={"question_id","type","topic","language","stem","material","source"}
             assert all(set(q)==expected for q in cat["questions"])
             assert "data-de-studio" in req("/")

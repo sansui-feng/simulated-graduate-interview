@@ -9,9 +9,9 @@ const sleep = ms=>new Promise(r=>setTimeout(r,ms));
 const id = ()=>crypto.randomUUID().replaceAll('-','');
 const local = (key,def)=>{try{return JSON.parse(localStorage.getItem('de-http-v1:'+key))??def}catch{return def}};
 const save=(key,x)=>{localStorage.setItem('de-http-v1:'+key,JSON.stringify(x));return x};
-async function request(path,body,headers={}) {
+async function fetchJSON(path,body,headers={}) {
   const raw=body instanceof Blob;
-  const resp=await fetch(path,{method:body===undefined?'GET':'POST',cache:'no-store',headers:body===undefined?{}:raw?headers:{'Content-Type':'application/json',...headers},body:body===undefined?undefined:raw?body:JSON.stringify(body)});
+  const resp=await fetch(path,{method:body===undefined?'GET':'POST',cache:'no-store',headers:body===undefined||raw?headers:{'Content-Type':'application/json',...headers},body:body===undefined?undefined:raw?body:JSON.stringify(body)});
   let data;try{data=await resp.json()}catch{throw new Error('本地后端未返回 JSON。请从实验启动器打开网页。')}
   if(!resp.ok)throw Object.assign(new Error(data.error?.message??'HTTP '+resp.status),{code:data.error?.code,status:resp.status});
   return data;
@@ -19,6 +19,43 @@ async function request(path,body,headers={}) {
 export function httpService(){
   let questions=[],subjects=[],records=new Map(),groups=new Map(),asr=false,asrMessage='',coach={mode:"unknown"};
   const classes=new Map();
+  let revision='',epoch=0,loading=false;
+  const changed=()=>Object.assign(new Error('模型设置已改变，当前操作已停止。请重新确认配置；不会自动提交或重发。'),{code:'model_config_changed'});
+  async function request(path,body,headers={}) {
+    if(loading)throw changed();
+    const start=epoch;
+    try {
+      const data=await fetchJSON(path,body,{...headers,'X-Model-Revision':revision});
+      if(start!==epoch)throw changed();
+      return data;
+    } catch(error) {
+      if(error.code==='model_config_changed' && start===epoch)
+        globalThis.dispatchEvent?.(new Event('jw-model-changed'));
+      throw error;
+    }
+  }
+  function installState(snapshot){
+    records=new Map();snapshot.records.forEach(mapRecord);
+    groups=new Map(snapshot.sessions.filter(g=>g.size>1).map(g=>[g.id,g]));
+  }
+  async function loadProfile(){
+    // Install the catalogue, practice history and statistics as a single revision.
+    // Never expose history from the old DB with the new coach badge.
+    const start=++epoch;loading=true;
+    records=new Map();groups=new Map();classes.clear();questions=[];subjects=[];
+    revision='';coach={mode:'unknown'};asr=false;
+    try {
+      const cat=await fetchJSON('/x/catalog');
+      const rev=cat.model_revision;
+      if(!rev)throw new Error('启动器版本不匹配。请更新本机服务后重试。');
+      const snapshot=await fetchJSON('/x/state',undefined,{'X-Model-Revision':rev});
+      if(start!==epoch)throw changed();
+      revision=rev;subjects=cat.subjects;questions=cat.questions;
+      coach={...cat.coach,destination:cat.model_destination||''};updateAsr(cat);
+      for(const s of subjects)for(const c of s.chapters)for(const q of c.questionIds)classes.set(q,{s,c});
+      installState(snapshot);return coach;
+    } finally {if(start===epoch)loading=false;}
+  }
   const pref=()=>migrateTarget({...{target:'中山大学',theme:'auto',weekly:3,rhythm:''},...local('settings',{})});
   function mapRecord(x){
     const clips=x.recordings??{}, phaseAnswers={},drafts=local('draft:'+x.id,{});
@@ -31,12 +68,12 @@ export function httpService(){
     const cfg=x.config??{},tim=x.deadlines??{},stage=x.abandoned?'abandoned':x.stage;
     const out={id:x.id,question:x.question,mode:x.practice_mode??'random',providerMode:x.provider_mode??x.mode,providerProvenance:x.provider_provenance??{},groupId:cfg.questionCount>1?x.session_id:null,sessionId:x.session_id,
       interviewTrack:Object.hasOwn(x,'interview_track')?x.interview_track:(cfg.interview_track??null),trackReview:stage==='complete'?(x.track_review??null):null,
-      stage,failureMessage:x.generation_error?.message,retryable:x.retryable,followup:x.followup,feedback:x.feedback,gap:x.gap,answers:phaseAnswers,drafts,locked:clips,clips,evidence:evSources,evidenceState:ev,evidenceByPhase:x.evidence??{},
+      stage,failureCode:x.generation_error?.code,failureMessage:x.generation_error?.message,retryable:x.retryable,followup:x.followup,feedback:x.feedback,gap:x.gap,answers:phaseAnswers,drafts,locked:clips,clips,evidence:evSources,evidenceState:ev,evidenceByPhase:x.evidence??{},
       createdAt:x.created_at,completedAt:x.completed_at,initialSeconds:cfg.initialSeconds,revisionSeconds:cfg.revisionSeconds,position:x.position,
       interview:x.practice_mode==='mock'?{thinkingSeconds:{initial:cfg.initialThinking,revision:cfg.revisionThinking},thinkingDeadline:{initial:tim.initial_think,revision:tim.revision_think},answerDeadline:{initial:tim.initial_answer,revision:tim.revision_answer}}:null};
     records.set(out.id,out);return out;
   }
-  async function refresh(){const snapshot=await request('/x/state');records=new Map();snapshot.records.forEach(mapRecord);groups=new Map(snapshot.sessions.filter(g=>g.size>1).map(g=>[g.id,g]));}
+  async function refresh(){installState(await request('/x/state'));}
   const group=g=>{if(!g)return null;const rs=[...records.values()].filter(r=>r.groupId===g.id).sort((a,b)=>a.position-b.position);return {id:g.id,summary:g.summary,size:g.size,mode:g.options.practice_mode,createdAt:g.created,endedAt:g.ended,records:rs,completed:rs.filter(r=>r.stage==='complete')}};
   const matches=(q,f)=>['type','topic','language'].every(k=>!f[k]||q[k]===f[k])&&(!f.chapterId||classes.get(q.question_id)?.c.id===f.chapterId)&&(!f.subjectId||classes.get(q.question_id)?.s.id===f.subjectId);
   // Home/growth keep the complete snapshot, but a mutation touches only one session (at most five items).
@@ -84,11 +121,11 @@ export function httpService(){
     const pending = local(pendingKey, {});
     const key = fixedKey ?? (pending.sig === sig ? pending.key : id());
     if (!fixedKey) save(pendingKey, { sig, key });
+    const selectionKey = 'filtered-single:' + scope() + ':' + key;
     try {
       let result;
       const count = options.questionCount ?? 1;
       const groupId = 'filtered-' + key;
-      const selectionKey = 'filtered-single:' + scope() + ':' + key;
       const selected = local(selectionKey, null);
       if (browserGroups.has(groupId)) {
         result = await browserGroups.create(groupId, options);
@@ -119,9 +156,8 @@ export function httpService(){
     }
   }
   const api={
-    async refreshCoach(){const cat=await request('/x/catalog');updateAsr(cat);coach=cat.coach??{mode:"unknown"};return coach},
-    async bootstrap(){const cat=await request('/x/catalog');subjects=cat.subjects;questions=cat.questions;updateAsr(cat);coach=cat.coach??{mode:"unknown"};
-      for(const s of subjects)for(const c of s.chapters)for(const q of c.questionIds)classes.set(q,{s,c});await refresh()},
+    refreshCoach:loadProfile, bootstrap:loadProfile, modelRevision:()=>revision,
+    pauseForConfig(){++epoch;loading=true;},
     get: id => records.has(id) ? browserGroups.decorate([records.get(id)])[0] : undefined,
     list: () => browserGroups.decorate([...records.values()]).sort((a,b)=>b.createdAt-a.createdAt),
     getGroup: id => browserGroups.has(id) ? browserGroups.listGroups().find(item => item.id === id) : group(groups.get(id)),
