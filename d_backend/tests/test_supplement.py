@@ -52,7 +52,7 @@ class HTTPTests(unittest.TestCase):
  def tearDown(self):
   self.s.shutdown();self.s.server_close();self.s.close_current();self.t.join(3)
  def req(self,path,body=None,expected=None):
-  r=urllib.request.Request(self.base+path,data=json.dumps(body).encode() if body is not None else None,headers={'Content-Type':'application/json'})
+  r=urllib.request.Request(self.base+path,data=json.dumps(body).encode() if body is not None else None,headers={'Content-Type':'application/json', 'X-Model-Revision':self.s.model_revision})
   try:
    with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(r,timeout=3) as resp:return json.load(resp)
   except urllib.error.HTTPError as e:

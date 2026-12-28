@@ -9,9 +9,9 @@ const sleep = ms=>new Promise(r=>setTimeout(r,ms));
 const id = ()=>crypto.randomUUID().replaceAll('-','');
 const local = (key,def)=>{try{return JSON.parse(localStorage.getItem('de-http-v1:'+key))??def}catch{return def}};
 const save=(key,x)=>{localStorage.setItem('de-http-v1:'+key,JSON.stringify(x));return x};
-async function request(path,body,headers={}) {
+async function fetchJSON(path,body,headers={}) {
   const raw=body instanceof Blob;
-  const resp=await fetch(path,{method:body===undefined?'GET':'POST',cache:'no-store',headers:body===undefined?{}:raw?headers:{'Content-Type':'application/json',...headers},body:body===undefined?undefined:raw?body:JSON.stringify(body)});
+  const resp=await fetch(path,{method:body===undefined?'GET':'POST',cache:'no-store',headers:body===undefined||raw?headers:{'Content-Type':'application/json',...headers},body:body===undefined?undefined:raw?body:JSON.stringify(body)});
   let data;try{data=await resp.json()}catch{throw new Error('本地后端未返回 JSON。请从实验启动器打开网页。')}
   if(!resp.ok)throw Object.assign(new Error(data.error?.message??'HTTP '+resp.status),{code:data.error?.code,status:resp.status});
   return data;
@@ -19,6 +19,43 @@ async function request(path,body,headers={}) {
 export function httpService(){
   let questions=[],subjects=[],records=new Map(),groups=new Map(),asr=false,asrMessage='',coach={mode:"unknown"};
   const classes=new Map();
+  let revision='',epoch=0,loading=false;
+  const changed=()=>Object.assign(new Error('模型设置已改变，当前操作已停止。请重新确认配置；不会自动提交或重发。'),{code:'model_config_changed'});
+  async function request(path,body,headers={}) {
+    if(loading)throw changed();
+    const start=epoch;
+    try {
+      const data=await fetchJSON(path,body,{...headers,'X-Model-Revision':revision});
+      if(start!==epoch)throw changed();
+      return data;
+    } catch(error) {
+      if(error.code==='model_config_changed' && start===epoch)
+        globalThis.dispatchEvent?.(new Event('jw-model-changed'));
+      throw error;
+    }
+  }
+  function installState(snapshot){
+    records=new Map();snapshot.records.forEach(mapRecord);
+    groups=new Map(snapshot.sessions.filter(g=>g.size>1).map(g=>[g.id,g]));
+  }
+  async function loadProfile(){
+    // Install the catalogue, practice history and statistics as a single revision.
+    // Never expose history from the old DB with the new coach badge.
+    const start=++epoch;loading=true;
+    records=new Map();groups=new Map();classes.clear();questions=[];subjects=[];
+    revision='';coach={mode:'unknown'};asr=false;
+    try {
+      const cat=await fetchJSON('/x/catalog');
+      const rev=cat.model_revision;
+      if(!rev)throw new Error('启动器版本不匹配。请更新本机服务后重试。');
+      const snapshot=await fetchJSON('/x/state',undefined,{'X-Model-Revision':rev});
+      if(start!==epoch)throw changed();
+      revision=rev;subjects=cat.subjects;questions=cat.questions;
+      coach={...cat.coach,destination:cat.model_destination||''};updateAsr(cat);
+      for(const s of subjects)for(const c of s.chapters)for(const q of c.questionIds)classes.set(q,{s,c});
+      installState(snapshot);return coach;
+    } finally {if(start===epoch)loading=false;}
+  }
   const pref=()=>migrateTarget({...{target:'中山大学',theme:'auto',weekly:3,rhythm:''},...local('settings',{})});
   function mapRecord(x){
     const clips=x.recordings??{}, phaseAnswers={},drafts=local('draft:'+x.id,{});
@@ -31,17 +68,24 @@ export function httpService(){
     const cfg=x.config??{},tim=x.deadlines??{},stage=x.abandoned?'abandoned':x.stage;
     const out={id:x.id,question:x.question,mode:x.practice_mode??'random',providerMode:x.provider_mode??x.mode,providerProvenance:x.provider_provenance??{},groupId:cfg.questionCount>1?x.session_id:null,sessionId:x.session_id,
       interviewTrack:Object.hasOwn(x,'interview_track')?x.interview_track:(cfg.interview_track??null),trackReview:stage==='complete'?(x.track_review??null):null,
-      stage,failureMessage:x.generation_error?.message,retryable:x.retryable,followup:x.followup,feedback:x.feedback,gap:x.gap,answers:phaseAnswers,drafts,locked:clips,clips,evidence:evSources,evidenceState:ev,evidenceByPhase:x.evidence??{},
+      stage,failureCode:x.generation_error?.code,failureMessage:x.generation_error?.message,retryable:x.retryable,followup:x.followup,feedback:x.feedback,gap:x.gap,answers:phaseAnswers,drafts,locked:clips,clips,evidence:evSources,evidenceState:ev,evidenceByPhase:x.evidence??{},
       createdAt:x.created_at,completedAt:x.completed_at,initialSeconds:cfg.initialSeconds,revisionSeconds:cfg.revisionSeconds,position:x.position,
       interview:x.practice_mode==='mock'?{thinkingSeconds:{initial:cfg.initialThinking,revision:cfg.revisionThinking},thinkingDeadline:{initial:tim.initial_think,revision:tim.revision_think},answerDeadline:{initial:tim.initial_answer,revision:tim.revision_answer}}:null};
     records.set(out.id,out);return out;
   }
-  async function refresh(){const snapshot=await request('/x/state');records=new Map();snapshot.records.forEach(mapRecord);groups=new Map(snapshot.sessions.filter(g=>g.size>1).map(g=>[g.id,g]));}
+  async function refresh(){installState(await request('/x/state'));}
   const group=g=>{if(!g)return null;const rs=[...records.values()].filter(r=>r.groupId===g.id).sort((a,b)=>a.position-b.position);return {id:g.id,summary:g.summary,size:g.size,mode:g.options.practice_mode,createdAt:g.created,endedAt:g.ended,records:rs,completed:rs.filter(r=>r.stage==='complete')}};
   const matches=(q,f)=>['type','topic','language'].every(k=>!f[k]||q[k]===f[k])&&(!f.chapterId||classes.get(q.question_id)?.c.id===f.chapterId)&&(!f.subjectId||classes.get(q.question_id)?.s.id===f.subjectId);
+  // Home/growth keep the complete snapshot, but a mutation touches only one session (at most five items).
+  async function refreshSession(sid){
+    if(!sid){await refresh();return}  // An older standalone record has no Studio session.
+    const snapshot=await request('/x/sessions/'+sid+'/state');
+    snapshot.records.forEach(mapRecord);
+    for(const g of snapshot.sessions) if(g.size>1)groups.set(g.id,g);
+  }
   const item=async pid=>mapRecord(await request('/x/items/'+pid));
   const settle=async pid=>{
-    for(let i=0;i<520;i++){const r=await item(pid);if(!r.stage.endsWith('_running')){await refresh();return records.get(pid)}await sleep(500)}
+    for(let i=0;i<520;i++){const r=await item(pid);if(!r.stage.endsWith('_running')){await refreshSession(r.sessionId);return records.get(pid)}await sleep(500)}
     throw new Error('后端仍在处理；刷新后可按原练习编号继续。');
   };
   function updateAsr(catalog) {
@@ -61,12 +105,12 @@ export function httpService(){
       delete body.excludeId;
     }
     const item = await request('/x/sessions', body);
-    await refresh();
+    await refreshSession(item.session_id);
     return records.get(item.id);
   }
   const endSession = async sid => {
     await request('/x/sessions/' + sid + '/end', {});
-    await refresh();
+    await refreshSession(sid);
   };
   const browserGroups = filteredGroups({ local, save, scope, record: pid => records.get(pid), open: createItem, end: endSession });
 
@@ -77,11 +121,11 @@ export function httpService(){
     const pending = local(pendingKey, {});
     const key = fixedKey ?? (pending.sig === sig ? pending.key : id());
     if (!fixedKey) save(pendingKey, { sig, key });
+    const selectionKey = 'filtered-single:' + scope() + ':' + key;
     try {
       let result;
       const count = options.questionCount ?? 1;
       const groupId = 'filtered-' + key;
-      const selectionKey = 'filtered-single:' + scope() + ':' + key;
       const selected = local(selectionKey, null);
       if (browserGroups.has(groupId)) {
         result = await browserGroups.create(groupId, options);
@@ -111,10 +155,17 @@ export function httpService(){
       throw error;
     }
   }
+  // Pin automatic mock submission to the service the student saw when recording.
+  // A reopened tab / restarted launcher must not adopt fresh consent for an older clip.
+  const audioKey=(pid,phase)=>'recorded-model:'+pid+':'+phase;
+  const audioMayResume=(pid,phase)=>!loading && Boolean(revision) && local(audioKey(pid,phase),null)===revision;
+  function approveAudio(pid,phase) {
+    if(loading || !revision)throw changed();
+    save(audioKey(pid,phase),revision);
+  }
   const api={
-    async refreshCoach(){const cat=await request('/x/catalog');updateAsr(cat);coach=cat.coach??{mode:"unknown"};return coach},
-    async bootstrap(){const cat=await request('/x/catalog');subjects=cat.subjects;questions=cat.questions;updateAsr(cat);coach=cat.coach??{mode:"unknown"};
-      for(const s of subjects)for(const c of s.chapters)for(const q of c.questionIds)classes.set(q,{s,c});await refresh()},
+    refreshCoach:loadProfile, bootstrap:loadProfile, modelRevision:()=>revision,
+    pauseForConfig(){++epoch;loading=true;},
     get: id => records.has(id) ? browserGroups.decorate([records.get(id)])[0] : undefined,
     list: () => browserGroups.decorate([...records.values()]).sort((a,b)=>b.createdAt-a.createdAt),
     getGroup: id => browserGroups.has(id) ? browserGroups.listGroups().find(item => item.id === id) : group(groups.get(id)),
@@ -127,23 +178,29 @@ export function httpService(){
     create,
     async nextInGroup(sid){
       if (browserGroups.has(sid)) return browserGroups.next(sid);
-      const x=await request('/x/sessions/'+sid+'/next',{});await refresh();return records.get(x.id);
+      const x=await request('/x/sessions/'+sid+'/next',{});await refreshSession(sid);return records.get(x.id);
     },
     endGroup: sid => browserGroups.has(sid) ? browserGroups.end(sid) : endSession(sid),
     async abandon(pid){return api.endGroup(records.get(pid).sessionId)},
     draft(pid,p,text){const r=records.get(pid);r.drafts[p]=text;save('draft:'+pid,r.drafts);return r},
-    async submit(pid,p,answer){await request('/api/practice/'+pid+'/'+p,{answer:answer.text});return settle(pid)},
+    audioMayResume,approveAudio,
+    async submit(pid,p,answer){
+      if(records.get(pid)?.mode==='mock' && answer.input==='voice' && !audioMayResume(pid,p))
+        throw new Error('录音对应的模型设置已变更。请核对当前服务，手动确认后再提交。');
+      await request('/api/practice/'+pid+'/'+p,{answer:answer.text});return settle(pid)},
     async retry(pid){const r=records.get(pid);if(!r.retryable)throw new Error('当前不可重试');await request('/api/practice/'+pid+'/'+phaseOf(r),{retry:true});return settle(pid)},
     resume:settle,evidence:pid=>records.get(pid)?.evidence??[],scores:()=>[],asrAvailable:()=>asr,asrMessage:()=>asrMessage,coachProvider:()=>coach,
     async startThinking(pid,p){await request('/x/items/'+pid+'/'+p+'/think',{});return item(pid)},
-    async startAudio(pid,p){const x=await request('/x/items/'+pid+'/'+p+'/answer',{});await item(pid);return x.deadline},
+    async startAudio(pid,p){const x=await request('/x/items/'+pid+'/'+p+'/answer',{});await item(pid);approveAudio(pid,p);return x.deadline},
     lock(){}, // Server locks the first successfully uploaded recording.
     async transcribe({blob,pid,phase,token,retry=false}){
+      const start=epoch;
       const path='/x/items/'+pid+'/'+phase;
       if(blob){await request(path+'/recording',blob,{'Content-Type':blob.type||'audio/webm','X-Recording-ID':token})}
       let r=await item(pid);
       if(retry&&r.clips[phase]?.status==='failed')await request(path+'/retry-asr',{});
       for(let i=0;i<800;i++){
+        if(start!==epoch)throw changed();
         r=await item(pid);const clip=r.clips[phase];
         if(clip?.status==='ready')return {text:clip.transcript,demo:false,duration:clip.duration};
         if(['failed','expired'].includes(clip?.status)){

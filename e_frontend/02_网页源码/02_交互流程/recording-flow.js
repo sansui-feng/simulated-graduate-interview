@@ -7,7 +7,7 @@ export function createRecordingFlow(view, pending) {
   const mic = { checked: false, pending: false, active: null, timer: 0, clips: new Map() };
 
   async function checkMic() {
-    if (mic.pending || (online && !service.asrAvailable())) return;
+    if (mic.pending || !service.asrAvailable()) return;
     mic.pending = true;
     const route = location.hash;
     const checker = document.querySelector('[data-action="check-mic"]');
@@ -32,7 +32,7 @@ export function createRecordingFlow(view, pending) {
   }
 
   async function beginRecording(record) {
-    if (online && !service.asrAvailable()) {
+    if (!service.asrAvailable()) {
       showError(new Error(service.asrMessage()));
       return;
     }
@@ -71,7 +71,9 @@ export function createRecordingFlow(view, pending) {
 
   async function processAudio(record, phase, clip, retry=false) {
     const key = record.id + ':' + phase;
+    if (!service.asrAvailable()) throw new Error(service.asrMessage());
     const result = await service.transcribe({ blob: clip?.blob, language: record.question.language, pid:record.id, phase, token:clip?.token,retry });
+    if (result?.demo || !result?.text?.trim()) throw new Error('没有可用的真实转写，未提交作答。');
     if (record.mode === 'mock') {
       const saved = await service.submit(record.id, phase, { ...result, input: 'voice', duration: result.duration ?? clip?.duration });
       mic.clips.delete(key);

@@ -1,6 +1,7 @@
 import { animateIntro, dismissIntro, introPage, showFirstVisit } from './00_页面/intro-page.js';
 import './01_视觉样式/intro.css';
 import { setCampusBackground } from './01_视觉样式/campus-backgrounds.js';
+import { bindModelRevisionGate } from './02_交互流程/model-revision-flow.js';
 import { loadModelSettings } from './00_页面/model-settings.js';
 import './01_视觉样式/interview-track.css';
 import { afterSetupRender } from './00_页面/interview-track.js';
@@ -67,7 +68,7 @@ function render({ focus } = {}) {
   let page;
   if (route === 'choose') {
     page = practiceSetupPage(modes[argument] ? argument : 'random', questionId, practice.filters, recording.state, camera.state);
-  } else if (route === 'review' && (!argument || argument === 'history')) page = reviewCenter(settings, argument === 'history');
+  } else if (route === 'review' && (!argument || argument === 'history')) page = reviewCenter(settings, argument === 'history', questionId);
   else if (route === 'growth' && argument === 'saved') { navigate('review'); return; }
   else if (route === 'growth') page = growthPage(settings, argument, practice.bankFilters);
   else if (route === 'settings') page = settingsPage(settings);
@@ -91,11 +92,7 @@ function render({ focus } = {}) {
     <footer class="shell footer"><span>经纬·问鼎</span><span data-coach-status>${online ? h('本机 HTTP · ' + coachLabel(service.coachProvider())) : '本地演示 · 同设备记录'}</span></footer>`;
   learning.mount(record, route);
   if (route === 'choose') afterSetupRender();
-  if (route === 'settings' && online) void loadModelSettings(app, async () => {
-    const footer = app.querySelector('[data-coach-status]');
-    try { const coach = await service.refreshCoach(); if (footer?.isConnected) footer.textContent = '本机 HTTP · ' + coachLabel(coach); }
-    catch { if (footer?.isConnected) footer.textContent = '设置已应用，请刷新核对当前生成服务'; }
-  });
+  if (route === 'settings' && online) void loadModelSettings(app, modelGate.applied);
   app.querySelectorAll('[data-campus-background]').forEach(element => setCampusBackground(element, settings));
   if (focus) document.querySelector(focus)?.focus({ preventScroll: true });
   camera.attach();
@@ -123,6 +120,11 @@ function showError(error) {
     document.querySelector('main')?.insertAdjacentHTML('afterbegin', info(h(message), 'error'));
   }
 }
+
+const modelGate = online && bindModelRevisionGate({
+  app,service,render,
+  pause(){interview.dispose();recording.dispose();recording.state.checked=false;}
+});
 
 const view = { current, isCurrent, navigate, render, focusStage, showError, clearError };
 const recording = createRecordingFlow(view, pending);
@@ -184,10 +186,10 @@ document.querySelector('.skip').addEventListener('click', event => {
 function recover(record){
   const phase=record?.stage==='awaiting_initial'?'initial':record?.stage==='awaiting_revision'?'revision':null;
   const clip=phase&&record?.clips?.[phase];
-  if(online && record?.mode==='mock' && clip && !['failed','expired'].includes(clip.status))void recording.retryAudio(record);else interview.sync(record);
+  if(online && record?.mode==='mock' && clip && service.audioMayResume(record.id,phase) && !['failed','expired'].includes(clip.status))void recording.retryAudio(record);else interview.sync(record);
 }
 async function boot(){
-  if(online)try{await service.bootstrap()}catch{app.textContent='本机后端未连接，请从双击启动器打开，或加 ?demo 查看纯前端演示。';return}
+  if(online)try{await service.bootstrap()}catch(error){if(error.code==='model_config_changed'){modelGate.changed();return;}app.textContent='本机后端未连接，请从双击启动器打开，或加 ?demo 查看纯前端演示。';return}
   if (!current()[0] && showFirstVisit()) {
     dismissIntro();
     if (!service.list().length) {

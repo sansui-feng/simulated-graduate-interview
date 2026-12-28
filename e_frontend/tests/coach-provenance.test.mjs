@@ -9,7 +9,7 @@ test('labels are based on persisted stage provenance, not current configuration'
   assert.match(coachLabel(recordCoach({},'initial',false)),/规则演示/);
 });
 test('mode notice explains remote submission and local speech handling',()=>{
-  assert.match(activeCoachNotice({mode:'compatible'}),/发送到启动时配置的模型 API/);
+  assert.match(activeCoachNotice({mode:'compatible',model:'test',destination:'http://localhost:1234'}),/test · http:\/\/localhost:1234 模型 API/);
   assert.match(activeCoachNotice({mode:'compatible'}),/不发送原始音频/);
   assert.match(activeCoachNotice({mode:'demo'}),/不调用真实 AI 模型/);
 });

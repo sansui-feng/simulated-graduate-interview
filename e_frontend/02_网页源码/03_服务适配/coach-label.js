@@ -14,7 +14,7 @@ export function recordCoach(record, phase, online) {
   return record.providerProvenance?.[phase] ?? {mode:'unknown'};
 }
 export function activeCoachNotice(source) {
-  if (source?.mode === 'compatible') return '提交后，答题文本与必要题目、资料将发送到启动时配置的模型 API，可能产生费用；如使用第三方服务，请勿输入个人敏感信息。录音在本机转写，不发送原始音频。反馈是练习建议，不代替教师评价。';
+  if (source?.mode === 'compatible') return '提交后，答题文本与必要题目、资料将发送到 '+[source.model,source.destination].filter(Boolean).join(' · ')+' 模型 API，可能产生费用；如使用第三方服务，请勿输入个人敏感信息。录音在本机转写，不发送原始音频。反馈是练习建议，不代替教师评价。';
   if (source?.mode === 'demo') return '当前为规则演示，不调用真实 AI 模型，反馈不代表能力评价。可通过在线启动器使用自己的 API Key。';
   return '当前生成服务未标明模型真实性，请先核实本机配置。答题文本与必要题目、资料可能发送至所配置的服务；请勿输入个人敏感信息。';
 }

@@ -42,7 +42,8 @@ test('HTTP creates the selected track and QID; restored drafts and completed rev
   const original=globalThis.fetch;
   globalThis.fetch=async(path,opts)=>{
     const body=opts.body&&JSON.parse(opts.body);calls.push([path,body]);
-    const obj=path==='/x/catalog'?{subjects:[],questions:bank,coach}:path==='/x/state'?{records:[r,old],sessions:[]}:r;
+    if(path==='/x/sessions/one/state') return {ok:true,json:async()=>({records:[r],sessions:[]})};
+    const obj=path==='/x/catalog'?{subjects:[],questions:bank,coach,model_revision:'local-test-v1'}:path==='/x/state'?{records:[r,old],sessions:[]}:r;
     return {ok:true,json:async()=>obj};
   };
   try{
@@ -50,6 +51,8 @@ test('HTTP creates the selected track and QID; restored drafts and completed rev
     const a=await first.create({mode:'random',questionId:'Q098',interview_track:'professional'});
     const payload=calls.find(([path])=>path==='/x/sessions')[1];
     assert.equal(payload.interview_track,'professional');assert.equal(payload.questionId,'Q098');
+    assert.equal(calls.filter(([path])=>path==='/x/state').length,1);
+    assert.ok(calls.some(([path])=>path==='/x/sessions/one/state'));
     assert.equal(a.trackReview,null);assert.equal(first.get('legacy').interviewTrack,null);
     first.draft('one','initial','继续这道题'); remember('academic');
     const restored=httpService();await restored.bootstrap();
@@ -69,5 +72,25 @@ test('HTTP creates the selected track and QID; restored drafts and completed rev
     assert.equal(done.get('one').evidenceByPhase.revision.coach.improvement_task.title,'下一题');
     assert.deepEqual(done.get('one').trackReview.reference_answer,['protected']);
     assert.equal(done.get('legacy').interviewTrack,null);
+  }finally{globalThis.fetch=original;}
+});
+
+test('an older mock recording cannot auto-submit after a model revision change',async()=>{
+  store();let rev='A';let posts=0;
+  const r={id:'one',session_id:'s',stage:'awaiting_initial',question:bank[0],practice_mode:'mock'};
+  const original=globalThis.fetch;
+  globalThis.fetch=async(path,options)=>{
+    if(path.startsWith('/api/practice/'))posts++;
+    return {ok:true,json:async()=>path==='/x/catalog'?{model_revision:rev,subjects:[],questions:bank,coach:{mode:'compatible'}}:
+      (path==='/x/state'||path==='/x/sessions/s/state')?{records:[r],sessions:[]}:path.endsWith('/answer')?{deadline:Date.now()+5000}:r};
+  };
+  try{
+    const a=httpService();await a.bootstrap();await a.startAudio('one','initial');
+    assert.equal(a.audioMayResume('one','initial'),true);
+    rev='B';const reopened=httpService();await reopened.bootstrap();
+    assert.equal(reopened.audioMayResume('one','initial'),false);
+    await assert.rejects(reopened.submit('one','initial',{input:'voice',text:'示例转写'}),/手动确认/);
+    assert.equal(posts,0);reopened.approveAudio('one','initial');
+    await reopened.submit('one','initial',{input:'voice',text:'示例转写'});assert.equal(posts,1);
   }finally{globalThis.fetch=original;}
 });
