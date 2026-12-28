@@ -66,7 +66,7 @@ class RuleCoachStance(unittest.TestCase):
                             retrieve=missing, timeout=8)
             try:
                 for track in TRACKS:
-                    for revision, expected in ((DENIAL, "不能确认"), (RIGHT, "已经重新限定")):
+                    for revision, expected in ((DENIAL, "不能确认"), (RIGHT, "与参考方向一致的线索")):
                         _, pid = studio.start_session({"questionId": "Q001", "interview_track": track})
                         _, first = studio.submit(pid, "initial", WRONG)
                         self.assertIn("首先改变哪个市场", first["followup"])

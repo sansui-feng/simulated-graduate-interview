@@ -33,6 +33,7 @@ def _transcript_pages(path, modified_ns, size):
 
 def review_textbook_cards(root, qid):
     """Return only mapped passages whose text still matches the local page."""
+    root = Path(root).resolve()
     entry = review_catalog()[qid]
     books = (root / "01-教材知识库").resolve()
     database = books / ".textbook-index.sqlite3"

@@ -1,3 +1,4 @@
+import { recoveredDrafts } from './draft-recovery.js';
 import { badge } from './interview-track.js';
 import { learningLayout } from './learning-extension.js';
 import { coachLabel, recordCoach, activeCoachNotice } from '../03_服务适配/coach-label.js';
@@ -87,6 +88,7 @@ function answerPanel(record, { mic, pending, inputs, message, interview, camera 
   }
   return `<section class="panel answer jump-target" id="answer" tabindex="-1" aria-labelledby="stage-title">
     <header class="reading-head"><p class="overline">${revision ? '第 2 段 · 追问与重答' : '第 1 段 · 独立初答'}</p><h2 id="stage-title" tabindex="-1">${heading}</h2></header>
+    ${revision ? recoveredDrafts(record,['initial']) : ''}
     ${revision ? `<aside class="followup"><h3>追问</h3><p class="small muted">${h(coachLabel(recordCoach(record, 'initial', online)))}</p><p>${h(record.followup)}</p></aside>` : ''}
     ${online ? `<p class="small muted">${h(activeCoachNotice(service.coachProvider()))}</p>` : '<p class="small muted">仅规则演示，不调用真实模型。</p>'}
     ${online && (!record.groupId || stage.endsWith('_failed')) && !active && !working && !stage.endsWith('_running') && (mode!=='mock'||stage.endsWith('_failed')) ? button('结束练习并保留记录','end-practice','text-button') : ''}

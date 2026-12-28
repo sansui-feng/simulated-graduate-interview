@@ -92,3 +92,11 @@ D 岗联调从服务入口接入，先核对 [D、E 草案](01_D岗联调/02_D�
 题库列表和单题复盘都可标记「掌握」或安排「待重练」。这两种标记可以撤销，保存在原浏览器。标记掌握会移除该题的待重练安排，重新加入待重练会取消掌握。随机、专题、随机模拟和计划练习自动跳过掌握题，指定同题重练仍可进行。正在进行的场次保留开场时所抽的题。
 
 Studio 需要跳过多道已掌握题时，由浏览器使用现有指定题接口组成多题场次。不传送掌握清单，不改数据库格式。清除浏览器数据会清除标记、日期和这类场次的整场关联，Studio 已提交的逐题作答仍保存在原数据库。
+
+### 数据隔离与回归验收（2026-12-28）
+
+- 本机 HTTP 模式的掌握标记、重练与计划执行记录按实际数据库身份（含数据目录）分隔。旧版仅按模式保存的标记缺少数据库归属信息，保留原浏览器存储但不自动归入任一新资料库。
+- 新产生的多题场次由后端保存完整题目快照、场次大小和进度；已存在的浏览器拼接旧场次仍可在原浏览器查看。
+- 同一练习如在两个标签页输入不同草稿，分别保存且各自刷新可恢复。已提交答案不可由另一标签页改写；不一致的未提交草稿可展开复制，不会计为本次评价答案。无痕窗口或另外设备不保证保留未提交浏览器草稿。
+- 自动验收：`python -B -m unittest discover -s d_backend/tests`、`python -B -m unittest discover -s c_knowledge/tests`、`node --test e_frontend/tests/*.test.mjs e_frontend/tests/offline-voice-capability.mjs`。使用 Playwright 与已安装 Chrome 可运行 `python e_frontend/tests/browser_final_regression.py`（环境变量 PLAYWRIGHT_CHROMIUM_EXECUTABLE 可指定浏览器），用独立临时数据库、禁止外部请求。另可使用本机模型路径 DE_ASR_MODEL 和约 5 秒清晰合成语音 WAV 路径 JINGWEI_ASR_FIXTURE_WAV 运行 `python e_frontend/tests/browser_repeat_audio.py`，验证同题两次真实离线转写。
+- 规则教练仍只是教学流程和关键词触发演示，不能确认语义纠错或能力；正式反馈须配置真实模型并核对依据。

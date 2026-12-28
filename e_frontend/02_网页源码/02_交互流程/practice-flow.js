@@ -127,7 +127,7 @@ export function bindPracticeFlow(app, view, recording, interview, pending) {
     try {
       service.draft(record.id, phaseOf(record), field.value);
       const status = field.form.querySelector('#draft-status');
-      status.textContent = '草稿已保存在本浏览器';
+      status.textContent = '草稿已保存，刷新当前标签页可恢复';
       status.classList.remove('draft-error');
     } catch {
       const status = field.form.querySelector('#draft-status');

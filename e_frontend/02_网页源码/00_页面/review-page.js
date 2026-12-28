@@ -1,3 +1,4 @@
+import { recoveredDrafts } from './draft-recovery.js';
 import { masteryButton } from './question-bank-progress.js';
 import { previousReview, reviewSchedule } from './review-center.js';
 import { improvementFor } from '../03_服务适配/review-routine.js';
@@ -46,6 +47,7 @@ export function reviewPage(record) {
     <section class="panel response review-followup"><h2>追问</h2><p class="small muted">${h(coachLabel(recordCoach(record, 'initial', online)))}</p><p class="answer-copy">${h(record.followup)}</p>${renderDiagnosis(record.evidenceByPhase?.initial?.coach?.diagnosis)}</section>
     ${answerCard('重答', record.answers.revision, record.evidenceByPhase?.revision?.coach?.answer_join === 'followup_only' ? '本次只回答了追问' : '')}
   </div>
+  ${recoveredDrafts(record)}
   <section class="panel response jump-target" id="review-feedback" tabindex="-1"><h2>反馈与补差建议</h2><p class="small muted">${h(coachLabel(recordCoach(record, 'revision', online)))}</p>${detailsForB(record)}
     <dl class="scores">${service.scores(record.id).map(item => `<div><dt>${h(item.title)} <span>${h(item.status)}</span></dt><dd>${h(item.detail)}</dd></div>`).join('')}</dl></section>
   ${directionReview}

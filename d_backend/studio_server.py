@@ -95,7 +95,7 @@ class StudioHandler(Handler):
             return self.send_json(200,self.server.configure(value))
         if method=='GET' and path=='/x/catalog':
             return self.send_json(200,{**s.catalog,'questions':s.questions,'coach':s.coach_info,
-                                       'model_revision':self.server.model_revision, 'model_destination':self.server.destination(),
+                                       'profile_id':s.profile_id, 'model_revision':self.server.model_revision, 'model_destination':self.server.destination(),
                                        'asr_configured':s.asr_available,'asr_message':s.asr_message})
         if method=='GET' and path=='/x/count':
             pairs=parse_qs(urlsplit(self.path).query)

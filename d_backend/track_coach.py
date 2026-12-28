@@ -96,15 +96,15 @@ _ERRORS = {
 _QUOTES = re.compile(r"""“[^”]*”|「[^」]*」|『[^』]*』|‘[^’]*’|"[^"]*"|'[^']*'""")
 _PARTS = re.compile(r"([^，,：:。.；;！？!?\n]+)([，,：:。.；;！？!?\n]*)")
 _STANCE = re.compile(
-    r"不(?:认为|觉得|同意|认同|认可|相信|确定|清楚)|不能(?:断定|认为|说)|"
+    r"不(?:认为|觉得|同意|认同|认可|支持|赞成|相信|确定|清楚)|反对|拒绝承认|否认|不能(?:断定|认为|说)|"
     r"不敢(?:断定|说)|不代表我|不知(?:道|是否)|怀疑|质疑|误以为|错以为|误认为|"
-    r"(?:(?:有|别)人|有同学|同学|老师|题目|他人)(?:曾|可能|也|会)?(?:说|认为|问|主张)|"
+    r"需要纠正|常见误解|错误答案|站不住脚|(?:(?:有|别)人|有同学|同学|老师|题目|他人)(?:曾|可能|也|会)?(?:说|认为|问|主张)|"
     r"我(?:原本|原来|之前|曾经)(?:以为|认为)|是否|能否|会不会|是不是|为什么说|到底|还是|难道|[吗么]$"
 )
 _LEAD_IN = re.compile(r"(?:不(?:认为|认同|同意)|不能(?:说|认为)|错误(?:观点|说法)(?:是)?|有人(?:说|认为|问)|(?:同学|老师|题目)(?:说|问)|(?:比如|例如)有人说)$")
 _REJECTS_PREVIOUS = re.compile(
     r"^(?:但)?(?:其实|显然)?(?:我(?:认为|觉得))?(?:(?:这|那|该|前述|上述)(?:一项|一|个|种)?(?:说法|判断|观点|结论|表述|理解|推断|句话|点)?)?"
-    r"(?:显然|肯定|其实|我认为)?(?:并|也)?(?:是)?(?:错(?:误)?|不(?:对|正确|成立|认同|同意|认可|确定)|有误|说反了|不能成立|值得商榷|并非如此)"
+    r"(?:显然|肯定|其实|我认为)?(?:并|也)?(?:是)?(?:错(?:误)?|不(?:对|正确|成立|认同|同意|认可|确定)|有误|说反了|不能成立|值得商榷|站不住脚|我反对|我不同意|并非如此)"
 )
 _REJECTS_OWN = re.compile(r"(?:说法|观点|结论|表述|判断)?(?:显然)?(?:并)?(?:是)?(?:错(?:误的?|的|了)|不对|不成立|不正确|有误)[的]?$")
 _QUERY_PREVIOUS = re.compile(r"^(?:(?:这|这种|这个)(?:说法|判断|结论)?|你觉得|请问)?(?:是吗|对吗|对不对|正确吗|成立吗|是否(?:正确|成立))$")
@@ -112,7 +112,9 @@ _CONDITIONAL = re.compile(r"^(?:假如|假设|如果|倘若|若是|若)")
 _GUARD = re.compile(r"不等于|不意味|不能|不可能|不一定|不必然|并非|不是|并不|未必|否定|不应|错误(?:是|地)|误以为|错把|以为|所谓|别把|不要|并未|不(?:会|能|该|使|令|导致)|没有|没(?:有)?使")
 
 def _normalize(s): return re.sub(r"[\s，,：:、“”「」\"‘’]", "", str(s or "")).lower()
-def _match(txt, groups): return all(any(_normalize(word) in txt for word in group) for group in groups)
+def _match(txt, groups):
+    from .track_guides import keyword_present
+    return all(any(keyword_present(word,txt) for word in group) for group in groups)
 
 def _claim_clauses(answer):
     """Yield conservative evidence of a student's own position, not quoted alternatives."""
@@ -150,7 +152,7 @@ def _is_shift_correction(answer):
               and not re.search(r"猜测|也许|或许|可能是", c)]
     # Mentioning the right curve inside a question, denial, or after a
     # contradictory assertion is not sufficient evidence of a corrected answer.
-    return (any(re.search(r"is(?:曲线)?(?:右移|向右移动)", c) for c in claims)
+    return (any(re.search(r"is(?:曲线)?(?:右移|向右移(?:动)?)", c) for c in claims)
             and not any(re.search(r"(?:lm(?:曲线)?(?:也|同时|会){0,2}(?:右移|左移|下移|向右移动|向左移动)|is(?:曲线)?(?:也|同时|会){0,2}(?:左移|向左移动))", c)
                         for c in claims))
 
@@ -240,12 +242,12 @@ def make_track_coaching(question_id, interview_track, first_answer, revised_answ
     track=str(interview_track or "").lower().strip()
     if track not in TRACKS: raise ValueError("interview_track 仅支持 professional / academic")
     a=_normalize(first_answer); is_review=revised_answer is not None
-    b=_normalize(revised_answer); joint=a+"；"+b
+    b=_normalize(revised_answer); joint=str(first_answer or "")+"；"+str(revised_answer or "")
     old_err=_error(qid,first_answer); new_err=_error(qid,revised_answer) if is_review else None
     plan=_PLANS.get((qid,track),[])
     from .track_guides import get_guide, criteria_signals
     guide=get_guide(qid,track)
-    missing=[row for row in plan if not _match(a,row[1])]
+    missing=[row for row in plan if not _match(first_answer,row[1])]
     if plan:
         focus,_,ask,task=(missing or [plan[-1]])[0]
         if not missing:
@@ -293,11 +295,11 @@ def make_track_coaching(question_id, interview_track, first_answer, revised_answ
         else: clear=False
         unresolved=not clear
         if clear:
-            summary="重答已经重新限定了初答中的判断。现在可以继续检验"+_CONFIG[track][0]+"方向的问题。"
+            summary="重答出现了与参考方向一致的线索，可尝试重新限定初答中的判断；规则不能确认已经纠正。继续检验"+_CONFIG[track][0]+"方向的问题。"
             task=next((row[3] for row in plan if not _match(joint,row[1])),task)
         else: summary="重答没有重复原来的说法，但还不能确认概念已经分清。"+old_err[0]
     elif plan:
-        added=[r[0] for r in plan if _match(joint,r[1]) and not _match(a,r[1])]
+        added=[r[0] for r in plan if _match(joint,r[1]) and not _match(first_answer,r[1])]
         left=[r for r in plan if not _match(joint,r[1])]
         summary=("与初答相比，重答新增关键词线索："+("、".join(added))+"。" if added else
                  "重答有新表述，但仍需把判断与具体依据连起来。")
