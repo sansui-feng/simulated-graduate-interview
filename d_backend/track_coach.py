@@ -12,6 +12,26 @@ _CONFIG = {
 }
 # A criterion matches only when one term from every group is present, not just the topic noun.
 _PLANS = {
+ ("Q011","professional"): [
+  ("实际消费信贷成本", (("实付利率","实际利率","实际承担","借贷成本","融资成本","实际付息"),("消费","借款","借贷"),("下降","降低","减少","更低")),
+   "站在借款居民的角度，贴息通过哪个中间环节改变其消费决策？",
+   "区分贷款合同利率和居民实付利息，再解释消费决策如何变化。"),
+  ("经办条件与约束", (("用途","收入预期","消费意愿","银行风险","授信","还款能力","挪用","套利"),("核对","审核","如果","若","下降","不足","未必","不一定","防止","识别")),
+   "如果居民收入预期下降，你会如何判断贴息后是否仍值得增加借款消费？",
+   "明确还款能力、真实消费需求或贷款用途等约束，再作贷款决策。"),
+  ("真实新增消费", (("新增消费","提前消费","替代消费","消费支出","消费贷"),("对照","比较","基准","反事实","政策前后","原本")),
+   "你会核对哪项数据来区分贴息带来的新增消费与原本就会发生的消费？",
+   "选择实际消费支出或消费贷数据，并说明可比基准。")],
+ ("Q011","academic"): [
+  ("成本到消费的机制", (("实付利率","实际利率","实际承担","借贷成本","融资成本","实际付息"),("消费","借款","借贷"),("下降","降低","减少","更低")),
+   "在合同利率不变时，财政贴息如何通过居民的借贷选择传导至消费？",
+   "写出财政补差、借款人实际信贷价格和消费选择之间的传导链。"),
+  ("机制成立条件", (("收入预期","消费意愿","借贷意愿","利率敏感","信贷约束","信贷供给","还款能力"),("如果","若","即使","未必","不一定","下降","不足","只有","条件")),
+   "如果居民收入预期同时下降，原来的消费增长预测在什么条件下可能失效？",
+   "区分融资价格效应与收入预期、信贷约束，写出必要条件或反例。"),
+  ("政策效果识别", (("对照组","反事实","平行趋势","双重差分","因果识别","政策前后","对比"),("消费","贷款")),
+   "仅凭住户短期贷款下降，怎样设计一个可信比较来识别贴息对消费的净效应？",
+   "区分短期住户贷款与消费贷口径，明确比较组、结果变量和识别条件。")],
  ("Q098","professional"): [
   ("扩产依据", (("净现值","npv","增量现金流","投资收益","预期回报","预期收益"),("大于","高于","为正","比较","覆盖","超过","仍为负","为负","小于","低于","不足")),
    "假设你是这家中小微企业的财务负责人，拿到贴息后，依据什么决定这条生产线该不该扩产？",
@@ -49,6 +69,13 @@ _PLANS = {
 
 # (conditional-match phrase, what to clarify, action). Restrict to strong, unqualified statements.
 _ERRORS = {
+ "Q011":[
+ (r"(?:财政)?贴息(?:政策)?(?:本质上)?(?:就?是|就?等于|等同于)(?:央行)?降息|(?:央行)?降息(?:就?是|就?等于)(?:财政)?贴息",
+  "这笔贴息究竟是谁承担，改变的是居民实际付息还是央行政策利率？",
+  "区分财政补差、借款人的实际付息与货币政策利率。"),
+ (r"(?:所有|全部)(?:住户)?短期贷款(?:都|均)?(?:是|等于|属于)消费贷|住户短期贷款(?:就?是|就?等于)消费贷",
+  "住户短期贷款的统计口径中还可能包含哪类非消费用途的贷款？",
+  "说明住户短期贷款与消费贷款的统计范围并不相同。")],
  "Q098":[
  (r"(?:贷款)?贴息(?:政策)?(?:本质上)?(?:就?是|就?等于|等同于|相当于)(?:央行)?(?:降息|再贷款)|(?:央行)?降息(?:就?是|就?等于)(?:贷款)?贴息",
   "这笔贴息究竟是谁出钱，改变的是企业实付利息还是央行政策利率？",
@@ -111,6 +138,53 @@ def _default_plan(track, q):
         task="明确写出一条从假设通向结论的中间机制，并用一个反例说明它的边界。"
     return focus, anchor+follow, task
 
+# Structural signals are intentionally weak hints, never scores or semantic judgments.
+_REASON = re.compile(r"因为|由于|导致|从而|因此|通过|机制|传导|\b(?:because|causes?|leads? to|therefore|through|mechanism|implies?)\b", re.I)
+_BOUNDARY = re.compile(r"如果|假设|条件|前提|取决于|未必|不一定|反例|约束|\b(?:if|assum(?:e|ing|ption)|unless|depends? on|provided|constraint|counterexample)\b", re.I)
+_EVIDENCE = re.compile(r"对照|反事实|样本|数据|指标|口径|比较|\b(?:data|evidence|control group|counterfactual|compare|sample|indicator|benchmark)\b", re.I)
+
+
+def _guided_probe(track, q, guide, answer, signals):
+    """Select a scaffold, authored probe or transfer without judging free text."""
+    q=q or {}
+    eng=q.get("language")=="en"
+    typ=q.get("type", "")
+    raw=str(answer or "")
+    reason=bool(_REASON.search(raw)); boundary=bool(_BOUNDARY.search(raw)); evidence=bool(_EVIDENCE.search(raw))
+    any_signal=any(item["mentioned"] for item in signals)
+    all_signals=bool(signals) and all(item["mentioned"] for item in signals)
+    topic=str(guide.get("focus") or q.get("topic", "").split(">")[-1]).strip()[:60]
+    prefix=("就本题“"+topic+"”，") if topic and not eng else ""
+    # A quantitative working can be substantial even without prose connectors.
+    calculation=bool(re.search(r"(?:[=≈<>]|≤|≥)\s*[-+]?\d|\d\s*[%％]",raw))
+    if not reason and not any_signal and not boundary and not evidence and not calculation:
+        # Ask the foundation rather than immediately jumping to an advanced authored follow-up.
+        if track=="professional":
+            options={"概念辨析":("现实中的区分依据是什么？", "What concrete observation would distinguish the two concepts in this case?"),
+                     "经典模型":("你会先依据哪一个变量作出判断？", "Which variable in the model would you use first to make the decision?"),
+                     "财经材料":("材料中哪项事实能支持你的初步判断？", "Which fact in the material supports your initial judgment?"),
+                     "数据判断":("作出这个判断前应先核对哪项数据口径？", "Which measurement or unit must you check before drawing the conclusion?")}
+            focus="决策依据" if not eng else "Decision basis"
+        else:
+            options={"概念辨析":("两个概念最根本的区别是什么？", "What is the fundamental distinction between the concepts in this question?"),
+                     "经典模型":("从题设到结论，最关键的中间推导是什么？", "What is the key intermediate step from the model assumptions to the conclusion?"),
+                     "财经材料":("材料中的政策或现象如何通过一个中间环节影响结果？", "What intermediate mechanism links the policy or event in the material to its outcome?"),
+                     "数据判断":("从题给数据到这个结论，需要哪项关键推理？", "What key reasoning step connects the supplied data to the conclusion?")}
+            focus="基础机制" if not eng else "Core reasoning"
+        pair=options.get(typ,("你能说明这一判断的依据吗？","What supports your initial conclusion?"))
+        return focus,(pair[1] if eng else prefix+pair[0])
+    if all_signals or (reason and boundary and evidence):
+        # Treat coverage only as a cue to choose a conditional extension, not proof of mastery.
+        if track=="professional":
+            return ("迁移：决策反转","Which change in an observable indicator in this case would make you reverse your decision?" if eng else prefix+"哪项可观察指标发生什么变化会让你改变原来的决策？")
+        return ("迁移：理论反例","Which change to a necessary assumption could overturn your explanation in this case?" if eng else prefix+"只改变哪一项必要假设就可能推翻你原来的理论预测？")
+    if not signals and reason and boundary and not evidence:
+        if track=="professional":
+            return ("现实证据", "Which observable result would you check before acting on that conclusion?" if eng else prefix+"采取行动前，你会核对哪项可观察结果来支持这个判断？")
+        return ("可检验证据", "What observation would help distinguish your explanation from a competing one?" if eng else prefix+"什么可观察结果能区分你提出的解释和其他可能解释？")
+    return guide.get("focus") or _CONFIG[track][0]+"题内关注点", guide["followup"]
+
+
 def make_track_coaching(question_id, interview_track, first_answer, revised_answer=None, question=None):
     qid=str(question_id or "").upper().strip()
     track=str(interview_track or "").lower().strip()
@@ -125,17 +199,16 @@ def make_track_coaching(question_id, interview_track, first_answer, revised_answ
     if plan:
         focus,_,ask,task=(missing or [plan[-1]])[0]
         if not missing:
-            if track=="professional": ask="假设你的关键数据被修订，哪一种变化会让你推翻刚才的决策？"
+            if qid=="Q011":
+                focus="迁移检验"
+                ask=("如果贴息申请量上升但居民实际消费支出没有增加，你会如何调整政策判断？" if track=="professional" else
+                     "如果同期收入预期明显好转，怎样检验你识别出的消费增长是否仍来自贴息？")
+            elif track=="professional": ask="假设你的关键数据被修订，哪一种变化会让你推翻刚才的决策？"
             else: ask="什么样的反例会使你放弃刚才给出的机制解释？"
     elif guide:
-        focus,ask,task=guide.get("focus") or _CONFIG[track][0]+"题内关注点",guide["followup"],guide["scoring"][0]
         seen=criteria_signals(guide,first_answer)
-        if seen and all(x["mentioned"] for x in seen):
-            eng=isinstance(question,dict) and question.get("language")=="en"
-            if track=="professional":
-                ask=("Which change in a key indicator in this case would make you reverse your recommendation?" if eng else "如果这道题的一项关键指标和预期相反，什么变化会让你撤回刚才的决定？")
-            else:
-                ask=("Which change to a necessary assumption would reverse the prediction in this case?" if eng else "如果只改变一道题中的一项关键假设，什么情景会使你刚才的理论预测失效？")
+        focus,ask=_guided_probe(track,question,guide,first_answer,seen)
+        task=guide["scoring"][0]
     else:
         focus,ask,task=_default_plan(track,question)
     if old_err: focus,ask,task="先辨清概念",old_err[0],old_err[1]
@@ -151,6 +224,10 @@ def make_track_coaching(question_id, interview_track, first_answer, revised_answ
         # Lack of a repeated mistake does not demonstrate correction.
         if qid=="Q098" and old_err[0].startswith("这笔贴息"):
             clear=any(v in b for v in ("财政","预算")) and any(v in b for v in ("政策利率","降息","央行")) and any(v in b for v in ("不同","不等于","不是","并非","不变","没有","不改变","区别","而不是","不直接"))
+        elif qid=="Q011" and old_err[0].startswith("这笔贴息"):
+            clear=any(v in b for v in ("财政","预算")) and any(v in b for v in ("政策利率","降息","央行")) and any(v in b for v in ("不同","不等于","不是","并非","不变","不改变","区别","而不是","不直接"))
+        elif qid=="Q011":
+            clear=any(v in b for v in ("经营贷","经营贷款","非消费")) and any(v in b for v in ("不全","不等于","不只是","还包括","包含","也包括","并非"))
         elif qid=="Q098" and old_err[0].startswith("材料限定"):
             clear=("民营" in b or "中小微" in b) and any(v in b for v in ("符合","仅限","合格","只有","并非所有"))
         elif qid=="Q098":
@@ -170,12 +247,12 @@ def make_track_coaching(question_id, interview_track, first_answer, revised_answ
     elif plan:
         added=[r[0] for r in plan if _match(joint,r[1]) and not _match(a,r[1])]
         left=[r for r in plan if not _match(joint,r[1])]
-        summary=("与初答相比，重答已补充："+("、".join(added))+"。" if added else
+        summary=("与初答相比，重答新增关键词线索："+("、".join(added))+"。" if added else
                  "重答有新表述，但仍需把判断与具体依据连起来。")
         if left:
             summary+="下一步补“"+left[0][0]+"”。"; task=left[0][3]
         else:
-            summary="综合初答和重答，本方向所问的几个环节都已涉及；可改一个条件检验能否迁移。"
+            summary="综合初答与重答，本方向的预设关键词线索均已出现；不能据此认定答对，可改变一个条件检验迁移。"
             task="保持其他条件不变，任选一个相反情景，说明何种观察会推翻你的原判断。"
     elif guide:
         signals=criteria_signals(guide,str(first_answer or "")+" "+str(revised_answer or ""))

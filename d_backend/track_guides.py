@@ -33,4 +33,4 @@ def model_guide(qid,track,base):
     g=row.get(track) or {}
     if not g:return base
     return "\n".join([base,"【当前题目双方向补充——只使用选定方向】",*row.get("reference",[]),"常见错误：",*row.get("common_errors",[]),
-                       "当前方向：", "建议追问："+g["followup"],"参考：",*g["reference"],"评分关注：",*g["scoring"]])
+                       "当前方向：", "备选追问（仅在初答未覆盖其焦点时采用，不得机械照抄）："+g["followup"],"参考：",*g["reference"],"评分关注：",*g["scoring"]])
