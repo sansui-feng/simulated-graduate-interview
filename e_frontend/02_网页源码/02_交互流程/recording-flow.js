@@ -38,7 +38,7 @@ export function createRecordingFlow(view, pending) {
     }
     const phase = phaseOf(record);
     const key = record.id + ':' + phase;
-    if (mic.active || pending.has(key) || record.stage !== 'awaiting_' + phase || record.locked[phase]) return;
+    if (mic.active || pending.has(key) || record.stage !== 'awaiting_' + phase || (record.mode==='mock' && record.locked[phase])) return;
     pending.add(key);
     clearError();
     render();

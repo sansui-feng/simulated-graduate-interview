@@ -1,7 +1,7 @@
 import { scheduleWeek } from './study-schedule.js';
 import { practiceService as service, online } from './practice-service.js';
 
-const storageKey = () => 'jingwei-review-v1:' + (online ? 'studio:' + service.coachProvider().mode : 'offline');
+const storageKey = () => 'jingwei-review-v1:' + (online ? service.profileScope() : 'offline');
 export const reviewTrack = value => ['academic', 'professional'].includes(value) ? value : null;
 export const reviewKey = (questionId, track) => questionId + ':' + (reviewTrack(track) ?? 'legacy');
 export const reviewToday = (zone, now = Date.now()) => scheduleWeek(now, zone ?? 'Asia/Shanghai').today;

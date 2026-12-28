@@ -13,11 +13,18 @@ def get_guide(qid,track):
     return guides().get(qid,{}).get(track) or {}
 
 def _norm(s):return re.sub(r"[\s，,。；;、“”\"‘’]","",str(s or "")).lower()
+def keyword_present(word, answer):
+    raw=str(answer or "").lower()
+    term=str(word or "").strip().lower()
+    if re.fullmatch(r"[a-z0-9]+(?:[\s_-]+[a-z0-9]+)*",term):
+        parts=re.split(r"[\s_-]+",term)
+        return re.search(r"(?<![a-z0-9])"+r"[\s_-]+".join(map(re.escape,parts))+r"(?![a-z0-9])",raw) is not None
+    return bool(term) and _norm(term) in _norm(raw)
+
 def criteria_signals(guide,answer):
     """Keyword signals only, not proof that a student understands or got marks."""
-    seen=_norm(answer)
     groups=guide.get("keywords") or []
-    return [{"terms":group,"mentioned":any(_norm(word) in seen for word in group)} for group in groups]
+    return [{"terms":group,"mentioned":any(keyword_present(word,answer) for word in group)} for group in groups]
 
 def review_payload(qid,track,answer,revision):
     row=guides().get(qid,{})

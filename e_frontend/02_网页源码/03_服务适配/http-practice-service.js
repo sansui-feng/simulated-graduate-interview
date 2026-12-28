@@ -1,9 +1,10 @@
-import { drawPool, drawQuestions, localMastery } from './question-progress.js';
+import { drawPool, localMastery } from './question-progress.js';
 import { filteredGroups } from './http-filtered-groups.js';
 import { migrateTarget } from './target-programs.js';
 import { preferred } from '../00_页面/interview-track.js';
 /* Single-device experimental adapter. Only unsent drafts/preferences stay in this browser. */
 import {bindHttpPlanner} from './http-study-plan.js';
+import { tabDrafts } from './tab-drafts.js';
 import { phaseOf } from './practice-record.js';
 const sleep = ms=>new Promise(r=>setTimeout(r,ms));
 const id = ()=>crypto.randomUUID().replaceAll('-','');
@@ -19,7 +20,9 @@ async function fetchJSON(path,body,headers={}) {
 export function httpService(){
   let questions=[],subjects=[],records=new Map(),groups=new Map(),asr=false,asrMessage='',coach={mode:"unknown"};
   const classes=new Map();
-  let revision='',epoch=0,loading=false;
+  let revision='',profile='',epoch=0,loading=false;
+  const scope = () => 'studio:' + coach.mode + ':' + profile;
+  const drafts = tabDrafts(scope,pid=>local('draft:'+pid,{}),(pid,value)=>save('draft:'+pid,value));
   const changed=()=>Object.assign(new Error('模型设置已改变，当前操作已停止。请重新确认配置；不会自动提交或重发。'),{code:'model_config_changed'});
   async function request(path,body,headers={}) {
     if(loading)throw changed();
@@ -50,25 +53,31 @@ export function httpService(){
       if(!rev)throw new Error('启动器版本不匹配。请更新本机服务后重试。');
       const snapshot=await fetchJSON('/x/state',undefined,{'X-Model-Revision':rev});
       if(start!==epoch)throw changed();
-      revision=rev;subjects=cat.subjects;questions=cat.questions;
+      revision=rev;profile=cat.profile_id;subjects=cat.subjects;questions=cat.questions;
       coach={...cat.coach,destination:cat.model_destination||''};updateAsr(cat);
       for(const s of subjects)for(const c of s.chapters)for(const q of c.questionIds)classes.set(q,{s,c});
-      installState(snapshot);return coach;
+      installState(snapshot);
+      // Preserve old browser-composed groups only when they actually belong to this database.
+      // New sessions are always server-native, so moving browsers never shortens a group.
+      const legacy=local('filtered-groups:studio:'+coach.mode,{});
+      const owned=Object.fromEntries(Object.entries(legacy).filter(([,g])=>g.items.some(pid=>records.has(pid))));
+      if(Object.keys(owned).length)save('filtered-groups:'+scope(),{...owned,...local('filtered-groups:'+scope(),{})});
+      return coach;
     } finally {if(start===epoch)loading=false;}
   }
   const pref=()=>migrateTarget({...{target:'中山大学',theme:'auto',weekly:3,rhythm:''},...local('settings',{})});
   function mapRecord(x){
-    const clips=x.recordings??{}, phaseAnswers={},drafts=local('draft:'+x.id,{});
+    const clips=x.recordings??{}, phaseAnswers={};
     for(const [p,txt] of [['initial',x.initial_answer],['revision',x.revised_answer]])if(txt!=null){
       const clip=clips[p];phaseAnswers[p]={text:txt,input:clip?.status==='ready'?'voice':'text',duration:clip?.duration??0};
-      if(p in drafts){delete drafts[p];save('draft:'+x.id,drafts)}
+      drafts.submitted(x.id,p,txt);
     }
     const ev=x.evidence?.revision??x.evidence?.initial;
     const evSources=['initial','revision'].flatMap(phase=>(x.evidence?.[phase]?.sources??[]).map(s=>({phase,title:s.citation?.title??'来源',summary:s.snippet,groundedQuote:s.grounded_quote,supports:s.supports,ocr:s.citation?.pdf_verified===false,locator:[s.citation?.locator||'待定位',s.citation?.published_date,s.citation?.period,s.citation?.units,s.citation?.book_pages?.length?'书页 '+[...new Set(s.citation.book_pages)].join('–'):''].filter(Boolean).join(' · '),urls:[...new Set([...(s.citation?.urls??[]),s.citation?.url].filter(Boolean))],reviewStatus:s.citation?.review_status})));
     const cfg=x.config??{},tim=x.deadlines??{},stage=x.abandoned?'abandoned':x.stage;
     const out={id:x.id,question:x.question,mode:x.practice_mode??'random',providerMode:x.provider_mode??x.mode,providerProvenance:x.provider_provenance??{},groupId:cfg.questionCount>1?x.session_id:null,sessionId:x.session_id,
       interviewTrack:Object.hasOwn(x,'interview_track')?x.interview_track:(cfg.interview_track??null),trackReview:stage==='complete'?(x.track_review??null):null,
-      stage,failureCode:x.generation_error?.code,failureMessage:x.generation_error?.message,retryable:x.retryable,followup:x.followup,feedback:x.feedback,gap:x.gap,answers:phaseAnswers,drafts,locked:clips,clips,evidence:evSources,evidenceState:ev,evidenceByPhase:x.evidence??{},
+      stage,failureCode:x.generation_error?.code,failureMessage:x.generation_error?.message,retryable:x.retryable,followup:x.followup,feedback:x.feedback,gap:x.gap,answers:phaseAnswers,drafts:drafts.read(x.id),locked:clips,clips,evidence:evSources,evidenceState:ev,evidenceByPhase:x.evidence??{},
       createdAt:x.created_at,completedAt:x.completed_at,initialSeconds:cfg.initialSeconds,revisionSeconds:cfg.revisionSeconds,position:x.position,
       interview:x.practice_mode==='mock'?{thinkingSeconds:{initial:cfg.initialThinking,revision:cfg.revisionThinking},thinkingDeadline:{initial:tim.initial_think,revision:tim.revision_think},answerDeadline:{initial:tim.initial_answer,revision:tim.revision_answer}}:null};
     records.set(out.id,out);return out;
@@ -92,12 +101,19 @@ export function httpService(){
     asr = catalog.asr_configured === true;
     asrMessage = asr ? '' : catalog.asr_message || '本机尚未配置语音转写。';
   }
-  const scope = () => 'studio:' + coach.mode;
   const mastery = localMastery(scope);
   const questionsFor = (filters = {}) => questions.filter(question => matches(question, filters));
   const candidates = (filters = {}) => drawPool(questionsFor(filters), mastery.getMastered(), filters.excludeId);
+  const countPool=filters=>candidates(filters).length;
   async function createItem(options, questionId, key) {
     const { mode, failOnce, questionCount, ...filters } = options;
+    if(!questionId && mastery.getMastered().size){
+      // The actual draw, group length and next item are persisted on the server.
+      filters.excludeIds=[...mastery.getMastered()].sort();
+      if(countPool(filters)<(questionCount??1))throw new Error('可抽题量不足。请减少本场题数、放宽筛选或取消部分掌握标记。');
+      // Preserve drawPool's fallback when the sole eligible question is excludeId.
+      if(filters.excludeId && !candidates(filters).some(q=>q.question_id!==filters.excludeId))delete filters.excludeId;
+    }
     const body = { ...filters, practice_mode: mode ?? 'random', questionCount: questionId ? 1 : questionCount ?? 1,
       interview_track: filters.interview_track ?? preferred(), client_request_id: key };
     if (questionId) {
@@ -124,20 +140,12 @@ export function httpService(){
     const selectionKey = 'filtered-single:' + scope() + ':' + key;
     try {
       let result;
-      const count = options.questionCount ?? 1;
       const groupId = 'filtered-' + key;
       const selected = local(selectionKey, null);
       if (browserGroups.has(groupId)) {
         result = await browserGroups.create(groupId, options);
       } else if (selected) {
         result = await createItem(options, selected, key);
-      } else if (!options.questionId && mastery.getMastered().size) {
-        const ids = drawQuestions(candidates(options), count);
-        if (count > 1) result = await browserGroups.create(groupId, options, ids);
-        else {
-          save(selectionKey, ids[0]);
-          result = await createItem(options, ids[0], key);
-        }
       } else {
         result = await createItem(options, options.questionId, key);
       }
@@ -166,11 +174,12 @@ export function httpService(){
   const api={
     refreshCoach:loadProfile, bootstrap:loadProfile, modelRevision:()=>revision,
     pauseForConfig(){++epoch;loading=true;},
-    get: id => records.has(id) ? browserGroups.decorate([records.get(id)])[0] : undefined,
+    get: id => records.has(id) ? browserGroups.decorate([{...records.get(id),drafts:drafts.read(id)}])[0] : undefined,
+    profileScope:scope,
     list: () => browserGroups.decorate([...records.values()]).sort((a,b)=>b.createdAt-a.createdAt),
     getGroup: id => browserGroups.has(id) ? browserGroups.listGroups().find(item => item.id === id) : group(groups.get(id)),
     listGroups: () => [...[...groups.values()].map(group), ...browserGroups.listGroups()].sort((a, b) => b.createdAt - a.createdAt),
-    getSettings:pref,saveSettings:x=>save('settings',{...pref(),...x}),getReview:()=>local('review',[]),toggleReview(q){let a=api.getReview();return save('review',a.includes(q)?a.filter(i=>i!==q):[...a,q])},
+    getSettings:pref,saveSettings:x=>save('settings',{...pref(),...x}),getReview:()=>local('review:'+scope(),[]),toggleReview(q){let a=api.getReview();return save('review:'+scope(),a.includes(q)?a.filter(i=>i!==q):[...a,q])},
     getCatalog:()=>subjects,getChapter:id=>classes.get(id)?.c,getQuestion:id=>questions.find(q=>q.question_id===id),listQuestions:()=>questions.slice(),
     ...mastery, questionsFor, drawCount: filters => candidates(filters).length,
     countQuestions:(f={})=>questions.filter(q=>matches(q,f)).length,
@@ -182,7 +191,7 @@ export function httpService(){
     },
     endGroup: sid => browserGroups.has(sid) ? browserGroups.end(sid) : endSession(sid),
     async abandon(pid){return api.endGroup(records.get(pid).sessionId)},
-    draft(pid,p,text){const r=records.get(pid);r.drafts[p]=text;save('draft:'+pid,r.drafts);return r},
+    draft(pid,p,text){const r=records.get(pid);if(!r||r.stage!=='awaiting_'+p)throw new Error('该阶段已变化，草稿未保存。');r.drafts=drafts.write(pid,p,text);return r},
     audioMayResume,approveAudio,
     async submit(pid,p,answer){
       if(records.get(pid)?.mode==='mock' && answer.input==='voice' && !audioMayResume(pid,p))
@@ -211,5 +220,5 @@ export function httpService(){
       }
       throw new Error('转写仍在执行，请稍后从同一练习恢复。');
     }
-  };Object.assign(api,bindHttpPlanner({api,local,save,refresh}));return api;
+  };Object.assign(api,bindHttpPlanner({api,local:(k,d)=>local(scope()+':'+k,d),save:(k,v)=>save(scope()+':'+k,v),refresh}));return api;
 }

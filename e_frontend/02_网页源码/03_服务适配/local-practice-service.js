@@ -2,6 +2,7 @@ import { drawPool, localMastery } from './question-progress.js';
 import { migrateTarget } from './target-programs.js';
 import { preferred } from '../00_页面/interview-track.js';
 import questionBank from '../../../a_questions/题库_v1.0.json';
+import { tabDrafts } from './tab-drafts.js';
 import { phaseOf } from './practice-record.js';
 import { isPublishedQuestion } from './question-source.js';
 import { chapterForQuestion, topicCatalog, topicName } from './topic-catalog.js';
@@ -72,7 +73,15 @@ export function createLocalService(bank = questionBank, { delay = 550, questionC
     persist(state);
     return structuredClone(result);
   };
-  const get = id => read().records[id] ?? null;
+  const drafts = tabDrafts(()=> 'offline',pid=>{
+    const stored=localStorage.getItem(KEY+':draft:'+pid);
+    return stored===null ? (read().records[pid]?.drafts??{}) : JSON.parse(stored);
+  },(pid,data)=>localStorage.setItem(KEY+':draft:'+pid,JSON.stringify(data)));
+  const get = id => {
+    const rec=read().records[id];
+    if(!rec)return null;
+    return {...rec,drafts:drafts.read(id)};
+  };
   const pause = () => new Promise(resolve => setTimeout(resolve, delay));
 
   function matchingQuestions({ language, type, topic, subjectId, chapterId }) {
@@ -336,11 +345,10 @@ export function createLocalService(bank = questionBank, { delay = 550, questionC
       return state.review;
     }),
     draft(id, phase, text) {
-      return update(state => {
-        const record = state.records[id];
-        if (record.stage === 'awaiting_' + phase && record.mode !== 'mock') record.drafts[phase] = text;
-        return record;
-      });
+      const record=get(id);
+      if(!record||record.stage!=='awaiting_'+phase||record.mode==='mock')throw new Error('该阶段已变化，草稿未保存。');
+      record.drafts=drafts.write(id,phase,text);
+      return record;
     },
     startThinking(id, phase) {
       return update(state => {
@@ -365,12 +373,16 @@ export function createLocalService(bank = questionBank, { delay = 550, questionC
       if (!answer.text.trim() || answer.text.length > 8000) throw new Error('请输入 1–8000 字的回答。');
       const record = update(state => {
         const item = state.records[id];
-        if (item.stage !== 'awaiting_' + phase) return item;
+        if (item.stage !== 'awaiting_' + phase) {
+          if(item.answers[phase]?.text===answer.text)return item;
+          throw new Error('该阶段已在另一标签页提交，当前草稿仍可回看。');
+        }
         if (item.mode === 'mock' || answer.input === 'voice' || answer.demo) throw new Error(noAsr);
         item.answers[phase] = answer;
         item.stage = phase + '_running';
         return item;
       });
+      drafts.submitted(id,phase,answer.text);
       return record.stage === phase + '_running' ? finish(id, phase) : record;
     },
     async retry(id) {

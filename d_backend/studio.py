@@ -1,5 +1,6 @@
 """Local single-user E/D experiment; existing legacy records and API remain valid."""
 import wave
+import hashlib
 import json, os, random, re, sqlite3, tempfile, subprocess, shutil, time, uuid, threading
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
@@ -75,6 +76,10 @@ class Studio(PracticeService):
             c.executescript("""CREATE TABLE IF NOT EXISTS de_session(id TEXT PRIMARY KEY, token TEXT UNIQUE, options TEXT NOT NULL, snapshots TEXT NOT NULL, ended INTEGER, created INTEGER);
             CREATE TABLE IF NOT EXISTS de_item(pid TEXT PRIMARY KEY, sid TEXT NOT NULL, pos INTEGER NOT NULL, timers TEXT DEFAULT '{}', abandoned INTEGER DEFAULT 0, UNIQUE(sid,pos));
             CREATE TABLE IF NOT EXISTS de_clip(pid TEXT, phase TEXT, id TEXT UNIQUE, mime TEXT, data BLOB, status TEXT, transcript TEXT, error TEXT, duration REAL, created INTEGER, PRIMARY KEY(pid,phase));""")
+            c.execute("CREATE TABLE IF NOT EXISTS de_profile (slot INTEGER PRIMARY KEY CHECK(slot=1), id TEXT NOT NULL)")
+            c.execute("INSERT OR IGNORE INTO de_profile VALUES(1,?)",(new_id(),))
+            identity=c.execute("SELECT id FROM de_profile WHERE slot=1").fetchone()[0]
+            self.profile_id=hashlib.sha256((identity+str(self.db.resolve())).encode()).hexdigest()
             c.execute("UPDATE de_clip SET status='failed', error='asr_interrupted' WHERE status IN ('queued','transcribing')")
             self.purge(c)
     def close(self):
@@ -117,7 +122,7 @@ class Studio(PracticeService):
             o['questionId']=alias
         track=o.get('interview_track','professional')
         if track not in ('professional','academic'): bad("面试方向只接受 professional 或 academic","invalid_interview_track")
-        allowed=set(FILTERS)|{'interview_track','practice_mode','client_request_id','questionCount','initialThinking','revisionThinking','initialSeconds','revisionSeconds'}
+        allowed=set(FILTERS)|{'interview_track','practice_mode','client_request_id','questionCount','initialThinking','revisionThinking','initialSeconds','revisionSeconds','excludeIds'}
         if set(o)-allowed: bad("不支持的筛选或创建字段；没有院校、年份归属数据时不做推断。","unsupported_field")
         mode=o.get('practice_mode','random')
         if mode not in ('random','topic','mock'): bad("未知练习模式")
@@ -129,7 +134,11 @@ class Studio(PracticeService):
             opts[phase+'Thinking']=integer(o,phase+'Thinking',30 if phase=='initial' else 15,0,90)
         key=o.get('client_request_id')
         if key is not None and (not isinstance(key,str) or not re.fullmatch(r'[A-Za-z0-9_-]{8,128}',key)): bad("无效请求键")
-        pool=self.match(o)
+        exclude=o.get('excludeIds',[])
+        if not isinstance(exclude,list) or len(exclude)>len(self.questions) or any(not isinstance(i,str) or not re.fullmatch(r'Q[0-9]{3}',i) for i in exclude):
+            bad("排除题号列表格式不符","invalid_exclusions")
+        if exclude: opts['excludeIds']=sorted(set(exclude))
+        pool=[q for q in self.match(o) if q['question_id'] not in exclude]
         with self.connect(immediate=True) as c:
             existing=c.execute("SELECT * FROM de_session WHERE token=?",(key,)).fetchone() if key else None
             if existing:
