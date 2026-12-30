@@ -32,7 +32,8 @@
       ],
       "keywords": [],
       "focus": "IS–LM 财政政策与挤出效应"
-    }
+    },
+    "followup": "若央行维持利率不变，结论还成立吗？投资对利率的敏感程度变化会怎样？长期与短期有何不同？"
   },
   "Q002": {
     "reference": [
@@ -70,7 +71,8 @@
       ],
       "keywords": [],
       "focus": "存款准备金率与信贷传导"
-    }
+    },
+    "followup": "What data could distinguish banks' reluctance to lend from firms' unwillingness to borrow?"
   },
   "Q003": {
     "reference": [
@@ -108,7 +110,8 @@
       ],
       "keywords": [],
       "focus": "回归系数的因果解释"
-    }
+    },
+    "followup": "用延长义务教育的改革作工具变量，要核实哪两件事？样本只含在职劳动者，会影响什么？"
   },
   "Q004": {
     "reference": [
@@ -146,7 +149,8 @@
       ],
       "keywords": [],
       "focus": "一级价格歧视及其实施条件"
-    }
+    },
+    "followup": "若无法直接观测支付意愿，套餐/版本设计如何让消费者自我选择？高通胀时货币的职能先被削弱哪一项、用什么证据支持？"
   },
   "Q005": {
     "reference": [
@@ -186,7 +190,8 @@
       ],
       "keywords": [],
       "focus": "久期、修正久期与凸性"
-    }
+    },
+    "followup": "为什么零息债券的久期等于到期期限？什么是久期免疫策略，它依赖什么假设？收益率曲线非平行移动时久期还够用吗？"
   },
   "Q006": {
     "reference": [
@@ -226,7 +231,8 @@
       ],
       "keywords": [],
       "focus": "有效市场假说：弱式、半强式与强式"
-    }
+    },
+    "followup": "If weak-form efficiency holds, does semi-strong-form efficiency follow? How does an event study test semi-strong efficiency? How would you interpret momentum as evidence?"
   },
   "Q007": {
     "reference": [
@@ -267,7 +273,8 @@
       ],
       "keywords": [],
       "focus": "欧式期权看跌-看涨平价关系式"
-    }
+    },
+    "followup": "为什么无股息股票上的美式看涨期权不会提前行权？有股息时平价式应怎么改？如果市场上只有看涨期权价格，怎么用平价式推出看跌期权价格？"
   },
   "Q008": {
     "reference": [
@@ -305,7 +312,8 @@
       ],
       "keywords": [],
       "focus": "Adverse selection and moral hazard"
-    }
+    },
+    "followup": "Why are banks more important than bond markets as a source of external finance? How do collateral and net worth reduce adverse selection and moral hazard? What role did asymmetric information play in the 2007–2008 financial crisis?"
   },
   "Q009": {
     "reference": [
@@ -344,7 +352,8 @@
       ],
       "keywords": [],
       "focus": "李嘉图等价与政府债务"
-    }
+    },
+    "followup": "遇到借贷约束的家庭在李嘉图世界里会怎样反应？按传统观点，赤字通过什么路径影响长期资本积累？如果政府今天减税但宣布未来减少支出，结论变不变？"
   },
   "Q010": {
     "reference": [
@@ -384,7 +393,8 @@
       ],
       "keywords": [],
       "focus": "The Coase theorem and externalities"
-    }
+    },
+    "followup": "Why might private bargaining fail to solve pollution even with clear property rights? Does it matter for efficiency who gets the property right? How does a Pigouvian tax compare with Coasian bargaining when transaction costs are positive?"
   },
   "Q011": {
     "reference": [
@@ -427,7 +437,8 @@
       ],
       "keywords": [],
       "focus": "财政贴息与居民消费信贷"
-    }
+    },
+    "followup": "材料中哪些是已经公布的政策规定或统计数据，哪些属于政策目标或解释性判断？ 贴息影响居民消费要经过哪些环节？每一步成立需要什么条件？ 材料三“住户短期贷款减少1.64万亿元”能否说明消费贷贴息没有效果？要评估政策的净效果，还需要哪些数据或比较？ 为什么贴息不直接降低贷款合同利率，而是由财政补差？如果居民预期收入下降，贴息还能拉动消费吗？怎样区分“新增消费”和“把以后要买的提前买”？"
   },
   "Q012": {
     "reference": [
@@ -471,7 +482,8 @@
       ],
       "keywords": [],
       "focus": "超长期特别国债与财政扩张"
-    }
+    },
+    "followup": "材料中“带动……销售额超过2.6万亿元”“带动相关产品销售额超1.1万亿元”属于哪一类陈述？能否直接把它当作政策带来的净效果或财政乘数？为什么？ 超长期特别国债“纳入政府性基金预算、不计入赤字”是否意味着它不增加政府债务、不扩张总需求？ 从发行超长期特别国债到带动总需求，要经过哪些环节？哪些条件会增强或削弱效果？ 超长期特别国债与一般国债、地方政府专项债的主要区别是什么？ 为什么选择 20 年、30 年、50 年的超长期限？发行时央行如何配合？按 IS–LM 分析，财政扩张的挤出效应取决于什么？"
   },
   "Q013": {
     "reference": [
@@ -513,7 +525,8 @@
       ],
       "keywords": [],
       "focus": "Monetary policy tightening and transmission"
-    }
+    },
+    "followup": "Distinguish what the FOMC states as fact from what it claims or predicts. How would a higher federal funds target range affect US aggregate demand and inflation? Which transmission channels are stronger or weaker, and under what conditions? How might this affect an emerging market economy's exchange rate, capital flows and monetary policy? Under what conditions would the spillover be large or small? What does a “long and variable lag” imply for the timing of monetary policy? Why might a central bank in an emerging market raise rates even when domestic demand is weak? How does the exchange-rate channel work under a fixed exchange rate?"
   },
   "Q014": {
     "reference": [
@@ -555,7 +568,8 @@
       ],
       "keywords": [],
       "focus": "Tariff incidence and pass-through"
-    }
+    },
+    "followup": "What are the main findings reported in the two excerpts, and what do the researchers' statements add beyond the findings? Using the theory of tariff incidence, under what conditions does the burden fall mainly on foreign exporters rather than on US importers and consumers? To what extent do these studies support the conclusion that US tariffs mainly hurt US consumers? What can they not tell us, and what additional evidence would you need to assess overall welfare effects? Why may measured pass-through be high in the short run but lower in the long run? Who bears the tariff in a small open economy? How would US dollar appreciation change the measured burden?"
   },
   "Q015": {
     "reference": [
@@ -595,7 +609,8 @@
       ],
       "keywords": [],
       "focus": "总需求—总供给模型与不利供给冲击"
-    }
+    },
+    "followup": "如果通胀预期是理性的、央行又可信，短期调整代价会变吗？如果油价冲击同时降低潜在产出，AD–AS 图上哪条曲线会移动？滞胀时期为什么货币政策两难？"
   },
   "Q016": {
     "reference": [
@@ -635,7 +650,8 @@
       ],
       "keywords": [],
       "focus": "蒙代尔—弗莱明模型与汇率制度"
-    }
+    },
+    "followup": "如果资本不完全流动，IS*–LM* 的结论怎么变？如果经济大到能影响世界利率呢？固定汇率国家在什么情况下可以调整汇率？现实中哪些经济体处在“不可能三角”的哪一边？"
   },
   "Q017": {
     "reference": [
@@ -676,7 +692,8 @@
       ],
       "keywords": [],
       "focus": "Solow growth model and the saving rate"
-    }
+    },
+    "followup": "If technological progress grows at rate g, what happens to the steady-state growth rate of output per worker? What is conditional convergence, and what evidence supports it? How could the government raise the national saving rate, and what are the costs to current generations?"
   },
   "Q018": {
     "reference": [
@@ -717,7 +734,8 @@
       ],
       "keywords": [],
       "focus": "Capital asset pricing model (CAPM)"
-    }
+    },
+    "followup": "What is the difference between the capital market line and the security market line? How does APT differ from CAPM? How would relaxing the assumption of borrowing at the risk-free rate change the SML? How would you test CAPM empirically?"
   },
   "Q019": {
     "reference": [
@@ -757,7 +775,8 @@
       ],
       "keywords": [],
       "focus": "Black–Scholes–Merton model and risk-neutral valuation"
-    }
+    },
+    "followup": "How is risk-neutral valuation related to the binomial model and to put–call parity? What is implied volatility, and why does the volatility smile challenge the constant-σ assumption? How would you value an American put on a non-dividend-paying stock?"
   },
   "Q020": {
     "reference": [
@@ -797,7 +816,8 @@
       ],
       "keywords": [],
       "focus": "MM 资本结构命题（无税与有税）"
-    }
+    },
+    "followup": "个人所得税如何影响 MM 结论（米勒模型）？破产成本和财务困境成本怎样改变有税 MM 的结论？为什么现实中不同行业的负债率差别很大？"
   },
   "Q021": {
     "reference": [
@@ -836,7 +856,8 @@
       ],
       "keywords": [],
       "focus": "GDP初步核算与后续修订"
-    }
+    },
+    "followup": "为什么年度 GDP 要经过初步核算和最终核实两次发布？第五次经济普查为什么会影响 GDP 总量？如果要用修订前后的数据比较 2023 年和 2024 年的增速，需要注意什么？"
   },
   "Q022": {
     "reference": [
@@ -875,7 +896,8 @@
       ],
       "keywords": [],
       "focus": "失业率口径变化与分组比较"
-    }
+    },
+    "followup": "为什么青年失业率通常高于总体？新口径剔除在校生后，分子和分母各发生了什么变化？如果要比较 2023 年和 2026 年的青年就业，应该怎样处理口径断点？"
   },
   "Q023": {
     "reference": [
@@ -915,7 +937,8 @@
       ],
       "keywords": [],
       "focus": "Real GDP forecasts, advance estimates and revisions"
-    }
+    },
+    "followup": "How can a recession be dated, and why is one quarter of negative GDP not enough? What is a “vintage” of data, and why do central banks keep real-time databases? If you compared the 2026Q3 forecast with the latest 4.3%, would that be a fair evaluation of forecast accuracy?"
   },
   "Q024": {
     "reference": [
@@ -955,7 +978,8 @@
       ],
       "keywords": [],
       "focus": "Reading CPI index levels and inflation rates"
-    }
+    },
+    "followup": "Why does the Fed pay attention to core inflation and to measures like trimmed-mean or median CPI? What is the difference between a price level fall and a fall in the inflation rate? How would base effects affect year-over-year readings in 2026?"
   },
   "Q025": {
     "reference": [
@@ -996,7 +1020,8 @@
       ],
       "keywords": [],
       "focus": "Behavioral finance: biases and limits to arbitrage"
-    }
+    },
+    "followup": "How does prospect theory differ from expected utility theory? What is noise trader risk, and why does it limit arbitrage? If markets are inefficient, why is it still hard to earn abnormal returns?"
   },
   "Q026": {
     "reference": [
@@ -1036,7 +1061,8 @@
       ],
       "keywords": [],
       "focus": "Interest parity condition"
-    }
+    },
+    "followup": "What is covered interest parity, and how does it differ from uncovered interest parity? How would a risk premium change the condition? How do capital controls affect the condition?"
   },
   "Q027": {
     "reference": [
@@ -1080,7 +1106,8 @@
       ],
       "keywords": [],
       "focus": "存款利率下调的传导与影响"
-    }
+    },
+    "followup": "材料中哪些是已公布的事实或政策操作，哪些是政策目标或预测？ 存款利率下调影响居民消费要经过哪些环节？每一步成立需要什么条件？ 为什么银行净息差不一定改善？存款定期化、存款搬家会怎样影响？ 2024—2025 年多次下调存款利率后，为什么居民存款仍在增加？还需要哪些数据判断效果？"
   },
   "Q028": {
     "reference": [
@@ -1123,7 +1150,8 @@
       ],
       "keywords": [],
       "focus": "地方政府隐性债务置换一揽子方案"
-    }
+    },
+    "followup": "材料中“6+4+2”各部分分别是什么？哪部分是新增限额，哪部分是存量额度安排，哪部分是延期偿还？ 为什么隐性债务要“显性化”？显性化后地方政府的预算约束有什么变化？ 银行为什么愿意参与置换？对其资产质量、收益率和净息差分别有什么影响？ 化债会不会带来道德风险或新的通胀压力？如何避免“一边化解、一边新增”？"
   },
   "Q029": {
     "reference": [
@@ -1162,7 +1190,8 @@
       ],
       "keywords": [],
       "focus": "菲利普斯曲线与反通货膨胀"
-    }
+    },
+    "followup": "What is the sacrifice ratio, and how would you estimate it? Why might central bank independence or inflation targeting reduce the cost of disinflation? How does an adverse supply shock shift the Phillips curve? Can a government lower unemployment below its natural rate indefinitely?"
   },
   "Q030": {
     "reference": [
@@ -1202,7 +1231,8 @@
       ],
       "keywords": [],
       "focus": "Money supply process and the money multiplier"
-    }
+    },
+    "followup": "How does an open market purchase affect MB, reserves and M? Why did the Fed's balance sheet expansion after 2008 not lead to proportional growth in the money supply? What happens to the multiplier if rr is lowered? How does a bank run or a shift from deposits to currency affect the money supply?"
   },
   "Q031": {
     "reference": [
@@ -1241,7 +1271,8 @@
       ],
       "keywords": [],
       "focus": "CPI、核心CPI与PPI的读数与传导"
-    }
+    },
+    "followup": "为什么中国 PPI 同比通常波动大于 CPI？如果上游涨价来自进口能源，哪些行业受影响最大？核心 CPI 高于整体 CPI 是否意味着通缩风险解除？如何用数据检验 PPI 向 CPI 的传导？"
   },
   "Q032": {
     "reference": [
@@ -1280,7 +1311,8 @@
       ],
       "keywords": [],
       "focus": "Social financing: stock, growth rate and cumulative flow"
-    }
+    },
+    "followup": "Why can the stock of social financing grow while its increment is smaller than a year earlier? What is the difference between M2 growth and social financing growth? How would you use the loan demand survey and interest rates to distinguish weak demand from tight supply? What does the rise in the government bond share imply for the composition of financing?"
   },
   "Q033": {
     "reference": [
@@ -1318,7 +1350,8 @@
       ],
       "keywords": [],
       "focus": "货币的职能"
-    }
+    },
+    "followup": "货币与财富、收入有什么区别？为什么比特币难以履行全部货币职能？数字货币（央行数字货币）会改变货币的哪些职能？通货膨胀时货币的记账单位职能是否也受影响？"
   },
   "Q034": {
     "reference": [
@@ -1359,7 +1392,8 @@
       ],
       "keywords": [],
       "focus": "名义利率、实际利率与费雪方程式"
-    }
+    },
+    "followup": "What is the Fisher effect? How do taxes affect the after-tax real interest rate? Why can nominal interest rates be high while real rates are negative? If expected inflation rises by 1 percentage point, what happens to nominal and real rates in the long run?"
   },
   "Q035": {
     "reference": [
@@ -1397,7 +1431,8 @@
       ],
       "keywords": [],
       "focus": "资产需求理论"
-    }
+    },
+    "followup": "Use this theory to explain how a change in expected inflation affects bond prices and interest rates. What happens to the demand for money when wealth rises? How do risk aversion and liquidity affect the term premium?"
   },
   "Q036": {
     "reference": [
@@ -1436,7 +1471,8 @@
       ],
       "keywords": [],
       "focus": "利率期限结构：预期理论、分割市场理论与流动性溢价理论"
-    }
+    },
+    "followup": "What does an inverted yield curve signal, and why is it not a guaranteed predictor of recession? How does a liquidity premium arise? How would uncertainty about future inflation affect the term structure?"
   },
   "Q037": {
     "reference": [
@@ -1477,7 +1513,8 @@
       ],
       "keywords": [],
       "focus": "常规货币政策工具与准备金市场"
-    }
+    },
+    "followup": "Why did the Fed move to an ample-reserves framework? What are the roles of IOR and ON RRP? How do China's monetary policy tools (RRR cuts, reverse repo, MLF) differ from the Fed's? What is the corridor system?"
   },
   "Q038": {
     "reference": [
@@ -1517,7 +1554,8 @@
       ],
       "keywords": [],
       "focus": "Bond yields, holding-period returns and interest-rate risk"
-    }
+    },
+    "followup": "Why do interest-rate risk and reinvestment risk offset each other, and how does duration/immunization exploit this? What is the yield curve, and what do its shapes mean? How does a call feature affect a premium bond's yield?"
   },
   "Q039": {
     "reference": [
@@ -1557,7 +1595,8 @@
       ],
       "keywords": [],
       "focus": "Law of one price and purchasing power parity"
-    }
+    },
+    "followup": "What is the real exchange rate? Why can the real exchange rate deviate from PPP for long periods (Balassa–Samuelson)? How do tariffs and transport costs affect the law of one price? How does PPP relate to the monetary approach to the exchange rate?"
   },
   "Q040": {
     "reference": [
@@ -1600,7 +1639,8 @@
       ],
       "keywords": [],
       "focus": "存量房贷利率批量调整"
-    }
+    },
+    "followup": "材料中哪些是已公布的政策规定和数据，哪些是政策目标或媒体/机构判断？ 为什么新老房贷利差会扩大？公告如何从机制上解决？ 银行净息差会受什么影响？如果存款利率同时下调，结果会变吗？ 省下的利息一定会变成消费吗？需要什么数据检验？"
   },
   "Q041": {
     "reference": [
@@ -1643,7 +1683,8 @@
       ],
       "keywords": [],
       "focus": "国家育儿补贴制度"
-    }
+    },
+    "followup": "材料中哪些是已公布事实，哪些是政策目标或预测？ 现金补贴对生育和消费的影响受哪些因素制约？如何评估效果？ 为什么由中央财政承担约 90%？地方提标会带来什么问题？ 与个税专项附加扣除、托育补贴相比，现金补贴有什么优缺点？"
   },
   "Q042": {
     "reference": [
@@ -1686,7 +1727,8 @@
       ],
       "keywords": [],
       "focus": "债券欺诈发行与中介机构责任"
-    }
+    },
+    "followup": "材料中“欺诈发行”的认定依据是什么？提前确认收入如何虚增利润？ 行政处罚、民事赔偿和刑事责任有什么区别？ 中介机构应承担什么责任？“看门人”为何会失职？ 投资者如何识别债券发行人的财务造假风险？"
   },
   "Q043": {
     "reference": [
@@ -1728,7 +1770,8 @@
       ],
       "keywords": [],
       "focus": "2026年中央经济工作会议与2027年政策取向"
-    }
+    },
+    "followup": "材料中哪些是官方事实和表态，哪些是市场机构的预测或评价？ “更加积极有效”的财政政策和“适度宽松”的货币政策可能通过什么渠道影响总需求？ 为什么把就业优先和促进居民增收放在突出位置？ 这些政策可能面临哪些约束和风险？"
   },
   "Q044": {
     "reference": [
@@ -1771,7 +1814,8 @@
       ],
       "keywords": [],
       "focus": "Securities, Funds and Insurance companies Swap Facility (SFISF)"
-    }
+    },
+    "followup": "What is the difference between a swap facility and outright asset purchases (QE)? Does the SFISF increase the monetary base? How does the swap affect the PBOC balance sheet? What are the risks of such a facility (moral hazard, leverage, market distortion)? Why is the operation size relatively small compared with the stock market?"
   },
   "Q045": {
     "reference": [
@@ -1814,7 +1858,8 @@
       ],
       "keywords": [],
       "focus": "China's foreign exchange reserves and FX market (November 2026)"
-    }
+    },
+    "followup": "如何区分外汇储备的估值效应和真实资本流动？ 美元走强、美联储加息如何影响中国的资本流动、汇率和货币政策空间？ 企业应如何管理汇率风险？为什么“风险中性”比“赌汇率”更重要？ 外汇储备越多越好吗？持有外储的机会成本是什么？"
   },
   "Q046": {
     "reference": [
@@ -1858,7 +1903,8 @@
       ],
       "keywords": [],
       "focus": "Gold price swings and central bank gold purchases"
-    }
+    },
+    "followup": "What is the relationship between real interest rates, the US dollar and gold prices? Why do central banks hold gold, and what are the costs of holding it? Does central bank buying make gold a safe investment for households? How do gold purchases affect the composition of China's foreign reserves?"
   },
   "Q047": {
     "reference": [
@@ -1902,7 +1948,8 @@
       ],
       "keywords": [],
       "focus": "Merger of Guotai Junan and Haitong Securities"
-    }
+    },
+    "followup": "Why do investment banks merge? What are the sources of synergies and costs? How does the share-exchange ratio affect shareholders of the two firms? What are the risks of integrating two large securities firms? Does a larger securities firm necessarily serve the real economy better?"
   },
   "Q048": {
     "reference": [
@@ -1946,7 +1993,8 @@
       ],
       "keywords": [],
       "focus": "The bond market 'tech board' and科技创新债券"
-    }
+    },
+    "followup": "What is the difference between a bond market “tech board” and the STAR Market (科创板)? Why do venture capital institutions need to issue bonds, and what risks does it create? How can credit enhancement and risk-sharing tools help private venture capital firms? What risks should investors consider when buying science and technology innovation bonds?"
   },
   "Q049": {
     "reference": [
@@ -1986,7 +2034,8 @@
       ],
       "keywords": [],
       "focus": "货币数量论与长期通货膨胀"
-    }
+    },
+    "followup": "What is the difference between the short-run and long-run link between money growth and inflation? Why might velocity fall in a financial crisis? What is seigniorage, and how does hyperinflation happen? How does the quantity theory relate to the Fisher equation?"
   },
   "Q050": {
     "reference": [
@@ -2025,7 +2074,8 @@
       ],
       "keywords": [],
       "focus": "汇率决定的资产市场模型"
-    }
+    },
+    "followup": "What happens to the exchange rate if expected future inflation rises? Why can exchange rates overshoot? How does the asset market approach explain the effect of Fed rate hikes on emerging market currencies? What is the role of risk premiums?"
   },
   "Q051": {
     "reference": [
@@ -2066,7 +2116,8 @@
       ],
       "keywords": [],
       "focus": "货币政策传导机制"
-    }
+    },
+    "followup": "Why might expansionary monetary policy fail to stimulate the economy in a balance-sheet recession? What is the “credit channel,” and how does it differ from the interest-rate channel? How does forward guidance work at the zero lower bound? What are the lags in monetary policy transmission?"
   },
   "Q052": {
     "reference": [
@@ -2105,7 +2156,8 @@
       ],
       "keywords": [],
       "focus": "Arbitrage Pricing Theory (APT)"
-    }
+    },
+    "followup": "How does the Fama–French three-factor model extend APT? How would you choose the factors in a multifactor model? What is the relationship between APT and CAPM if the market factor is the only factor? Why are factor risk premiums difficult to estimate?"
   },
   "Q053": {
     "reference": [
@@ -2145,7 +2197,8 @@
       ],
       "keywords": [],
       "focus": "Binomial option pricing and risk-neutral valuation"
-    }
+    },
+    "followup": "What is delta, and how does it relate to the replicating portfolio? How do you choose u and d in a practical binomial tree? Why does the binomial model converge to BSM as n increases? How would you value an American put when the stock pays no dividends?"
   },
   "Q054": {
     "reference": [
@@ -2185,7 +2238,8 @@
       ],
       "keywords": [],
       "focus": "Dividend discount model and the constant-growth (Gordon) model"
-    }
+    },
+    "followup": "What is multistage DDM, and when would you use it? How does a share repurchase affect the DDM? What if the firm pays no dividends—how can you value it? How does ROE > k create PVGO?"
   },
   "Q055": {
     "reference": [
@@ -2225,7 +2279,8 @@
       ],
       "keywords": [],
       "focus": "Markowitz portfolio theory, efficient frontier and the capital allocation line"
-    }
+    },
+    "followup": "What is the difference between the CAL and the security market line? How does the correlation coefficient affect the shape of the efficient frontier? What happens if borrowing at the risk-free rate is not allowed? How does the introduction of a risk-free asset change the efficient frontier?"
   },
   "Q056": {
     "reference": [
@@ -2264,7 +2319,8 @@
       ],
       "keywords": [],
       "focus": "商业银行净息差、资产质量与资本充足"
-    }
+    },
+    "followup": "Why shouldn't you compare net interest margin directly with the NPL ratio? How do provisions and capital absorb loan losses? What happens to bank lending when net interest margins are very low? How could the regulator respond?"
   },
   "Q057": {
     "reference": [
@@ -2303,7 +2359,8 @@
       ],
       "keywords": [],
       "focus": "房价指数的同比、环比与城市比较"
-    }
+    },
+    "followup": "How does the 70-city index treat new versus second-hand homes? Why can transaction prices differ from price indices? What other housing data would help? How would mortgage rate cuts affect housing prices and volumes?"
   },
   "Q058": {
     "reference": [
@@ -2342,7 +2399,8 @@
       ],
       "keywords": [],
       "focus": "7天期逆回购利率与LPR的关系"
-    }
+    },
+    "followup": "What is the relationship between the policy rate, MLF, LPR and actual lending rates? Why did the 5-year LPR fall more than the 1-year LPR in February 2024? How does the repricing date matter for existing mortgages? Why has the policy rate remained unchanged since May 2025?"
   },
   "Q059": {
     "reference": [
@@ -2381,7 +2439,8 @@
       ],
       "keywords": [],
       "focus": "公司盈利能力、现金流与财务结构"
-    }
+    },
+    "followup": "Why can operating cash flow fall while revenue and profit grow? What is the difference between gross margin and net margin? How would you value a firm like Moutai? What are the risks to its high margins?"
   },
   "Q060": {
     "reference": [
@@ -2420,7 +2479,8 @@
       ],
       "keywords": [],
       "focus": "US Treasury yield curve and the 10Y–2Y spread"
-    }
+    },
+    "followup": "Why does an inverted yield curve often predict recessions, and why can it fail? What is the term premium, and how can it be estimated? What is the difference between the 10Y–2Y and 10Y–3M spreads? How did QE and QT affect the yield curve?"
   },
   "Q061": {
     "reference": [
@@ -2459,7 +2519,8 @@
       ],
       "keywords": [],
       "focus": "ChinaBond AAA credit spreads"
-    }
+    },
+    "followup": "What are the components of a credit spread? Why do credit spreads widen in a flight to quality? Why might valuation-curve spreads lag actual transactions? How would you distinguish liquidity risk from credit risk?"
   },
   "Q062": {
     "reference": [
@@ -2498,7 +2559,8 @@
       ],
       "keywords": [],
       "focus": "China's balance of payments: current versus financial account"
-    }
+    },
+    "followup": "Why does the balance of payments identity imply that a current account surplus must be matched by net capital outflows or reserve accumulation? What are the components of the financial account? What does a large net errors and omissions item suggest? How would you measure exchange-rate pressure using high-frequency data?"
   },
   "Q063": {
     "reference": [
@@ -2537,7 +2599,8 @@
       ],
       "keywords": [],
       "focus": "Euro area HICP: EA20 versus EA21 break"
-    }
+    },
+    "followup": "Why did Eurostat change from EA20 to EA21, and how should analysts handle the break? What is the difference between headline and core HICP? How would you decompose the 2026 inflation rise into energy, food, services and base effects? Why is HICP annual inflation not seasonally adjusted?"
   },
   "Q064": {
     "reference": [
@@ -2576,7 +2639,8 @@
       ],
       "keywords": [],
       "focus": "PBOC liquidity operations, net injection and DR007"
-    }
+    },
+    "followup": "Why is DR007 a better indicator of short-term liquidity conditions than gross open market operations? What is the difference between quantity easing and price easing? How do seasonal factors (tax payments, year-end) affect net injections? What happened when the 7-day reverse repo tender method changed in November 2026?"
   },
   "Q065": {
     "reference": [
@@ -2614,7 +2678,8 @@
       ],
       "keywords": [],
       "focus": "就业改善与失业率上升"
-    }
+    },
+    "followup": "如果一批失业者转为不再主动找工作，失业率和就业人口比会如何变动？为什么“失业率下降”有时不代表就业变好？"
   },
   "Q066": {
     "reference": [
@@ -2653,7 +2718,8 @@
       ],
       "keywords": [],
       "focus": "失业流入流出与稳态失业率"
-    }
+    },
+    "followup": "假如政府的公共就业服务只提高找到工作的概率 f，稳态失业率和调整速度会怎样变化？如果劳动力总量也随人口增长，公式要怎么改？"
   },
   "Q067": {
     "reference": [
@@ -2692,7 +2758,8 @@
       ],
       "keywords": [],
       "focus": "Vacancy and skills mismatch"
-    }
+    },
+    "followup": "What additional evidence would make the skills-mismatch explanation more convincing? How does the labor market matching function link unemployment and vacancies?"
   },
   "Q068": {
     "reference": [
@@ -2732,7 +2799,8 @@
       ],
       "keywords": [],
       "focus": "学生折扣与转售"
-    }
+    },
+    "followup": "如果学生票的核验成本由博物馆承担，如何决定是否继续折扣？若两组需求弹性相同，价格歧视还有利可图吗？"
   },
   "Q069": {
     "reference": [
@@ -2772,7 +2840,8 @@
       ],
       "keywords": [],
       "focus": "服务档位与自选"
-    }
+    },
+    "followup": "如果重度用户对额度上限没有区别，可以怎样重新设计菜单来区分两类用户？若轻度用户也能以低成本转售账号，原设计会怎样？"
   },
   "Q070": {
     "reference": [
@@ -2811,7 +2880,8 @@
       ],
       "keywords": [],
       "focus": "Revenue and output under segmented prices"
-    }
+    },
+    "followup": "If marginal costs differ across markets, how should prices differ? If resale becomes possible at a small transport cost, what happens to the price gap?"
   },
   "Q071": {
     "reference": [
@@ -2851,7 +2921,8 @@
       ],
       "keywords": [],
       "focus": "公告反应与可交易性"
-    }
+    },
+    "followup": "如果公告前已有价格异动，怎样用事件研究区分内幕交易与市场预期？半强式有效成立需要弱式有效也成立吗？"
   },
   "Q072": {
     "reference": [
@@ -2890,7 +2961,8 @@
       ],
       "keywords": [],
       "focus": "事件窗口和风险基准"
-    }
+    },
+    "followup": "如果公告后第 2 天就上涨，是否违背半强式有效？如何检验公告前是否有信息泄露？"
   },
   "Q073": {
     "reference": [
@@ -2929,7 +3001,8 @@
       ],
       "keywords": [],
       "focus": "Predictability after costs"
-    }
+    },
+    "followup": "What would distinguish a risk premium from a genuinely exploitable pricing pattern? If a rule loses after costs but gross returns predict future returns, can that still violate weak-form efficiency?"
   },
   "Q074": {
     "reference": [
@@ -2969,7 +3042,8 @@
       ],
       "keywords": [],
       "focus": "基础货币相同，货币总量不同"
-    }
+    },
+    "followup": "如果居民把一部分现金存入银行，cr 下降，货币乘数会怎样变化？央行可以怎样抵消 cr 上升的影响？"
   },
   "Q075": {
     "reference": [
@@ -3008,7 +3082,8 @@
       ],
       "keywords": [],
       "focus": "准备金与贷款的方向"
-    }
+    },
+    "followup": "怎样用银行申请与审批的分项数据，分别识别信贷需求疲软和供给收缩？如果央行要求银行必须放贷，可能有什么副作用？"
   },
   "Q076": {
     "reference": [
@@ -3046,7 +3121,8 @@
       ],
       "keywords": [],
       "focus": "A cash withdrawal and the banking system"
-    }
+    },
+    "followup": "What additional change would allow a central bank to offset the effect on bank reserves? Does the money supply change if the household later deposits the cash at another bank?"
   },
   "Q077": {
     "reference": [
@@ -3086,7 +3162,8 @@
       ],
       "keywords": [],
       "focus": "净现值、内部收益率与投资决策"
-    }
+    },
+    "followup": "如果两个互斥项目规模相同、期限相同但现金流分布不同，什么情况下 NPV 与 IRR 一致？增量 IRR 怎么用？"
   },
   "Q078": {
     "reference": [
@@ -3126,7 +3203,8 @@
       ],
       "keywords": [],
       "focus": "加权平均资本成本（WACC）与资本预算"
-    }
+    },
+    "followup": "如果项目 β 高于公司整体 β，应如何调整折现率？若公司每年资本结构变化，APV 如何计算税盾价值？"
   },
   "Q079": {
     "reference": [
@@ -3166,7 +3244,8 @@
       ],
       "keywords": [],
       "focus": "Trade-off theory and pecking order"
-    }
+    },
+    "followup": "Why might a highly profitable firm with few investment opportunities still hold little debt? How does asset tangibility affect the trade-off?"
   },
   "Q080": {
     "reference": [
@@ -3205,7 +3284,8 @@
       ],
       "keywords": [],
       "focus": "股票回购增持再贷款与上市公司回购"
-    }
+    },
+    "followup": "为什么银行愿意以较低利率发放这类贷款？如果股价大跌，借钱回购的公司会面临什么？如何用数据区分政策效果与市场行情？"
   },
   "Q081": {
     "reference": [
@@ -3244,7 +3324,8 @@
       ],
       "keywords": [],
       "focus": "A-share market value and Hong Kong IPOs"
-    }
+    },
+    "followup": "Why might total market value and free-float market value diverge? How would you test whether the 2025 A-share rise was driven by earnings or by valuation expansion?"
   },
   "Q082": {
     "reference": [
@@ -3283,7 +3364,8 @@
       ],
       "keywords": [],
       "focus": "年报业绩、审计意见与盈余质量"
-    }
+    },
+    "followup": "Why can a company report profits but negative operating cash flow? What would you look for in the auditor's basis paragraphs for the 214 non-standard opinions?"
   },
   "Q083": {
     "reference": [
@@ -3323,7 +3405,8 @@
       ],
       "keywords": [],
       "focus": "四家上市公司盈利与杠杆比较"
-    }
+    },
+    "followup": "如果要把美的与另一家家电制造企业比较，应该看哪些指标？如果招行的拨备覆盖率下降同时不良率下降，你会如何解读？"
   },
   "Q084": {
     "reference": [
@@ -3363,7 +3446,8 @@
       ],
       "keywords": [],
       "focus": "Kweichow Moutai valuation multiples"
-    }
+    },
+    "followup": "If interest rates rise, what happens to the appropriate P/E even if earnings do not change? Why might a cash-rich company have EV close to market value?"
   },
   "Q085": {
     "reference": [
@@ -3403,7 +3487,8 @@
       ],
       "keywords": [],
       "focus": "斯勒茨基方程：替代效应与收入效应"
-    }
+    },
+    "followup": "希克斯分解与斯勒茨基分解有什么不同？为什么吉芬品要求该商品在支出中占比很大？"
   },
   "Q086": {
     "reference": [
@@ -3443,7 +3528,8 @@
       ],
       "keywords": [],
       "focus": "Cournot duopoly and reaction functions"
-    }
+    },
+    "followup": "If both firms had different marginal costs, how would the reaction functions and equilibrium change? What happens to the Cournot outcome if firms can collude?"
   },
   "Q087": {
     "reference": [
@@ -3483,7 +3569,8 @@
       ],
       "keywords": [],
       "focus": "需求价格弹性与总收益"
-    }
+    },
+    "followup": "如果需求函数是线性的，为什么高价区间的点弹性更大？企业应把价格定在富有弹性还是缺乏弹性的区间来增加收益？"
   },
   "Q088": {
     "reference": [
@@ -3523,7 +3610,8 @@
       ],
       "keywords": [],
       "focus": "价格战与“内卷式”竞争的博弈论解释"
-    }
+    },
+    "followup": "为什么重复博弈可能让企业走出囚徒困境，但真实行业很难？价格合规指南如何区分“正常促销”与“低于成本倾销”？"
   },
   "Q089": {
     "reference": [
@@ -3563,7 +3651,8 @@
       ],
       "keywords": [],
       "focus": "延迟退休与劳动力供给"
-    }
+    },
+    "followup": "Why might effects differ between men and women given the different schedules? How would a gradual roll-out help researchers evaluate the policy?"
   },
   "Q090": {
     "reference": [
@@ -3602,7 +3691,8 @@
       ],
       "keywords": [],
       "focus": "消费补贴、需求弹性与消费者剩余"
-    }
+    },
+    "followup": "Who bears the burden of a subsidy if supply is perfectly inelastic? Why might a fixed-amount subsidy below a price cap be preferred to an unlimited percentage subsidy?"
   },
   "Q091": {
     "reference": [
@@ -3643,7 +3733,8 @@
       ],
       "keywords": [],
       "focus": "Types of economic data and causal inference"
-    }
+    },
+    "followup": "Why can panel data control for unobserved ability better than a single cross section? What is the difference between the error term and the residual?"
   },
   "Q092": {
     "reference": [
@@ -3685,7 +3776,8 @@
       ],
       "keywords": [],
       "focus": "工具变量与两阶段最小二乘法"
-    }
+    },
+    "followup": "If the first-stage F is 3, what would you report and do? Why does adding more weak instruments not necessarily help?"
   },
   "Q093": {
     "reference": [
@@ -3725,7 +3817,8 @@
       ],
       "keywords": [],
       "focus": "Heteroskedasticity and robust inference"
-    }
+    },
+    "followup": "Why are OLS standard errors wrong under heteroskedasticity while the coefficient estimates are still unbiased? When would clustered standard errors be needed instead of White standard errors?"
   },
   "Q094": {
     "reference": [
@@ -3765,7 +3858,8 @@
       ],
       "keywords": [],
       "focus": "双重差分与政策效果评估"
-    }
+    },
+    "followup": "如果政策前两组差分别是 8、9、11（不是常数 9），DID 会怎样受影响？如何进行事件研究以检验动态效应和预趋势？"
   },
   "Q095": {
     "reference": [
@@ -3804,7 +3898,8 @@
       ],
       "keywords": [],
       "focus": "遗漏变量偏误与多元回归系数解释"
-    }
+    },
+    "followup": "If ability were measured with error, in which direction would the education coefficient be biased after including it? How would a twins fixed-effects design help?"
   },
   "Q096": {
     "reference": [
@@ -3843,7 +3938,8 @@
       ],
       "keywords": [],
       "focus": "虚拟变量与交互项的解释"
-    }
+    },
+    "followup": "How would you test whether the training effect differs by gender using a joint F-test? What happens to the interaction interpretation if you switch the omitted category from male to female?"
   },
   "Q097": {
     "reference": [
@@ -3883,7 +3979,8 @@
       ],
       "keywords": [],
       "focus": "时间序列回归、趋势与伪回归"
-    }
+    },
+    "followup": "If log consumption and log income are cointegrated, how would you estimate and interpret an error-correction model? Why is DW not valid when a lagged dependent variable is included?"
   },
   "Q098": {
     "reference": [
@@ -3920,7 +4017,8 @@
       ],
       "keywords": [],
       "focus": "贷款贴息政策评估与因果识别"
-    }
+    },
+    "followup": "如果企业规模刚好低于中小微标准线，如何用断点回归估计贴息效果？贴息和担保哪种政策对融资约束企业更有效，如何检验？"
   },
   "Q099": {
     "reference": [
@@ -3959,7 +4057,8 @@
       ],
       "keywords": [],
       "focus": "服务业贷款贴息的传导与评估"
-    }
+    },
+    "followup": "If banks capture part of the subsidy through fees or higher loan rates, how would you detect pass-through? Why might small service firms still fail to borrow despite the subsidy?"
   },
   "Q100": {
     "reference": [
@@ -3998,11 +4097,14 @@
       ],
       "keywords": [],
       "focus": "购房贷款贴息的传导与效果评估"
-    }
+    },
+    "followup": "Why might a subsidy aimed at lower-price homes raise prices of those homes? How would you use the 120 sqm and 1.5 million thresholds to estimate the effect?"
   },
   "Q101": {
     "reference": [
-      "按不变价，第一年消费80加存货投资20，GDP为100；第二年消费20、库存投资−20，GDP为0。核算的是当期生产而非收款。"
+      "按不变价，第一年消费80加存货投资20，GDP为100。",
+      "第二年消费20、库存投资−20，GDP为0。",
+      "核算的是当期生产而非收款。"
     ],
     "common_errors": [
       "把销售额当GDP；次年消费增加却漏记负库存投资。"
@@ -4054,11 +4156,13 @@
         ]
       ],
       "focus": "库存与最终销售"
-    }
+    },
+    "followup": "If quarterly sales fall short of production, which two pieces of evidence would you check before recommending a production cut? If the inventory later sells at a higher price, is the price gain new real output?"
   },
   "Q102": {
     "reference": [
-      "Investment rises by 100 and imports by 90, so domestic GDP rises by 10. Imports cancel foreign value already included in expenditure; they do not independently destroy GDP."
+      "Investment rises by 100 and imports by 90, so domestic GDP rises by 10.",
+      "Imports cancel foreign value already included in expenditure; they do not independently destroy GDP."
     ],
     "common_errors": [
       "Subtracting imports twice, or treating all investment as domestic value added."
@@ -4106,11 +4210,13 @@
         ]
       ],
       "focus": "进口设备与GDP核算"
-    }
+    },
+    "followup": "Which invoice items would you separate before reporting this project's domestic contribution? Would buying the same used machine from another domestic firm count as current output?"
   },
   "Q103": {
     "reference": [
-      "不一定。篮子含该进口品且权重为正时CPI上升；GDP平减指数只覆盖国内最终产出，题设下不变。"
+      "不一定。",
+      "CPI：篮子含该进口品且权重为正时上升；GDP平减指数只覆盖国内最终产出，题设下不变。"
     ],
     "common_errors": [
       "以为两者都是物价指数，因而覆盖范围相同。"
@@ -4156,11 +4262,13 @@
         ]
       ],
       "focus": "GDP平减指数与进口价格"
-    }
+    },
+    "followup": "如果要做员工生活成本补贴，应从哪项指数起步？若进口的是国产最终产品的中间投入，结论会怎样改写？"
   },
   "Q104": {
     "reference": [
-      "资本租金等于资本边际产量，rK=0.4Y=200；实质工资等于劳动边际产量，wL=0.6Y=300。规模报酬不变且按边际产量支付时两项穷尽产出。"
+      "资本租金等于资本边际产量，rK=0.4Y=200；实质工资等于劳动边际产量，wL=0.6Y=300。",
+      "规模报酬不变且按边际产量支付时两项穷尽产出。"
     ],
     "common_errors": [
       "用要素数量之比来分钱；把租金总额当成单位资本的租金率。"
@@ -4218,11 +4326,13 @@
         ]
       ],
       "focus": "竞争性要素报酬与收入份额"
-    }
+    },
+    "followup": "If labour compensation is only 35% of revenue, can you conclude that the labour elasticity is not 0.6? If the exponents sum to less than 1, would factor payments still exhaust output?"
   },
   "Q105": {
     "reference": [
-      "私人储蓄Y−T−C=200；政府储蓄T−G=−30；国民储蓄170。封闭经济国民收入恒等式给出实际投资170，含库存变动。"
+      "私人储蓄Y−T−C=200；政府储蓄T−G=−30；国民储蓄170。",
+      "封闭经济国民收入恒等式给出实际投资170，含库存变动。"
     ],
     "common_errors": [
       "把赤字30当作正的公共储蓄；把储蓄恒等式说成私人有意投资170。"
@@ -4280,11 +4390,13 @@
         ]
       ],
       "focus": "私人储蓄与公共储蓄"
-    }
+    },
+    "followup": "If taxes rise by 30, would national saving rise by 30? Does the accounting identity imply that greater willingness to save raises equilibrium investment?"
   },
   "Q106": {
     "reference": [
-      "在其他条件相同下，还款购买力低于签约时预期，借款人相对受益，名义债权人受损；不能由此断言全社会净获益。"
+      "在其他条件相同下，还款购买力低于签约时预期，借款人相对受益，名义债权人受损。",
+      "不能由此断言全社会净获益。"
     ],
     "common_errors": [
       "把预期通胀与意外通胀混为一谈；忽视固定名义合约条件。"
@@ -4342,11 +4454,13 @@
         ]
       ],
       "focus": "意外通胀与债权再分配"
-    }
+    },
+    "followup": "When the factory refinances next year, can it assume that its nominal interest rate will remain unchanged? If principal and interest were fully indexed to the price level, which part of the original argument would fail?"
   },
   "Q107": {
     "reference": [
-      "利率升高，边际投资项目被放弃，I下降。NX=S−I，因此净出口上升；在标准模型中实际汇率须调整以支持新的净出口。"
+      "利率升高，边际投资项目被放弃，I下降。",
+      "NX=S−I，因此净出口上升；在标准模型中实际汇率须调整以支持新的净出口。"
     ],
     "common_errors": [
       "认为高利率必然带来本币升值而不检查模型假设。"
@@ -4406,11 +4520,13 @@
         ]
       ],
       "focus": "小型开放经济与世界利率"
-    }
+    },
+    "followup": "What evidence would make you cautious about applying this result to an actual emerging-market economy? If saving also responds to the world interest rate, what determines the change in net exports?"
   },
   "Q108": {
     "reference": [
-      "The ratio of new to old q is 1.10/1.05=1.047619. q rises about 4.76%; foreign goods become more expensive relative to domestic goods. The 5-point difference is only an approximation."
+      "The ratio of new to old q is 1.10/1.05=1.047619. q rises about 4.76%; foreign goods become more expensive relative to domestic goods.",
+      "The 5-point difference is only an approximation."
     ],
     "common_errors": [
       "Calling the change exactly 5%, or ignoring which way the exchange rate is quoted."
@@ -4461,11 +4577,13 @@
         ]
       ],
       "focus": "名义贬值与实际汇率"
-    }
+    },
+    "followup": "Would you raise an exporter's sales forecast by 4.76% on this evidence alone? If purchasing power parity held exactly, what would happen to q?"
   },
   "Q109": {
     "reference": [
-      "稳态消费为√k−0.1k。边际产量1/(2√k)=0.1，得k=25；y=5，维持投资2.5，故s=2.5/5=0.5。"
+      "稳态消费为√k−0.1k。",
+      "边际产量1/(2√k)=0.1，得k=25；y=5，维持投资2.5，故s=2.5/5=0.5。"
     ],
     "common_errors": [
       "用储蓄率越高越好替代消费最大化；忽略稳态重置资本的投资。"
@@ -4521,11 +4639,13 @@
         ]
       ],
       "focus": "资本积累的黄金律"
-    }
+    },
+    "followup": "Why might a policy that moves a country from below the Golden Rule capital stock towards it face resistance? If population grows at rate n, how does the first-order condition change?"
   },
   "Q110": {
     "reference": [
-      "剩余增长=5%−0.4×6%−0.6×2%=1.4%。残差也可能含利用率、劳动质量和测量误差，不能机械归因于创新。"
+      "剩余增长=5%−0.4×6%−0.6×2%=1.4%。",
+      "残差也可能含利用率、劳动质量和测量误差，不能机械归因于创新。"
     ],
     "common_errors": [
       "把资本和劳动增速直接相加；把残差全部归因于技术创新。"
@@ -4587,11 +4707,14 @@
         ]
       ],
       "focus": "增长核算与全要素生产率"
-    }
+    },
+    "followup": "What additional information would you request before using the 1.4% residual to evaluate digitalisation projects? Under what conditions can observed factor-income shares replace the stated output elasticities?"
   },
   "Q111": {
     "reference": [
-      "Only under suitable conditions. With common technology, saving, depreciation and population growth, the country further below the same steady state enjoys higher transitional growth. Different steady states prevent an unconditional ranking."
+      "Only under suitable conditions.",
+      "With common technology, saving, depreciation and population growth, the country further below the same steady state enjoys higher transitional growth.",
+      "Different steady states prevent an unconditional ranking."
     ],
     "common_errors": [
       "Inferring unconditional convergence from diminishing returns alone."
@@ -4642,11 +4765,13 @@
         ]
       ],
       "focus": "条件收敛与跨国比较"
-    }
+    },
+    "followup": "What would you check before using low income as the sole criterion for a catch-up forecast? Can the economy at the lower income level already be at its steady state while the richer one grows?"
   },
   "Q112": {
     "reference": [
-      "ΔY=0.75(ΔY−20)+20，得到ΔY=20。购买直接进入总需求，而税收先通过边际消费倾向作用；购买乘数4，税收乘数−3。"
+      "ΔY=0.75(ΔY−20)+20，得到ΔY=20。",
+      "购买直接进入总需求，而税收先通过边际消费倾向作用；购买乘数4，税收乘数−3。"
     ],
     "common_errors": [
       "把等额增税和增支直接抵消；把税收乘数也写成4。"
@@ -4702,11 +4827,13 @@
         ]
       ],
       "focus": "税收乘数与政府购买乘数"
-    }
+    },
+    "followup": "If procurement starts immediately but the tax takes effect next year, would you still predict a current-period income change of 20? If the marginal propensity to import is positive, is the balanced-budget multiplier still 1?"
   },
   "Q113": {
     "reference": [
-      "0=0.4×50−20Δi，故Δi=1个百分点。收入提高推高交易性货币需求，利率上升提高持币机会成本。"
+      "0=0.4×50−20Δi，故Δi=1个百分点。",
+      "收入提高推高交易性货币需求，利率上升提高持币机会成本。"
     ],
     "common_errors": [
       "将1个百分点写为利率相对上升1%；混淆名义与实质余额。"
@@ -4751,11 +4878,13 @@
         ]
       ],
       "focus": "流动性偏好与LM斜率"
-    }
+    },
+    "followup": "若央行承诺完全稳定利率而非固定货币量，本例要如何配合？若利率系数从20增至40，LM曲线如何变化？"
   },
   "Q114": {
     "reference": [
-      "实际产出增长2%，潜在产出也增长2%。两年缺口率分别(950−1000)/1000=−5%、(969−1020)/1020=−5%，相对缺口并未收窄；绝对差额从50到51。"
+      "实际产出增长2%，潜在产出也增长2%。",
+      "两年缺口率分别(950−1000)/1000=−5%、(969−1020)/1020=−5%，相对缺口并未收窄；绝对差额从50到51。"
     ],
     "common_errors": [
       "把实际正增长直接理解为超过潜在；混用缺口率和绝对金额。"
@@ -4803,11 +4932,13 @@
         ]
       ],
       "focus": "负产出缺口与潜在产出重估"
-    }
+    },
+    "followup": "做需求预测时，为什么还要看工时和产能利用率？如果本年潜在产出被下修为1000而实际值不变，缺口缩小能否解释为需求刺激见效？"
   },
   "Q115": {
     "reference": [
-      "在可信盯住、预期无贬值且资本流动充分下，套利约束要求本国利率贴近世界利率。单方降息将引发资本外流和贬值压力，维持汇率须卖外汇回收本币。"
+      "在可信盯住、预期无贬值且资本流动充分下，套利约束要求本国利率贴近世界利率。",
+      "单方降息将引发资本外流和贬值压力，维持汇率须卖外汇回收本币。"
     ],
     "common_errors": [
       "认为只要央行宣布目标就能同时实现资本开放、盯汇率和利率独立。"
@@ -4853,11 +4984,14 @@
         ]
       ],
       "focus": "资本自由流动下的政策三难"
-    }
+    },
+    "followup": "外汇储备已连续下降，管理层还想放松国内货币条件，有哪些政策权衡？若盯住汇率不再可信，观察到本国利率较高是否推翻三难？"
   },
   "Q116": {
     "reference": [
-      "原条件下2=3−0.5(u−5)，u=7%；若预期先降到2，u=5%即可。差异来自短期曲线随预期移动。"
+      "原条件下2=3−0.5(u−5)，u=7%。",
+      "若预期先降到2，u=5%即可。",
+      "差异来自短期曲线随预期移动。"
     ],
     "common_errors": [
       "把预期下降等同于沿原曲线移动；忽略供给冲击v。"
@@ -4911,11 +5045,13 @@
         ]
       ],
       "focus": "预期通胀与短期通胀下降"
-    }
+    },
+    "followup": "How would you assess whether disinflation will impose a relatively high employment cost in practice? If there is also a positive cost shock, is u=5 still enough to achieve π=2?"
   },
   "Q117": {
     "reference": [
-      "终身资源由200增至240，两期均等消费由100至120，因此第一期增加20并储蓄额外收入的一半。永久性地每期多40则两期各增40。"
+      "终身资源由200增至240，两期均等消费由100至120，因此第一期增加20并储蓄额外收入的一半。",
+      "永久性地每期多40则两期各增40。"
     ],
     "common_errors": [
       "把暂时收入增加额全部当期消费；忘记第二期不再发放。"
@@ -4961,11 +5097,13 @@
         ]
       ],
       "focus": "跨期预算与暂时性收入"
-    }
+    },
+    "followup": "为什么面向信用受限家庭的临时补贴可能表现出更高的当期消费反应？在什么情况下借贷约束在原数字例中根本不影响答案？"
   },
   "Q118": {
     "reference": [
-      "不必。个体在工作期储蓄、退休期动用资产是基准倾向；总储蓄率还受各组收入权重、养老金、寿命预期、遗赠动机和组内行为影响。"
+      "不必。",
+      "个体在工作期储蓄、退休期动用资产是基准倾向；总储蓄率还受各组收入权重、养老金、寿命预期、遗赠动机和组内行为影响。"
     ],
     "common_errors": [
       "把地区总量直接当作一个人的生命周期轨迹。"
@@ -5026,11 +5164,13 @@
         ]
       ],
       "focus": "生命周期与人口老龄化"
-    }
+    },
+    "followup": "If you were responsible for a supplementary survey, which two types of questions would you add first? Can a cross-sectional comparison of younger and older people identify the pure effect of age on saving?"
   },
   "Q119": {
     "reference": [
-      "每年的资本使用成本约(0.04+0.06)×100=10。边际产值9小于成本10，在题设下不应购置这一边际设备。"
+      "每年的资本使用成本约(0.04+0.06)×100=10。",
+      "边际产值9小于成本10，在题设下不应购置这一边际设备。"
     ],
     "common_errors": [
       "只计贷款利息4，漏计折旧；用设备总产值代替边际产值。"
@@ -5077,11 +5217,14 @@
         ]
       ],
       "focus": "资本使用成本与购置决策"
-    }
+    },
+    "followup": "如果设备预期会涨价，你是否直接建议客户立即买？融资完全靠自有资金是否能把利率项删掉？"
   },
   "Q120": {
     "reference": [
-      "Average q is 1.5. In the benchmark where average q proxies for marginal q, creating capital costs less than the market values it, giving an incentive to invest. It does not establish that every project has positive NPV."
+      "Average q is 1.5.",
+      "In the benchmark where average q proxies for marginal q, creating capital costs less than the market values it, giving an incentive to invest.",
+      "It does not establish that every project has positive NPV."
     ],
     "common_errors": [
       "Treating a high average q as sufficient for each new project to be valuable."
@@ -5131,11 +5274,13 @@
         ]
       ],
       "focus": "Tobin's q and replacement cost"
-    }
+    },
+    "followup": "What would you ask a CFO before approving a new plant on this basis? When can average q differ from marginal q?"
   },
   "Q121": {
     "reference": [
-      "识别、决策和实施启动前属于内在时滞；政策生效后到产出就业显效属于外在时滞。若需求刺激主要在复苏或过热时到达，会产生顺周期效果。"
+      "识别、决策和实施启动前属于内在时滞；政策生效后到产出就业显效属于外在时滞。",
+      "若需求刺激主要在复苏或过热时到达，会产生顺周期效果。"
     ],
     "common_errors": [
       "把宣布政策当作经济效果已经实现；不区分审批和实施效果。"
@@ -5183,11 +5328,13 @@
         ]
       ],
       "focus": "稳定化政策的内在与外在时滞"
-    }
+    },
+    "followup": "在类似情景下，项目应取消还是继续？你依据什么决定？为什么自动稳定器通常能缩短其中一个时滞，却不保证效果足够？"
   },
   "Q122": {
     "reference": [
-      "债务变为原值的1.05，GDP变为1.03，债务率=0.60×1.05/1.03≈61.17%。基本预算平衡不等于总预算平衡，存量债务仍计息。"
+      "债务变为原值的1.05，GDP变为1.03，债务率=0.60×1.05/1.03≈61.17%。",
+      "基本预算平衡不等于总预算平衡，存量债务仍计息。"
     ],
     "common_errors": [
       "把名义利率减实际增速；把基本预算平衡理解成债务不增长。"
@@ -5232,11 +5379,13 @@
         ]
       ],
       "focus": "债务率动态与基本盈余"
-    }
+    },
+    "followup": "若以本年GDP作分母，需多大基本盈余才能把债务率稳定在60%？如果有一笔外币债务因本币贬值而账面扩大，原式缺了什么？"
   },
   "Q123": {
     "reference": [
-      "不能。均衡净出口由S−I给定；关税在原汇率下抑制进口，但实际汇率调整抵消净出口变化。进出口总量和行业分布仍可能变化。"
+      "不能。均衡净出口由S−I给定；关税在原汇率下抑制进口，但实际汇率调整抵消净出口变化。",
+      "进出口总量和行业分布仍可能变化。"
     ],
     "common_errors": [
       "把单个行业进口下降等同于全经济贸易余额改善。"
@@ -5284,11 +5433,14 @@
         ]
       ],
       "focus": "关税、实际汇率与贸易余额"
-    }
+    },
+    "followup": "哪类企业可能受益，哪类企业可能因汇率变化受损？为什么关税改变政府储蓄时不能再断言均衡净出口不变？"
   },
   "Q124": {
     "reference": [
-      "不一定。若现金无息，较高名义利率提高持币机会成本，人们更频繁调拨余额；企业改价也可能消耗资源。完全预期只排除意外再分配，不排除这些成本。"
+      "不一定。",
+      "若现金无息，较高名义利率提高持币机会成本，人们更频繁调拨余额；企业改价也可能消耗资源。",
+      "完全预期只排除意外再分配，不排除这些成本。"
     ],
     "common_errors": [
       "把名义标价变化本身等同于实际损失；反过来又认为可预期就零成本。"
@@ -5335,11 +5487,14 @@
         ]
       ],
       "focus": "预期通胀与持币机会成本"
-    }
+    },
+    "followup": "一家零售商上线电子价签后，哪一种通胀成本可能降低，哪一种未必？若现金按市场名义利率足额付息，持币机会成本渠道会怎样？"
   },
   "Q125": {
     "reference": [
-      "未必。工资可能影响生产率、离职率或招募质量。降低每名员工工资若使有效劳动单位成本上升，企业仍可能支付高于市场出清水平的工资，形成非自愿失业。"
+      "未必。",
+      "工资可能影响生产率、离职率或招募质量。",
+      "降低每名员工工资若使有效劳动单位成本上升，企业仍可能支付高于市场出清水平的工资，形成非自愿失业。"
     ],
     "common_errors": [
       "把最小化名义工资等同于最小化有效劳动成本；忽略劳动质量会随工资改变。"
@@ -5386,11 +5541,13 @@
         ]
       ],
       "focus": "效率工资与非自愿失业"
-    }
+    },
+    "followup": "一家劳动密集企业考虑统一降薪5%，你建议先做哪种测算？设效率为e(w)，单位有效劳动成本为w/e(w)，内点最优满足什么一阶条件？"
   },
   "Q126": {
     "reference": [
-      "折旧40，总投资35，净投资−5，年末资本495。总投资为正并不等于资本存量扩张。"
+      "折旧40，总投资35，净投资−5，年末资本495。",
+      "总投资为正并不等于资本存量扩张。"
     ],
     "common_errors": [
       "把总投资35都计为存量净增长；用年末资本来算题设折旧。"
@@ -5436,11 +5593,14 @@
         ]
       ],
       "focus": "总投资与净投资"
-    }
+    },
+    "followup": "企业本年购置额创纪录，怎样判断它是在替换旧设备还是扩大产能？如果旧设备只在会计上加速折旧，如何影响这个物理资本核算？"
   },
   "Q127": {
     "reference": [
-      "The news revises lifetime resources today, so consumption can respond when the news arrives. Conditional on no further surprise, the predictable payment itself is not new information and need not cause an extra jump. This is about innovations, not necessarily a flat consumption path."
+      "The news revises lifetime resources today, so consumption can respond when the news arrives.",
+      "Conditional on no further surprise, the predictable payment itself is not new information and need not cause an extra jump.",
+      "This is about innovations, not necessarily a flat consumption path."
     ],
     "common_errors": [
       "Claiming that every predictable increase in current income must create a new surprise in consumption."
@@ -5491,11 +5651,13 @@
         ]
       ],
       "focus": "预期收入与消费意外"
-    }
+    },
+    "followup": "What would you look for if spending rose mainly at payday? When does the textbook random-walk conclusion for consumption need stronger assumptions than consumption smoothing alone?"
   },
   "Q128": {
     "reference": [
-      "按近似实质利率r=i−πᵉ，甲使r下降0.4个百分点，乙使r提高0.5个百分点。仅名义利率上调不代表收紧，关键是对预期通胀的相对反应。"
+      "按近似实质利率r=i−πᵉ，甲使r下降0.4个百分点，乙使r提高0.5个百分点。",
+      "仅名义利率上调不代表收紧，关键是对预期通胀的相对反应。"
     ],
     "common_errors": [
       "只比较加息是否大于零；将预期通胀保持不变，与题设冲突。"
@@ -5540,11 +5702,13 @@
         ]
       ],
       "focus": "利率规则与实际利率反应"
-    }
+    },
+    "followup": "要判断现实借款企业是否经历同样的收紧，还要看什么？如果预期通胀反而保持不变，两条规则的即时判断会怎样改变？"
   },
   "Q129": {
     "reference": [
-      "抵押品贬值收紧可借额度，提高外部融资成本或迫使企业削减投资；随后资产抛售与更弱需求可放大冲击。授信上限可以普遍下降；若上限仍不绑定且企业有现金或其他融资，实际借款和投资不一定减少。"
+      "抵押品贬值收紧可借额度，提高外部融资成本或迫使企业削减投资；随后资产抛售与更弱需求可放大冲击。",
+      "授信上限可以普遍下降；若上限仍不绑定且企业有现金或其他融资，实际借款和投资不一定减少。"
     ],
     "common_errors": [
       "把资产价格下跌直接等同于所有项目预期回报同步下跌。"
@@ -5592,11 +5756,13 @@
         ]
       ],
       "focus": "抵押品价格与金融加速"
-    }
+    },
+    "followup": "如何辨别订单不佳和抵押约束两种解释？如果投资机会本身也同时恶化，简单比较投资与地价为何不足以识别信贷效应？"
   },
   "Q130": {
     "reference": [
-      "意愿缺口为40间；已成交至多80间，只有房源全部匹配才是80间。福利还取决于房源给了谁、搜寻等待成本及长期供给反应。"
+      "意愿缺口为40间；已成交至多80间，只有房源全部匹配才是80间。",
+      "福利还取决于房源给了谁、搜寻等待成本及长期供给反应。"
     ],
     "common_errors": [
       "把需求量当实际成交；直接用缺口判定福利。"
@@ -5664,11 +5830,13 @@
         "chapter": 1,
         "query": "房租管制"
       }
-    }
+    },
+    "followup": "If you managed the waiting list, which two measures would help you tell whether allocation improved? Why are supply and demand curves insufficient to calculate total consumer surplus under the cap?"
   },
   "Q131": {
     "reference": [
-      "现金满足食品加其他商品不超过130；实物券使其他商品至多100且总额至多130。现金方案最优束若有至少30元食品，则券可实现它；食品不到30也可能因无差异而同样最优，不能笼统认定严格变差。"
+      "现金满足食品加其他商品不超过130；实物券使其他商品至多100且总额至多130。",
+      "现金方案最优束若有至少30元食品，则券可实现它；食品不到30也可能因无差异而同样最优，不能笼统认定严格变差。"
     ],
     "common_errors": [
       "误把实物券当作必须恰好消费30元食品。"
@@ -5720,11 +5888,13 @@
         ]
       ],
       "focus": "实物券与预算集"
-    }
+    },
+    "followup": "哪类家庭更可能被实物限制？应收集什么信息？证明现金方案的最大效用不会更低时，严格不等式还需什么？"
   },
   "Q132": {
     "reference": [
-      "凸性保证混合组合至少同样好，不保证严格更好；严格凸性才保证两种不同且无差异组合的内部凸组合严格优于端点。"
+      "凸性保证混合组合至少同样好，不保证严格更好。",
+      "严格凸性才保证两种不同且无差异组合的内部凸组合严格优于端点。"
     ],
     "common_errors": [
       "将凸性读作严格凸性；误认为任意均值更好。"
@@ -5782,11 +5952,14 @@
         ]
       ],
       "focus": "混合消费与凸偏好"
-    }
+    },
+    "followup": "Should a restaurant therefore remove its single-item options and offer only mixed menus? Give a convex but not strictly convex preference for which the mixture and the endpoints are indifferent."
   },
   "Q133": {
     "reference": [
-      "Yes to choices under the same feasible set, no to numerical marginal utilities. The logarithm is strictly increasing, so the rankings agree. At an interior bundle, both marginal utilities are multiplied by 1/u; the MRS is unchanged."
+      "Yes to choices under the same feasible set, no to numerical marginal utilities.",
+      "The logarithm is strictly increasing, so the rankings agree.",
+      "At an interior bundle, both marginal utilities are multiplied by 1/u; the MRS is unchanged."
     ],
     "common_errors": [
       "Inferring twice as much satisfaction from twice the utility index."
@@ -5839,11 +6012,13 @@
         ]
       ],
       "focus": "Ordinal utility"
-    }
+    },
+    "followup": "A retailer says an index rising from 2 to 4 proves satisfaction doubled. What evidence would you use instead? Would v=u² always preserve preferences if u could take negative values?"
   },
   "Q134": {
     "reference": [
-      "效用可写为min(x/2,y)，最优在x=2y；每杯花8元，故10杯，x=20、y=10。拐点没有唯一切线，切线条件不是必要解法。"
+      "效用可写为min(x/2,y)，最优在x=2y；每杯花8元，故10杯，x=20、y=10。",
+      "拐点没有唯一切线，切线条件不是必要解法。"
     ],
     "common_errors": [
       "把两投入的数量比例倒置；错套切线条件。"
@@ -5895,11 +6070,13 @@
         ]
       ],
       "focus": "固定比例投入的最优消费"
-    }
+    },
+    "followup": "若原液每单位涨至4元，同一预算能买多少完整的配套量？若允许以少量辅料替代原液，上述解法何时不再适用？"
   },
   "Q135": {
     "reference": [
-      "数量相对变化为−8/76，收入相对变化为1000/4500，弧收入弹性约−0.474；在该收入区间是低档品。吉芬品须自身价格上涨导致需求增加，未观察该变化。"
+      "数量相对变化为−8/76，收入相对变化为1000/4500，弧收入弹性约−0.474；在该收入区间是低档品。",
+      "吉芬品须自身价格上涨导致需求增加，未观察该变化。"
     ],
     "common_errors": [
       "把负收入弹性误作正价格弹性。"
@@ -5956,11 +6133,13 @@
         ]
       ],
       "focus": "收入弹性与低档品"
-    }
+    },
+    "followup": "What else would you need before using this estimate to forecast demand across a city? In the Slutsky decomposition, why is inferiority not sufficient for Giffen behavior?"
   },
   "Q136": {
     "reference": [
-      "第一次B只花2，为严格可负担的未选束；第二次A也只花2。局部非饱和下两次选择各严格优于另一束，矛盾，违反弱显示偏好公理。"
+      "第一次B只花2，为严格可负担的未选束；第二次A也只花2。",
+      "局部非饱和下两次选择各严格优于另一束，矛盾，违反弱显示偏好公理。"
     ],
     "common_errors": [
       "只比较两个篮子的物理数量；不按当期价格交叉计价。"
@@ -6012,11 +6191,14 @@
         ]
       ],
       "focus": "两次选择的显示偏好检验"
-    }
+    },
+    "followup": "平台发现同一账户有该模式，能否直接认定顾客不理性？先查什么？若两次交叉成本恰好均为4且允许并列最优，还能推出严格矛盾吗？"
   },
   "Q137": {
     "reference": [
-      "Minimize 4x+y subject to xy≥2500. At the minimum y=4x, giving x=25,y=100 and expenditure 200. The original bundle costs 250. The compensating increase in income is 100, not 150."
+      "Minimize 4x+y subject to xy≥2500. At the minimum y=4x, giving x=25,y=100 and expenditure 200.",
+      "The original bundle costs 250.",
+      "The compensating increase in income is 100, not 150."
     ],
     "common_errors": [
       "Confusing Hicks compensation with making the old bundle affordable."
@@ -6069,11 +6251,14 @@
         ]
       ],
       "focus": "Hicks compensation"
-    }
+    },
+    "followup": "If a voucher can only buy x, would a 100-dollar voucher necessarily allow the compensated optimum here? Why is the old-bundle expenditure an upper bound on compensated expenditure?"
   },
   "Q138": {
     "reference": [
-      "预算为px+y≤6p+60。旧消费束在新价格下仍可买且多出2×价格涨幅的购买力；局部非饱和使较优束可得。净卖2袋而非拥有6袋是关键。"
+      "预算为px+y≤6p+60。",
+      "旧消费束在新价格下仍可买且多出2×价格涨幅的购买力；局部非饱和使较优束可得。",
+      "净卖2袋而非拥有6袋是关键。"
     ],
     "common_errors": [
       "固定名义收入不变；仅因拥有粮食便断定所有农户都受益。"
@@ -6131,11 +6316,13 @@
         ]
       ],
       "focus": "净买者和净卖者"
-    }
+    },
+    "followup": "Suppose the farm-gate price is unchanged but the retail price rises. Does the same welfare conclusion follow? Why does the budget line pass through the initial endowment at every common trading price?"
   },
   "Q139": {
     "reference": [
-      "禀赋点(100,100)。第一期消费不超过100时，c2=100+1.05(100−c1)，左端纵截距205；超过100时，c2=100−1.2(c1−100)，横截距约183.33。"
+      "禀赋点(100,100)。",
+      "第一期消费不超过100时，c2=100+1.05(100−c1)，左端纵截距205；超过100时，c2=100−1.2(c1−100)，横截距约183.33。"
     ],
     "common_errors": [
       "用一种利率覆盖全线；将借款利率误用于存款段。"
@@ -6185,11 +6372,13 @@
         ]
       ],
       "focus": "借贷利差与跨期预算"
-    }
+    },
+    "followup": "若银行再规定最高只能借20，第一期消费最多多少？边界如何变？在无借款上限且无差异曲线可微时，禀赋点成为内点意义上的无交易最优，需要其MRS满足什么？"
   },
   "Q140": {
     "reference": [
-      "卖空贵债权收101、买便宜债权付100，今天净收1；一年后买入所得105恰抵卖空交付105。卖空限制、抵押和保证金成本、价差或实际信用差异可消除可行利润。"
+      "卖空贵债权收101、买便宜债权付100，今天净收1；一年后买入所得105恰抵卖空交付105。",
+      "卖空限制、抵押和保证金成本、价差或实际信用差异可消除可行利润。"
     ],
     "common_errors": [
       "将两笔债权都买入；忽略卖空履约。"
@@ -6247,11 +6436,13 @@
         ]
       ],
       "focus": "现值与一价定律"
-    }
+    },
+    "followup": "If buying and selling each costs 0.6 and there are no other fees, is the trade profitable? Why is an equal expected payoff not equivalent to identical payoffs in every state?"
   },
   "Q141": {
     "reference": [
-      "期望财富68，期望效用(6+10)/2=8，确定性等价64，风险溢价4；64是与风险方案无差异的确定财富。"
+      "期望财富68，期望效用(6+10)/2=8，确定性等价64，风险溢价4。",
+      "64是与风险方案无差异的确定财富。"
     ],
     "common_errors": [
       "把期望效用8当作确定性等价；把风险溢价当作损失期望。"
@@ -6303,11 +6494,13 @@
         ]
       ],
       "focus": "确定性等价与保险"
-    }
+    },
+    "followup": "若保险覆盖相对100元财富的全部损失，最多愿付多少保费？与精算公平保费差多少？若改为线性效用，保持同样状态和概率，哪些数变化？"
   },
   "Q142": {
     "reference": [
-      "Variance at zero correlation is 0.5²×0.2²+0.5²×0.2²=0.02, so volatility is about 14.14%. At +1 it is 20%. Neither figure determines the expected return; it requires the two mean returns."
+      "Variance at zero correlation is 0.5²×0.2²+0.5²×0.2²=0.02, so volatility is about 14.14%. At +1 it is 20%.",
+      "Neither figure determines the expected return; it requires the two mean returns."
     ],
     "common_errors": [
       "Averaging volatilities without the covariance term; treating zero correlation as independence."
@@ -6360,11 +6553,13 @@
         ]
       ],
       "focus": "Covariance and diversification"
-    }
+    },
+    "followup": "Your backtest found zero correlation. What additional stress case would you report before recommending the hedge? At correlation −1, when can positive weights make the portfolio riskless in this one-period model?"
   },
   "Q143": {
     "reference": [
-      "令边际价值等于8得q=12；剩余为(20−8)×12/2=72。固定费至多72，恰好72无差异，若要严格加入须略低。"
+      "令边际价值等于8得q=12；剩余为(20−8)×12/2=72。",
+      "固定费至多72，恰好72无差异，若要严格加入须略低。"
     ],
     "common_errors": [
       "将12×8的消费支出当成剩余；固定费后重复扣一次支出。"
@@ -6422,11 +6617,13 @@
         ]
       ],
       "focus": "从逆需求到消费者剩余"
-    }
+    },
+    "followup": "Would a membership fee of 72 retain every customer in an actual market? What information is missing? With strong income effects, why need the area under ordinary demand not equal an exact monetary welfare change?"
   },
   "Q144": {
     "reference": [
-      "0≤p≤6时Q=16−2p；6<p≤10时Q=10−p；p>10时为0。p=5时两人合计6份，p=8时仅A买2份；端点表达等价。"
+      "0≤p≤6时Q=16−2p；6<p≤10时Q=10−p；p>10时为0。",
+      "p=5时两人合计6份，p=8时仅A买2份；端点表达等价。"
     ],
     "common_errors": [
       "把个人需求的截距直接相加并将一条线延伸至零。"
@@ -6486,11 +6683,14 @@
         ]
       ],
       "focus": "个人需求水平加总"
-    }
+    },
+    "followup": "What goes wrong if the seller extrapolates the linear relation near price 5 all the way to price 8? If instead you had each person's marginal willingness to pay for a shared public good, why would horizontal summation be inappropriate?"
   },
   "Q145": {
     "reference": [
-      "税前p=25、Q=50。税后p_b=p_s+10，100−2(p_s+10)=2p_s，故p_s=20、p_b=30、Q=40。每件双方各承担5；税收400。"
+      "税前p=25、Q=50。",
+      "税后p_b=p_s+10，100−2(p_s+10)=2p_s，故p_s=20、p_b=30、Q=40。",
+      "每件双方各承担5；税收400。"
     ],
     "common_errors": [
       "把法定纳税人和最终负担等同；漏写价格楔子。"
@@ -6543,11 +6743,13 @@
         ]
       ],
       "focus": "单位税与经济归宿"
-    }
+    },
+    "followup": "改为由买方代缴，其他条件不变，卖方据此调高税负预算是否合理？用图形或数值计算税引起的无谓损失，说明为何税收不全部等于损失。"
   },
   "Q146": {
     "reference": [
-      "观察的是不同日供求共同决定的价格销售量；天气可使需求曲线移动，正相关不是需求斜率。可在可比门店和时段随机分配价格，控制断货、促销和串店影响。"
+      "观察的是不同日供求共同决定的价格销售量；天气可使需求曲线移动，正相关不是需求斜率。",
+      "可在可比门店和时段随机分配价格，控制断货、促销和串店影响。"
     ],
     "common_errors": [
       "把同时发生当作因果；把需求移动当沿曲线移动。"
@@ -6599,11 +6801,13 @@
         ]
       ],
       "focus": "相关性与反事实需求"
-    }
+    },
+    "followup": "试验期间部分高价门店同时送赠品，应如何处理？把天气直接当作价格的工具变量，可以吗？"
   },
   "Q147": {
     "reference": [
-      "估值90者赢，支付第二高价70，净收益20。出69会输且收益0；若仍赢且对手报价不变，自己的报价不决定支付。"
+      "估值90者赢，支付第二高价70，净收益20。",
+      "出69会输且收益0；若仍赢且对手报价不变，自己的报价不决定支付。"
     ],
     "common_errors": [
       "将赢家支付误作其自己报价90；以为所有拍卖都要压价。"
@@ -6661,11 +6865,13 @@
         ]
       ],
       "focus": "独立私人估值与第二价格拍卖"
-    }
+    },
+    "followup": "The buyer's stated value of 90 excludes a delivery fee of 8 paid only by the winner. What bid reflects the net value? Why is truth-telling weakly, rather than strictly, dominant in this setting?"
   },
   "Q148": {
     "reference": [
-      "两要素加倍产出翻倍，规模报酬不变；只增劳动至两倍，产出为原来的√2倍。边际产量考察其他投入不变，规模报酬沿所有投入同比例变化。"
+      "两要素加倍产出翻倍，规模报酬不变；只增劳动至两倍，产出为原来的√2倍。",
+      "边际产量考察其他投入不变，规模报酬沿所有投入同比例变化。"
     ],
     "common_errors": [
       "把单要素边际报酬递减误作规模报酬递减。"
@@ -6716,11 +6922,13 @@
         ]
       ],
       "focus": "规模报酬与边际产量"
-    }
+    },
+    "followup": "工厂称扩招聘员即可复制整条产线的产量增长，应该先核对什么？对一般q=K^a L^b，在哪些条件下L边际产量递减而规模报酬递增？"
   },
   "Q149": {
     "reference": [
-      "收益50√L，利润50√L−5L；边际收益产品25/√L等于5，L=25。MPL的单位为件/劳动，先乘产品价才能和工资同单位比较；目标凹。"
+      "收益50√L，利润50√L−5L；边际收益产品25/√L等于5，L=25。",
+      "MPL的单位为件/劳动，先乘产品价才能和工资同单位比较；目标凹。"
     ],
     "common_errors": [
       "把MPL=工资，不考虑产出价格；只求一阶条件不说明极大。"
@@ -6772,11 +6980,13 @@
         ]
       ],
       "focus": "竞争企业的要素投入"
-    }
+    },
+    "followup": "产品价跌到4元时，厂商会把用工调到多少？若有解雇成本会怎样？如果企业能影响销售价格，将p×MPL替换为何物？"
   },
   "Q150": {
     "reference": [
-      "约束KL=144。成本4K+L，最优L=4K，得K=6、L=24、成本48。工资涨至4后，最优K=L=12，成本96。"
+      "约束KL=144。成本4K+L，最优L=4K，得K=6、L=24、成本48。",
+      "工资涨至4后，最优K=L=12，成本96。"
     ],
     "common_errors": [
       "把投入价格比写反；只令两投入的边际产量相等。"
@@ -6833,11 +7043,14 @@
         ]
       ],
       "focus": "要素价格与最低成本"
-    }
+    },
+    "followup": "If a contract fixes labor at 24 units, all paid at the new wage of 4, how much capital is needed and how does current cost compare with 96? Explain the interior tangency in terms of marginal product per dollar spent."
   },
   "Q151": {
     "reference": [
-      "Ignore the sunk 120. Incremental net operating gain is 150−40−100=10, so operate; at 130 the gain is −10, so shut. Total accounting losses can coexist with efficient operation."
+      "Ignore the sunk 120.",
+      "Incremental net operating gain is 150−40−100=10, so operate; at 130 the gain is −10, so shut.",
+      "Total accounting losses can coexist with efficient operation."
     ],
     "common_errors": [
       "Treat all fixed costs as sunk or assume accounting loss means shut down."
@@ -6890,11 +7103,13 @@
         ]
       ],
       "focus": "Sunk and avoidable costs"
-    }
+    },
+    "followup": "A manager can sublet the asset for 15 today only when the plant is shut. Does the decision at revenue 150 change? When does the familiar P≥min AVC criterion fail in this example?"
   },
   "Q152": {
     "reference": [
-      "MC=4+2q；p=10时q=3，收入30，变动成本21，贡献9，扣固定成本后亏27，优于停产亏36。p=3低于所有正产量的AVC=4+q，应停产。"
+      "MC=4+2q；p=10时q=3，收入30，变动成本21，贡献9，扣固定成本后亏27，优于停产亏36。",
+      "p=3低于所有正产量的AVC=4+q，应停产。"
     ],
     "common_errors": [
       "取负的一阶条件产量；见总利润负即停产。"
@@ -6951,11 +7166,13 @@
         ]
       ],
       "focus": "短期停产门槛"
-    }
+    },
+    "followup": "Suppose 12 of the 36 is actually payable only when operating. Would the firm still operate at price 10? Derive the short-run supply function and explain the boundary case p=4."
   },
   "Q153": {
     "reference": [
-      "自由进入退出、竞争、可复制技术且行业扩张不抬高投入价等，才可由零经济利润回到最低长期平均成本30。若专用土地供给有限，扩张抬高租金和成本，新长期价格可高于30。"
+      "自由进入退出、竞争、可复制技术且行业扩张不抬高投入价等，才可由零经济利润回到最低长期平均成本30。",
+      "若专用土地供给有限，扩张抬高租金和成本，新长期价格可高于30。"
     ],
     "common_errors": [
       "把行业长期供给曲线一律画成水平；忽略经济利润与会计利润的区别。"
@@ -7007,11 +7224,14 @@
         ]
       ],
       "focus": "长期供给与进入成本"
-    }
+    },
+    "followup": "投资人看到价格连续两季高于30，能否按永久超额利润估值？应看哪些变量？即便自由进入，为什么特定优质地块仍可能产生租金？"
   },
   "Q154": {
     "reference": [
-      "MR=100−2q，等于20得q=40、p=60、利润1600。有效点p=MC得q=80。q=40至80的潜在净收益未实现，无谓损失=(80−40)×(60−20)/2=800。"
+      "MR=100−2q，等于20得q=40、p=60、利润1600。",
+      "有效点p=MC得q=80。",
+      "q=40至80的潜在净收益未实现，无谓损失=(80−40)×(60−20)/2=800。"
     ],
     "common_errors": [
       "将p=MC当成垄断最优；把利润全算为无谓损失。"
@@ -7063,11 +7283,13 @@
         ]
       ],
       "focus": "垄断定价与无谓损失"
-    }
+    },
+    "followup": "若监管者把价格封顶为50元，且企业必须按统一价、可自由选产量，会供应多少？加一笔已沉没固定成本后，为何最优q不变但进入决策可能改变？"
   },
   "Q155": {
     "reference": [
-      "p=4时q=8，消费者剩余(12−4)×8/2=32，最高年费32；临界者无差异。存在异质需求、参与成本或可替代会员制时，单一高年费会挡住轻度用户。"
+      "p=4时q=8，消费者剩余(12−4)×8/2=32，最高年费32；临界者无差异。",
+      "存在异质需求、参与成本或可替代会员制时，单一高年费会挡住轻度用户。"
     ],
     "common_errors": [
       "把每次费用4再次加到年费上；假定所有人需求相同。"
@@ -7125,11 +7347,13 @@
         ]
       ],
       "focus": "两部收费与参与约束"
-    }
+    },
+    "followup": "A new light type has demand q=max(8−p,0). Holding the usage price at 4, how would you compare membership fees of 8 and 32? Why is marginal-cost usage pricing a natural benchmark when all members are identical?"
   },
   "Q156": {
     "reference": [
-      "总工资10L+L²，边际要素成本10+2L；最优L=10、w=20。竞争均衡工资等于边际收益产品30，供给量20。"
+      "总工资10L+L²，边际要素成本10+2L；最优L=10、w=20。",
+      "竞争均衡工资等于边际收益产品30，供给量20。"
     ],
     "common_errors": [
       "将劳动供给w(L)当成边际要素成本；只考虑新雇员工资。"
@@ -7181,11 +7405,14 @@
         ]
       ],
       "focus": "买方垄断与边际要素成本"
-    }
+    },
+    "followup": "若实行最低工资25且其余不变，雇主最优用工多少，为什么？若雇主能对每位劳动者按保留工资分别支付，边际要素成本如何变？"
   },
   "Q157": {
     "reference": [
-      "The follower chooses q2=(90−q1)/2 in the relevant range. Substitution gives leader profit q1(90−q1)/2, maximized at 45; q2=22.5 and P=22.5. The leader's announcement must change the follower's feasible response or beliefs credibly."
+      "The follower chooses q2=(90−q1)/2 in the relevant range.",
+      "Substitution gives leader profit q1(90−q1)/2, maximized at 45; q2=22.5 and P=22.5.",
+      "The leader's announcement must change the follower's feasible response or beliefs credibly."
     ],
     "common_errors": [
       "Putting both firms on simultaneous best responses or treating a cheap announcement as commitment."
@@ -7238,11 +7465,14 @@
         ]
       ],
       "focus": "Quantity leadership"
-    }
+    },
+    "followup": "A manufacturer announces capacity of 45 but has no obligation to produce. What evidence would make a commitment more credible? Why is backward induction appropriate here but not in a simultaneous quantity game?"
   },
   "Q158": {
     "reference": [
-      "若乙以概率t选A，甲选A和B的收益分别3t−1与2−3t，无差异要求t=1/2。对称的匹配概率给甲的混合概率1/2令乙无差异。甲获0.5；双方在支持集内都须最佳反应。"
+      "若乙以概率t选A，甲选A和B的收益分别3t−1与2−3t，无差异要求t=1/2。",
+      "对称的匹配概率给甲的混合概率1/2令乙无差异。",
+      "甲获0.5；双方在支持集内都须最佳反应。"
     ],
     "common_errors": [
       "用自己的概率令自己无差异；认为混合均衡收益一定是零。"
@@ -7293,11 +7523,13 @@
         ]
       ],
       "focus": "混合策略与无差异条件"
-    }
+    },
+    "followup": "如果乙的应用程序出现偏差，以0.7概率选A且各轮独立，甲应怎样反应？若甲在某个纯行为上获得严格更低的期望收益，均衡中还能赋正概率吗？"
   },
   "Q159": {
     "reference": [
-      "进入后老企业更喜欢3而非1，故容纳；新企业预见可得2，高于0而进入。若真进入则不愿打的威胁不可信，子博弈精炼排除该威胁。"
+      "进入后老企业更喜欢3而非1，故容纳；新企业预见可得2，高于0而进入。",
+      "若真进入则不愿打的威胁不可信，子博弈精炼排除该威胁。"
     ],
     "common_errors": [
       "认为老企业不希望竞争就必然选择打；按错误的收益顺序读数。"
@@ -7349,11 +7581,13 @@
         ]
       ],
       "focus": "进入威胁与可信性"
-    }
+    },
+    "followup": "如果老企业能签约，一旦容纳须向第三方赔3，进入决策如何变化？为何“不进入、若进就打”可以是战略式纳什均衡却非子博弈精炼均衡？"
   },
   "Q160": {
     "reference": [
-      "续订是一项行为，不等于福利；可能节省喜欢续订者的操作，也可能由注意不足、取消成本、用户构成变化导致。可随机分配默认设置、让信息和退出步数一致，观察主动确认、后续使用和投诉等。"
+      "续订是一项行为，不等于福利；可能节省喜欢续订者的操作，也可能由注意不足、取消成本、用户构成变化导致。",
+      "可随机分配默认设置、让信息和退出步数一致，观察主动确认、后续使用和投诉等。"
     ],
     "common_errors": [
       "把前后差当因果；把留存等同于满意。"
@@ -7405,11 +7639,14 @@
         ]
       ],
       "focus": "默认选项与真实偏好"
-    }
+    },
+    "followup": "如果改成中立必选弹窗，会同时改善哪些问题，又会付出什么成本？即使默认设置随机，识别到续订因果效应后为什么仍不能直接识别福利？"
   },
   "Q161": {
     "reference": [
-      "A对x相对估值高，A向B买x并付y。每单位x付2个y在1与3之间，充分小的变化使A所得超过支付、B所获超过其保留价值。不能保证大笔交易保持同一边际估值。"
+      "A对x相对估值高，A向B买x并付y。",
+      "每单位x付2个y在1与3之间，充分小的变化使A所得超过支付、B所获超过其保留价值。",
+      "不能保证大笔交易保持同一边际估值。"
     ],
     "common_errors": [
       "交换方向写反；把边际估值当成整段固定价格。"
@@ -7461,11 +7698,13 @@
         ]
       ],
       "focus": "交换盒中的互利交易"
-    }
+    },
+    "followup": "如果每交换一单位x须由A额外付固定比例费用1.5个y（B不收），还存在让两人都受益的支付价吗？内点帕累托有效是否要求两人的MRS相等？该论证在角点哪里失效？"
   },
   "Q162": {
     "reference": [
-      "甲产1工具放弃2衣，乙放弃1衣，故乙在工具上有比较优势，甲在衣上有比较优势。1.5介于1与2，乙出口工具每件多得0.5衣，甲进口每件节省0.5衣（相对于自制的局部成本）。"
+      "甲产1工具放弃2衣，乙放弃1衣，故乙在工具上有比较优势，甲在衣上有比较优势。",
+      "1.5介于1与2，乙出口工具每件多得0.5衣，甲进口每件节省0.5衣（相对于自制的局部成本）。"
     ],
     "common_errors": [
       "把绝对生产率比较当作比较优势；忽略价格单位。"
@@ -7521,11 +7760,13 @@
         ]
       ],
       "focus": "比较优势与机会成本"
-    }
+    },
+    "followup": "Transport costs 0.7 garments per tool, paid by the importer. At the same quoted price, is importing cheaper for A than making a tool? Can technology and labor endowments alone uniquely determine trade volumes and the world relative price?"
   },
   "Q163": {
     "reference": [
-      "两者都用尽资源，改善一人必使另一人损失，故均有效。有效性不比较它们的公平性；社会评价还需指定人际权衡或权利标准。"
+      "两者都用尽资源，改善一人必使另一人损失，故均有效。",
+      "有效性不比较它们的公平性；社会评价还需指定人际权衡或权利标准。"
     ],
     "common_errors": [
       "把帕累托有效理解为平均分配；把不存在帕累托改善等同于不应再分配。"
@@ -7577,11 +7818,13 @@
         ]
       ],
       "focus": "效率与分配可否分开"
-    }
+    },
+    "followup": "报告写“从(9,1)改为(5,5)不是帕累托改善，因此政策必然错误”，你会如何修改？社会福利函数若取两人消费最小值会如何排序？若只取两人消费之和又怎样？"
   },
   "Q164": {
     "reference": [
-      "私人均衡100−q=20+q得q=40；社会边际成本30+q，得q=35。每单位税10对齐有效处边际损害，使企业面对的成本包含外部影响。"
+      "私人均衡100−q=20+q得q=40；社会边际成本30+q，得q=35。",
+      "每单位税10对齐有效处边际损害，使企业面对的成本包含外部影响。"
     ],
     "common_errors": [
       "以总损害而非边际损害定单位税；把税收当作福利收益。"
@@ -7633,11 +7876,14 @@
         ]
       ],
       "focus": "边际损害与矫正税"
-    }
+    },
+    "followup": "若污染损害来自排放而非产量且不同技术排放不同，税应更靠近哪个指标？若以单位10元税运行，在这些线性条件下，相对无税的净福利增量是多少？"
   },
   "Q165": {
     "reference": [
-      "Friends' participation can create a direct network effect by raising usefulness today. A switching cost is a cost of moving from an installed app to another, such as retraining or migrating records; free sign-up does not rule it out. Correlation among friends can also reflect shared tastes; the report alone does not quantify either effect."
+      "Friends' participation can create a direct network effect by raising usefulness today.",
+      "A switching cost is a cost of moving from an installed app to another, such as retraining or migrating records; free sign-up does not rule it out.",
+      "Correlation among friends can also reflect shared tastes; the report alone does not quantify either effect."
     ],
     "common_errors": [
       "Treating any large market share as proof of a network effect; equating zero signup cost with zero switching cost."
@@ -7692,11 +7938,13 @@
         ]
       ],
       "focus": "Network effects and switching costs"
-    }
+    },
+    "followup": "Would interoperability or a one-time migration coupon more directly address each mechanism? How could a design separate peers' adoption from common preferences?"
   },
   "Q166": {
     "reference": [
-      "在q<8，两户愿付之和为20−2q，令其等于10得q=5。此点两户的边际支付意愿为7和3；q≥8总边际愿付不超过4，故没有更大的最优点。"
+      "在q<8，两户愿付之和为20−2q，令其等于10得q=5。",
+      "此点两户的边际支付意愿为7和3；q≥8总边际愿付不超过4，故没有更大的最优点。"
     ],
     "common_errors": [
       "按同一价格水平加总各自数量；要求每户边际愿付单独等于10。"
@@ -7759,11 +8007,13 @@
         ]
       ],
       "focus": "公共物品的垂直加总"
-    }
+    },
+    "followup": "If provision relies on voluntary donations, do low contributions prove that households value the barrier little? At the efficient quantity, find personalized Lindahl unit prices for both households and explain the information requirement."
   },
   "Q167": {
     "reference": [
-      "两类均来才有平均估值(10+4)/2=7，但好车保留价8，高于7而退出。若只有差车，买家至多付4，竞争买家可将其推到4；信息不对称使本可互利的好车交易消失。"
+      "两类均来才有平均估值(10+4)/2=7，但好车保留价8，高于7而退出。",
+      "若只有差车，买家至多付4，竞争买家可将其推到4；信息不对称使本可互利的好车交易消失。"
     ],
     "common_errors": [
       "用总体质量比例代替成交池的条件比例；将逆向选择误判成交割后的道德风险。"
@@ -7816,11 +8066,13 @@
         ]
       ],
       "focus": "逆向选择与交易消失"
-    }
+    },
+    "followup": "对买家和卖家都可核验且几乎免费的质量认证，会如何改变好车市场？保持高质量卖家最低价8不变，初始好车占比至少多高才可能支持所有人参与的混同竞争价格？"
   },
   "Q168": {
     "reference": [
-      "优先80，劣后8，资产池损失12全部落在劣后。分层改变损失顺序和分布，不消灭底层损失；资产隔离可能改变破产传导，不等于债务人改善。"
+      "优先80，劣后8，资产池损失12全部落在劣后。",
+      "分层改变损失顺序和分布，不消灭底层损失；资产隔离可能改变破产传导，不等于债务人改善。"
     ],
     "common_errors": [
       "误按持有比例分损失；把优先级低风险等同于资产池无风险。"
@@ -7876,11 +8128,13 @@
         ]
       ],
       "focus": "资产证券化与分层受偿"
-    }
+    },
+    "followup": "若你替只容许本金损失1%的机构审核优先级，至少再看哪两件事？把到期资产回收写成随机数A，能用两个截断函数表达两层现金流并证明加总恒等式吗？"
   },
   "Q169": {
     "reference": [
-      "The value-weighted return is 0.8(−5%)+0.2(10%)=−2%; the equal-weighted return is 2.5%. The larger company alone contributes −4 percentage points to the first index."
+      "The value-weighted return is 0.8(−5%)+0.2(10%)=−2%; the equal-weighted return is 2.5%.",
+      "The larger company alone contributes −4 percentage points to the first index."
     ],
     "common_errors": [
       "Using ending weights for the past day's return; confusing a weighted index with the number of rising stocks."
@@ -7941,11 +8195,13 @@
         ]
       ],
       "focus": "市值加权与等权指数"
-    }
+    },
+    "followup": "If the equal-weighted manager must restore equal weights at the close, what trade and costs would you expect? When do value weights update without any trading by an index tracker?"
   },
   "Q170": {
     "reference": [
-      "The market order fills 100 at 10 and 50 at 10.20; its VWAP is 1510/150=10.0667. A standard resting limit order fills 100, leaves 50 waiting, and caps the execution price but not the waiting time."
+      "The market order fills 100 at 10 and 50 at 10.20; its VWAP is 1510/150=10.0667.",
+      "A standard resting limit order fills 100, leaves 50 waiting, and caps the execution price but not the waiting time."
     ],
     "common_errors": [
       "Treating the best ask as a guaranteed price for unlimited size; assuming a limit guarantees a fill."
@@ -7996,11 +8252,13 @@
         ]
       ],
       "focus": "限价单与深度成本"
-    }
+    },
+    "followup": "A client must finish before the close. Which shortfall would you record if the last 50 shares never fill and the close is 10.40? Use 10.00 as the decision price. Why can the execution probability of a resting buy order correlate with the asset's subsequent return?"
   },
   "Q171": {
     "reference": [
-      "买入ETF并实物赎回，卖出价值100的篮子，净收益100−98−1.2=0.8元。授权资格、赎回单位和实物处置条件常阻止散户复制。"
+      "买入ETF并实物赎回，卖出价值100的篮子，净收益100−98−1.2=0.8元。",
+      "授权资格、赎回单位和实物处置条件常阻止散户复制。"
     ],
     "common_errors": [
       "错把折价时的交易写成申购再卖ETF；忽略篮子处置价。"
@@ -8052,11 +8310,14 @@
         ]
       ],
       "focus": "ETF折价与实物赎回"
-    }
+    },
+    "followup": "若篮子里有停牌股，你还愿意把0.8元当锁定利润吗？为什么交易摩擦给出的不是等价关系，而是无套利区间？"
   },
   "Q172": {
     "reference": [
-      "Terminal wealth is (1×1.20+1.20)×0.90=2.16 million, below contributions of 2.20 million. The time-weighted return is 1.20×0.90−1=8%. The loss occurred after more money was invested."
+      "Terminal wealth is (1×1.20+1.20)×0.90=2.16 million, below contributions of 2.20 million.",
+      "The time-weighted return is 1.20×0.90−1=8%.",
+      "The loss occurred after more money was invested."
     ],
     "common_errors": [
       "Calling 2.16/2.20−1 the annual internal rate of return; applying 8% to every contribution."
@@ -8121,11 +8382,14 @@
         ]
       ],
       "focus": "申赎时点与时间加权收益"
-    }
+    },
+    "followup": "Which measures would you emphasize in a client report and in an appraisal of a manager who cannot control subscriptions? Let i be the half-year internal rate of return. Write the money-weighted equation and explain the different weights implicit in it."
   },
   "Q173": {
     "reference": [
-      "累计概率在0处已达95%，故VaR=0。最坏5%平均损失=(0.04×10+0.01×100)/0.05=28元。分位点不描述越过该点后的严重程度。"
+      "累计概率在0处已达95%，故VaR=0。",
+      "最坏5%平均损失=(0.04×10+0.01×100)/0.05=28元。",
+      "分位点不描述越过该点后的严重程度。"
     ],
     "common_errors": [
       "把最大损失100当成ES；把VaR为0解释为没有风险。"
@@ -8180,11 +8444,13 @@
         ]
       ],
       "focus": "离散损失分布中的尾部风险"
-    }
+    },
+    "followup": "若风险限额只规定95% VaR≤1，该组合过关后还该做什么？若把100元状态的损失扩大到200而概率不变，VaR与ES怎样变？"
   },
   "Q174": {
     "reference": [
-      "方差=0.01w²+0.04(1−w)²，一阶条件0.02w−0.08(1−w)=0，得w=0.8。波动率倒数权重为2/3，而本题是方差倒数加权。"
+      "方差=0.01w²+0.04(1−w)²，一阶条件0.02w−0.08(1−w)=0，得w=0.8。",
+      "波动率倒数权重为2/3，而本题是方差倒数加权。"
     ],
     "common_errors": [
       "用标准差线性相加；一律把风险平价当成最小方差。"
@@ -8232,11 +8498,14 @@
         ]
       ],
       "focus": "相关性与最小方差权重"
-    }
+    },
+    "followup": "若该客户要求A权重最多60%，如何调整？若相关系数不为0，一阶条件中要加入什么？"
   },
   "Q175": {
     "reference": [
-      "Sell (1.2−0.4)×30/0.3=80 contracts. It reduces linear market exposure, not the maximum loss. Firm-specific risk, beta instability and basis risk remain."
+      "Sell (1.2−0.4)×30/0.3=80 contracts.",
+      "It reduces linear market exposure, not the maximum loss.",
+      "Firm-specific risk, beta instability and basis risk remain."
     ],
     "common_errors": [
       "Sizing the hedge using margin instead of notional; describing beta reduction as principal protection."
@@ -8291,11 +8560,13 @@
         ]
       ],
       "focus": "市场敞口与股指期货数量"
-    }
+    },
+    "followup": "If the index rises 5% in one day, estimate variation margin on the futures. Can a paper gain on stocks automatically fund it? If the true stock beta rises to 1.5 in a volatile market, what is the new portfolio beta after the original hedge?"
   },
   "Q176": {
     "reference": [
-      "Short 0.6 of S and lend the proceeds as cash. Market loading stays 1, sector loading falls to 0, and net added investment is zero; market and idiosyncratic risks remain."
+      "Short 0.6 of S and lend the proceeds as cash.",
+      "Market loading stays 1, sector loading falls to 0, and net added investment is zero; market and idiosyncratic risks remain."
     ],
     "common_errors": [
       "Shorting the market as well; equating zero sector loading with zero total volatility."
@@ -8348,11 +8619,13 @@
         ]
       ],
       "focus": "双因子暴露匹配"
-    }
+    },
+    "followup": "What changes if shorting S is expensive or unavailable? If S actually loads 0.2 on the market as well, how do you fix the new market loading?"
   },
   "Q177": {
     "reference": [
-      "Stale NAV measurement can create apparent predictability even when tradable prices absorb information promptly. Align information availability, order cutoffs and actual execution prices, not just calendar dates."
+      "Stale NAV measurement can create apparent predictability even when tradable prices absorb information promptly.",
+      "Align information availability, order cutoffs and actual execution prices, not just calendar dates."
     ],
     "common_errors": [
       "Assuming an investor can trade at a stale, already published NAV."
@@ -8419,11 +8692,14 @@
         ]
       ],
       "focus": "异步交易与表观可预测性"
-    }
+    },
+    "followup": "What trade records would convince you that the apparent signal was genuinely actionable? Propose a test distinguishing nonsynchronous measurement from a priced exposure."
   },
   "Q178": {
     "reference": [
-      "不能。应比较已实现赢利笔数/(已实现赢利+未实现赢利机会)和相应亏损实现比例；可供卖出的赢家本来就可能更多。还需控制税务、流动性与再平衡。"
+      "不能。",
+      "应比较已实现赢利笔数/(已实现赢利+未实现赢利机会)和相应亏损实现比例；可供卖出的赢家本来就可能更多。",
+      "还需控制税务、流动性与再平衡。"
     ],
     "common_errors": [
       "只比较8与2；把税务或再平衡动机直接解释成心理偏差。"
@@ -8478,11 +8754,13 @@
         ]
       ],
       "focus": "处置效应的识别"
-    }
+    },
+    "followup": "若盈利机会共40个、亏损机会共5个，该账户显示哪种方向？怎样区分对买入价的参考点偏好与基于信息的卖出？"
   },
   "Q179": {
     "reference": [
-      "No arbitrage gives (1+f)=1.03²/1.02, so f≈4.0098%. It is a locked-in forward rate; a time-varying term premium can separate it from an expected future spot rate."
+      "No arbitrage gives (1+f)=1.03²/1.02, so f≈4.0098%.",
+      "It is a locked-in forward rate; a time-varying term premium can separate it from an expected future spot rate."
     ],
     "common_errors": [
       "Subtracting the two spot yields; treating a forward quote as a guaranteed subsequent spot rate."
@@ -8544,11 +8822,14 @@
         ]
       ],
       "focus": "即期利率与隐含远期"
-    }
+    },
+    "followup": "A firm knows it will borrow for a year starting next year. Does locking the rate mean it must save money? Why should the two YTMs on coupon bonds not be substituted directly for these spot rates?"
   },
   "Q180": {
     "reference": [
-      "The issuer owns the call. The investor holds a straight bond minus a call; cheaper refinancing makes exercise more likely, limiting upside and forcing reinvestment at lower rates. A hard par ceiling at all dates does not follow."
+      "The issuer owns the call.",
+      "The investor holds a straight bond minus a call; cheaper refinancing makes exercise more likely, limiting upside and forcing reinvestment at lower rates.",
+      "A hard par ceiling at all dates does not follow."
     ],
     "common_errors": [
       "Claiming the investor owns the call; saying the bond can never trade above par."
@@ -8602,11 +8883,13 @@
         ]
       ],
       "focus": "赎回权与债券价格上限倾向"
-    }
+    },
+    "followup": "What would you show a client comparing two bonds by quoted YTM alone? Holding the benchmark curve fixed, what is the effect of higher rate volatility in the usual option-adjusted framework?"
   },
   "Q181": {
     "reference": [
-      "先让资产现值=负债现值100，再令w×1+(1−w)×5=3得w=0.5，各投50万元。只匹配久期而规模不等不能匹配金额敏感性。"
+      "先让资产现值=负债现值100，再令w×1+(1−w)×5=3得w=0.5，各投50万元。",
+      "只匹配久期而规模不等不能匹配金额敏感性。"
     ],
     "common_errors": [
       "按面值而不是现值加权；宣称所有曲线变动都能被免疫。"
@@ -8661,11 +8944,13 @@
         ]
       ],
       "focus": "久期匹配与免疫"
-    }
+    },
+    "followup": "若机构绝不能在第三年卖债或再融资，应怎样改造方案？一年后为什么要重新检验匹配？"
   },
   "Q182": {
     "reference": [
-      "For A, −2×0.005+3×0.005=+0.5%; for B, −4×0.005+1×0.005=−1.5%. Both have total duration 5, but their node exposures differ."
+      "For A, −2×0.005+3×0.005=+0.5%; for B, −4×0.005+1×0.005=−1.5%.",
+      "Both have total duration 5, but their node exposures differ."
     ],
     "common_errors": [
       "Interpreting 50 bp as 0.05 instead of 0.005; treating a twist as a parallel move."
@@ -8725,11 +9010,13 @@
         ]
       ],
       "focus": "关键利率久期与曲线扭动"
-    }
+    },
+    "followup": "If B is the liability benchmark for A, what is the relative move and how would you manage the reverse shock? Do two node sensitivities fully describe the effect of any yield-curve move?"
   },
   "Q183": {
     "reference": [
-      "原利润均20。A新利润=90−54−20=16，降20%；B=90−27−50=13，降35%。B经营杠杆更高。股票价格还反映预期及估值。"
+      "原利润均20。A新利润=90−54−20=16，降20%；B=90−27−50=13，降35%。B经营杠杆更高。",
+      "股票价格还反映预期及估值。"
     ],
     "common_errors": [
       "把固定成本也同比减少；由盈利变动直接推断股票回报。"
@@ -8784,11 +9071,14 @@
         ]
       ],
       "focus": "经营杠杆与行业弹性"
-    }
+    },
+    "followup": "做行业下行情形预测时，先向B管理层核实哪一个成本项目？写出经营杠杆的局部弹性并验证上述结果。"
   },
   "Q184": {
     "reference": [
-      "Annual equity charge is 5, so residual income is 1; value is 50+1/0.10=60. The other 5 compensates investors for supplying equity. Discounting the dividend of 6 gives the same 60."
+      "Annual equity charge is 5, so residual income is 1; value is 50+1/0.10=60.",
+      "The other 5 compensates investors for supplying equity.",
+      "Discounting the dividend of 6 gives the same 60."
     ],
     "common_errors": [
       "Adding book value to capitalized total earnings, double-counting equity; using debt cost for the equity charge."
@@ -8847,11 +9137,13 @@
         ]
       ],
       "focus": "剩余收益估值"
-    }
+    },
+    "followup": "Does a sustainable ROE above 10% establish that the stock is a bargain? What accounting and terminal-value conditions connect the dividend and residual-income valuations?"
   },
   "Q185": {
     "reference": [
-      "ROE=净利率×资产周转率×权益乘数，分别15%和22.5%。差距全部来自权益乘数，不能据此断言乙的主营运营效率更高。"
+      "ROE=净利率×资产周转率×权益乘数，分别15%和22.5%。",
+      "差距全部来自权益乘数，不能据此断言乙的主营运营效率更高。"
     ],
     "common_errors": [
       "把高ROE直接等同竞争优势；混用期末与平均权益口径。"
@@ -8906,11 +9198,14 @@
         ]
       ],
       "focus": "杜邦分解与权益乘数"
-    }
+    },
+    "followup": "给乙授信前，为何还看利息保障倍数与到期分布？若乙回购股份且利润暂不变，如何区分经营改进与分母效应？"
   },
   "Q186": {
     "reference": [
-      "30−20−10+5=5. Sales on credit and inventory absorb cash, while unpaid supplier balances conserve it. Growth, seasonal buildup or collection problems are competing explanations; the bridge alone does not establish misstatement."
+      "30−20−10+5=5.",
+      "Sales on credit and inventory absorb cash, while unpaid supplier balances conserve it.",
+      "Growth, seasonal buildup or collection problems are competing explanations; the bridge alone does not establish misstatement."
     ],
     "common_errors": [
       "Adding the increase in receivables; treating any profit–cash gap as fraud."
@@ -8962,11 +9257,14 @@
         ]
       ],
       "focus": "应计利润与现金转换"
-    }
+    },
+    "followup": "Which two subsequent observations would help assess the quality of these earnings? Why could accrual earnings predict future cash flow better than current cash flow even here?"
   },
   "Q187": {
     "reference": [
-      "Initial outlay is 100. Terminal values are 90, 105 and 110; profits are −10, +5 and +10. The investor gives up gains above 110."
+      "Initial outlay is 100.",
+      "Terminal values are 90, 105 and 110; profits are −10, +5 and +10.",
+      "The investor gives up gains above 110."
     ],
     "common_errors": [
       "Adding the payoff of the written call; equating zero net premium with no economic cost."
@@ -9025,11 +9323,13 @@
         ]
       ],
       "focus": "领口策略的到期盈亏"
-    }
+    },
+    "followup": "A board requires a loss cap of 5 per share and refuses any upside cap. Does this position comply? Use a piecewise payoff to explain why terminal stock exposure is one only between the two strikes."
   },
   "Q188": {
     "reference": [
-      "ΔV≈Delta×ΔS+0.5Gamma×(ΔS)²；两方向均约+1元。Delta是局部敏感度，标的移动后Delta变，其他风险也未对冲。"
+      "ΔV≈Delta×ΔS+0.5Gamma×(ΔS)²；两方向均约+1元。",
+      "Delta是局部敏感度，标的移动后Delta变，其他风险也未对冲。"
     ],
     "common_errors": [
       "遗漏1/2；把局部线性中性推广到任意市场变化。"
@@ -9083,11 +9383,13 @@
         ]
       ],
       "focus": "Delta中性与Gamma风险"
-    }
+    },
+    "followup": "若对冲交易存在固定成本，应每动一分钱就再平衡吗？为何正Gamma的两侧近似盈利不构成无风险套利？"
   },
   "Q189": {
     "reference": [
-      "第一日−600元，第二日+700元，合计+100元。每日现金结算，首日亏损可能触发保证金补足或平仓，后续盈利无法补救早已发生的流动性短缺。"
+      "第一日−600元，第二日+700元，合计+100元。",
+      "每日现金结算，首日亏损可能触发保证金补足或平仓，后续盈利无法补救早已发生的流动性短缺。"
     ],
     "common_errors": [
       "仅报累计100而忽略首日；把保证金等同最大损失。"
@@ -9139,11 +9441,14 @@
         ]
       ],
       "focus": "逐日盯市与现金缓冲"
-    }
+    },
+    "followup": "若首日开盘保证金1000元，维持保证金600元，跌破后须补回1000，首日收盘要补多少？为何同到期、同标的的远期与期货在随机利率下不一定价格相同？"
   },
   "Q190": {
     "reference": [
-      "Go long. Minimize Var(ΔS−hΔF), giving h=Cov(ΔS,ΔF)/Var(ΔF)=0.8×6/8=0.6. Imperfect correlation leaves basis risk."
+      "Go long.",
+      "Minimize Var(ΔS−hΔF), giving h=Cov(ΔS,ΔF)/Var(ΔF)=0.8×6/8=0.6.",
+      "Imperfect correlation leaves basis risk."
     ],
     "common_errors": [
       "Selling futures even though higher input prices hurt; using the ratio of variances rather than standard deviations."
@@ -9198,11 +9503,13 @@
         ]
       ],
       "focus": "交叉套期保值比率"
-    }
+    },
+    "followup": "If it needs 1 million equivalent units and each contract covers 10,000, propose a trade and one condition for revisiting it. What fraction of variance remains at the optimal ratio under the stated linear setup?"
   },
   "Q191": {
     "reference": [
-      "均值0个百分点，跟踪误差1个百分点，信息比率0/1=0。每期偏离虽可相互抵消，偏离的波动仍非零。"
+      "均值0个百分点，跟踪误差1个百分点，信息比率0/1=0。",
+      "每期偏离虽可相互抵消，偏离的波动仍非零。"
     ],
     "common_errors": [
       "把均值0误写成跟踪误差0；混用标准差分母n与n−1。"
@@ -9258,11 +9565,13 @@
         ]
       ],
       "focus": "主动收益与信息比率"
-    }
+    },
+    "followup": "若这是指数复制账户，你向客户解释偏离时要拆哪几类成本？能否直接把这个季度跟踪误差乘2来预测一年？需要什么条件？"
   },
   "Q192": {
     "reference": [
-      "基准5%，基金7.5%，超额2.5个百分点。行业内完全复制，选股和交互项为零，差额来自超配甲、低配乙。"
+      "基准5%，基金7.5%，超额2.5个百分点。",
+      "行业内完全复制，选股和交互项为零，差额来自超配甲、低配乙。"
     ],
     "common_errors": [
       "将选中上涨行业称为行业内选股；用行业权重变化代替收益贡献。"
@@ -9314,11 +9623,13 @@
         ]
       ],
       "focus": "行业权重与选股归因"
-    }
+    },
+    "followup": "若合同规定行业权重对基准最多偏离10个百分点，这次超额能否为合规辩护？若基金持仓的行业内收益也不同，为什么归因法可能另有交互项？"
   },
   "Q193": {
     "reference": [
-      "(1.10)(0.92)−1=1.2%, not 2%. The foreign asset value and currency conversion compound: the cross term is −0.8 percentage points."
+      "(1.10)(0.92)−1=1.2%, not 2%.",
+      "The foreign asset value and currency conversion compound: the cross term is −0.8 percentage points."
     ],
     "common_errors": [
       "Reversing the exchange-rate quote; adding simple returns exactly."
@@ -9372,11 +9683,14 @@
         ]
       ],
       "focus": "本币收益与汇率复合"
-    }
+    },
+    "followup": "Should the investor hedge the initial euro value or the final, unknown euro value? Under what return definition does the decomposition become exactly additive?"
   },
   "Q194": {
     "reference": [
-      "Charge 20%×(104−100)=0.8. Post-fee NAV and the new high-water mark are both 103.2. Recovering from 80 to 100 does not trigger a second fee."
+      "Charge 20%×(104−100)=0.8.",
+      "Post-fee NAV and the new high-water mark are both 103.2.",
+      "Recovering from 80 to 100 does not trigger a second fee."
     ],
     "common_errors": [
       "Charging 20% of the full rise from 80; confusing a pre-fee NAV with a post-fee high-water mark."
@@ -9442,11 +9756,13 @@
         ]
       ],
       "focus": "高水位与业绩提成"
-    }
+    },
+    "followup": "An investor subscribes at 80. What complication arises from treating every investor as if they entered at the same high-water mark? What payoff shape does this fee create for the manager, and why is the risk-taking implication not unconditional?"
   },
   "Q195": {
     "reference": [
-      "税后名义收益8%×(1−25%)=6%；实际=(1.06/1.06)−1=0。对实际利息征税须先界定税基及计量规则，不能直接对全部名义利息扣税。"
+      "税后名义收益8%×(1−25%)=6%；实际=(1.06/1.06)−1=0。",
+      "对实际利息征税须先界定税基及计量规则，不能直接对全部名义利息扣税。"
     ],
     "common_errors": [
       "先用8−6再乘0.75；把名义税后6%当购买力上升6%。"
@@ -9501,11 +9817,13 @@
         ]
       ],
       "focus": "税后实际回报"
-    }
+    },
+    "followup": "客户想保住一年后的最低购买力，应怎样做压力测试？精确税后实际收益式何时可近似为r(1−t)−π？"
   },
   "Q196": {
     "reference": [
-      "预留覆盖150万元确定支出的可用现金或与到期日匹配的低风险资产，考虑缓冲；再根据长期捐赠目标与风险预算安排剩余部分。长期机构不等于每笔钱期限都长。"
+      "预留覆盖150万元确定支出的可用现金或与到期日匹配的低风险资产，考虑缓冲；再根据长期捐赠目标与风险预算安排剩余部分。",
+      "长期机构不等于每笔钱期限都长。"
     ],
     "common_errors": [
       "用平均投资期限忽略确定付款；将流动易卖等同不会折价。"
@@ -9560,11 +9878,13 @@
         ]
       ],
       "focus": "现金需求与风险承受能力"
-    }
+    },
+    "followup": "若正文只能列一条必须执行的检验，你怎么写？为什么均值–方差最优组合可能不满足这个机构的目标？"
   },
   "Q197": {
     "reference": [
-      "重定价缺口80−110=−30亿元，净利息收入约变动−30×0.01=−0.30亿元，即减少3000万元。该口径不是资产市场价值变动。"
+      "重定价缺口80−110=−30亿元，净利息收入约变动−30×0.01=−0.30亿元，即减少3000万元。",
+      "该口径不是资产市场价值变动。"
     ],
     "common_errors": [
       "把收入缺口与久期缺口混淆；把0.3亿元写成300万元。"
@@ -9620,11 +9940,13 @@
         ]
       ],
       "focus": "利率敏感性缺口与利息收入"
-    }
+    },
+    "followup": "If the bank partly hedges this income risk with an interest-rate swap, should it receive or pay the floating rate? Explain. If the asset-rate pass-through is instead 80%, and the liability-rate pass-through 50%, does the direction of the income change stay the same?"
   },
   "Q198": {
     "reference": [
-      "账面或正常持有价值口径净资产5，为正；短期变现不足12是流动性缺口，不等于资不抵债。如果火售造成足够折价，则可能演化为偿付问题。"
+      "账面或正常持有价值口径净资产5，为正；短期变现不足12是流动性缺口，不等于资不抵债。",
+      "如果火售造成足够折价，则可能演化为偿付问题。"
     ],
     "common_errors": [
       "直接以可用现金减所有存款来判断净资产。"
@@ -9685,11 +10007,13 @@
         ]
       ],
       "focus": "流动性不足与资不抵债"
-    }
+    },
+    "followup": "You need to choose between fire sales and short-term funding. Which three facts would you check first? Why may individually rational withdrawals in a simultaneous run harm a bank that was initially solvent?"
   },
   "Q199": {
     "reference": [
-      "若风险类型或贷后行为不可完全观察，加息可能使稳健借款人退出或诱发高风险项目，银行预期净回报未必随合同利率单调上升，因此可能选择配给。"
+      "若风险类型或贷后行为不可完全观察，加息可能使稳健借款人退出或诱发高风险项目。",
+      "银行预期净回报未必随合同利率单调上升，因此可能选择配给。"
     ],
     "common_errors": [
       "误认为利率越高银行利润必然越高；把所有拒贷都当作配给证据。"
@@ -9737,11 +10061,13 @@
         ]
       ],
       "focus": "信贷配给与加息筛选"
-    }
+    },
+    "followup": "提出一个不靠涨价来区分借款人风险的办法，并说出它会错伤谁。怎样区分题中的逆向选择与道德风险？"
   },
   "Q200": {
     "reference": [
-      "YTM solves 96(1+y)=100, so y=4/96≈4.17%. Four percent is the discount relative to face value, not the return on the price paid."
+      "YTM solves 96(1+y)=100, so y=4/96≈4.17%.",
+      "Four percent is the discount relative to face value, not the return on the price paid."
     ],
     "common_errors": [
       "Dividing the gain by face value when measuring the investor's yield."
@@ -9791,11 +10117,13 @@
         ]
       ],
       "focus": "零息债券收益率与报价"
-    }
+    },
+    "followup": "Two dealers quote the same cash flow using a discount rate and an investment yield. What must you standardise before choosing? Would this calculation remain valid as a promised yield if there were default risk? Is it then an expected return?"
   },
   "Q201": {
     "reference": [
-      "持有期回报=(3+97−100)/100=0。票息收入被资本损失抵消；3%票息率不能代表这段持有期的总回报。"
+      "持有期回报=(3+97−100)/100=0。",
+      "票息收入被资本损失抵消；3%票息率不能代表这段持有期的总回报。"
     ],
     "common_errors": [
       "只列票息忽视卖出价；把年末除息价与含息价混用。"
@@ -9842,11 +10170,14 @@
         ]
       ],
       "focus": "持有期回报与票息"
-    }
+    },
+    "followup": "两只债券票息相同，投资期限只有一年，比较时还要考虑什么？若不卖出，能否因此说本年的经济价值没有损失？"
   },
   "Q202": {
     "reference": [
-      "不能。信用利差还包含流动性、风险补偿以及税收或条款差异；流动性变差本身可推高要求收益率。已有财报也可能滞后。"
+      "不能。",
+      "信用利差还包含流动性、风险补偿以及税收或条款差异；流动性变差本身可推高要求收益率。",
+      "已有财报也可能滞后。"
     ],
     "common_errors": [
       "把全部利差机械换算成违约率；只凭未恶化的报表否定预期风险变化。"
@@ -9894,11 +10225,13 @@
         ]
       ],
       "focus": "信用利差与流动性折价"
-    }
+    },
+    "followup": "如果你要判断是否买入，应补查哪两组信息？怎样设计一个更能区分流动性与信用影响的比较？"
   },
   "Q203": {
     "reference": [
-      "保障降低受保存款人为抢先兑付而提款的动机；但降低其监督银行风险的动力。如果银行能以相近成本吸存，高风险策略的私人激励可能增强。并非必然发生。"
+      "保障降低受保存款人为抢先兑付而提款的动机；但降低其监督银行风险的动力。",
+      "如果银行能以相近成本吸存，高风险策略的私人激励可能增强。并非必然发生。"
     ],
     "common_errors": [
       "断言存款保险消除了银行全部风险；忽略未受保债权人。"
@@ -9960,11 +10293,13 @@
         ]
       ],
       "focus": "存款保险与风险承担"
-    }
+    },
+    "followup": "How could regulators preserve depositor confidence while reducing incentives for excessive bank risk-taking? If everyone could observe bank risk at no cost, would deposit insurance still change depositors' incentive to monitor?"
   },
   "Q204": {
     "reference": [
-      "原权益8，损失后权益4；资产损失4%，权益损失50%。资产/权益的初始杠杆为12.5倍，固定债务放大了权益对资产损失的敏感性。"
+      "原权益8，损失后权益4；资产损失4%，权益损失50%。",
+      "资产/权益的初始杠杆为12.5倍，固定债务放大了权益对资产损失的敏感性。"
     ],
     "common_errors": [
       "把资产损失4%当作股东也只损失4%；用损失后的权益当分母。"
@@ -10010,11 +10345,13 @@
         ]
       ],
       "focus": "银行杠杆与资产损失"
-    }
+    },
+    "followup": "银行若不想卖资产而要恢复初始权益/资产比例，注入多少新增现金股本？这组资产权益比能直接等同于监管资本充足率吗？"
   },
   "Q205": {
     "reference": [
-      "Maximum borrowing falls from 95 to 88, leaving a gap of 7. It is a liquidity or margin shock even when the collateral price has not fallen."
+      "Maximum borrowing falls from 95 to 88, leaving a gap of 7.",
+      "It is a liquidity or margin shock even when the collateral price has not fallen."
     ],
     "common_errors": [
       "Calling the gap 12, or treating a higher haircut as an immediate loss of 7 in asset value."
@@ -10068,11 +10405,13 @@
         ]
       ],
       "focus": "回购折扣与融资流动性"
-    }
+    },
+    "followup": "How could a treasury desk meet the gap without selling this security immediately? If forced sales lower the collateral price, why can the initial shock be amplified?"
   },
   "Q206": {
     "reference": [
-      "第一步央行外汇资产及银行准备金各增100；第二步央行所持债券及银行准备金各减100。准备金净变动为0，央行资产组合由本币债券转向外汇资产。"
+      "第一步央行外汇资产及银行准备金各增100；第二步央行所持债券及银行准备金各减100。",
+      "准备金净变动为0，央行资产组合由本币债券转向外汇资产。"
     ],
     "common_errors": [
       "把购汇当成回笼本币；认为冲销使央行资产构成也不变。"
@@ -10118,11 +10457,13 @@
         ]
       ],
       "focus": "外汇干预与冲销"
-    }
+    },
+    "followup": "仅观察准备金期末未变，能否断言没有发生汇率干预？为何资产不完全替代时，冲销式干预仍可能影响汇率？"
   },
   "Q207": {
     "reference": [
-      "固定债权上行收益有限，若企业冒险失败则债权人承担下行风险，有限责任可能诱发风险转移。这属于签约后的道德风险；付息正常不代表未来偿债风险不变。"
+      "固定债权上行收益有限，若企业冒险失败则债权人承担下行风险，有限责任可能诱发风险转移。",
+      "这属于签约后的道德风险；付息正常不代表未来偿债风险不变。"
     ],
     "common_errors": [
       "仅凭当期付息正常断言风险未变；把贷后风险转移称为逆向选择。"
@@ -10172,11 +10513,13 @@
         ]
       ],
       "focus": "契约条款与贷后监督"
-    }
+    },
+    "followup": "如何设计一个既能约束风险转移又不过分妨碍正常经营的条款？当借方需要投入更多自有资本时，为何风险转移动机可能减弱而非必然消失？"
   },
   "Q208": {
     "reference": [
-      "新旧名义支出比为1.10×0.95=1.045，即增长4.5%。由MV=PY，还需实际产出增速才能分解价格与数量；10%−5%=5%只是忽略交叉项的近似。"
+      "新旧名义支出比为1.10×0.95=1.045，即增长4.5%。",
+      "由MV=PY，还需实际产出增速才能分解价格与数量；10%−5%=5%只是忽略交叉项的近似。"
     ],
     "common_errors": [
       "把货币增速直接当通胀率；误把近似相加当精确离散增速。"
@@ -10222,11 +10565,13 @@
         ]
       ],
       "focus": "货币流通速度与名义支出"
-    }
+    },
+    "followup": "若同口径实际产出增长2%，给经营预算使用的平均价格变化是多少？数量方程在这里是恒等式还是货币政策的因果模型？"
   },
   "Q209": {
     "reference": [
-      "The inflow is worth 7 million, giving NPV of −3 million. Sales or budget-size incentives can encourage expansion even if cash generation does not cover the opportunity cost of invested capital."
+      "The inflow is worth 7 million, giving NPV of −3 million.",
+      "Sales or budget-size incentives can encourage expansion even if cash generation does not cover the opportunity cost of invested capital."
     ],
     "common_errors": [
       "Accepting any project with positive cash flow; confusing annual flow with NPV."
@@ -10271,11 +10616,13 @@
         ]
       ],
       "focus": "代理问题与投资权限"
-    }
+    },
+    "followup": "If the manager's bonus depends only on sales, how would you redesign investment approval and performance review without killing long-term research? Why is a sales-growth target alone insufficient to implement shareholders' preferred investment policy?"
   },
   "Q210": {
     "reference": [
-      "ROE=净利率×总资产周转率×权益乘数，分别为15%和20%。差异来自杠杆，不是给定两项经营指标的改善，单凭乘数也无法确定具体融资行为。"
+      "ROE=净利率×总资产周转率×权益乘数，分别为15%和20%。",
+      "差异来自杠杆，不是给定两项经营指标的改善，单凭乘数也无法确定具体融资行为。"
     ],
     "common_errors": [
       "把ROE的5个百分点增长解释为销售效率提高；把权益乘数误作负债率。"
@@ -10319,11 +10666,14 @@
         ]
       ],
       "focus": "杜邦分解与回购比较"
-    }
+    },
+    "followup": "董事会要判断企业是否靠举债回购抬高ROE，你还看哪两张表的什么项目？从这个乘法恒等式能否推出“提高杠杆必然提高未来ROE”？"
   },
   "Q211": {
     "reference": [
-      "Added assets are 120 and spontaneous liabilities rise by 40. Additional retained earnings are 1,200×5%×60%=36. Required external financing is 44. With spare fixed-asset capacity, fewer new assets may be required, biasing the base estimate upward."
+      "Added assets are 120 and spontaneous liabilities rise by 40. Additional retained earnings are 1,200×5%×60%=36.",
+      "Required external financing is 44.",
+      "With spare fixed-asset capacity, fewer new assets may be required, biasing the base estimate upward."
     ],
     "common_errors": [
       "Using current instead of forecast sales for retained earnings; treating discretionary loans as spontaneous liabilities."
@@ -10367,11 +10717,13 @@
         ]
       ],
       "focus": "销售百分比法与外部融资需求"
-    }
+    },
+    "followup": "Growth stays at 20%, but your largest customer wants longer payment terms. How do you revise the treasury plan? Why can the percentage-of-sales method fail near the capacity limit of an indivisible production line?"
   },
   "Q212": {
     "reference": [
-      "PV(A)=110+110/1.10=210. PV(B)=115/1.10+115/1.10²≈199.59. B is cheaper by about 10.41 thousand despite its larger nominal total."
+      "PV(A)=110+110/1.10=210. PV(B)=115/1.10+115/1.10²≈199.59.",
+      "B is cheaper by about 10.41 thousand despite its larger nominal total."
     ],
     "common_errors": [
       "Discount every payment once; compare nominal totals only."
@@ -10414,11 +10766,13 @@
         ]
       ],
       "focus": "Timing of an annuity"
-    }
+    },
+    "followup": "If B requires an upfront fee, what is the largest fee you could accept before preferring A? Why does shifting the same positive cash payment one year later reduce its present value here? Would that always hold at zero interest?"
   },
   "Q213": {
     "reference": [
-      "等额年成本=购价/年金现值因子。A=60/(1/1.1+1/1.1²)=34.57；B约32.17，B较低。一次采购价忽略了更新频率。"
+      "等额年成本=购价/年金现值因子。A=60/(1/1.1+1/1.1²)=34.57；B约32.17，B较低。",
+      "一次采购价忽略了更新频率。"
     ],
     "common_errors": [
       "将两台的单周期净现值或单次成本直接比较；直接按寿命均摊而不折现。"
@@ -10462,11 +10816,13 @@
         ]
       ],
       "focus": "不同寿命设备的等额年成本"
-    }
+    },
+    "followup": "若确定工厂两年后关闭，采购经理能否直接按上述年成本选择B？等额年成本比较与无限更新链现值排序为什么一致？"
   },
   "Q214": {
     "reference": [
-      "当年相对“不做”的净贡献=110−30−25=55万元；租金是机会成本，旧产品被挤走是蚕食，12万元在两种选择下都已发生，不再扣。此数不等于整个项目NPV。"
+      "当年相对“不做”的净贡献=110−30−25=55万元；租金是机会成本，旧产品被挤走是蚕食，12万元在两种选择下都已发生，不再扣。",
+      "此数不等于整个项目NPV。"
     ],
     "common_errors": [
       "把自有资源视为免费；再次扣已不可收回的调研费。"
@@ -10509,11 +10865,14 @@
         ]
       ],
       "focus": "机会成本、沉没成本与蚕食"
-    }
+    },
+    "followup": "若旧产品即使不推出新品也会因竞争丢掉其中15万元贡献，项目预算该怎么改？为什么账面资产原值不能代替厂房机会成本？"
   },
   "Q215": {
     "reference": [
-      "The cash flows are −100, 55 and 75. NPV is −100+55/1.10+75/1.10²≈11.98 thousand. A shortfall in recovery lowers the final inflow and must not also be deducted elsewhere. The initial expenditure is unchanged; less pre-funded working capital is released."
+      "The cash flows are −100, 55 and 75. NPV is −100+55/1.10+75/1.10²≈11.98 thousand.",
+      "A shortfall in recovery lowers the final inflow and must not also be deducted elsewhere.",
+      "The initial expenditure is unchanged; less pre-funded working capital is released."
     ],
     "common_errors": [
       "Deducting 20 every year; including initial investment but omitting final recovery."
@@ -10557,11 +10916,14 @@
         ]
       ],
       "focus": "项目终结时的营运资本收回"
-    }
+    },
+    "followup": "If 8 of the final balance is now certain to be uncollectible, should the committee still approve on NPV grounds? Why does recovering working capital not itself create 20 of accounting profit?"
   },
   "Q216": {
     "reference": [
-      "Continue in the high state and sell in the low. Expected review-date value is (180+90)/2=135 versus 120 under forced continuation. Flexibility adds 15 at that date, not necessarily 15 in today's market value."
+      "Continue in the high state and sell in the low.",
+      "Expected review-date value is (180+90)/2=135 versus 120 under forced continuation.",
+      "Flexibility adds 15 at that date, not necessarily 15 in today's market value."
     ],
     "common_errors": [
       "Average demand before deciding; discount 135 without knowing risk or timing."
@@ -10605,11 +10967,15 @@
         ]
       ],
       "focus": "Abandonment as a real option"
-    }
+    },
+    "followup": "What contractual evidence would make the assumed sale value of 90 credible in a capital request? Why does the order of taking a maximum and taking an expectation matter here?"
   },
   "Q217": {
     "reference": [
-      "The straight bond gains value. Falling rates also make exercise more attractive to the issuer, limiting the callable bond's upside. Callable bond value equals comparable straight-debt value less the issuer's call option. Actual exercise depends on the terms and costs."
+      "The straight bond gains value.",
+      "Falling rates also make exercise more attractive to the issuer, limiting the callable bond's upside.",
+      "Callable bond value equals comparable straight-debt value less the issuer's call option.",
+      "Actual exercise depends on the terms and costs."
     ],
     "common_errors": [
       "Adding the issuer's call to the investor's bond value; assuming any rate decline triggers redemption."
@@ -10653,11 +11019,14 @@
         ]
       ],
       "focus": "可赎回债券与再投资风险"
-    }
+    },
+    "followup": "You are the issuer considering a call. Beyond comparing the two coupons, what would you calculate and verify? Why might convexity become negative near the effective call region? Does that describe all yields?"
   },
   "Q218": {
     "reference": [
-      "With no retention, price is 5/0.10=50. At 50% retention D1=2.5, g=4%, and price is 2.5/0.06≈41.67. Growth destroys value here because marginal reinvestment earns less than the equity hurdle."
+      "With no retention, price is 5/0.10=50.",
+      "At 50% retention D1=2.5, g=4%, and price is 2.5/0.06≈41.67.",
+      "Growth destroys value here because marginal reinvestment earns less than the equity hurdle."
     ],
     "common_errors": [
       "Holding the dividend constant while raising growth; comparing growth with zero instead of the hurdle."
@@ -10701,11 +11070,14 @@
         ]
       ],
       "focus": "Dividend growth versus reinvestment returns"
-    }
+    },
+    "followup": "What evidence would justify retaining the cash rather than increasing the payout? What happens to price when the marginal reinvestment return exactly equals the required return?"
   },
   "Q219": {
     "reference": [
-      "Unlevered beta=1.4/[1+0.75×0.8]=0.875. Target equity beta=0.875×(1+0.75×0.4)=1.1375. Equity cost=3%+1.1375×5%=8.6875%. This is an equity discount rate, not the rate for unlevered free cash flows. Group equity beta mixes the group's operating risk with its own financial leverage; neither need match this investment."
+      "Unlevered beta=1.4/[1+0.75×0.8]=0.875. Target equity beta=0.875×(1+0.75×0.4)=1.1375. Equity cost=3%+1.1375×5%=8.6875%.",
+      "This is an equity discount rate, not the rate for unlevered free cash flows.",
+      "Group equity beta mixes the group's operating risk with its own financial leverage; neither need match this investment."
     ],
     "common_errors": [
       "Ignoring the peer's leverage; discounting enterprise cash flow directly at 8.6875%."
@@ -10749,11 +11121,14 @@
         ]
       ],
       "focus": "可比公司的业务β与目标杠杆"
-    }
+    },
+    "followup": "The listed comparator exports most of its product, whereas the project serves a domestic market. How would you improve the peer set? If debt beta is materially positive, why should you not mechanically allocate all operating risk to equity?"
   },
   "Q220": {
     "reference": [
-      "不一定。抵押与契约可能降低新债要求的收益率和代理成本，但限制资产处置、分红和未来融资；还可能重分配旧债权人的回收顺位。要比较全部经济代价而非票息。"
+      "不一定。",
+      "抵押与契约可能降低新债要求的收益率和代理成本，但限制资产处置、分红和未来融资；还可能重分配旧债权人的回收顺位。",
+      "要比较全部经济代价而非票息。"
     ],
     "common_errors": [
       "把抵押视作无成本；认为所有债权人的安全性一起提高。"
@@ -10798,11 +11173,14 @@
         ]
       ],
       "focus": "债券契约、抵押与分红限制"
-    }
+    },
+    "followup": "规模扩张高度依赖新增授信时，你会要求在契约中协商哪一项？债务契约在什么机制下可能增加全体投资者的合计价值，而不只是重新分配？"
   },
   "Q221": {
     "reference": [
-      "The project adds 30 of terminal value for a cost of 20, so total NPV is 10. Yet equity at maturity is zero either way, and contributing 20 gives shareholders a net loss. Debt recovery rises from 70 to 100."
+      "The project adds 30 of terminal value for a cost of 20, so total NPV is 10.",
+      "Yet equity at maturity is zero either way, and contributing 20 gives shareholders a net loss.",
+      "Debt recovery rises from 70 to 100."
     ],
     "common_errors": [
       "Equating positive total NPV with positive equity NPV; assigning all 30 to stockholders."
@@ -10844,11 +11222,14 @@
         ]
       ],
       "focus": "债务悬置与放弃正NPV项目"
-    }
+    },
+    "followup": "What is the highest renegotiated debt payment that allows contributing shareholders to break even? Which payments also leave lenders no worse off? Why is this a debt-overhang example rather than an example of risk shifting?"
   },
   "Q222": {
     "reference": [
-      "Safe plan: firm 110, debt 100, equity 10. Risky plan: firm 105, debt (100+20)/2=60, equity (90+0)/2=45. Equity prefers risky even though expected firm value falls by 5."
+      "Safe plan: firm 110, debt 100, equity 10.",
+      "Risky plan: firm 105, debt (100+20)/2=60, equity (90+0)/2=45.",
+      "Equity prefers risky even though expected firm value falls by 5."
     ],
     "common_errors": [
       "Letting equity pay a negative amount in the low state; treating risky debt as worth 100."
@@ -10890,11 +11271,13 @@
         ]
       ],
       "focus": "Risk shifting with old debt"
-    }
+    },
+    "followup": "You are the lender before lending. Name a covenant that limits this behavior without banning all new investment. Would the shareholder ranking necessarily remain the same if there were no existing debt?"
   },
   "Q223": {
     "reference": [
-      "APV=−5+12−4=3 thousand, so accept under these assumptions. Operating flows and financing side effects can have different timing and risk; avoid counting shields once in the rate and again in cash flows."
+      "APV=−5+12−4=3 thousand, so accept under these assumptions.",
+      "Operating flows and financing side effects can have different timing and risk; avoid counting shields once in the rate and again in cash flows."
     ],
     "common_errors": [
       "Treating the unlevered NPV as the final result; omitting fees or counting tax shields twice."
@@ -10938,11 +11321,13 @@
         ]
       ],
       "focus": "调整现值法与发行成本"
-    }
+    },
+    "followup": "Suppose tax losses cut the present value of usable tax shields in half. What is the decision and what evidence should the committee request? Why might a constant WACC be less convenient when the loan amortization schedule is fixed in currency units?"
   },
   "Q224": {
     "reference": [
-      "当期现金分配金额可相同，但常规股利更容易形成未来持续派息预期，削减可能有信号与融资影响。特别股利明确其非经常性；仍需判断流动性和可行投资。"
+      "当期现金分配金额可相同，但常规股利更容易形成未来持续派息预期，削减可能有信号与融资影响。",
+      "特别股利明确其非经常性；仍需判断流动性和可行投资。"
     ],
     "common_errors": [
       "把一次性赔款当永久自由现金流；认为股利标签本身机械创造价值。"
@@ -10986,11 +11371,14 @@
         ]
       ],
       "focus": "股利承诺与临时现金流"
-    }
+    },
+    "followup": "怎样向股东解释本次分配而不过度暗示未来会持续增长？在信息对称、资本市场完美且投资政策固定的基准下，股利信号还能带来同样影响吗？"
   },
   "Q225": {
     "reference": [
-      "理论除权价=(4×20+12)/5=18.4元。每股旧股所附权利价值1.6元，四份权利价值6.4元；行权或卖权可维持财富。白白放弃可交易权利者会损失。"
+      "理论除权价=(4×20+12)/5=18.4元。",
+      "每股旧股所附权利价值1.6元，四份权利价值6.4元；行权或卖权可维持财富。",
+      "白白放弃可交易权利者会损失。"
     ],
     "common_errors": [
       "把1.6元的价格变化全当真实亏损；把一份权利当可买一整股。"
@@ -11033,11 +11421,13 @@
         ]
       ],
       "focus": "配股除权与股东财富"
-    }
+    },
+    "followup": "持有400股、手头现金不够认购的股东若可卖权，理论上能收到多少？为何市场认为募集资金将投负NPV项目时，18.4元不必是实际除权价？"
   },
   "Q226": {
     "reference": [
-      "Gross proceeds are 20m, fee 1m and net cash 19m. Money left on the table is (12−10)×2m=4m at the closing-price benchmark; this is not an additional cash fee or proof that all shares could have been sold for 12."
+      "Gross proceeds are 20m, fee 1m and net cash 19m.",
+      "Money left on the table is (12−10)×2m=4m at the closing-price benchmark; this is not an additional cash fee or proof that all shares could have been sold for 12."
     ],
     "common_errors": [
       "Subtract 4m from 19m as a second cash deduction; use old shares instead of new shares sold."
@@ -11081,11 +11471,14 @@
         ]
       ],
       "focus": "IPO underpricing versus cash fees"
-    }
+    },
+    "followup": "What evidence would you request before accusing the underwriter of deliberately underpricing? How can uncertainty about allocation deter uninformed investors from joining an apparently profitable average IPO?"
   },
   "Q227": {
     "reference": [
-      "PV of rent is 54/1.1+54/1.1²≈93.72. Net purchase cost is 100−S/1.1². Equality gives S=7.60; buying costs less above this amount, so a point choice requires the resale proceeds."
+      "PV of rent is 54/1.1+54/1.1²≈93.72.",
+      "Net purchase cost is 100−S/1.1².",
+      "Equality gives S=7.60; buying costs less above this amount, so a point choice requires the resale proceeds."
     ],
     "common_errors": [
       "Comparing unequal service periods; adding sale proceeds as a cost."
@@ -11129,11 +11522,13 @@
         ]
       ],
       "focus": "租赁与购置的现值边界"
-    }
+    },
+    "followup": "A dealer guarantees a headline price of 10, but transport and inspection deductions total 4. Which option do you recommend under the quoted terms? Why is discounting expected resale proceeds at a risk-free rate questionable if resale prices fall sharply in recessions?"
   },
   "Q228": {
     "reference": [
-      "股权=max(V−80,0)，依次0、0、60；债权=min(V,80)，依次50、80、80。股权具有向上的剩余索取权，债权收益有上限且低状态承受违约损失。"
+      "股权=max(V−80,0)，依次0、0、60；债权=min(V,80)，依次50、80、80。",
+      "股权具有向上的剩余索取权，债权收益有上限且低状态承受违约损失。"
     ],
     "common_errors": [
       "让股东在V=50时再支付30；把到期收益直接当今天的期权价格。"
@@ -11178,11 +11573,14 @@
         ]
       ],
       "focus": "将股权视为公司资产的看涨期权"
-    }
+    },
+    "followup": "若连续经营价值70而强制拍卖只能收回50，贷款人应只按面值80选处置方案吗？由三种到期收益能否直接算出今天的股权价格？"
   },
   "Q229": {
     "reference": [
-      "Immediate conversion is worth 840. The straight-bond benchmark is 780, so the convertible is worth at least max(840,780)=840. Remaining option value may matter; the available inputs do not determine the exact price."
+      "Immediate conversion is worth 840.",
+      "The straight-bond benchmark is 780, so the convertible is worth at least max(840,780)=840.",
+      "Remaining option value may matter; the available inputs do not determine the exact price."
     ],
     "common_errors": [
       "Adding 840 and 780; calling 840 the exact market price."
@@ -11228,11 +11626,13 @@
         ]
       ],
       "focus": "可转债的转股价值与纯债价值"
-    }
+    },
+    "followup": "A quote shows the bond at 825 while the stock is 42. What must you check before claiming a realizable discount to conversion value? Why might a straight bond with the same issuer but a different seniority fail as a hard lower bound?"
   },
   "Q230": {
     "reference": [
-      "企业净多头敞口是200万美元，若要完全锁定人民币收入，只需卖出200万美元远期。卖出1000万美元会使800万美元付款对应的美元需要另行买回，造成净空头风险。"
+      "企业净多头敞口是200万美元，若要完全锁定人民币收入，只需卖出200万美元远期。",
+      "卖出1000万美元会使800万美元付款对应的美元需要另行买回，造成净空头风险。"
     ],
     "common_errors": [
       "对销售额而非净现金流套保；混淆需要卖出与买入远期。"
@@ -11278,11 +11678,14 @@
         ]
       ],
       "focus": "经营性自然对冲与净外汇敞口"
-    }
+    },
+    "followup": "若进口款改在三个月后支付，能否简单沿用200万美元同期限远期？为什么在无税、无摩擦、投资者可自制套保的模型里，降低利润波动不必增加公司价值？"
   },
   "Q231": {
     "reference": [
-      "原50天，新55天，反而延长5天。存货和应收各缩短5天，却因付款提前15天而失去更多供应商信用。周期是天数，不等于利润。"
+      "原50天，新55天，反而延长5天。",
+      "存货和应收各缩短5天，却因付款提前15天而失去更多供应商信用。",
+      "周期是天数，不等于利润。"
     ],
     "common_errors": [
       "把应付天数也相加；只比较存货周转。"
@@ -11325,11 +11728,14 @@
         ]
       ],
       "focus": "现金周转周期与供应商信用"
-    }
+    },
+    "followup": "即便周期延长，如果供应商给折扣，财务经理应怎样权衡？用期末应收余额除以全年销售额估天数，旺季企业为何可能失真？"
   },
   "Q232": {
     "reference": [
-      "Month 1 before financing: −5, so borrow 15 to finish with 10. Month 2: 40 before repayment; repay 15 and end with 25. Net operating inflow over both months is 5 but the required line is 15."
+      "Month 1 before financing: −5, so borrow 15 to finish with 10.",
+      "Month 2: 40 before repayment; repay 15 and end with 25.",
+      "Net operating inflow over both months is 5 but the required line is 15."
     ],
     "common_errors": [
       "Borrow only 5, ignoring the 10 minimum; conclude no line because total net flow is positive."
@@ -11373,11 +11779,14 @@
         ]
       ],
       "focus": "Peak borrowing in a cash budget"
-    }
+    },
+    "followup": "A large payment now falls on day 3 but receipts arrive on day 28. Would a line of 15 still be safe? How does net working-capital financing differ from a negative-NPV investment in this example?"
   },
   "Q233": {
     "reference": [
-      "年成本=(T/C)F+(C/2)i。C*=√(2FT/i)=100000元，即10万元；平均现金5万元。此时全年转换约10次，固定成本和机会成本各约1000元。 匀速支用时余额从10万元线性降至0，所以一轮平均持有初始额的一半。"
+      "年成本=(T/C)F+(C/2)i。C*=√(2FT/i)=100000元，即10万元；平均现金5万元。",
+      "此时全年转换约10次，固定成本和机会成本各约1000元。",
+      "匀速支用时余额从10万元线性降至0，所以一轮平均持有初始额的一半。"
     ],
     "common_errors": [
       "把每次转换额当平均余额；万元与元混算。"
@@ -11421,11 +11830,13 @@
         ]
       ],
       "focus": "鲍莫尔现金管理模型"
-    }
+    },
+    "followup": "真实企业遇到支出时点不稳定，还能把5万元当作最低现金红线吗？若每次转换成本翻倍，其他不变，为什么最优转换额不是翻倍？"
   },
   "Q234": {
     "reference": [
-      "令违约概率p，期望净收益100(1−p)−80，故p<20%时正，p=20%打平。这个阈值适合新增订单，不自动适用于会替代现销的客户。"
+      "令违约概率p，期望净收益100(1−p)−80，故p<20%时正，p=20%打平。",
+      "这个阈值适合新增订单，不自动适用于会替代现销的客户。"
     ],
     "common_errors": [
       "把期望损失按利润20而不是应收100计算；把20%边界记为严格盈利。"
@@ -11468,11 +11879,13 @@
         ]
       ],
       "focus": "赊销的盈亏临界违约率"
-    }
+    },
+    "followup": "若客户愿在下单时支付不可退订金20元、余额80元按同一规则赊销，违约概率上限怎么变？若把原有现金客户也无差别改为赊销，为什么不能沿用这个阈值？"
   },
   "Q235": {
     "reference": [
-      "相关年成本=10000×50/Q+4Q/2，EOQ=√(2×10000×50/4)=500件；年订货和持有成本各1000元。引入数量折扣后进货价不再是各候选方案相同的常数。"
+      "相关年成本=10000×50/Q+4Q/2，EOQ=√(2×10000×50/4)=500件；年订货和持有成本各1000元。",
+      "引入数量折扣后进货价不再是各候选方案相同的常数。"
     ],
     "common_errors": [
       "把每年持有费直接乘Q；只比较单价不比较总成本。"
@@ -11514,11 +11927,15 @@
         ]
       ],
       "focus": "经济订货量与采购折扣"
-    }
+    },
+    "followup": "假设每批1000件可使全部进货每件便宜0.08元，持有费仍4元。500件与1000件哪种划算？在确定需求模型里，若只降低订货固定成本而不变更持有成本，最优频率如何变化？"
   },
   "Q236": {
     "reference": [
-      "Target shareholders earn a premium of 9. Original acquirer shareholders earn 12−9=3. The combined gain is 12. A willing target does not assure a gain for the buyer if its premium exceeds net synergy."
+      "Target shareholders earn a premium of 9.",
+      "Original acquirer shareholders earn 12−9=3.",
+      "The combined gain is 12.",
+      "A willing target does not assure a gain for the buyer if its premium exceeds net synergy."
     ],
     "common_errors": [
       "Treating the whole price as a net loss without recognizing the target's standalone value; giving all synergy to each party."
@@ -11562,11 +11979,13 @@
         ]
       ],
       "focus": "现金并购的价值归属"
-    }
+    },
+    "followup": "Due diligence finds previously omitted integration costs with PV of 5. What is the buyer's break-even bid now? Why is a larger combined company or higher EPS insufficient to identify a synergy?"
   },
   "Q237": {
     "reference": [
-      "重组期望支付84万元，现值84/1.1²≈69.42，低于立即清算72。名义回收较大不等于现值较大；若概率不是风险中性的，需另外处理风险。"
+      "重组期望支付84万元，现值84/1.1²≈69.42，低于立即清算72。",
+      "名义回收较大不等于现值较大；若概率不是风险中性的，需另外处理风险。"
     ],
     "common_errors": [
       "用84与72直接比较；用真实概率时又默认无风险贴现。"
@@ -11611,11 +12030,14 @@
         ]
       ],
       "focus": "清算价值、持续经营价值与展期"
-    }
+    },
+    "followup": "维持其他条款，两年内成功概率至少提高到多少，重组才不劣于清算？重组总价值较高时，为什么单类有担保债权人仍可能反对？"
   },
   "Q238": {
     "reference": [
-      "No. NPV is a value, not a distributable current cash flow. Forecast incremental amounts and dates accessible to the parent, including retained local use, later remittances, taxes and conversion; use currency-consistent discounting. A restriction need not destroy the entire trapped amount."
+      "No. NPV is a value, not a distributable current cash flow.",
+      "Forecast incremental amounts and dates accessible to the parent, including retained local use, later remittances, taxes and conversion; use currency-consistent discounting.",
+      "A restriction need not destroy the entire trapped amount."
     ],
     "common_errors": [
       "Treat the local NPV as cash available now; write off all restricted cash regardless of future use."
@@ -11659,11 +12081,13 @@
         ]
       ],
       "focus": "Local project cash flow versus parent cash flow"
-    }
+    },
+    "followup": "What two inputs would you verify with the treasury team before promising a parent dividend? When should home-currency and foreign-currency valuation methods agree?"
   },
   "Q239": {
     "reference": [
-      "设标的持股比例s，(1−s)×200≥120，故s≤40%。标的股东至少要保住60，即s≥30%；两方可谈区间30%至40%，端点一方恰好无增益。"
+      "设标的持股比例s，(1−s)×200≥120，故s≤40%。",
+      "标的股东至少要保住60，即s≥30%；两方可谈区间30%至40%，端点一方恰好无增益。"
     ],
     "common_errors": [
       "拿标的价值除以收购方独立价值；混淆持股比例与每股换股比率。"
@@ -11707,11 +12131,14 @@
         ]
       ],
       "focus": "换股并购的盈亏平衡持股比例"
-    }
+    },
+    "followup": "若双方定在35%，价值和协同收益如何分配？当不确定协同降低时，谁承担风险？已知让渡股权比例，要转换成“每股标的换几股收购方股票”，还缺什么？"
   },
   "Q240": {
     "reference": [
-      "PI分别为1.70、1.64、1.64。贪心选A后余4用不完，NPV4.2；B+C正好投资10，总NPV6.4，更好。不可分割使局部比率排序不等于全局组合最优。"
+      "PI分别为1.70、1.64、1.64。",
+      "贪心选A后余4用不完，NPV4.2；B+C正好投资10，总NPV6.4，更好。",
+      "不可分割使局部比率排序不等于全局组合最优。"
     ],
     "common_errors": [
       "只比较单个PI；把余额4假想成可投资任一项目的部分。"
@@ -11754,11 +12181,14 @@
         ]
       ],
       "focus": "资本配给下的不可分项目"
-    }
+    },
+    "followup": "若B和C争用同一销售渠道，合做会使总NPV损失3，现在怎么选？在什么条件下比率排序可以像“装背包”一样成为最优规则？"
   },
   "Q241": {
     "reference": [
-      "单位贡献40元。现金盈亏平衡量=120000/40=3000件；会计EBIT为零要求(120000+40000)/40=4000件。覆盖折旧并不必然覆盖投资资本要求的回报；金融盈亏平衡需看项目全期NPV。"
+      "单位贡献40元。",
+      "现金盈亏平衡量=120000/40=3000件；会计EBIT为零要求(120000+40000)/40=4000件。",
+      "覆盖折旧并不必然覆盖投资资本要求的回报；金融盈亏平衡需看项目全期NPV。"
     ],
     "common_errors": [
       "把折旧当现金支出；把EBIT为零当NPV为零。"
@@ -11802,11 +12232,13 @@
         ]
       ],
       "focus": "会计盈亏平衡与现金盈亏平衡"
-    }
+    },
+    "followup": "销量预计3500件，产线是否应立刻停产？还需知道什么？在什么额外假设下“现金盈亏平衡”可以直接由固定现金成本除以单位贡献得出？"
   },
   "Q242": {
     "reference": [
-      "实际利率=(1.1025/1.05)−1=5%。一致口径：100/1.05=95.24，或105/1.1025=95.24；错误混用给100/1.1025≈90.70，低估正现金流现值。"
+      "实际利率=(1.1025/1.05)−1=5%。",
+      "一致口径：100/1.05=95.24，或105/1.1025=95.24；错误混用给100/1.1025≈90.70，低估正现金流现值。"
     ],
     "common_errors": [
       "直接用名义率减通胀率当精确实际利率；把100和105各加一次通胀。"
@@ -11850,11 +12282,14 @@
         ]
       ],
       "focus": "名义与实际口径一致性"
-    }
+    },
+    "followup": "公司原材料价格预计涨8%、售价只涨3%，预算能否把净现金流整体乘1.05？若项目既有未来现金流入又有一笔金额很大的未来现金流出，错用名义率是否仍必然低估净现值？"
   },
   "Q243": {
     "reference": [
-      "8%描述平台留存商户在该平台口径下的平均增长，不代表总体。退出者、非接入者和支付渠道变化都可能造成偏差。需先界定目标总体和退出如何计入，再补抽样框、两期多渠道销售及入样概率。"
+      "8%描述平台留存商户在该平台口径下的平均增长，不代表总体。",
+      "退出者、非接入者和支付渠道变化都可能造成偏差。",
+      "需先界定目标总体和退出如何计入，再补抽样框、两期多渠道销售及入样概率。"
     ],
     "common_errors": [
       "把留存样本当全体；把平均增长率和总销售额增长率混为一谈。"
@@ -11916,11 +12351,13 @@
         "chapter": 1,
         "query": "随机抽样"
       }
-    }
+    },
+    "followup": "如果一周内只能取得商户登记名册和分行业数量，你会如何改报表？按行业重加权何时能识别总体平均增长率？"
   },
   "Q244": {
     "reference": [
-      "均值x为20、y为21，离差乘积和140，x离差平方和200，斜率0.7，截距7。x=40时预测35千元；x改用元后斜率0.0007，输入40000，预测仍是35千元。"
+      "均值x为20、y为21，离差乘积和140，x离差平方和200，斜率0.7，截距7。",
+      "x=40时预测35千元；x改用元后斜率0.0007，输入40000，预测仍是35千元。"
     ],
     "common_errors": [
       "把y的单位也改掉；将样本外预测当因果增量。"
@@ -11985,11 +12422,14 @@
         ]
       ],
       "focus": "OLS slope, intercept, and units"
-    }
+    },
+    "followup": "Should the manager rely on these results to approve a 40,000-yuan advertising budget for a fourth store? Why does the slope change when the expenditure unit changes, while fitted values remain identical? Explain from the least-squares objective."
   },
   "Q245": {
     "reference": [
-      "Regress rent and area separately on distance, then regress residual rent on residual area. The slope equals the area coefficient in the multiple regression. If no residual variation in area remains, its partial slope cannot be separately estimated."
+      "Regress rent and area separately on distance, then regress residual rent on residual area.",
+      "The slope equals the area coefficient in the multiple regression.",
+      "If no residual variation in area remains, its partial slope cannot be separately estimated."
     ],
     "common_errors": [
       "Residualizing on different samples; interpreting an unidentifiable coefficient as zero."
@@ -12040,11 +12480,13 @@
         ]
       ],
       "focus": "Residualizing a regressor"
-    }
+    },
+    "followup": "Which apartments would you try to add before advising a leasing team on the price of another square meter? Write the partial slope as a ratio of sums. Why does residualizing the rent not change the numerator once area has been residualized?"
   },
   "Q246": {
     "reference": [
-      "差0.20，差的方差0.01+0.01−2×0.006=0.008，标准误约0.0894，统计量约2.24，可拒绝相等。各自的检验比较的是本系数与零，不是彼此。"
+      "差0.20，差的方差0.01+0.01−2×0.006=0.008，标准误约0.0894，统计量约2.24，可拒绝相等。",
+      "各自的检验比较的是本系数与零，不是彼此。"
     ],
     "common_errors": [
       "用两个标准误直接相加；漏掉协方差。"
@@ -12108,11 +12550,14 @@
         ]
       ],
       "focus": "Testing equality of two coefficients"
-    }
+    },
+    "followup": "Even if their coefficients differ significantly, should the company immediately move its entire budget from channel B to channel A? Reparameterize the model so that testing equality of the two coefficients is equivalent to testing one new coefficient against zero. Which explanatory variables would you construct?"
   },
   "Q247": {
     "reference": [
-      "F=((130−100)/3)/(100/50)=5, above 2.79. Reject the joint zero restrictions. This does not imply all quarters differ or that the indicators improve forecasts out of sample."
+      "F=((130−100)/3)/(100/50)=5, above 2.79.",
+      "Reject the joint zero restrictions.",
+      "This does not imply all quarters differ or that the indicators improve forecasts out of sample."
     ],
     "common_errors": [
       "Using restricted residual degrees of freedom; saying every seasonal coefficient is significant."
@@ -12162,11 +12607,14 @@
         ]
       ],
       "focus": "Joint restrictions and an F test"
-    }
+    },
+    "followup": "How would you check whether the extra indicators help quarterly inventory planning? If quarterly errors are serially correlated, what part of your F-test argument breaks?"
   },
   "Q248": {
     "reference": [
-      "不能。一致性是样本增大时趋向目标参数；若遗漏的需求冲击同时提高价格和销量，简单回归可以精确地收敛到相关斜率而非需求因果效应。标准误变小不等于识别假设成立。"
+      "不能。",
+      "一致性是样本增大时趋向目标参数；若遗漏的需求冲击同时提高价格和销量，简单回归可以精确地收敛到相关斜率而非需求因果效应。",
+      "标准误变小不等于识别假设成立。"
     ],
     "common_errors": [
       "把估得准理解为估得对；把标准误当作偏误大小。"
@@ -12218,11 +12666,13 @@
         ]
       ],
       "focus": "大样本不能消除系统偏差"
-    }
+    },
+    "followup": "电商主管只有这份超大历史数据，想决定涨价。你会先做什么而非继续采样？在一元线性模型中用协方差写出这种不一致的来源。"
   },
   "Q249": {
     "reference": [
-      "导数8−0.4x，在5处为6，在20处为0；驻点20在样本外。最大订单量也不等于最大利润，模型未含广告成本。"
+      "导数8−0.4x，在5处为6，在20处为0；驻点20在样本外。",
+      "最大订单量也不等于最大利润，模型未含广告成本。"
     ],
     "common_errors": [
       "将二次项系数当边际效应；忽视支持域。"
@@ -12273,11 +12723,15 @@
         ]
       ],
       "focus": "二次项与支持域"
-    }
+    },
+    "followup": "若每单位广告成本3、每份订单边际贡献为1，限在观察范围内，模型给什么候选值？如何构造x=5处边际效应的标准误？"
   },
   "Q250": {
     "reference": [
-      "Both intervals include uncertainty about the conditional mean. An individual outcome also contains its own unpredictable disturbance. Under independent homoskedastic errors the individual prediction variance adds the error variance. Misspecification, changing variance or a new population can invalidate textbook coverage."
+      "Both intervals include uncertainty about the conditional mean.",
+      "An individual outcome also contains its own unpredictable disturbance.",
+      "Under independent homoskedastic errors the individual prediction variance adds the error variance.",
+      "Misspecification, changing variance or a new population can invalidate textbook coverage."
     ],
     "common_errors": [
       "Equating uncertainty about a future realization with uncertainty about its conditional mean."
@@ -12329,11 +12783,13 @@
         ]
       ],
       "focus": "Individual prediction versus a mean response"
-    }
+    },
+    "followup": "Which interval fits a minimum cash reserve for one planned store, and what additional choice is needed? If the disturbance variance differs by size, are robust slope standard errors alone enough for an individual interval?"
   },
   "Q251": {
     "reference": [
-      "令h=max(x−100,0)，回归y=a+bx+ch+u；左斜率b、右斜率b+c，检验c=0。连续性由构造保证；授信额度可能由企业需求或信用决定，形状本身不识别因果。"
+      "令h=max(x−100,0)，回归y=a+bx+ch+u；左斜率b、右斜率b+c，检验c=0。",
+      "连续性由构造保证；授信额度可能由企业需求或信用决定，形状本身不识别因果。"
     ],
     "common_errors": [
       "只加超过100的虚拟变量会改变截距，不是只改斜率。"
@@ -12385,11 +12841,13 @@
         ]
       ],
       "focus": "分段线性与阈值"
-    }
+    },
+    "followup": "业务经理希望找出额度接近100的异常用款账户，你会如何使用而不误用拟合值？若允许在100处出现水平跳跃，该加什么项，又需要什么样的样本支持？"
   },
   "Q252": {
     "reference": [
-      "地区均值误差的方差分别为σ²/n，逆方差权重正比n，故权重比1:4:9，等价于对变量及截距列乘√n再作OLS。理由是提高该模型下的效率，不是单凭大地区更重要。"
+      "地区均值误差的方差分别为σ²/n，逆方差权重正比n，故权重比1:4:9，等价于对变量及截距列乘√n再作OLS。",
+      "理由是提高该模型下的效率，不是单凭大地区更重要。"
     ],
     "common_errors": [
       "把权重设成√n后再按软件权重平方根变换一次；将抽样权重和效率权重混同。"
@@ -12456,11 +12914,13 @@
         ]
       ],
       "focus": "Weighting regressions on group means"
-    }
+    },
+    "followup": "If loans handled by the same branch are influenced by the same collection staff, why could the original weighting scheme place too much trust in large regions? If every pair of individual disturbances within a region has correlation ρ, how does this affect the variance of the mean disturbance?"
   },
   "Q253": {
     "reference": [
-      "Cov(w,y)=2Var(x)=6，Var(w)=4，故斜率极限1.5；可靠性比率为3/4，样本更大不会消除衰减。"
+      "Cov(w,y)=2Var(x)=6，Var(w)=4，故斜率极限1.5。",
+      "可靠性比率为3/4，样本更大不会消除衰减。"
     ],
     "common_errors": [
       "把噪声只当作标准误增加；认为所有测量误差都必然向零偏。"
@@ -12527,11 +12987,14 @@
         ]
       ],
       "focus": "Measurement error in a regressor"
-    }
+    },
+    "followup": "The available budget could replace all sensors or install an independent second meter in a small sample of firms. How would you investigate the measurement problem before making that choice? If instead the outcome y is measured with independent mean-zero noise while x is observed accurately, is the probability limit of the slope still 1.5?"
   },
   "Q254": {
     "reference": [
-      "The first file is right-censored: affected borrowers remain but true balance is only known to exceed 100. The second is truncated: those borrowers do not appear. The conditional mean of a capped outcome and the conditional mean in a selected sample need not match the mean of the original balance."
+      "The first file is right-censored: affected borrowers remain but true balance is only known to exceed 100.",
+      "The second is truncated: those borrowers do not appear.",
+      "The conditional mean of a capped outcome and the conditional mean in a selected sample need not match the mean of the original balance."
     ],
     "common_errors": [
       "Treating 100 as a precise balance; assuming missing high-balance borrowers resemble those retained."
@@ -12583,11 +13046,13 @@
         ]
       ],
       "focus": "Censoring versus truncation"
-    }
+    },
+    "followup": "With only the first file, what can you safely tell management about a high-balance segment? Which likelihood contribution would a right-censored observation make under a parametric conditional distribution F? Contrast it with a retained observation from the truncated sample."
   },
   "Q255": {
     "reference": [
-      "一次性脉冲在当月、下月、下下月、以后增量分别为0.8、0.4、−0.1、0；永久提高对应0.8、1.2、1.1、1.1。长期水平差为1.1，不是一次性冲击在每个月的效果。"
+      "一次性脉冲在当月、下月、下下月、以后增量分别为0.8、0.4、−0.1、0；永久提高对应0.8、1.2、1.1、1.1。",
+      "长期水平差为1.1，不是一次性冲击在每个月的效果。"
     ],
     "common_errors": [
       "把脉冲响应的累计和当每期响应；忽略负滞后项。"
@@ -12637,11 +13102,14 @@
         ]
       ],
       "focus": "分布滞后与长期乘数"
-    }
+    },
+    "followup": "若只试投一个月，评估报告至少应覆盖几个月销量？检验长期乘数等于1时，为何不能直接把三个系数标准误相加？"
   },
   "Q256": {
     "reference": [
-      "Impact is 1 today, 0.8 next period and 0.64 two periods later. After h periods it is 0.8^h and tends to zero. A long-lived effect is not a change in the unconditional mean."
+      "Impact is 1 today, 0.8 next period and 0.64 two periods later.",
+      "After h periods it is 0.8^h and tends to zero.",
+      "A long-lived effect is not a change in the unconditional mean."
     ],
     "common_errors": [
       "Reporting the sum of responses as the effect in period two; equating persistence with a unit root."
@@ -12691,11 +13159,14 @@
         ]
       ],
       "focus": "Persistence and a temporary shock"
-    }
+    },
+    "followup": "A team wants to replenish inventory as if today's demand jump were permanent. What would you put in its forecast? If the coefficient were exactly one, would the same stationary interpretation survive?"
   },
   "Q257": {
     "reference": [
-      "点估计没变，t从3降到约1.33。不拒绝零不等于真实效应为零。HAC在适当弱依赖条件下调整序列相关和异方差对推断的影响，本身不修复内生性。"
+      "点估计没变，t从3降到约1.33。",
+      "不拒绝零不等于真实效应为零。",
+      "HAC在适当弱依赖条件下调整序列相关和异方差对推断的影响，本身不修复内生性。"
     ],
     "common_errors": [
       "把标准误变化说成系数变化；把不显著当零效应。"
@@ -12746,11 +13217,13 @@
         ]
       ],
       "focus": "连续月份误差与区间估计"
-    }
+    },
+    "followup": "如果投委会仍要决定是否上线，该补哪项证据，而不是挑一个较小的标准误？HAC带宽为何不能无限放大或直接取零？"
   },
   "Q258": {
     "reference": [
-      "按各期权重，第一期15、第二期17；固定第一期组权重计算第二期也是15，组间权重改变可解释全部总体均值差。不能据此断言任何同一工人涨薪或无人涨薪。"
+      "按各期权重，第一期15、第二期17；固定第一期组权重计算第二期也是15，组间权重改变可解释全部总体均值差。",
+      "不能据此断言任何同一工人涨薪或无人涨薪。"
     ],
     "common_errors": [
       "把平均数变化当作个人工资变化；把组均值不变当作每个人不变。"
@@ -12801,11 +13274,13 @@
         ]
       ],
       "focus": "构成变化与重复横截面"
-    }
+    },
+    "followup": "人力部门该同时展示哪两个指标，才不掩盖岗位结构的变化？按学历两组标准化后，能否排除所有构成影响？"
   },
   "Q259": {
     "reference": [
-      "对每家商户每个变量减去其时间均值，yᵢₜ−ȳᵢ=β(xᵢₜ−x̄ᵢ)+(uᵢₜ−ūᵢ)，固定项消失。仅含商户效应与时长的模型中，从不变时长的商户对时长的组内平方和为零；时间不变地区变量的直接系数不能单独估计。"
+      "对每家商户每个变量减去其时间均值，yᵢₜ−ȳᵢ=β(xᵢₜ−x̄ᵢ)+(uᵢₜ−ūᵢ)，固定项消失。",
+      "仅含商户效应与时长的模型中，从不变时长的商户对时长的组内平方和为零；时间不变地区变量的直接系数不能单独估计。"
     ],
     "common_errors": [
       "说固定效应删除了所有固定商户的全部数据；把组内斜率视作跨地区比较。"
@@ -12857,11 +13332,14 @@
         ]
       ],
       "focus": "组内变换与无组内变异"
-    }
+    },
+    "followup": "仅有季节旺季的店铺延长营业，你会怎样检验这个建议可否推广？固定效应为何不能消掉随时间变化的当地客流冲击？"
   },
   "Q260": {
     "reference": [
-      "The breakdown is a current output shock that changes a future regressor. Strict exogeneity requires the current disturbance to be mean-independent, conditional on the whole regressor history and the plant effect, including future employment. Removing time-invariant productivity does not remove this feedback."
+      "The breakdown is a current output shock that changes a future regressor.",
+      "Strict exogeneity requires the current disturbance to be mean-independent, conditional on the whole regressor history and the plant effect, including future employment.",
+      "Removing time-invariant productivity does not remove this feedback."
     ],
     "common_errors": [
       "Claiming that future decisions cannot matter for fixed-effects estimation; thinking a plant dummy fixes reverse timing."
@@ -12913,11 +13391,13 @@
         ]
       ],
       "focus": "Feedback and strict exogeneity"
-    }
+    },
+    "followup": "What records would you request before evaluating a proposed staffing increase? Using two dates, why might first differencing fail even if current staffing is predetermined?"
   },
   "Q261": {
     "reference": [
-      "邀请ITT为400元/月，参训率一阶段差0.40，Wald比率400/0.40=1000元/月。上述假设与相关性下，这是受邀请而改变参训行为者的平均参训效应，不是全体的平均效应。"
+      "邀请ITT为400元/月，参训率一阶段差0.40，Wald比率400/0.40=1000元/月。",
+      "上述假设与相关性下，这是受邀请而改变参训行为者的平均参训效应，不是全体的平均效应。"
     ],
     "common_errors": [
       "把1000当成发送每份邀请的收益；用70%而非两组参训差作分母。"
@@ -12982,11 +13462,13 @@
         ]
       ],
       "focus": "Random invitation, noncompliance and local effects"
-    }
+    },
+    "followup": "The government controls invitations rather than actual enrollment. Should its budget analysis start from 400 or 1,000 yuan? What other quantities are relevant? If invited individuals also receive job referrals even when they do not attend training, why would the Wald ratio no longer have the interpretation above?"
   },
   "Q262": {
     "reference": [
-      "均衡点同时受供需冲击，价格会与需求误差相关。风浪需要影响捕捞供给从而移动价格，又不能通过到港消费、品质、运输或未控制季节直接改变需求；还应检查价格有足够第一阶段变化。"
+      "均衡点同时受供需冲击，价格会与需求误差相关。",
+      "风浪需要影响捕捞供给从而移动价格，又不能通过到港消费、品质、运输或未控制季节直接改变需求；还应检查价格有足够第一阶段变化。"
     ],
     "common_errors": [
       "单凭风浪是自然现象就断言外生；把均衡点连线当需求。"
@@ -13036,11 +13518,13 @@
         ]
       ],
       "focus": "供给移动与需求识别"
-    }
+    },
+    "followup": "如果风浪同时让游客减少，该如何为销量预测与价格因果分析分别选策略？若只有需求收入变量，不含独立移动供给的变量，为什么难由均衡观测单独识别需求斜率？"
   },
   "Q263": {
     "reference": [
-      "Baseline odds are 0.1/0.9=1/9; new odds are 2/9; new probability is 2/11≈0.1818, an increase of 8.18 percentage points. It is not a doubling of the probability."
+      "Baseline odds are 0.1/0.9=1/9; new odds are 2/9; new probability is 2/11≈0.1818, an increase of 8.18 percentage points.",
+      "It is not a doubling of the probability."
     ],
     "common_errors": [
       "Confusing odds with probabilities; interpreting an adjusted association as a causal default trigger."
@@ -13092,11 +13576,14 @@
         ]
       ],
       "focus": "Odds ratios and absolute risk"
-    }
+    },
+    "followup": "Would you quote the same percentage-point surcharge effect for a pool with baseline risk 0.50? Why does a constant coefficient on the indicator not imply a constant discrete change in predicted probability?"
   },
   "Q264": {
     "reference": [
-      "随机划分验证的是批准样本分布。拒贷可能由与潜在违约相关的审核变量决定，且某些风险区间几乎从未放款。拒贷不是违约，也不是未违约；其反事实无法从现有标签直接核验。"
+      "随机划分验证的是批准样本分布。",
+      "拒贷可能由与潜在违约相关的审核变量决定，且某些风险区间几乎从未放款。",
+      "拒贷不是违约，也不是未违约；其反事实无法从现有标签直接核验。"
     ],
     "common_errors": [
       "把缺失标签编码为0或1；把批准样本AUC推广到全体。"
@@ -13147,11 +13634,13 @@
         ]
       ],
       "focus": "批准样本中的违约标签"
-    }
+    },
+    "followup": "在不能随意扩大授信时，你会如何向风控委员会报告这个模型？用审批概率倒数加权，要补哪些条件？"
   },
   "Q265": {
     "reference": [
-      "A投诉率为每万笔2件，B为4件。令n为交易笔数，E(C给定x,n)=n×exp(xβ)，即对数均值=ln n+xβ，ln n是系数固定为1的偏移项；这样比较的是暴露量可比的投诉率。"
+      "A投诉率为每万笔2件，B为4件。",
+      "令n为交易笔数，E(C给定x,n)=n×exp(xβ)，即对数均值=ln n+xβ，ln n是系数固定为1的偏移项；这样比较的是暴露量可比的投诉率。"
     ],
     "common_errors": [
       "看20大于4就认定A更差；把带零的投诉次数直接取对数。"
@@ -13202,11 +13691,13 @@
         ]
       ],
       "focus": "计数回归中的暴露量"
-    }
+    },
+    "followup": "应先检查B还是A？还有哪些信息会改变结论？若投诉数方差超过均值，但条件均值形式正确，Poisson伪极大似然还能用吗？"
   },
   "Q266": {
     "reference": [
-      "MAE：A=2，B=7/3≈2.33，选A。RMSE：A=√12≈3.46，B=√(19/3)≈2.52，选B。平方损失对极端错误惩罚更重；三期不足以断言谁普遍更优。"
+      "MAE：A=2，B=7/3≈2.33，选A。RMSE：A=√12≈3.46，B=√(19/3)≈2.52，选B。",
+      "平方损失对极端错误惩罚更重；三期不足以断言谁普遍更优。"
     ],
     "common_errors": [
       "拿训练期拟合度代替样本外误差；先对误差取平均再平方。"
@@ -13272,11 +13763,14 @@
         ]
       ],
       "focus": "Forecast loss and time-based validation"
-    }
+    },
+    "followup": "If inventory shortages are much more costly than excess inventory, is either metric suitable by itself? Which type of loss function would you consider? Why might shuffling the observations before cross-validation give an overly optimistic impression of time-series forecast performance?"
   },
   "Q267": {
     "reference": [
-      "Predicted Δp is −1, reducing the deviation from 4 to 3 if q is unchanged. One quarter of the prior disequilibrium is corrected per period, not one quarter of the price level. The coefficient alone does not establish structural causality."
+      "Predicted Δp is −1, reducing the deviation from 4 to 3 if q is unchanged.",
+      "One quarter of the prior disequilibrium is corrected per period, not one quarter of the price level.",
+      "The coefficient alone does not establish structural causality."
     ],
     "common_errors": [
       "Ignoring the sign; treating adjustment as an exact four-period return to equilibrium."
@@ -13326,11 +13820,14 @@
         ]
       ],
       "focus": "The sign of an error-correction term"
-    }
+    },
+    "followup": "Would you place a trade solely on this estimate when the spread widens to four units? If q is fixed and future shocks are zero, how much of the initial deviation remains after two adjustments?"
   },
   "Q268": {
     "reference": [
-      "比较阈值两侧极近样本的结果条件均值极限。需要无处理时潜在结果随评分连续，不能精准操纵跨线，阈值处没有同时变化的其他干预。可检查评分堆积、事前特征和多种带宽。得到的是临界企业的局部效果，不能直接外推到60分。"
+      "比较阈值两侧极近样本的结果条件均值极限。",
+      "需要无处理时潜在结果随评分连续，不能精准操纵跨线，阈值处没有同时变化的其他干预。",
+      "可检查评分堆积、事前特征和多种带宽。得到的是临界企业的局部效果，不能直接外推到60分。"
     ],
     "common_errors": [
       "把所有高分与低分企业均值差当局部跳跃；认为分数密度检验通过即证明所有假设。"
@@ -13382,11 +13879,14 @@
         ]
       ],
       "focus": "阈值评估的局部解释"
-    }
+    },
+    "followup": "市政府打算把门槛降至60，你最希望取得什么增量证据？若80分处获得的不是券而是“申请资格”，部分有资格者不申领，应如何调整解释？"
   },
   "Q269": {
     "reference": [
-      "不同意。技能是处理后变量，控制它截断培训经技能影响工资的路径，也可能经努力产生碰撞偏差。随机分配保障的是未控制处理后变量时的组间总效应；含技能系数并不自动成为直接效应。"
+      "不同意。",
+      "技能是处理后变量，控制它截断培训经技能影响工资的路径，也可能经努力产生碰撞偏差。",
+      "随机分配保障的是未控制处理后变量时的组间总效应；含技能系数并不自动成为直接效应。"
     ],
     "common_errors": [
       "把所有可观测变量都当应控制的混杂因素；把系数缩小直接解读为中介效应。"
@@ -13438,11 +13938,14 @@
         ]
       ],
       "focus": "机制变量与处理后控制"
-    }
+    },
+    "followup": "如果主办方既关心是否续办，也想知道如何改课程，你会提交哪两组结果？为何培训随机并不意味着给定期后技能后，培训与未观察努力仍独立？"
   },
   "Q270": {
     "reference": [
-      "The chance is 1−0.95²⁰≈0.6415. Bonferroni uses 0.05/20=0.0025; 0.018 does not pass. The 0.6415 calculation assumes independence, whereas the Bonferroni bound does not."
+      "The chance is 1−0.95²⁰≈0.6415.",
+      "Bonferroni uses 0.05/20=0.0025; 0.018 does not pass.",
+      "The 0.6415 calculation assumes independence, whereas the Bonferroni bound does not."
     ],
     "common_errors": [
       "Treating 0.018 as a confirmatory single test; confusing the familywise probability with the expected number of false positives."
@@ -13493,11 +13996,14 @@
         ]
       ],
       "focus": "Multiple testing in a pilot"
-    }
+    },
+    "followup": "The product team must choose a candidate now. How can it use this signal without claiming the effect is confirmed? If all 20 tests share one control group, which numerical expression no longer follows, and why can Bonferroni still control the familywise error?"
   },
   "Q271": {
     "reference": [
-      "追问处理变化/冲击相关的层级和独立城市数。企业聚类只允许同企业内部相关，不能覆盖同城不同企业相关；城市聚类更吻合该误差结构，但只有12个城市，常规大群组近似可能不稳。固定效应并不自动消除地方时变冲击。"
+      "追问处理变化/冲击相关的层级和独立城市数。",
+      "企业聚类只允许同企业内部相关，不能覆盖同城不同企业相关；城市聚类更吻合该误差结构，但只有12个城市，常规大群组近似可能不稳。",
+      "固定效应并不自动消除地方时变冲击。"
     ],
     "common_errors": [
       "把6000家企业当作6000个独立政策冲击；认定任何聚类修正都能消除政策选择偏误。"
@@ -13549,11 +14055,14 @@
         ]
       ],
       "focus": "政策层级与聚类推断"
-    }
+    },
+    "followup": "追加预算可用于每城多访500家或增加可比城市，应优先比较什么？除了改聚类层级，如何判断区间结论对少数城市的依赖？"
   },
   "Q272": {
     "reference": [
-      "Gross savings are 20×(1.5−0.5)=20, leaving 12 after scheduling costs. Timing and peak capacity needs may change with no change in energy. A bill reduction is not automatically an equal social cost saving."
+      "Gross savings are 20×(1.5−0.5)=20, leaving 12 after scheduling costs.",
+      "Timing and peak capacity needs may change with no change in energy.",
+      "A bill reduction is not automatically an equal social cost saving."
     ],
     "common_errors": [
       "Treating off-peak use as entirely new energy; equating a lower bill with regionwide savings."
@@ -13623,11 +14132,14 @@
         "chapter": 21,
         "query": "成本最小化"
       }
-    }
+    },
+    "followup": "What extra daily equipment-wear cost could the firm absorb before the shift stops paying? What would you monitor? How would you test whether pricing caused the shift rather than cooler weather?"
   },
   "Q273": {
     "reference": [
-      "Outlay is 1,000; covered sales are 4,000; incremental sales are 40×40=1,600. Purchases by the other 60 are not additional. This does not identify total welfare or economy-wide consumption."
+      "Outlay is 1,000; covered sales are 4,000; incremental sales are 40×40=1,600.",
+      "Purchases by the other 60 are not additional.",
+      "This does not identify total welfare or economy-wide consumption."
     ],
     "common_errors": [
       "Calling 4,000/1,000 a net multiplier; equating incremental revenue with welfare."
@@ -13693,11 +14205,13 @@
         "chapter": 19,
         "query": "随机分配 实验"
       }
-    }
+    },
+    "followup": "With a 25% merchant gross margin and a platform charge of 3 per voucher redeemed, what is incremental gross profit net of that charge? How would randomly allocated eligibility identify an effect without comparing redeemers with non-redeemers?"
   },
   "Q274": {
     "reference": [
-      "应收增加2×15=30万元，全年融资成本约1.8万元。确认收入早于收现，供应商及工资支付并未顺延。"
+      "应收增加2×15=30万元，全年融资成本约1.8万元。",
+      "确认收入早于收现，供应商及工资支付并未顺延。"
     ],
     "common_errors": [
       "把30万元都当成本；将期间销售额误作余额。"
@@ -13759,11 +14273,14 @@
         "chapter": 28,
         "query": "信用期间 应收账款"
       }
-    }
+    },
+    "followup": "客户提出提前15天付款但每次扣0.15%；与借款相比如何比较？从观察到的账期长与违约多，能否断言延长账期导致违约？"
   },
   "Q275": {
     "reference": [
-      "No abatement costs 5,000; A costs 800+80×50=4,800; A plus B costs 1,400+70×50=4,900. A alone minimizes cost. Tax or permit payments can be transfers, not a direct measure of marginal damage."
+      "No abatement costs 5,000; A costs 800+80×50=4,800; A plus B costs 1,400+70×50=4,900.",
+      "A alone minimizes cost.",
+      "Tax or permit payments can be transfers, not a direct measure of marginal damage."
     ],
     "common_errors": [
       "Choosing both measures solely because they cut most emissions; confusing transfers with real resource use."
@@ -13833,11 +14350,13 @@
         "chapter": 35,
         "query": "外部效应 排放"
       }
-    }
+    },
+    "followup": "Above what carbon price would both measures strictly lower compliance cost? What else matters before irreversible investment? Must a traded allowance price equal marginal social damage from emissions?"
   },
   "Q276": {
     "reference": [
-      "Payment per claim is 800; expected payment is 40. With zero deductible and unchanged behavior it becomes 50, but reduced precaution or changed enrollment can raise frequency or risk composition."
+      "Payment per claim is 800; expected payment is 40.",
+      "With zero deductible and unchanged behavior it becomes 50, but reduced precaution or changed enrollment can raise frequency or risk composition."
     ],
     "common_errors": [
       "Calling 40 the expected social loss; ignoring behavior when changing the contract."
@@ -13895,11 +14414,13 @@
         "chapter": 38,
         "query": "逆向选择 道德风险"
       }
-    }
+    },
+    "followup": "How would an insurer distinguish a newly risky pool from changed behavior by existing customers? Explain moral hazard and adverse selection in this specific reform."
   },
   "Q277": {
     "reference": [
-      "The estimate is (80−100)−(78−90)=−8 tons; controls also fell by 12. A causal claim requires parallel untreated trends and no confounding shocks specific to one group."
+      "The estimate is (80−100)−(78−90)=−8 tons; controls also fell by 12.",
+      "A causal claim requires parallel untreated trends and no confounding shocks specific to one group."
     ],
     "common_errors": [
       "Treating −8 tons as an eight-percent change; interpreting a group estimate as firm-level verified offsets."
@@ -13977,11 +14498,13 @@
         "chapter": 13,
         "query": "双重差分 政策评估"
       }
-    }
+    },
+    "followup": "What would you check before a bank advertised eight verified additional tons of abatement per borrower? Suppose participants were already scheduled to retire old plants. What bias could result?"
   },
   "Q278": {
     "reference": [
-      "不说明。新增25单可能增加匹配价值，原有乘客支付更多，也有低支付能力者被排除；总福利还需出行价值、司机机会成本、等待时间与原先配给方式。"
+      "不说明。",
+      "新增25单可能增加匹配价值，原有乘客支付更多，也有低支付能力者被排除；总福利还需出行价值、司机机会成本、等待时间与原先配给方式。"
     ],
     "common_errors": [
       "以成交增长直接证明人人受益；把乘客支付转移全部视为社会成本。"
@@ -14043,11 +14566,13 @@
         "chapter": 14,
         "query": "消费者剩余 配给"
       }
-    }
+    },
+    "followup": "若平台要兼顾急需出行者且预算有限，可试什么政策并监控哪些数据？原本用排队而非价格配给，为什么观察到的原价不能直接代表出行的全成本？"
   },
   "Q279": {
     "reference": [
-      "试验后仅高需求时投：−10+0.5×50+0.5×0=15万元；立即承诺期望净现值0.5×150+0.5×70−100=10万元。净优势5，来自低状态可放弃。"
+      "试验后仅高需求时投：−10+0.5×50+0.5×0=15万元；立即承诺期望净现值0.5×150+0.5×70−100=10万元。",
+      "净优势5，来自低状态可放弃。"
     ],
     "common_errors": [
       "低需求仍强制投资；把试验费在两个状态重复相加。"
@@ -14107,11 +14632,13 @@
         "chapter": 7,
         "query": "实物期权 放弃期权"
       }
-    }
+    },
+    "followup": "试验成本最高可到多少仍不比立即投资差？需防什么实施风险？若试验结果完全不能区分状态，为何重复上式会高估价值？"
   },
   "Q280": {
     "reference": [
-      "It is net long USD 0.3 million, which it could sell forward. Selling the entire USD 1 million overhedges by 0.7 million and creates a net short-dollar position."
+      "It is net long USD 0.3 million, which it could sell forward.",
+      "Selling the entire USD 1 million overhedges by 0.7 million and creates a net short-dollar position."
     ],
     "common_errors": [
       "Adding same-currency inflows and outflows rather than netting; treating sales as the net exposure."
@@ -14178,11 +14705,13 @@
         "chapter": 31,
         "query": "汇率风险 敞口"
       }
-    }
+    },
+    "followup": "If the equipment payment is delayed one month, describe the timing mismatch and a way to manage it. Why does hedging net contractual dollar flows not eliminate all sensitivity of firm value to exchange rates?"
   },
   "Q281": {
     "reference": [
-      "1000×4%×(1−50%)×60%=12万元。实际赔付分布有尾部，不景气时违约相关且回收率可能同步下降，均值不是资金上限。"
+      "1000×4%×(1−50%)×60%=12万元。",
+      "实际赔付分布有尾部，不景气时违约相关且回收率可能同步下降，均值不是资金上限。"
     ],
     "common_errors": [
       "对全部违约本金和净损失同时扣两次回收；将12万视为最坏赔付。"
@@ -14244,11 +14773,14 @@
         "chapter": 9,
         "query": "信用风险 损失"
       }
-    }
+    },
+    "followup": "若压力情形违约率升至12%、回收率降至25%，准备金12万元够吗？预期损失公式中，违约概率和回收率若受共同状态驱动，如何更严谨计算？"
   },
   "Q282": {
     "reference": [
-      "总时间成本为q·c(q)；导数=c(q)+q·c′(q)=11+1=12元。外部成本1元。最优税应在有效流量处评估，需知道需求和替代路线。"
+      "总时间成本为q·c(q)；导数=c(q)+q·c′(q)=11+1=12元。",
+      "外部成本1元。",
+      "最优税应在有效流量处评估，需知道需求和替代路线。"
     ],
     "common_errors": [
       "把总社会成本导数当成应收全部费用；忘记司机已承担自身成本。"
@@ -14307,11 +14839,13 @@
         "chapter": 35,
         "query": "拥堵 外部效应"
       }
-    }
+    },
+    "followup": "若拥堵费让居民绕行校门口，道路管理者只看本路段速度会漏掉什么？说明需求变动后固定每车收1元为何一般不能维持效率。"
   },
   "Q283": {
     "reference": [
-      "Incremental contribution is (3−1)×400−600=200. Seasonality or diverted trades may explain an observed rise, so the true platform-wide increment needs a counterfactual."
+      "Incremental contribution is (3−1)×400−600=200.",
+      "Seasonality or diverted trades may explain an observed rise, so the true platform-wide increment needs a counterfactual."
     ],
     "common_errors": [
       "Using gross fees as profit; treating all local growth as new platform business."
@@ -14385,11 +14919,13 @@
         "chapter": 36,
         "query": "网络外部性"
       }
-    }
+    },
+    "followup": "Suppose 150 of the 400 trades merely moved from another region on the same platform at the same margin. What is the platform-wide contribution? When sellers in the same market are randomized, why could comparisons across sellers miss the total policy effect?"
   },
   "Q284": {
     "reference": [
-      "预期净收益=2(1−p)−8p=2−10p千元，p<20%才严格优于拒绝。分类准确率没有按错批、错拒的经济后果加权，不保证利润最高。"
+      "预期净收益=2(1−p)−8p=2−10p千元，p<20%才严格优于拒绝。",
+      "分类准确率没有按错批、错拒的经济后果加权，不保证利润最高。"
     ],
     "common_errors": [
       "用50%作为通用阈值；把违约时净亏再重复扣一次本金。"
@@ -14448,11 +14984,14 @@
         "chapter": 17,
         "query": "样本选择"
       }
-    }
+    },
+    "followup": "若每笔批准还需付0.5千元固定审查费，阈值怎么调？为什么仅观察历史获批客户的还款记录可能让校准失真？"
   },
   "Q285": {
     "reference": [
-      "Separate: 20k. Pooled: k×√200≈14.14k, saving about 5.86k. At correlation +1, pooled standard deviation is 20, so this pooling benefit vanishes. Assume common lead times and no transportation frictions."
+      "Separate: 20k. Pooled: k×√200≈14.14k, saving about 5.86k.",
+      "At correlation +1, pooled standard deviation is 20, so this pooling benefit vanishes.",
+      "Assume common lead times and no transportation frictions."
     ],
     "common_errors": [
       "Adding independent standard deviations; treating capacity savings as guaranteed net profits."
@@ -14514,11 +15053,15 @@
         "chapter": 28,
         "query": "库存管理"
       }
-    }
+    },
+    "followup": "What operating costs might overturn the advantage of closing local buffers? If the supposedly independent series share a seasonal pattern, how should you estimate correlation?"
   },
   "Q286": {
     "reference": [
-      "Completed sales contribute 25; returns contribute −15. Expected contribution is 0.8×25−0.2×15=17. Break-even solves 25−40r=0, giving 62.5%. No separate inventory loss arises at full recovery."
+      "Completed sales contribute 25; returns contribute −15.",
+      "Expected contribution is 0.8×25−0.2×15=17.",
+      "Break-even solves 25−40r=0, giving 62.5%.",
+      "No separate inventory loss arises at full recovery."
     ],
     "common_errors": [
       "Subtracting the full procurement cost again on a fully recoverable return; treating revenue as contribution."
@@ -14592,11 +15135,14 @@
         "chapter": 7,
         "query": "盈亏平衡 敏感性"
       }
-    }
+    },
+    "followup": "If returned stock can be recovered at only 60 per unit, what changes at the same return rate? Do higher profits at low-return shops prove stricter return policies raise profit?"
   },
   "Q287": {
     "reference": [
-      "现金缺25，售面值31.25获25，确认6.25损失。剩余债券68.75、存款60，按题给到期价值净资产8.75。初始净资产正仍可能遭遇流动性折价。"
+      "现金缺25，售面值31.25获25，确认6.25损失。",
+      "剩余债券68.75、存款60，按题给到期价值净资产8.75。",
+      "初始净资产正仍可能遭遇流动性折价。"
     ],
     "common_errors": [
       "直接卖面值25即以为能收到25；拿净资产为正断言不会挤兑。"
@@ -14661,11 +15207,14 @@
         "chapter": 9,
         "query": "流动性管理"
       }
-    }
+    },
+    "followup": "若提供足额抵押的短期借款，决策前应检查什么？为何预期其他人提款会改变单个储户激励，即使债券到期能偿付？"
   },
   "Q288": {
     "reference": [
-      "上月均价200，本月260，上涨30%；成交向昂贵房型倾斜，两类内部未涨。应采用固定权重分层、重复交易或控制属性的指数。"
+      "上月均价200，本月260，上涨30%。",
+      "成交向昂贵房型倾斜，两类内部未涨。",
+      "应采用固定权重分层、重复交易或控制属性的指数。"
     ],
     "common_errors": [
       "把均价上涨视为每套价格上涨；用成交额涨幅代替价格指数。"
@@ -14726,11 +15275,14 @@
         "chapter": 6,
         "query": "特征价格 回归"
       }
-    }
+    },
+    "followup": "银行据此把所有抵押物估值上调30%，你会怎么复核？重复交易指数解决什么、又引入什么选择问题？"
   },
   "Q289": {
     "reference": [
-      "The offer effect is 200. The first stage is 0.40, so the ratio is 500. The former is an intent-to-treat effect; under independence, exclusion, monotonicity and a relevant instrument, the latter measures the effect for compliers."
+      "The offer effect is 200.",
+      "The first stage is 0.40, so the ratio is 500.",
+      "The former is an intent-to-treat effect; under independence, exclusion, monotonicity and a relevant instrument, the latter measures the effect for compliers."
     ],
     "common_errors": [
       "Comparing actual trainees with nontrainees; calling 500 a population-wide average."
@@ -14798,11 +15350,14 @@
         "chapter": 15,
         "query": "工具变量 排除限制"
       }
-    }
+    },
+    "followup": "The agency can assign offers, not compel attendance. Which effect best matches a budget per offer? If an offer itself signals quality to employers, which interpretation fails?"
   },
   "Q290": {
     "reference": [
-      "期望均为20万元。两港均停、损失200万元的概率独立时1%，完全同停时10%。相关性影响组合分布而非线性期望。"
+      "期望均为20万元。",
+      "两港均停、损失200万元的概率独立时1%，完全同停时10%。",
+      "相关性影响组合分布而非线性期望。"
     ],
     "common_errors": [
       "把相关性提高误写成均值一定上升；把单港概率相加当同时停运概率。"
@@ -14862,11 +15417,13 @@
         "chapter": 6,
         "query": "协方差 风险分散"
       }
-    }
+    },
+    "followup": "保险公司该调整纯风险保费、资本还是两者？若两港停运还改变每港损失金额，为什么“期望不变”可能失效？"
   },
   "Q291": {
     "reference": [
-      "若两类企业都能低成本模仿，标签可能成为混同信号。令虚标额外收益B，查获概率p、罚款F，风险中性且忽略其他代价时，pF>B可阻止虚标。"
+      "若两类企业都能低成本模仿，标签可能成为混同信号。",
+      "令虚标额外收益B，查获概率p、罚款F，风险中性且忽略其他代价时，pF>B可阻止虚标。"
     ],
     "common_errors": [
       "只看名义最高罚款；假定所有贴标者一定环保。"
@@ -14928,11 +15485,14 @@
         "chapter": 38,
         "query": "信号传递 激励"
       }
-    }
+    },
+    "followup": "虚标最多增收2万元，罚款10万元，查获概率15%，仅靠这项处罚够吗？即使低质量商家不贴，如何判断高质量商家真愿意贴？"
   },
   "Q292": {
     "reference": [
-      "当前总缴费基数80万元，支出4万元，费率5%；退休25人支出5万，费率6.25%。这里是当期平衡，需要长期分析才能谈代际公平。 现收现付费率等于制度内赡养比乘以人均待遇与缴费工资之比；其他条件不变，退休/在职比例提高会推升所需费率。"
+      "当前总缴费基数80万元，支出4万元，费率5%；退休25人支出5万，费率6.25%。",
+      "这里是当期平衡，需要长期分析才能谈代际公平。",
+      "现收现付费率等于制度内赡养比乘以人均待遇与缴费工资之比；其他条件不变，退休/在职比例提高会推升所需费率。"
     ],
     "common_errors": [
       "用退休人数除以总人口代替支出/缴费基数；把养老账户看作完全积累。"
@@ -14994,11 +15554,15 @@
         "chapter": 19,
         "query": "财政预算 社会保障"
       }
-    }
+    },
+    "followup": "政府不提高5%费率时，每月缺多少钱？能否只凭平均工资上涨承诺填补？如何把平衡费率拆成两项比率，解释人口与待遇两种渠道？"
   },
   "Q293": {
     "reference": [
-      "There are 100 true cases, 90 true positives, and 9,900×0.05=495 false positives. Positive predictive value is 90/585≈15.4%. Sensitivity conditions on disease, not on a positive result. This is a statistical example, not a clinical recommendation."
+      "There are 100 true cases, 90 true positives, and 9,900×0.05=495 false positives.",
+      "Positive predictive value is 90/585≈15.4%.",
+      "Sensitivity conditions on disease, not on a positive result.",
+      "This is a statistical example, not a clinical recommendation."
     ],
     "common_errors": [
       "Confusing P(positive|condition) with P(condition|positive); applying false-positive rate to the full population."
@@ -15061,11 +15625,13 @@
         "chapter": 12,
         "query": "不确定性 概率"
       }
-    }
+    },
+    "followup": "A program has confirmatory capacity for 300 positives per round. Is screening everyone feasible under this design? If a second test is used, when may one multiply the two tests' false-positive rates?"
   },
   "Q294": {
     "reference": [
-      "A is cheaper initially; total costs are 126 for A and 124 for B at zero interest. A higher rate shrinks the present value of B's recurring savings and favors A in relative terms, though not at every positive rate."
+      "A is cheaper initially; total costs are 126 for A and 124 for B at zero interest.",
+      "A higher rate shrinks the present value of B's recurring savings and favors A in relative terms, though not at every positive rate."
     ],
     "common_errors": [
       "Ignoring future maintenance; assuming all positive discount rates reverse the ranking."
@@ -15135,11 +15701,13 @@
         "chapter": 4,
         "query": "现值 年金"
       }
-    }
+    },
+    "followup": "At 5%, do B's savings justify the extra initial outlay? What contract detail would you inspect? Why might one deterministic rate be insufficient if maintenance savings disappear precisely when budgets are tightest?"
   },
   "Q295": {
     "reference": [
-      "贡献0.5元/度，盈亏平衡36万度，即60%。预计30万度财务亏3万元，但公共评价还看可达性、环境收益、替代设施和机会成本，不能凭亏损单独决定。"
+      "贡献0.5元/度，盈亏平衡36万度，即60%。",
+      "预计30万度财务亏3万元，但公共评价还看可达性、环境收益、替代设施和机会成本，不能凭亏损单独决定。"
     ],
     "common_errors": [
       "用收费而非单位贡献作分母；把财务亏损等同社会净损失。"
@@ -15201,11 +15769,14 @@
         "chapter": 7,
         "query": "盈亏平衡分析"
       }
-    }
+    },
+    "followup": "若财政给每度0.1元的运营补贴，需求仍30万度，项目账面怎样，财政付多少？若私人站因公共站开通而退出，新增充电量应如何界定？"
   },
   "Q296": {
     "reference": [
-      "固定供给下仅100人最终入场。公平抽签中机会可相同，实际福利非人人相同；排队需付时间和搜索成本，并按时间成本筛选。票面低并不说明全体净福利上升。"
+      "固定供给下仅100人最终入场。",
+      "公平抽签中机会可相同，实际福利非人人相同；排队需付时间和搜索成本，并按时间成本筛选。",
+      "票面低并不说明全体净福利上升。"
     ],
     "common_errors": [
       "假定300人都购到票；忽略排队和转售成本。"
@@ -15266,11 +15837,14 @@
         "chapter": 16,
         "query": "配给 价格上限"
       }
-    }
+    },
+    "followup": "若采用一人一签而有人多账户报名，优先改哪条流程并看什么指标？为什么只把实际购票者的支付意愿加起来不能得出总福利变化？"
   },
   "Q297": {
     "reference": [
-      "Single sourcing costs 100,000 in expected disruption losses. Dual sourcing costs 50,000 plus 0.01×1,000,000=60,000. A common port shock creates correlated failures and can raise the joint probability."
+      "Single sourcing costs 100,000 in expected disruption losses.",
+      "Dual sourcing costs 50,000 plus 0.01×1,000,000=60,000.",
+      "A common port shock creates correlated failures and can raise the joint probability."
     ],
     "common_errors": [
       "Automatically multiplying marginal probabilities; treating the loss if disruption occurs as the expected loss."
@@ -15334,11 +15908,14 @@
         "chapter": 6,
         "query": "相关性 分散风险"
       }
-    }
+    },
+    "followup": "At what joint disruption probability does the dual-sourcing plan break even? What data would you seek? With fixed marginal probabilities of 10%, is independence the lowest possible joint probability?"
   },
   "Q298": {
     "reference": [
-      "项目总支出120万；无政策原有30万，新增90万，其中财政50、净增私人40。新增私人投入/财政资金=40/50=0.8。不能把总投资/财政的2.4称为净私人撬动倍数。"
+      "项目总支出120万；无政策原有30万，新增90万，其中财政50、净增私人40。",
+      "新增私人投入/财政资金=40/50=0.8。",
+      "不能把总投资/财政的2.4称为净私人撬动倍数。"
     ],
     "common_errors": [
       "把财政投入本身也算为被撬动的私人资金；忽略原计划投入。"
@@ -15399,11 +15976,13 @@
         "chapter": 19,
         "query": "政策评估 选择偏差"
       }
-    }
+    },
+    "followup": "为防把原有项目改名计入新增，资助方应要求什么证据？若企业报名时可夸大“没有补贴就不投”的程度，事后问卷为何有偏？"
   },
   "Q299": {
     "reference": [
-      "600×10/60×30=3,000 per workday. Land appreciation can capitalize accessibility benefits already counted and may redistribute them to owners; add only distinct, non-overlapping benefits on a consistent horizon."
+      "600×10/60×30=3,000 per workday.",
+      "Land appreciation can capitalize accessibility benefits already counted and may redistribute them to owners; add only distinct, non-overlapping benefits on a consistent horizon."
     ],
     "common_errors": [
       "Treating ten minutes as 0.1 hours; summing a daily flow with an asset stock."
@@ -15468,11 +16047,13 @@
         "chapter": 14,
         "query": "消费者剩余 时间成本"
       }
-    }
+    },
+    "followup": "What additional evidence is needed before recommending the route to the transport authority? If new riders are drawn in by the time saving, why not assign all of them the full benefit received by existing riders?"
   },
   "Q300": {
     "reference": [
-      "绝对指标同时奖励努力和景气，运营方承担共同冲击；合适的相对指标可剔除共同冲击、提高绩效信号精度。但若邻区有独特冲击或两园互抢客户，相对指标会带来新噪声或扭曲。"
+      "绝对指标同时奖励努力和景气，运营方承担共同冲击；合适的相对指标可剔除共同冲击、提高绩效信号精度。",
+      "但若邻区有独特冲击或两园互抢客户，相对指标会带来新噪声或扭曲。"
     ],
     "common_errors": [
       "把相邻地区一律当无偏基准；认为相对考核必比绝对考核好。"
@@ -15534,6 +16115,7 @@
         "chapter": 38,
         "query": "风险分担 激励"
       }
-    }
+    },
+    "followup": "如果为了抢客户，运营方给租户开出首年免租，单看入住率会怎样？若合同评分为本园Y减去b倍邻园Z，单就风险方差而言最优b是什么？何时不应照搬？"
   }
 }
